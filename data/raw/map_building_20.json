@@ -1,0 +1,4 @@
+
+
+
+{"total":0,"records":0,"page_info":{"total_count":0,"current_page":0},"page":0,"message":{"msg":"SUCCESS","statusCode":200},"rows":[],"building":{"noti_eng_ctnt":null,"inst_eng_desct":null,"event_list":[],"bd_no":"11B0170","telno":"02-880-8239","lat_val1":"489355","convin_road_yn":"Y","dis":"0m","inst_kor_nm":"법학관2","addr":"서울특별시 관악구 관악로 1","lon_val1":"1100952","inst_kor_desct":null,"eng_addr":"1 Gwanak-ro, Gwanak-gu, Seoul","home_page_url":null,"prntmt_url":"\/upload\/default\/F_BUILD_0000020.jpg","extra_list":[],"lon_val":"126.95187","room_out_inst_yn":"Y","pht_attach_no":"20","file_nm":"17.JPG","noti_kor_ctnt":null,"amenities_list":[{"flr_cd":"FL01","convin_inst_seq":780,"flr_nm":"지상1층","convin_inst_knd_cd":"0","convin_inst_knd_kor_nm":"자동심장충격기(AED)","up_convin_inst_knd_cd":"0","convin_inst_kor_nm":"법대 17동: 1층 로비","convin_inst_eng_nm":"College of Law2, 1st FL, BLD.#17"}],"inst_eng_nm":"College of Law 2","inst_seq":20,"lat_val":"37.46284","vil_dong_nm":"17"}}

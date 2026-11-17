@@ -1,0 +1,2534 @@
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" type="text/css" href="/web/common/css/font.css"/>
+<link rel="stylesheet" type="text/css" href="/web/common/css/map_style.css"/>
+<style type="text/css">
+    	.select_info_wrap {width:200px; min-height:30px; background-color:#5f5f5f; border-radius:30px; line-height:30px; position:absolute; top:-80px;
+    	 left:-100px;}
+    	.select_info_wrap:after{content:""; display:block; width:0; height:0; position:absolute; left:95px; border-left: 5px solid transparent;
+			border-right: 5px solid transparent; border-top: 10px solid #5f5f5f; }
+    	.select_info_title {text-align: center;}
+    	.select_kor_title { margin: 0 0 0 10px; font-weight: bold; font-size:14px; color:#fff;}
+    	.select_eng_title { margin: 0 0 0 10px; font-size:13px;}
+</style>
+<script nonce="" src="/web/common/js/jquery-1.11.0.min.js"></script>
+<script nonce="" src="/web/common/js/jquery.mCustomScrollbar.concat.min.js"></script>
+<script nonce="" src="/web/common/js/clipboard.js"></script>
+<script nonce="" type="text/javascript">
+    //<![CDATA[
+if(!window.localStorage) {
+	document.write('이 Browser 는 Local Storage 를 지원하지 않습니다.');
+	} else {
+		$(document).ready(function () {
+			if(!localStorage.getItem("lang")){
+				localStorage.setItem("lang", "kor");
+				$('.lang').html("English");
+				$('.lang').attr('id','kor');
+			}else if(localStorage.getItem("lang") == "kor"){
+				$('.lang').html("English");
+				$('.lang').attr('id','kor');
+			}else if(localStorage.getItem("lang") == "eng"){
+				$('.lang').html("Korean");
+				$('.lang').attr('id','eng');
+			}
+			$('.lang').click(function(){
+				var targetId = $(this).attr('id');
+				if(targetId == 'eng'){
+					localStorage.setItem("lang", "kor");
+					$('.lang').attr('id','kor');
+					$('.lang').html("English");
+				}else if(targetId == 'kor'){
+					localStorage.setItem("lang", "eng");
+					$('.lang').attr('id','eng');
+					$('.lang').html("Korean");
+				}
+				location.reload();
+			});
+		});
+		var langType = localStorage.getItem("lang");
+		 //]]>
+	};
+
+
+</script>
+
+
+<title>:: SNU Campus ::</title>
+<style type="text/css">
+.floor_info_list {overflow-y: auto;width:238px;padding:5px; max-height: 200px;background: #fff;line-height: 20px; border-left:1px #1f64cb solid; border-right:1px #1f64cb solid;}
+
+.area {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #888;
+    border-radius: 3px;
+    font-size: 12px;
+    top: -5px;
+    left: 15px;
+    padding:2px;
+}
+
+.info {
+    font-size: 12px;
+    padding: 5px;
+}
+.info .title {
+    font-weight: bold;
+}
+
+.g_tbl_02{border:1px solid #5d6268; border-width:1px 0 1px; background-color:#fff}
+.g_tbl_02 th, .g_tbl_02 td{padding:6px 15px; box-sizing:border-box; border-top:1px solid #e2e8ec; border-left:1px solid #b8bfc9; height:30px; font-size:13px}
+.g_tbl_02 th{color:#333; background-color:#f3f7fa}
+.g_tbl_02 tbody th, .g_tbl_02 tfoot th{text-align:center}
+.g_tbl_02 tbody tr:first-child th, .g_tbl_02 tbody tr:first-child td{border-top:0}
+.g_tbl_02 thead tr th{border-top:0; border-bottom:1px solid #b8bfc9}
+.g_tbl_02 tbody tr td:first-child, .g_tbl_02 tbody tr th:first-child, .g_tbl_02 thead tr th:first-child, .g_tbl_02 tfoot tr th:first-child{border-left:0}
+.g_tbl_02 tfoot th, .g_tbl_02 tfoot td{color:#376dc8; font-weight:bold}
+
+a[class^='g_btn_']{display:inline-block; box-sizing:border-box; text-align:center; font-size:15px}
+a.g_btn_01{height:35px; line-height:36px; font-size:13px; color:#fff; background-color:#848484}
+
+[class^='btn_wrap_']{display:block; width:100%; box-sizing:border-box}
+.btn_wrap_full a{width:100%}
+
+.mo-ui-layer {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 9999;
+}
+
+.mo-icon-loading{width:60px;height:60px; margin-left:auto; margin-right:auto; margin-top:25%}
+.mo-icon-loading img{width:50%;}
+
+.mo-icon-loading {
+    position: relative;
+	/*
+	animation: example 2s linear infinite;
+	*/
+	-webkit-animation-name: example;
+	-moz-animation-name: example;
+	-o-animation-name: example;
+	-ms-animation-name: example;
+	animation-name: example;
+
+	-webkit-animation-duration: 2s;
+	-moz-animation-duration: 2s;
+	-o-animation-duration: 2s;
+	-ms-animation-duration: 2s;
+	animation-duration: 2s;
+
+	-webkit-animation-timing-function: linear;
+	-moz-animation-timing-function: linear;
+	-o-animation-timing-function: linear;
+	-ms-animation-timing-function: linear;
+	animation-timing-function: linear;
+
+	-webkit-animation-iteration-count: infinite;
+	-moz-animation-iteration-count: infinite;
+	-o-animation-iteration-count: infinite;
+	-ms-animation-iteration-count: infinite;
+	animation-iteration-count: infinite;
+		
+}
+
+</style>
+</head>
+<body>
+<div id="wrap">
+	<div id="header">
+    	<div class="logoSearchZone">
+            <h1><a href="/web/main.action">서울대학교</a></h1>
+
+            <!--검색-->
+            <div class="search">
+               <fieldset>
+                        <legend>검색</legend>
+                        <input type="text" title="검색어 입력" class="inputSt" id="search_word">
+                        <button class="searchBtn" type="submit" onClick="searchWord()">검색</button>
+
+               </fieldset>
+           </div>
+           <!--//검색-->
+           	<a href="#url" class="lang" id="kor"></a>
+       </div>
+        <ul class="gnb">
+        	<li><a href="/web/main.action" id="facility">검색</a></li>
+            <li><a href="/web/search_road.action" id="road">길찾기</a></li>
+            <li><a href="/web/busStation.action" id="bus">버스정류장</a></li>
+            <li><a href="/web/event_search.action" id="event">행사/이벤트</a></li>
+            <li><a href="/web/campus_tour_list.action" id="campus">캠퍼스 투어</a></li>
+        </ul>
+    </div>
+    <input type="hidden" id="current_lat_val" value="37.4613186057004"/>
+    <input type="hidden" id="current_lon_val" value="126.95395103327749"/>
+<script nonce="" type="text/javascript">
+    //<![CDATA[
+	var search_word = $('#search_word').val();
+	var current_lat_val = $('#current_lat_val').val();
+	var current_lon_val = $('#current_lon_val').val();
+
+	 webLocationCallBack = function( location_info ){
+        $('.nowArea').text(location_info.addr);
+        $('#current_lat_val').val(location_info.lat);
+        $('#current_lon_val').val(location_info.lon);
+     };
+
+	(function($){
+
+
+		// 해당 탑 메뉴 ON
+		var tmp_url = document.URL;
+		var tmps = tmp_url.split('/');
+		var param = tmps[tmps.length-1];
+		var tmps_param = param.split('?');
+		var current_url = tmps_param[0];
+
+		// 호출 URL이 campus_cpr.action이면 main.action으로 변경한다. cpr 위치표시 리다이렉시 메뉴 상이 문제로 추가 ,배영진 20171130
+		if(current_url == "campus_cpr.action"){
+			current_url = "main.action";
+		}
+
+		var menuChk = true;
+		$('.gnb li a').each(function(index){
+			if ( $(this).attr('id') != undefined ){
+
+				var menu_attr = $(this).attr('id');
+
+				if ( current_url.indexOf(menu_attr) > -1 ){
+					$(this).addClass('on');
+					menuChk = false;
+				}
+			}
+		});
+
+		if(menuChk){
+			$('.gnb li a').first().addClass('on');
+		}
+
+		if(langType == 'eng'){ // 영문
+			$('.gnb li:eq(0) a').first().html('Search');
+			$('.gnb li:eq(1) a').first().html('Directions');
+			$('.gnb li:eq(2) a').first().html('Bus Stop');
+			$('.gnb li:eq(3) a').first().html('Event');
+			$('.gnb li:eq(4) a').first().html('Campus Tour');
+		}
+		else{	//한글
+			$('.gnb li:eq(0) a').first().html('검색');
+			$('.gnb li:eq(1) a').first().html('길찾기');
+			$('.gnb li:eq(2) a').first().html('버스정류장');
+			$('.gnb li:eq(3) a').first().html('행사/이벤트');
+			$('.gnb li:eq(4) a').first().html('캠퍼스 투어');
+		}
+
+	})(jQuery);
+
+
+	$(document).on('click', '.placeChoice', function(){
+		$(".clickPlace").hide();
+// 		  $("body").find(".position2").removeClass("position2").addClass("position");
+		  $(this).parent().children(".clickPlace").attr("style","display:block");
+// 		  $(this).parent().parent().children(".imgBg").addClass("position2");
+    });
+
+
+
+	$(document).ready(function () {
+		//webMyLocation();
+		var pageUrl = document.location;
+		$('.pop_input').val(pageUrl);
+		$("#copy").on("click", function(){
+			var copyTextarea = document.querySelector('.pop_input');
+			 copyTextarea.select();
+
+	 		try {
+			    document.execCommand('copy');
+			  } catch (err) {
+			  }
+
+			//clipboard.copy({"text/plain": pageUrl});
+			pop_hide('url_copy');
+			alert('이 포스트의 주소가 복사되었습니다.\n게시판이나 메신저 창에서 Ctrl + V 를 눌러보세요!');
+		});
+
+		$('#search_word').keyup(function(event){
+			if(event.keyCode == 13){
+				searchWord();
+				return;
+			}
+		});
+
+		if(search_word == ''){
+			$('.nowArea').hide();
+			$('.searchResultTxt').hide();
+			$('.searchResultTxt2').show();
+			$('.appClick').show();
+		}
+
+	});
+
+
+	var searchMarkers = [];
+	var upperParkingLotList = [];
+    var underParkingLotList = [];
+    var amenitiesMarkers = [];
+    var disabledRestroomMarkers = [];
+    var disabledMarkers = [];
+    var overlays = [];
+    var ceremonyMarkers = [];
+    var gatePath = [];
+	var parkingLotPath = [];
+	var path = [];
+	var path2 = [];
+	var path3 = [];
+	var gateList=[];
+	var spot_markers = [];
+    var numMarkers = [];
+	var tourLine;
+    var ceremonyMarker;
+    var searchMarker;
+    var amenitiesMarker;
+    var buildingMarker;
+    var organizationMarker;
+    var parkingLotMarker;
+    var gateMarker;
+    var upperParkingCenter;
+    var underParkingCenter;
+    var parkingLot;
+    var searchMarkers;
+    var road_search_polyline;
+    var road_search_polyline2;
+    var road_search_polyline3;
+    var marker;
+    var startMarker;
+    var arriveMarker;
+    var polyline_arr = [];
+	var path_arr = [];
+	var startMarker_arr = [];
+	var arriveMarker_arr = [];
+
+	var mouseOverMarker;
+
+	searchWord = function(){
+		$('#amenities_sel').hide();
+		var search_word2 = encodeURIComponent($('#search_word').val());
+
+
+		if($('#search_word').val() == '셔틀' || $('#search_word').val() == '셔틀버스' || $('#search_word').val() == 'shuttle' || $('#search_word').val() == 'shuttlebus' ){
+			location.href = "/web/busStation.action?search_type=s";
+		}
+
+		$('.gnb li a').removeClass('on');
+		$('.gnb li a').first().addClass('on');
+
+		$('.asideConList').css('top' , '80px');
+
+		var lang_type = '';
+
+		if(langType == 'eng'){ // 영문
+			lang_type = 'ENG';
+		}
+		else{	//한글
+			lang_type = 'KOR';
+		}
+
+        clearMarkers();
+        clearParkingLots();
+        clearRoadSearchPolyline();
+
+
+		$('.nowArea').hide();
+		$('.searchResultTxt').html('<strong>'+$('#search_word').val()+'</strong> 검색결과');
+		$('.searchResultTxt').show();
+		$('.searchResultTxt2').hide();
+		$('.appClick').hide();
+		$('.event').hide();
+		$('.subTitle').show();
+		$('.startEndClick').remove();
+		$('.detailCon').remove();
+		$('.btnZone').remove();
+		$('.subTitle2').remove();
+		$('.searchLoad').remove();
+		$('.moveType').remove();
+		$('.subSeT').remove();
+		$('.loadDetailType').remove();
+		$('.searchLoad').remove();
+		$('#aside').removeClass("bgBlack");
+		$('.tourType1').css({"background":"none"});
+		$('.swiper-container').remove();
+		$('#map').show();
+
+		var ajax_url = '/api/search.action?search_word='+search_word2+'&lang_type='+lang_type;
+		var param = '';
+
+		$.ajax({
+	        'type': 'GET',
+	        'url': ajax_url,
+	        'contentType': 'text/plain; charset=utf-8',
+	        'data': param,
+	        'dataType': 'json',
+	        'beforeSend':function(request){
+	        	request.setRequestHeader('access_token', '111');
+	        },
+	        'error':function(request,status,error){
+	        	searchWordFailCallback(request,status,error); //실패 콜백함수 호출
+	        },
+	        'success': function(data){
+	        	searchWordSuccessCallback(data); //성공 콜백함수 호출
+	        }
+	    });
+	};
+
+
+
+    searchWordSuccessCallback = function(data){
+	var search_list = data.search_list;
+	var html = "";
+
+
+	var name = '';
+	$('.subTitle').html("검색"+ "("+search_list.length+")건");
+	if(search_list.length > 0){
+		for ( var i=0; i<search_list.length; i++ ){
+			var search = search_list[i];
+			console.log('search:::', search);
+
+			if(langType == 'eng'){ // 영문
+				name = search.ename;
+			}
+			else{	//한글
+				name = search.name;
+			}
+
+			var url='';
+			url+= '/web/facility_detail.action?lat_val='+search.lat_val+'&lon_val='+search.lon_val;
+
+			if ( search.con_type == 'F' ){
+				url += '&convinType=Y&inst_seq='+search.seq;
+			}
+			else if ( search.con_type =='B'  ){
+				url += '&convin_inst_seq='+search.seq+'&convin_inst_knd_cd='+search.knd_cd;
+			}
+			else{
+				url += '&breu_seq='+search.seq;
+			}
+
+			var search_img='';
+			if(search.knd_cd == '1'){
+				search_img ='/web/common/images/marker/marker_facilities_1.png';
+			} else if(search.knd_cd == '2'){
+				search_img ='/web/common/images/marker/marker_facilities_2.png';
+			} else if(search.knd_cd == '3'){
+				search_img ='/web/common/images/marker/marker_facilities_3.png';
+			} else if(search.knd_cd == '4'){
+				search_img ='/web/common/images/marker/marker_facilities_4.png';
+			} else if(search.knd_cd == '5' || search.knd_cd == '6' || search.knd_cd == '7'){
+				search_img ='/web/common/images/marker/marker_facilities_5.png';
+			} else if(search.knd_cd == '8' || search.knd_cd == '9' || search.knd_cd == '10' || search.knd_cd == '11'){
+				search_img ='/web/common/images/marker/marker_facilities_8.png';
+			} else if(search.knd_cd == '12' || search.knd_cd == '13' || search.knd_cd == '14' || search.knd_cd == '15'){
+				search_img ='/web/common/images/marker/marker_facilities_12.png';
+			} else if(search.knd_cd == '16'  || search.knd_cd == '17' || search.knd_cd == '18' || search.knd_cd == '19'){
+				search_img ='/web/common/images/marker/marker_facilities_16.png';
+			} else if(search.knd_cd == '20'){
+				search_img ='/web/common/images/marker/marker_facilities_20.png';
+			} else if(search.knd_cd == '21'){
+				search_img ='/web/common/images/marker/marker_facilities_21.png';
+			} else if(search.knd_cd == '22' || search.knd_cd == '23' || search.knd_cd == '24'){
+				search_img ='/web/common/images/marker/marker_facilities_22.png';
+			} else if(search.knd_cd == '27' || search.knd_cd == '30'){
+				search_img ='/web/common/images/marker/marker_facilities_27.png';
+			} else if(search.knd_cd == '28'){
+				search_img ='/web/common/images/marker/marker_facilities_30.png';
+			} else {
+				if ( search.con_type == 'F' ){
+					search_img ='/web/common/images/marker/marker_facilities_0.png';
+				}else{
+					search_img ='/web/common/images/marker/marker_facilities_22.png';
+				}
+			}
+
+			html += '<div class="place"  onmouseover="mouseoverFunction('+i+')" onmouseout="mouseoutFunction('+i+')">';
+			html += '<span class="position3"><img src="'+search_img+'" alt=\'시설아이콘\'></span>';
+			html += '<div class="placeCon">';
+			html += '<a href="#url" class="placeChoice"><strong>'+name;
+			if(search.vil_dong_nm != '' && search.vil_dong_nm != null){
+				html += '('+search.vil_dong_nm;
+				if(langType == 'eng'){ // 영문
+					html += 'DONG)';
+				}
+				else{	//한글
+					html += '동)';
+				}
+			}
+			html += '</strong></a>';
+			html += '<div class="clickPlace" style="display:none">';
+			html += '<button class="imgBg startBtn" type="button" onClick="location.href=\'/web/search_road.action?sName='+search.name;
+			if(search.vil_dong_nm != '' && search.vil_dong_nm != null){
+				html += '('+ search.vil_dong_nm;
+				if(langType == 'eng'){ // 영문
+					html += 'DONG)';
+				}
+				else{	//한글
+					html += '동)';
+				}
+			}
+			if(langType == 'eng'){ // 영문
+				html += '&start_lat='+search.lat_val+'&start_lon='+search.lon_val+'\'">Start</button>';
+			}
+			else{	//한글
+				html += '&start_lat='+search.lat_val+'&start_lon='+search.lon_val+'\'">출발</button>';
+			}
+			html += '<button class="imgBg endBtn" type="button" onClick="location.href=\'/web/search_road.action?eName='+search.name;
+			if(search.vil_dong_nm != '' && search.vil_dong_nm != null){
+				html += '('+ search.vil_dong_nm +'동)';
+			}
+			if(langType == 'eng'){ // 영문
+				html += '&end_lat='+search.lat_val+'&end_lon='+search.lon_val+'\'">Stop</button>';
+			}
+			else{	//한글
+				html += '&end_lat='+search.lat_val+'&end_lon='+search.lon_val+'\'">도착</button>';
+			}
+			html += '<a href="'+url+'">상세보기<span class="arr"></span> </a>';
+			html += '</div>';
+			html += '</div>';
+			html += '</div>';
+
+			var searchPosition = new daum.maps.LatLng(search.lat_val, search.lon_val);
+
+			searchMarker = new daum.maps.Marker({
+		        map: map,
+		        position: searchPosition,
+		    });
+			if(search.knd_cd == '1'){
+				searchMarker.setImage(libraryImage2);
+			} else if(search.knd_cd == '2'){
+				searchMarker.setImage(informationImage2);
+			} else if(search.knd_cd == '3'){
+				searchMarker.setImage(supportcenterImage2);
+			} else if(search.knd_cd == '4'){
+				searchMarker.setImage(restaurantImage2);
+			} else if(search.knd_cd == '5' || search.knd_cd == '6' || search.knd_cd == '7'){
+				searchMarker.setImage(cafeImage2);
+			} else if(search.knd_cd == '8' || search.knd_cd == '9' || search.knd_cd == '10' || search.knd_cd == '11'){
+				searchMarker.setImage(bankImage2);
+			} else if(search.knd_cd == '12' || search.knd_cd == '13' || search.knd_cd == '14' || search.knd_cd == '15'){
+				searchMarker.setImage(hospitalImage2);
+			} else if(search.knd_cd == '16'  || search.knd_cd == '17' || search.knd_cd == '18' || search.knd_cd == '19'){
+				searchMarker.setImage(bookstoreImage2);
+			} else if(search.knd_cd == '20'){
+				searchMarker.setImage(disabled_supportImage2);
+			} else if(search.knd_cd == '21'){
+				searchMarker.setImage(disabledImage2);
+			} else if(search.knd_cd == '22' || search.knd_cd == '23' || search.knd_cd == '24'){
+				searchMarker.setImage(officeImage2);
+			} else if(search.knd_cd == '27' || search.knd_cd == '30'){
+				searchMarker.setImage(upperParkingLotImage2);
+			} else if(search.knd_cd == '28'){
+				searchMarker.setImage(gateImage2);
+			} else {
+				searchMarker.setImage(facilitiesImage2);
+			}
+			searchMarkers.push(searchMarker);
+			searchMarkers[i].setMap(map);
+			var content='';
+			var convin_name='';
+			if(langType == 'eng'){
+				convin_name = search.ename;
+			} else {
+				convin_name = search.name;
+			}
+		    content += '<div class="info_wrap">';
+		    content +=  '    <div class="info_title">' ;
+		    content += '        <a href="'+url+'"><p class="kor_title">'+convin_name;
+		    if(search.vil_dong_nm != '' && search.vil_dong_nm != null){
+		    	content += '('+search.vil_dong_nm;
+		    	if(langType == 'eng'){ // 영문
+		    		content += 'DONG)';
+				}
+				else{	//한글
+					content += '동)';
+				}
+		    }
+		    content += '</p></a>';
+		    content +=   '		<img class="info_close_btn" src="/m/img/btn/menu_close.png" alt="" onclick="closeOverlay()" style="cursor:pointer"/>' ;
+
+			if(search.con_type == 'F'){
+		    	if(search.floor_info.length != 0){
+		    		content +=  '<div class="floor_info_list">';
+		    		for(var j=0; j<search.floor_info.length; j++){
+		    			var floor_info = search.floor_info[j];
+		    			content += '<p>'+floor_info.flr_nm+'&nbsp;'+floor_info.convin_inst_kor_nm+'</p>';
+		    		}
+		    		content +=  '</div>';
+		    	}
+			}
+
+		    content +=  '    </div>';
+		    content += '<div class="bus_infoStartEnd">';
+            content += '<div class="btn">';
+            content += '<a href="#url" class="start" onClick="location.href=\'/web/search_road.action?sName='+convin_name;
+            if(search.vil_dong_nm != '' && search.vil_dong_nm != null){
+            	content += '('+ search.vil_dong_nm;
+            	if(langType == 'eng'){ // 영문
+            		content += 'DONG)';
+				}
+				else{	//한글
+					content += '동)';
+				}
+			}
+			if(langType == 'eng'){ // 영문
+				content += '&start_lat='+search.lat_val+'&start_lon='+search.lon_val+'\'"><img src="common/images/b_start_eng.png" alt="출발"></a>';
+			}
+			else{	//한글
+				content += '&start_lat='+search.lat_val+'&start_lon='+search.lon_val+'\'"><img src="common/images/btn_start.png" alt="출발"></a>';
+			}
+			content += '<a href="#url" class="end" onClick="location.href=\'/web/search_road.action?eName='+search.name;
+			if(search.vil_dong_nm != '' && search.vil_dong_nm != null){
+				content += '('+ search.vil_dong_nm ;
+				if(langType == 'eng'){ // 영문
+            		content += 'DONG)';
+				}
+				else{	//한글
+					content += '동)';
+				}
+			}
+			if(langType == 'eng'){ // 영문
+				content += '&end_lat='+search.lat_val+'&end_lon='+search.lon_val+'\'"><img src="common/images/b_end_eng.png" alt="도착"></a>';
+			}
+			else{	//한글
+				content += '&end_lat='+search.lat_val+'&end_lon='+search.lon_val+'\'"><img src="common/images/btn_end.png" alt="도착"></a>';
+			}
+            content += '</div>';
+            content += '</div>';
+		    content +=  '</div>';
+
+
+		    var infowindow = new daum.maps.CustomOverlay({});
+
+		    infowindow = new daum.maps.CustomOverlay({
+				content: content,
+				position : new daum.maps.LatLng(search.lat_val, search.lon_val)
+			});
+
+		    daum.maps.event.addListener(searchMarkers[i], 'mouseover', makeOverListener(map, searchMarkers[i], infowindow));
+
+		    overlays.push(infowindow);
+
+		    mouseoverFunction = function(i){
+		    	var search_img2='';
+
+		    	if(search_list[i].knd_cd == '1'){
+		    		search_img2 ='/web/common/images/marker/marker_facilities_1.png';
+		    		} else if(search_list[i].knd_cd == '2'){
+		    		search_img2 ='/web/common/images/marker/marker_facilities_2.png';
+		    		} else if(search_list[i].knd_cd == '3'){
+		    		search_img2 ='/web/common/images/marker/marker_facilities_3.png';
+		    		} else if(search_list[i].knd_cd == '4'){
+		    		search_img2 ='/web/common/images/marker/marker_facilities_4.png';
+		    		} else if(search_list[i].knd_cd == '5' || search_list[i].knd_cd == '6' || search_list[i].knd_cd == '7'){
+		    		search_img2 ='/web/common/images/marker/marker_facilities_5.png';
+		    		} else if(search_list[i].knd_cd == '8' || search_list[i].knd_cd == '9' || search_list[i].knd_cd == '10' || search_list[i].knd_cd == '11'){
+		    		search_img2 ='/web/common/images/marker/marker_facilities_8.png';
+		    		} else if(search_list[i].knd_cd == '12' || search_list[i].knd_cd == '13' || search_list[i].knd_cd == '14' || search_list[i].knd_cd == '15'){
+		    		search_img2 ='/web/common/images/marker/marker_facilities_12.png';
+		    		} else if(search_list[i].knd_cd == '16'  || search_list[i].knd_cd == '17' || search_list[i].knd_cd == '18' || search_list[i].knd_cd == '19'){
+		    		search_img2 ='/web/common/images/marker/marker_facilities_16.png';
+		    		} else if(search_list[i].knd_cd == '20'){
+		    		search_img2 ='/web/common/images/marker/marker_facilities_20.png';
+		    		} else if(search_list[i].knd_cd == '21'){
+		    		search_img2 ='/web/common/images/marker/marker_facilities_21.png';
+		    		} else if(search_list[i].knd_cd == '22' || search_list[i].knd_cd == '23' || search_list[i].knd_cd == '24'){
+		    		search_img2 ='/web/common/images/marker/marker_facilities_22.png';
+		    		} else if(search_list[i].knd_cd == '27' || search_list[i].knd_cd == '30'){
+		    		search_img2 ='/web/common/images/marker/marker_facilities_27.png';
+		    		} else if(search_list[i].knd_cd == '28'){
+		    		search_img2 ='/web/common/images/marker/marker_facilities_30.png';
+		    		} else {
+		    		search_img2 ='/web/common/images/marker/marker_facilities_0.png';
+		    		}
+		    	var content2 ='';
+		    	var convin_name='';
+		    	if(langType == 'eng'){
+		    		convin_name = search_list[i].ename;
+		    	} else {
+		    		convin_name = search_list[i].name;
+		    	}
+				content2 += '<div class="info_wrap">';
+				content2 += '    <div class="info_title">';
+				content2 += '        <a href="'+url+'"><p class="kor_title">'+convin_name;
+				if(search_list[i].vil_dong_nm != '' && search_list[i].vil_dong_nm != null){
+					content2 += '('+search_list[i].vil_dong_nm;
+					if(langType == 'eng'){ // 영문
+			    		content2 += 'DONG)';
+					}
+					else{	//한글
+						content2 += '동)';
+					}
+				}
+				content2 += '</p></a>';
+				content2 +=   '		<img class="info_close_btn" src="/m/img/btn/menu_close.png" alt="" onclick="closeOverlay()" style="cursor:pointer"/>' ;
+
+				if(search_list[i].con_type == 'F'){
+			    	if(search_list[i].floor_info.length != 0){
+			    		content2 +=  '<div class="floor_info_list">';
+			    		for(var j=0; j<search_list[i].floor_info.length; j++){
+			    			var floor_info = search_list[i].floor_info[j];
+			    			content2 += '<p >'+floor_info.flr_nm+'&nbsp;'+floor_info.convin_inst_kor_nm+'</p>';
+			    		}
+			    		content2 +=  '</div>';
+			    	}
+				}
+
+
+				content2 += '    </div>' ;
+				content2 += '<div class="bus_infoStartEnd">';
+                content2 += '<div class="btn">';
+
+                content2 += '<a href="#url" class="start" onClick="location.href=\'/web/search_road.action?sName='+convin_name;
+                if(search_list[i].vil_dong_nm != '' && search_list[i].vil_dong_nm != null){
+                	content2 += '('+ search_list[i].vil_dong_nm;
+                	if(langType == 'eng'){ // 영문
+                		content2 += 'DONG)';
+    				}
+    				else{	//한글
+    					content2 += '동)';
+    				}
+    			}
+    			if(langType == 'eng'){ // 영문
+    				content2 += '&start_lat='+search_list[i].lat_val+'&start_lon='+search_list[i].lon_val+'\'"><img src="common/images/b_start_eng.png" alt="출발"></a>';
+    			}
+    			else{	//한글
+    				content2 += '&start_lat='+search_list[i].lat_val+'&start_lon='+search_list[i].lon_val+'\'"><img src="common/images/btn_start.png" alt="출발"></a>';
+    			}
+    			content2 += '<a href="#url" class="end" onClick="location.href=\'/web/search_road.action?eName='+search_list[i].name;
+    			if(search_list[i].vil_dong_nm != '' && search_list[i].vil_dong_nm != null){
+    				content2 += '('+ search_list[i].vil_dong_nm;
+    				if(langType == 'eng'){ // 영문
+                		content2 += 'DONG)';
+    				}
+    				else{	//한글
+    					content2 += '동)';
+    				}
+    			}
+    			if(langType == 'eng'){ // 영문
+    				content2 += '&end_lat='+search_list[i].lat_val+'&end_lon='+search_list[i].lon_val+'\'"><img src="common/images/b_end_eng.png" alt="도착"></a>';
+    			}
+    			else{	//한글
+    				content2 += '&end_lat='+search_list[i].lat_val+'&end_lon='+search_list[i].lon_val+'\'"><img src="common/images/btn_end.png" alt="도착"></a>';
+    			}
+
+                content2 += '</div>';
+                content2 += '</div>';
+				content2 += '</div>';
+
+			    var infowindow2 = new daum.maps.CustomOverlay({});
+			    infowindow2 = new daum.maps.CustomOverlay({
+					content: content2,
+					position : new daum.maps.LatLng(search_list[i].lat_val, search_list[i].lon_val)
+				});
+
+			    makeOverListener2(map, searchMarkers[i], infowindow2);
+			    overlays.push(infowindow2);
+
+			    panLatLngTo(search_list[i].lat_val, search_list[i].lon_val);
+
+			};
+
+			 mouseoutFunction = function(i){
+				 closeOverlay();
+			 };
+
+
+		}
+    }else{
+    	html += '<div class="place">';
+    	html += '<span class="position3"><img src="/web/common/images/marker/marker_facilities_0.png" alt=\'시설아이콘\'/></span>';
+		html += '<div class="placeCon">';
+		if(langType == 'eng'){ // 영문
+			html += '<strong>There are no results to display</strong>';
+		}
+		else{	//한글
+			html += '<strong>검색결과가 없습니다</strong>';
+		}
+		html += '</div>';
+		html += '</div>';
+    }
+
+	$('.asideCon').html(html);
+	};
+
+	searchWordFailCallback = function(request, status, error){
+	};
+
+	function panLatLngTo(x,y) {
+	    var moveLatLon = new daum.maps.LatLng(x,y);
+	    map.panTo(moveLatLon);
+	}
+	function panCoordsTo(x,y) {
+	    var moveCoords = new daum.maps.Coords(x,y);
+	    map.panTo(moveCoords);
+	}
+
+	// Map상의 마커들 삭제
+    function clearMarkers(mode) {
+        for (var i = 0; i < amenitiesMarkers.length; i++) {
+        	closeOverlay();
+            amenitiesMarkers[i].setMap(null);
+        }
+        amenitiesMarkers=[];
+        for (var i = 0; i < disabledRestroomMarkers.length; i++) {
+        	closeOverlay();
+        	disabledRestroomMarkers[i].setMap(null);
+        }
+        disabledRestroomMarkers=[];
+        for (var i = 0; i < disabledMarkers.length; i++) {
+        	closeOverlay();
+        	disabledMarkers[i].setMap(null);
+        }
+        disabledMarkers=[];
+        for (var i = 0; i < searchMarkers.length; i++) {
+        	closeOverlay();
+        	searchMarkers[i].setMap(null);
+        }
+        searchMarkers=[];
+        for (var i = 0; i < ceremonyMarkers.length; i++) {
+        	closeOverlay();
+            ceremonyMarkers[i].setMap(null);
+        }
+        ceremonyMarkers = [];
+        if(path != null){
+        	path = [];
+		}
+        if(path2 != null){
+        	path2 = [];
+		}
+        if(path3 != null){
+        	path3 = [];
+		}
+        if(ceremonyMarker != null){
+	        ceremonyMarker.setMap(null);
+	        ceremonyMarker='';
+        }
+        for (var i = 0; i < gateList.length; i++) {
+        	closeOverlay();
+        	gateList[i].setMap(null);
+        }
+        if(amenitiesMarker != null){
+        	amenitiesMarker.setMap(null);
+        	amenitiesMarker='';
+        }
+        if(buildingMarker != null){
+        	buildingMarker.setMap(null);
+        	buildingMarker='';
+        }
+        if(organizationMarker != null){
+        	organizationMarker.setMap(null);
+        	organizationMarker='';
+        }
+        if(parkingLotMarker != null){
+        	parkingLotMarker.setMap(null);
+        	parkingLotMarker='';
+        }
+        if(parkingLot != null){
+        	parkingLot.setMap(null);
+        	parkingLot='';
+        }
+
+		if(numMarkers.length  > 0){
+			for (var i = 0; i < numMarkers.length; i++) {
+	        	numMarkers[i].setMap(null);
+	        }
+			numMarkers = [];
+		}
+
+
+		if(startMarker_arr.length  > 0){
+			for (var i = 0; i < startMarker_arr.length; i++) {
+	        	startMarker_arr[i].setMap(null);
+	        }
+			startMarker_arr = [];
+		}
+
+		if(arriveMarker_arr.length  > 0){
+			for (var i = 0; i < arriveMarker_arr.length; i++) {
+	        	arriveMarker_arr[i].setMap(null);
+	        }
+			arriveMarker_arr = [];
+		}
+
+		if(tourLine){
+        	tourLine.setMap(null);
+		}
+        path = [];
+		path2 = [];
+		path3 = [];
+        for (var i = 0; i < spot_markers.length; i++) {
+        	closeOverlay();
+        	spot_markers[i].setMap(null);
+        }
+        spot_markers = [];
+    }
+
+    // 주차장 영역 삭제
+    function clearParkingLots() {
+        for (var i = 0; i < upperParkingLotList.length; i++) {
+        	closeOverlay();
+            upperParkingLotList[i].setMap(null);
+        }
+        upperParkingLotList=[];
+        for (var i = 0; i < underParkingLotList.length; i++) {
+        	closeOverlay();
+            underParkingLotList[i].setMap(null);
+        }
+        underParkingLotList=[];
+        for (var i = 0; i < underParkingLotList.length; i++) {
+        	closeOverlay();
+            underParkingLotList[i].setMap(null);
+        }
+        underParkingLotList=[];
+    }
+
+	 function clearRoadSearchPolyline(){
+	   	 if(road_search_polyline != null && road_search_polyline != ''){
+	   		 road_search_polyline.setMap(null);
+	   		 road_search_polyline='';
+	        }
+	   	 if(road_search_polyline2 != '' && road_search_polyline2 != null){
+	   		 road_search_polyline2.setMap(null);
+	   		 road_search_polyline2='';
+	        }
+	   	 if(road_search_polyline3 != '' && road_search_polyline3 != null){
+	   		 road_search_polyline3.setMap(null);
+	   		 road_search_polyline3='';
+	        }
+	   	 if(polyline_arr.length > 0){
+		   	for(var i = 0 ; i < polyline_arr.length ; i++){
+				if(polyline_arr[i] != null){
+					polyline_arr[i].setMap(null);
+				}
+			}
+			polyline_arr = [];
+			path_arr = [];
+	   	 }
+	}
+
+
+
+	function makeOverListener(map, marker, infowindow) {
+	    return function() {
+	    	mouseOverMarker = marker;
+	    	closeOverlay();
+	    	infowindow.setMap(map);
+	    };
+	}
+
+	function makeOverListener2(map, marker, infowindow) {
+		closeOverlay();
+		infowindow.setMap(map);
+	}
+
+	function closeOverlay() {
+		 for (var i = 0; i < overlays.length; i++) {
+	        overlays[i].setMap(null);
+	    }
+	}
+
+
+	function clickRoadMarker(type){
+		location.href = "/web/search_road.action?road_marker_type="+type;
+	}
+
+	function pop_show(obj) {
+		$("#"+obj).show();
+		$("#mask").show();
+	}
+
+	function pop_hide(obj) {
+		$("#"+obj).hide();
+		$("#mask").hide();
+	}
+
+
+	 //]]>
+</script>
+    <div id="container">
+    	<!--왼쪽메뉴및컨텐츠-->
+    	<div id="aside">
+        	<!-- 현재위치 주변시설-->
+        	<div class="asideHeader">
+                <div class="searchResultTxt">
+                </div>
+                <!--현재위치-->
+                <div class="subTitle"></div>
+
+            </div>
+
+             <!--리스트-->
+            <div class="asideConList" >
+                <div class="asideCon" >
+                	<!--상세내용-->
+                <div id="aside_top">
+                	<div class="imgDetail">
+	                	<img src="#" style="width:296px;height:150px" id="detail_picture" alt=""/>
+	                    <div class="iconShow">
+	                    	<span class="imgBg info1">경사로</span>
+	                        <span class="imgBg info2">엘리베이터</span>
+	                        <span class="imgBg info3">장애인 화장실</span>
+	                    </div>
+                    </div>
+
+                    <!-- 주차장 안내문 -->
+                    <!-- <div class="parking">주차장이 혼잡하오니 주차 관리 요원의 안내에<br/> 적극 협조 해주시길 바랍니다.</div> -->
+                    <div class="detailCon parking_noti parking">
+                        <p id="parking_noti">
+                        </p>
+                     </div>
+                    <!-- //주차장 안내문 -->
+
+                    <div class="detailTitle2">
+                        <span class="title_icon"></span><span class="title" id ="convin_inst_kor_nm"></span>
+                        <!-- <div class="appraisal imgBg evaluate_result">
+                        	<span class="appraisalTxt" id="evaluate">평가하기</span>
+                        	<span class="imgBg score"></span>
+                        </div> -->
+                        <div class="evaluate_result">
+							<span class="evaluate_text" style="padding-left:5px;float:right;" id="evaluate">평가하기</span>
+							<div class="evaluate_star_setting">
+								<p class="evaluate_star_active" style="width: 0%;"></p>
+							</div>
+						</div>
+                    </div>
+                    <div class="startEndClick">
+                         <div class="clickPlace">
+                            <button class="imgBg startBtn" type="button" id="start">출발</button>
+                            <button class="imgBg endBtn" type="button" id="end">도착</button>
+                         </div>
+                    </div>
+
+				</div>
+				<div id="aside_detail">
+                    <!-- 상세정보 -->
+                     <div class="inPlace" id="amenities_list"  style="font-size: 14px">
+                     	<!-- 층정보 -->
+                     </div>
+                     <div class="detailCon parking" id="telno"  style="font-size: 14px">
+                     	<!-- 전화번호 -->
+                     </div>
+                     <div class="detailCon parking" id="addr"  style="font-size: 14px">
+                     	<!-- 주소 -->
+                     </div>
+					 <div class="detailCon parking" id="vil_dong_nm"  style="font-size: 14px">
+					 	<!-- 건물동정보 -->
+					 </div>
+                     <div class="detailCon parking" id="home_page_url"  style="font-size: 14px">
+                     	<!-- 홈페이지주소 -->
+                     </div>
+                     <div class="detailCon parking" id="timelist"  style="font-size: 14px">
+                     	<!-- 이용시간 -->
+                     </div>
+                     <div class="detailCon parking" id="constructionDateList"  style="font-size: 14px">
+                     	<!-- 공사 기간 -->
+                     </div>
+                     <div class="detailCon" style="text-align:right"  style="font-size: 14px">
+	                     <!-- 식단 -->
+                     	<a href="#" class="today_menu" id="today_menu" >오늘</a>
+                     </div>
+                     <div class="detailCon2 swiper-container detail_container" style="display:none">
+						<div class="swiper-wrapper" id="menuField">
+						</div>
+						<div class="swiper-button-prev"></div>
+		    			<div class="swiper-button-next"></div>
+                      </div>
+                      <div class="detailCon utiliz_amt"  id="utiliz_amt"  style="font-size: 14px">
+                   		<!-- 이용가격 -->
+                     </div>
+                     <div class="detailCon parking" id="inst_kor_desct"  style="font-size: 14px">
+                     	<!-- 소개 -->
+                     </div>
+                     <div class="detailCon" id="eventlist"  style="font-size: 14px">
+                     	<!-- 행사이벤트 -->
+                     </div>
+					 <div class="detailCon disabled"  style="font-size: 14px">
+                    	<!-- 장애인 -->
+                        <p id="convin_road_yn"></p>
+                        <p id="toilet"></p>
+                        <p id="elevator"></p>
+                     </div>
+                     <div class="detailCon noti_kor_ctnt" id="noti_kor_ctnt"  style="font-size: 14px">
+                   		<!-- 공지사항 -->
+                     </div>
+                     <div class="btnZone">
+                     	<p style="color:#797979; margin-bottom:6px">오류신고: itsc@snu.ac.kr / Tel 02-880-8282</p>
+                     	<a id="error" style="display: none">오류정보신고</a>
+                        <a id="other_error" style="display:none" target="_blank">시설고장신고</a>
+                        <!-- <a id="other_error" target="_blank">시설고장신고</a> -->
+                     </div>
+
+                     <div class="detailCon" id="facility_comment">
+                        <p> 시설물고장에 대한 접수만 해당 기타 민원접수는 <br/>아래 번호로 연락주세요.</p>
+                        <p>
+                            - 청원경찰 : 8112, 8119(구내)<br/>
+                            - 실험실 안전 : 5500(구내)<br/>
+                            - IT서비스 : 8282(구내)
+                        </p>
+                     </div>
+                     <!--//상세내용-->
+                     
+                     <div class="detailCon" id="construction_noti" style="text-align:center">
+                        <p style="display: inline-flex; align-items: center; height:20px">
+                        	<span style="height:100%; background-color:#ff0000; border-radius:50%; margin-right:10px"></span>
+                        	차량통제구간
+                        	<span style="height:100%; background-color:#ffC000; border-radius:50%; margin-left:30px; margin-right:10px"></span>
+                        	 교통혼잡구간
+                       	 </p>
+                     </div>
+                     <!-- 공사장 구간 안내 -->
+                   </div>
+                </div>
+            </div>
+            <!--//리스트-->
+            <!-- //현재위치 주변시설-->
+        </div>
+        <!--//왼쪽메뉴및컨텐츠-->
+        <div id="content">
+          <div id="map" style="width:1000px;height:100%;position:relative;overflow:hidden;"></div>
+          <!-- 지도 위에 표시될 출발,도착 -->
+		    <div class="FlagWrap" style="position: absolute;left: 0px;top: -25px;">
+		    	<div class="Flag">
+		    		<div class="originWrap">
+		    			<a id="start2" class="origin"  onclick="clickRoadMarker('start')">
+		    				<i></i>
+		    			</a>
+		    		</div>
+		    		<div class="destWrap">
+		    			<a id="arrive2" class="dest" onclick="clickRoadMarker('arrive')">
+		    				<i></i>
+		    			</a>
+		    		</div>
+		    	</div>
+		    </div>
+
+		    <div class="btn_map">
+				<div class="btn_map_hide">
+					<p><a href="#" class="btn_st btn_white" style="margin-bottom:5px" onclick="pop_show('url_copy')">URL 복사</a></p>
+				</div>
+				<a href="#" class="btn_st btn_white" onclick="$('.btn_map_hide').toggle()">지도 공유</a>
+				<!-- <a href="http://openapi.snu.ac.kr/mob/oapi/main/main.action" target ="_blank" class="btn_st btn_white">OpenAPI 신청 안내</a> -->
+			</div>
+        </div>
+
+        <!-- url 복사 -->
+        <div class="pop_wrap2" id="url_copy" style="width:280px">
+        	<div class="pop_title">URL 복사</div>
+        	<div class="pop_content">
+        		<input type="text" name="copyurl" class="pop_input" readOnly>
+        	</div>
+        	<div class="pop_footer">
+        		<a href="#" id="copy"><img src="common/images/btn_copy.png" alt="복사"></a>
+        		<a href="#" onclick="pop_hide('url_copy')"><img src="common/images/btn_cancel.png" alt="취소"></a>
+        	</div>
+        </div>
+
+		<div class="pop_wrap2" id="pop_star" style="width:280px">
+        	<div class="pop_title">두레미담 평가하기</div>
+        	<div class="pop_content">
+        		<div class="tourAppraisal">
+                   <!-- <div class="appraisalNum">10</div> -->
+                   <div class="tourAppraisalStar">
+                   	<input type="hidden" name="appraisalNumber" id="appraisalNumber" value="" title="점수">
+                       <!-- <div class="bigStar">
+                           <span class="star1 on">별 한개</span>
+                           <span class="star2 on">별 두개</span>
+                           <span class="star3 on">별 세개</span>
+                           <span class="star4 on">별 네개</span>
+                           <span class="star5 on">별 다섯개</span>
+                       </div> -->
+                       <span class="star-input">
+							<!-- <p class="result" id="eval_value">0</p> -->
+							<span class="input">
+								<input type="radio" name="star-input" id="p1" value="1"><label for="p1" style="background-size: 120px; background-position: 0px bottom;">1</label>
+								<input type="radio" name="star-input" id="p2" value="2"><label for="p2" style="background-size: 120px; background-position: 0px bottom;">2</label>
+								<input type="radio" name="star-input" id="p3" value="3"><label for="p3">3</label>
+								<input type="radio" name="star-input" id="p4" value="4"><label for="p4">4</label>
+								<input type="radio" name="star-input" id="p5" value="5"><label for="p5">5</label>
+								<input type="radio" name="star-input" id="p6" value="6"><label for="p6">6</label>
+								<input type="radio" name="star-input" id="p7" value="7"><label for="p7">7</label>
+								<input type="radio" name="star-input" id="p8" value="8"><label for="p8">8</label>
+								<input type="radio" name="star-input" id="p9" value="9"><label for="p9">9</label>
+								<input type="radio" name="star-input" id="p10" value="10"><label for="p10">10</label>
+							</span>
+						</span>
+                   </div>
+
+				</div>
+        	</div>
+        	<div class="pop_footer">
+        		<div class="btnZone">
+                   <a href="#" class="go" onclick="pop_hide('pop_star');">평가하기</a>
+                </div>
+        	</div>
+        </div>
+        <div id="mask"></div>
+    </div>
+</div>
+<script nonce="" type="text/javascript" src="/m/js/swiper.min.js"></script>
+<!-- map  -->
+<!-- 201812-web
+<script nonce="" type="text/javascript" src="//apis.daum.net/maps/maps3.js?apikey=11ca7a9d7753db310d523b418513fc66&libraries=services,clusterer"></script>
+-->
+    <script nonce="" type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=e3a44bd8c7b111989f6ad5b05f9afd9a&libraries=services,clusterer"></script>
+<!-- <script nonce="" type="text/javascript" src="//apis.daum.net/maps/maps3.js?apikey=4a99be52171505f704578541eac789ad5f9aff98&libraries=services,clusterer"></script> -->
+<script nonce="" src="/resource/jslib/map/map_core.js"></script>
+<script nonce="" src="/resource/jslib/map/daum_map_core.js"></script>
+<script nonce="" src="/resource/jslib/jquery/jquery.json-2.2.min.js"></script>
+<script nonce="" type="text/javascript">
+    //<![CDATA[
+
+		var inst_seq           = '';
+		var breu_seq           = '';
+		var convinType         = '';
+		var convin_inst_seq    = '1';
+		var convin_inst_knd_cd = '1';
+		var search_word        = '';
+		var center_lat_val     = '37.4594';
+		var center_lon_val     = '126.95199';
+		var center_lat_val = '37.4594';
+		var center_lon_val = '126.95199';
+
+		var lat_val = '';  // 주차장/나들문  중심좌표
+		var lon_val = ''; // 주차장/나들문  중심좌표
+
+		var lat_val1; // 주차장 중심좌표(WCONGNAMUL)
+		var lon_val1; // 주차장 중심좌표(WCONGNAMUL)
+
+		parkingLot  = new daum.maps.Polygon({});
+		parkingLotMarker = new daum.maps.Marker();
+		gateMarker = new daum.maps.Marker();
+
+		var date = new Date();
+		var year = leadingZeros(date.getFullYear(), 4);
+		var month = leadingZeros(date.getMonth() + 1, 2);
+		var day = leadingZeros(date.getDate(), 2);
+
+		var swiper;
+
+		var mapContainer = document.getElementById('map'), // 지도를 표시할 div
+	    mapOption = {
+	        center: new daum.maps.LatLng(center_lat_val,center_lon_val), // 지도의 중심좌표
+	    };
+		var map = new daum.maps.Map(mapContainer, mapOption),
+			constructionOverlays = [];
+		if (window.innerHeight) {
+			$('#map').width(window.innerWidth - 296);
+		 } else {
+			$('#map').width(document.documentElement.clientWidth - 296);
+	    }
+		var zoomControl = new daum.maps.ZoomControl();
+		map.addControl(zoomControl, daum.maps.ControlPosition.RIGHT);
+		
+		map.relayout();
+
+		(function($){
+			$(window).load(function(){
+				var asideCon = $('.asideCon').height();
+				var headerH = $('.asideHeader').height();
+				var asideConListH = window.innerHeight - (headerH + 96);
+				var aside_top = $('#aside_top').height();
+				$('.asideCon').height(asideConListH);
+
+				$("#aside_detail").height(window.innerHeight - (headerH + 96) - (aside_top + 18));
+
+			});
+			$(window).resize(function() {
+				var asideCon = $('.asideCon').height();
+				var headerH = $('.asideHeader').height();
+				var asideConListH = window.innerHeight - (headerH + 96);
+				$('.asideCon').height(asideConListH);
+			});
+
+			$(":radio[name='star-input']").click(function(){
+				$("#appraisalNumber").val($(this).val());
+			});
+			/* $(".bigStar span").click(function () {
+				$(".bigStar span").removeClass("on");
+				var starNum = $(this).attr("class");
+				starNum = starNum.substr(-1);
+				$("#appraisalNumber").val(starNum);
+				if(starNum == 1) {$(".star1").addClass("on")}
+				else if (starNum == 2) {$(".star1, .star2").addClass("on")}
+				else if (starNum == 3) {$(".star1, .star2, .star3").addClass("on")}
+				else if (starNum == 4) {$(".star1, .star2, .star3, .star4").addClass("on")}
+				else if (starNum == 5) {$(".star1, .star2, .star3, .star4, .star5").addClass("on")};
+				$('.appraisalNum').text(starNum*2);
+			}); */
+
+			/*점심 저녁 메뉴 */
+			$(".lunch").click(function () {
+				$("#lunch").show();
+				$("#dinner").hide();
+		    });
+			$(".dinner").click(function () {
+				$("#lunch").hide();
+				$("#dinner").show();
+		    });
+			var facility_comment='';
+			if(langType == 'eng'){ // 영문
+				$('#start').html('Start');
+				$('#end').html('Stop');
+				$('#error').html('Report the Wrong Info');
+				$('#other_error').html('Report the broken facilities');
+				$('#evaluate').html('Rating');
+				facility_comment = '<p>Only for the broken facilities.<br/>Please contact us at the following telephone<br/>number for Other inquiries .</p>'+
+    			   '<p>'+'- Seoul National University Campus Safety Unit : 8112, 8119(Interphone)<br/>'+'- Laboratory Safety : 5500(Interphone)<br/>'+    '- IT Service : 8282(Interphone)'+'</p>';
+				$('#facility_comment').html(facility_comment);
+				$('.go').html('Rate');
+			}
+			else{	//한글
+				$('#start').html('출발');
+				$('#end').html('도착');
+				$('#error').html('오류정보신고');
+				$('#other_error').html('시설고장신고');
+				$('#evaluate').html('평가하기');
+				facility_comment = '<p> 시설물고장에 대한 접수만 해당<br/>기타 민원접수는 아래 번호로 연락주세요.</p>'+
+	                   			   '<p>'+'- 캠퍼스안전반 : 8112, 8119(구내)<br/>'+'- 실험실 안전 : 5500(구내)<br/>'+    '- IT서비스 : 8282(구내)'+'</p>';
+	                   			   //test
+              $('#facility_comment').html(facility_comment);
+              $('.go').html('평가하기');
+			}
+
+		})(jQuery);
+
+		$(document).ready(function () {
+			$('.info1').hide();
+			$('.info2').hide();
+			$('.info3').hide();
+			/*스크롤*/
+			$("#aside_detail").mCustomScrollbar({
+				theme:"dark-3"
+			});
+
+			 $('.go').on('click', function () {
+				 saveScor();
+			});
+
+			if(search_word == ''){
+				$('.searchResultTxt').hide();
+				$('.subTitle').hide();
+			}
+
+			$('.detail_container').hide();
+			$('#today_menu').parent().hide();
+			if(convin_inst_knd_cd == ''){
+				if(convinType == ''){		// 기구기관연구소
+					organizationView();
+					$('#addr').show();
+					$('#vil_dong_nm').show();
+					$('#home_page_url').show();
+					$('.utiliz_amt').hide();
+					$('#timelist').hide();
+					$('.detail_container').hide();
+					$('.evaluate_result').hide();
+					$('#inst_kor_desct').show();
+					$('.disabled').hide();
+					$('#amenities_list').hide();
+					$('.parking_noti').hide();
+				} else if(breu_seq == '') {		// 건물(building)
+					disabledView();
+					$('.detail_container').hide();
+					$('#timelist').hide();
+					$('.utiliz_amt').hide();
+					$('.evaluate_result').hide();
+					$('.parking_noti').hide();
+					$('#vil_dong_nm').hide();
+					$('#addr').show();
+					$('#home_page_url').show();
+					$('#inst_kor_desct').show();
+					$('#noti_kor_ctnt').hide();
+					if(convinType == 'Y'){
+						$('.disabled').show();
+						$('#amenities_list').show();
+					} else if(convinType == 'N'){
+						$('.disabled').hide();
+						$('#amenities_list').show();
+					}
+				}
+				$('#construction_noti').hide();
+			} else {
+				amenitiesView();
+				$('#addr').show();
+				$('#inst_kor_desct').show();
+				$('#vil_dong_nm').hide();
+				$('.disabled').hide();
+				$('#amenities_list').hide();
+				$('#home_page_url').show();
+				if(convin_inst_knd_cd == 4){	// 식당
+					// 식단
+// 					$('.detail_container').show();
+// 					$('.swiper-button-prev').show();
+// 					$('.swiper-button-next').show();
+					// 이용가격
+					$('.utiliz_amt').show();
+					// 별점
+					$('.evaluate_result').show();
+					$('.detail_evaluate').show();
+					// 이용시간
+					$('#timelist').show();
+					$('.noti_kor_ctnt').hide();
+// 					$('#today_menu').parent().show();
+					$('.parking_noti').hide();
+					swiper = new Swiper('.swiper-container', {
+						nextButton: '.swiper-button-next',
+					    prevButton: '.swiper-button-prev'
+					});
+
+					$(document).on('click', '#today_menu', function(){
+						swiper.slideTo(0, 500, false);
+					});
+					// $('.addr').hide();
+				} else if(convin_inst_knd_cd == '5' || convin_inst_knd_cd == '6' || convin_inst_knd_cd == '7'){
+					//var home_page_url = $('#home_page_url').html();
+					//$('#inst_kor_desct').after(home_page_url);
+
+				} else if((convin_inst_knd_cd == 27) || (convin_inst_knd_cd == 28) || (convin_inst_knd_cd == 30)){
+					pakringLotPopup();
+					$('#eventlist').hide();
+					$('.imgDetail').hide();
+					$('.detail_container').hide();
+					$('.utiliz_amt').hide();
+					$('.evaluate_result').hide();
+					$('.detail_evaluate').hide();
+					$('.parking').hide();
+					$('#timelist').hide();
+					$('.parking_noti').show();
+				}else if((convin_inst_knd_cd == 22) || (convin_inst_knd_cd == 23) || (convin_inst_knd_cd == 24)){
+					$('.utiliz_amt').hide();
+					$('#timelist').hide();
+					$('#inst_kor_desct').hide();
+					$('.evaluate_result').hide();
+					$('.parking_noti').hide();
+				} else {		// 기타 주변시설
+					if((convin_inst_knd_cd == 2) || (convin_inst_knd_cd == 3) || convin_inst_knd_cd == 20){
+						$('#timelist').hide();
+					} else {
+						$('#timelist').show();
+					}
+					$('.detail_container').hide();
+					$('.utiliz_amt').hide();
+					$('.evaluate_result').hide();
+					$('.detail_evaluate').hide();
+					$('.parking_noti').hide();
+				}
+
+				/* if((convin_inst_knd_cd == 1) || (convin_inst_knd_cd == 2) || convin_inst_knd_cd == 3 || convin_inst_knd_cd == 23 || convin_inst_knd_cd == 24 || convin_inst_knd_cd == 20){
+					$('#other_error').show();
+				} */
+				
+				if(convin_inst_knd_cd == 48) {
+					$('#construction_noti').show();
+				} else {
+					$('#construction_noti').hide();
+				}
+			}
+		});
+
+		amenitiesView = function(){
+			var ajax_url = '/api/amenities/'+convin_inst_seq+'.action?convin_inst_knd_cd='+convin_inst_knd_cd+'&current_lat_val='+current_lat_val+'&current_lon_val='+current_lon_val;
+			var param = '';
+
+			$.ajax({
+		        'type': 'GET',
+		        'url': ajax_url,
+		        'contentType': 'text/plain; charset=utf-8',
+		        'data': param,
+		        'dataType': 'json',
+		        'beforeSend':function(request){
+		        	request.setRequestHeader('access_token', '111');
+		        },
+		        'error':function(request,status,error){
+		        	amenitiesViewFailCallback(request,status,error); //실패 콜백함수 호출
+		        },
+		        'success': function(data){
+		        	amenitiesViewSuccessCallback(data); //성공 콜백함수 호출
+		        }
+		    });
+		};
+
+
+
+		amenitiesViewSuccessCallback = function(data){
+			cmd = 'U';
+
+			var amenities = data.amenities;
+			var code = amenities.cafe_no;
+			menuView(code, day);
+
+			eY = amenities.lat_val;
+			eX = amenities.lon_val;
+
+			console.log('amenities:::', amenities);
+
+
+			if(amenities.convin_inst_knd_cd == 1 || amenities.convin_inst_knd_cd == 2 || amenities.convin_inst_knd_cd == 3 || amenities.convin_inst_knd_cd == 23 || amenities.convin_inst_knd_cd == 24 || amenities.convin_inst_knd_cd == 20){
+				// $('#other_error').show();
+				$('#other_error').attr('href',"http://sfims.snu.ac.kr/m/voc.jsp?dong_cd="+amenities.vil_dong_nm+"&fg_cd=07");
+			}
+
+			var title_icon = '';
+			var convin_inst_kor_nm = '';
+			var inst_kor_desct = '';
+			var noti_kor_ctnt = '';
+			var addr ='';
+			var home_page_url='';
+			if(amenities.convin_inst_knd_cd == '1'){
+				title_icon = "<img src='/web/common/images/marker/marker_facilities_1.png' alt='도서관아이콘'>";
+
+				// 층정보
+				if(amenities.flr_nm != null){
+					if(langType == 'eng'){ // 영문
+						$('#amenities_list').html('<p>'+amenities.bd_eng_nm+'&nbsp;'+amenities.flr_cd+'</p>');
+					} else {
+						$('#amenities_list').html('<p>'+amenities.bd_nm+'&nbsp;'+amenities.flr_nm+'</p>');
+					}
+					$('#amenities_list').show();
+				}
+
+				// 전화번호
+				if(amenities.telno != null){
+					$('#telno').html('<p style="white-space: pre-line"><span class="iconSmall icon1"></span>'+amenities.telno+'</p>');
+					$('#telno').show();
+				}
+			} else if(amenities.convin_inst_knd_cd == '2'){
+				title_icon = "<img src='/web/common/images/marker/marker_facilities_2.png' alt='정보검색실아이콘'>";
+
+				// 층정보
+				if(amenities.flr_nm != null){
+					if(langType == 'eng'){ // 영문
+						$('#amenities_list').html('<p>'+amenities.bd_eng_nm+'&nbsp;'+amenities.flr_cd+'</p>');
+					} else {
+						$('#amenities_list').html('<p>'+amenities.bd_nm+'&nbsp;'+amenities.flr_nm+'</p>');
+					}
+					$('#amenities_list').show();
+				}
+
+				// 전화번호
+				if(amenities.telno != null){
+					$('#telno').html('<p style="white-space: pre-line"><span class="iconSmall icon1"></span>'+amenities.telno+'</p>');
+					$('#telno').show();
+				}
+
+				$('#timelist').hide();
+			} else if(amenities.convin_inst_knd_cd == '3'){
+				title_icon = "<img src='/web/common/images/marker/marker_facilities_3.png' alt='지원센터아이콘'>";
+
+				// 층정보
+				if(amenities.flr_nm != null){
+					if(langType == 'eng'){ // 영문
+						$('#amenities_list').html('<p>'+amenities.bd_eng_nm+'&nbsp;'+amenities.flr_cd+'</p>');
+					} else {
+						$('#amenities_list').html('<p>'+amenities.bd_nm+'&nbsp;'+amenities.flr_nm+'</p>');
+					}
+					$('#amenities_list').show();
+				}
+
+				// 전화번호
+				if(amenities.telno != null){
+					$('#telno').html('<p style="white-space: pre-line"><span class="iconSmall icon1"></span>'+amenities.telno+'</p>');
+					$('#telno').show();
+				}
+
+				$('#timelist').hide();
+			} else if(amenities.convin_inst_knd_cd == '48') {
+				// 전화번호
+				if(amenities.telno != null){
+					$('#telno').html('<p style="white-space: pre-line"><span class="iconSmall icon1"></span>'+amenities.telno+'</p>');
+					$('#telno').show();
+				}
+			} else if(amenities.convin_inst_knd_cd == '4'){
+				title_icon = "<img src='/web/common/images/marker/marker_facilities_4.png' alt='식당아이콘'>";
+			} else if(amenities.convin_inst_knd_cd == '5' || amenities.convin_inst_knd_cd == '6' || amenities.convin_inst_knd_cd == '7'){
+				title_icon = "<img src='/web/common/images/marker/marker_facilities_5.png' alt='카페/편의점아이콘'>";
+			} else if(amenities.convin_inst_knd_cd == '8' || amenities.convin_inst_knd_cd == '9' || amenities.convin_inst_knd_cd == '10' || amenities.convin_inst_knd_cd == '11'){
+				title_icon = "<img src='/web/common/images/marker/marker_facilities_8.png' alt='은행/ATM/우체국아이콘'>";
+			} else if(amenities.convin_inst_knd_cd == '12' || amenities.convin_inst_knd_cd == '13' || amenities.convin_inst_knd_cd == '14' || amenities.convin_inst_knd_cd == '15'){
+				title_icon = "<img src='/web/common/images/marker/marker_facilities_12.png' alt='병원/건강/약국우체국아이콘'>";
+			} else if(amenities.convin_inst_knd_cd == '16'  || amenities.convin_inst_knd_cd == '17' || amenities.convin_inst_knd_cd == '18' || amenities.convin_inst_knd_cd == '19'){
+				title_icon = "<img src='/web/common/images/marker/marker_facilities_16.png' alt='서점/기념품/문구아이콘'>";
+			} else if(amenities.convin_inst_knd_cd == '20'){
+				title_icon = "<img src='/web/common/images/marker/marker_facilities_20.png' alt='장애인지원시설아이콘'>";
+			} else if(amenities.convin_inst_knd_cd == '21'){
+				title_icon = "<img src='/web/common/images/marker/marker_facilities_21.png' alt='장애인편의시설아이콘'>";
+			} else if(amenities.convin_inst_knd_cd == '22' || amenities.convin_inst_knd_cd == '23' || amenities.convin_inst_knd_cd == '24'){
+				title_icon = "<img src='/web/common/images/marker/marker_facilities_22.png' alt='학과사무실/행정실아이콘'>";
+			} else if(amenities.convin_inst_knd_cd == '27' || amenities.convin_inst_knd_cd == '30'){
+				title_icon = "<img src='/web/common/images/marker/marker_facilities_27.png' alt='주차장아이콘'>";
+			} else if(amenities.convin_inst_knd_cd == '28'){
+				title_icon = "<img src='/web/common/images/marker/marker_facilities_30.png' alt='나들문아이콘'>";
+			} else {
+				title_icon = "<img src='/web/common/images/marker/marker_facilities_0.png' alt='카테고리아이콘'>";
+			}
+			$(".title_icon").html(title_icon);
+
+			if(langType == 'eng'){ // 영문
+				convin_inst_kor_nm = amenities.convin_inst_eng_nm;
+				inst_kor_desct = amenities.inst_eng_desct;
+				noti_kor_ctnt = amenities.noti_eng_ctnt;
+				addr = '08826 1, Gwanak-ro, Gwanak-gu, Seoul, Korea';
+				home_page_url = amenities.eng_home_page_url;
+			} else { // 국문
+				convin_inst_kor_nm = amenities.convin_inst_kor_nm;
+				inst_kor_desct = amenities.inst_kor_desct;
+				noti_kor_ctnt = amenities.noti_kor_ctnt;
+				addr = amenities.addr;
+				home_page_url = amenities.home_page_url;
+			}
+
+
+			/* if(home_page_url != null){
+				console.log('home_page_url:::', home_page_url);
+				if(home_page_url.lastIndexOf('http://') > -1){
+					console.log('1');
+					home_page_url = home_page_url;
+				}else{
+					console.log('2');
+					home_page_url = 'http://'+home_page_url;
+				}
+			}
+			console.log('home_page_url2:::', home_page_url); */
+
+			if(amenities.vil_dong_nm == null || amenities.vil_dong_nm == ''){
+				$('#convin_inst_kor_nm').text(convin_inst_kor_nm);
+			}else{
+				var convinInstKorNm = convin_inst_kor_nm;
+				if(langType == 'eng'){ // 영문
+					convinInstKorNm += '(' + amenities.vil_dong_nm + ' DONG)';
+					if(amenities.flr_cd != null && amenities.flr_cd != '') {
+						convinInstKorNm += ' ' + amenities.flr_cd;
+					}
+				} else {
+					convinInstKorNm += '(' + amenities.vil_dong_nm + ' 동)';
+					if(amenities.flr_nm != null && amenities.flr_nm != '') {
+	                	convinInstKorNm += ' ' + amenities.flr_nm;
+					}
+				}
+				$('#convin_inst_kor_nm').text(convinInstKorNm);
+			}
+
+
+			// 위치 표시 & 건물 주소
+			if(amenities.addr == null || amenities.addr == ""){
+				$('#addr').hide();
+			}else{
+				// 식당 / 카페 / 편의점
+				if(amenities.convin_inst_knd_cd == '4' || amenities.convin_inst_knd_cd == '5' || amenities.convin_inst_knd_cd == '6' || amenities.convin_inst_knd_cd == '7'){
+					if(langType == 'eng'){ // 영문
+						$('#addr').html('<p><span class="iconSmall icon2"></span>'+amenities.bd_eng_nm+'&nbsp;'+amenities.flr_cd+'</p>');
+					} else {
+						$('#addr').html('<p><span class="iconSmall icon2"></span>'+amenities.bd_nm+'&nbsp;'+amenities.flr_nm+'</p>');
+					}
+				}else{
+					$('#addr').html('<p><span class="iconSmall icon2"></span>'+addr+'</p>');
+				}
+				$('#addr').show();
+			}
+
+			// 국문&영문 홈페이지
+			if(home_page_url == null ||  home_page_url == ""){
+				$('#home_page_url').hide();
+			}else{
+				if(home_page_url.lastIndexOf('http://') > -1 || home_page_url.lastIndexOf('https://') > -1){
+					home_page_url = home_page_url;
+				}else{
+					home_page_url = 'http://'+home_page_url;
+				}
+
+				var html = "";
+				html += '<p><span class="iconSmall icon9"></span><a href="'+home_page_url+'" target="_blank">'+home_page_url+'</a></p>';
+
+				if(amenities.convin_inst_knd_cd == '5' || amenities.convin_inst_knd_cd == '6' || amenities.convin_inst_knd_cd == '7'){
+					$('#inst_kor_desct').after('<div class="detailCon parking" id="temp_home_page_url">' + html + '</div>');
+					$('#temp_home_page_url').show();
+					$('#home_page_url').hide();
+				}else{
+					$('#home_page_url').html(html);
+					$('#home_page_url').show();
+				}
+
+
+			}
+
+
+			if(inst_kor_desct == null || inst_kor_desct == ""){
+				$('#inst_kor_desct').hide();
+			}else{
+				$('#inst_kor_desct').html('<p style="white-space: pre-line"><span class="iconSmall icon3"></span>'+inst_kor_desct+'</p>');
+				$('#inst_kor_desct').show();
+			}
+
+			if(noti_kor_ctnt == null || noti_kor_ctnt == ""){
+				$('#noti_kor_ctnt').hide();
+			}else{
+				$('#noti_kor_ctnt').html('<p style="white-space: pre-line"><span class="iconSmall icon4"></span>'+noti_kor_ctnt+'</p>');
+				$('#noti_kor_ctnt').show();
+			}
+
+			if(amenities.min_utiliz_amt == null || amenities.min_utiliz_amt == ""){
+				$('#utiliz_amt').hide();
+			}else{
+				$('#utiliz_amt').html('<p><span class="iconSmall icon8"></span>'+ amenities.min_utiliz_amt + '원 ~ ' + amenities.max_utiliz_amt + '원</p>');
+				$('#utiliz_amt').show();
+			}
+
+			if(amenities.scor != null ){
+				$('.evaluate_star_active').css('width', (amenities.scor*10)+'%');
+			}
+
+
+
+			if(amenities.prntmt_url == null || amenities.prntmt_url == ""){
+				$('.imgDetail').hide();
+			}else{
+				$('.imgDetail').show();
+			}
+
+			if(amenities.prntmt_url != null){
+				$('#detail_picture').attr('src', '/api'+amenities.prntmt_url);
+			}
+
+			$('#detail_picture').attr('alt', convin_inst_kor_nm+' 이미지');
+			$('#error').attr('href',"/web/place_info_error.action?inst_kor_nm="+convin_inst_kor_nm+"&vil_dong_nm="+amenities.vil_dong_nm+"&lat_val="+amenities.lat_val+"&lon_val="+amenities.lon_val+"&convin_inst_seq="+convin_inst_seq+"&inst_seq=&breu_seq=");
+
+			var start_url ='';
+			start_url += '/web/search_road.action?sName=';
+			if(amenities.vil_dong_nm != '' && amenities.vil_dong_nm != null){
+				if(langType == 'eng'){ // 영문
+					start_url += amenities.convin_inst_eng_nm+'('+ amenities.vil_dong_nm +'DONG)';
+				} else {
+					start_url += amenities.convin_inst_kor_nm+'('+ amenities.vil_dong_nm +'동)';
+				}
+			}            
+			start_url += '&start_lat='+amenities.lat_val+'&start_lon='+amenities.lon_val;
+			$('#start').attr('onClick',"location.href='"+start_url+"'");
+			var end_url ='';
+			end_url += '/web/search_road.action?eName=';
+			if(amenities.vil_dong_nm != '' && amenities.vil_dong_nm != null){
+				if(langType == 'eng'){ // 영문
+					end_url += amenities.convin_inst_eng_nm+'('+ amenities.vil_dong_nm +'DONG)';
+				} else {
+					end_url += amenities.convin_inst_kor_nm+'('+ amenities.vil_dong_nm +'동)';
+				}
+			}
+			end_url += '&end_lat='+amenities.lat_val+'&end_lon='+amenities.lon_val;
+
+			$('#end').attr('onClick',"location.href='"+end_url+"'");
+
+			$("#evaluate").click(function () {
+				pop_show('pop_star');
+			});
+
+			if(langType == 'eng'){ // 영문
+				$(".pop_title").html('Please rate the '+convin_inst_kor_nm);
+			}
+			else{	//한글
+				$(".pop_title").html(convin_inst_kor_nm+' 평가하기');
+			}
+
+
+
+			var amenities_list = '';
+			if(amenities.amenities_list == null){$('#amenities_list').hide();}
+			if(amenities.amenities_list != null) {
+
+				var convin_inst_kor_nm = '';
+				var amenities_img='';
+				for(var i=0; i<amenities.amenities_list.length; i++){
+					if(langType == 'eng'){ // 영문
+						convin_inst_kor_nm = amenities.amenities_list[i].convin_inst_eng_nm;
+					} else { // 국문
+						convin_inst_kor_nm = amenities.amenities_list[i].convin_inst_kor_nm;
+					}
+
+					if(amenities.amenities_list[i].convin_inst_knd_cd == '1'){
+					amenities_img ='/web/common/images/marker/marker_facilities_1.png';
+					} else if(amenities.amenities_list[i].convin_inst_knd_cd == '2'){
+					amenities_img ='/web/common/images/marker/marker_facilities_2.png';
+					} else if(amenities.amenities_list[i].convin_inst_knd_cd == '3'){
+					amenities_img ='/web/common/images/marker/marker_facilities_3.png';
+					} else if(amenities.amenities_list[i].convin_inst_knd_cd == '4'){
+					amenities_img ='/web/common/images/marker/marker_facilities_4.png';
+					} else if(amenities.amenities_list[i].convin_inst_knd_cd == '5' || amenities.amenities_list[i].convin_inst_knd_cd == '6' || amenities.amenities_list[i].convin_inst_knd_cd == '7'){
+					amenities_img ='/web/common/images/marker/marker_facilities_5.png';
+					} else if(amenities.amenities_list[i].convin_inst_knd_cd == '8' || amenities.amenities_list[i].convin_inst_knd_cd == '9' || amenities.amenities_list[i].convin_inst_knd_cd == '10' || amenities.amenities_list[i].convin_inst_knd_cd == '11'){
+					amenities_img ='/web/common/images/marker/marker_facilities_8.png';
+					} else if(amenities.amenities_list[i].convin_inst_knd_cd == '12' || amenities.amenities_list[i].convin_inst_knd_cd == '13' || amenities.amenities_list[i].convin_inst_knd_cd == '14' || amenities.amenities_list[i].convin_inst_knd_cd == '15'){
+					amenities_img ='/web/common/images/marker/marker_facilities_12.png';
+					} else if(amenities.amenities_list[i].convin_inst_knd_cd == '16'  || amenities.amenities_list[i].convin_inst_knd_cd == '17' || amenities.amenities_list[i].convin_inst_knd_cd == '18' || amenities.amenities_list[i].convin_inst_knd_cd == '19'){
+					amenities_img ='/web/common/images/marker/marker_facilities_16.png';
+					} else if(amenities.amenities_list[i].convin_inst_knd_cd == '20'){
+					amenities_img ='/web/common/images/marker/marker_facilities_20.png';
+					} else if(amenities.amenities_list[i].convin_inst_knd_cd == '21'){
+					amenities_img ='/web/common/images/marker/marker_facilities_21.png';
+					} else if(amenities.amenities_list[i].convin_inst_knd_cd == '22' || amenities.amenities_list[i].convin_inst_knd_cd == '23' || amenities.amenities_list[i].convin_inst_knd_cd == '24'){
+					amenities_img ='/web/common/images/marker/marker_facilities_22.png';
+					} else if(amenities.amenities_list[i].convin_inst_knd_cd == '27' || amenities.amenities_list[i].convin_inst_knd_cd == '30'){
+					amenities_img ='/web/common/images/marker/marker_facilities_27.png';
+					} else if(amenities.amenities_list[i].convin_inst_knd_cd == '28'){
+					amenities_img ='/web/common/images/marker/marker_facilities_30.png';
+					} else {
+					amenities_img ='/web/common/images/marker/marker_facilities_0.png';
+					}
+					if( i == 0) {
+						if(amenities.amenities_list[i].flr_nm != null && convin_inst_kor_nm != null){
+							if(langType == 'eng'){ // 영문
+								amenities_list += "<span class='smallIcons'><img src='"+amenities_img+"' alt=\'카테고리아이콘\'/><a href='/web/facility_detail.action?convin_inst_knd_cd="+amenities.amenities_list[i].convin_inst_knd_cd+"&convin_inst_seq="+amenities.amenities_list[i].convin_inst_seq+"&lat_val="+amenities.lat_val+"&lon_val="+amenities.lon_val+"'>"+amenities.amenities_list[i].flr_cd +" "+ convin_inst_kor_nm+"</a></span>";
+							} else { // 국문
+								amenities_list += "<span class='smallIcons'><img src='"+amenities_img+"' alt=\'카테고리아이콘\'/><a href='/web/facility_detail.action?convin_inst_knd_cd="+amenities.amenities_list[i].convin_inst_knd_cd+"&convin_inst_seq="+amenities.amenities_list[i].convin_inst_seq+"&lat_val="+amenities.lat_val+"&lon_val="+amenities.lon_val+"'>"+amenities.amenities_list[i].flr_nm +" "+ convin_inst_kor_nm+"</a></span>";
+							}
+						}
+					} else {
+						if(amenities.amenities_list[i].flr_nm != null && convin_inst_kor_nm != null){
+							if(langType == 'eng'){ // 영문
+								amenities_list += "<span class='smallIcons'><img src='"+amenities_img+"' alt=\'카테고리아이콘\'/><a href='/web/facility_detail.action?convin_inst_knd_cd="+amenities.amenities_list[i].convin_inst_knd_cd+"&convin_inst_seq="+amenities.amenities_list[i].convin_inst_seq+"&lat_val="+amenities.lat_val+"&lon_val="+amenities.lon_val+"'>"+amenities.amenities_list[i].flr_cd +" "+ convin_inst_kor_nm+"</a></span>";
+							} else { // 국문
+								amenities_list += "<span class='smallIcons'><img src='"+amenities_img+"' alt=\'카테고리아이콘\'/><a href='/web/facility_detail.action?convin_inst_knd_cd="+amenities.amenities_list[i].convin_inst_knd_cd+"&convin_inst_seq="+amenities.amenities_list[i].convin_inst_seq+"&lat_val="+amenities.lat_val+"&lon_val="+amenities.lon_val+"'>"+amenities.amenities_list[i].flr_nm +" "+ convin_inst_kor_nm+"</a></span>";
+							}
+						}
+					}
+				}
+// 				$('#amenities_list').html(amenities_list);
+			}
+
+			var time_list = '';
+			if(amenities.time_list.length > 0) {
+				time_list += "<p class='timeField'>";
+				for(var i=0; i<amenities.time_list.length; i++){
+					if( i == 0) {
+						time_list += "<span class='iconSmall icon7'></span>"+amenities.time_list[i].utiliz_term_fg +" "+ amenities.time_list[i].fr_tm + " - "+amenities.time_list[i].to_tm;
+					} else {
+						time_list += "<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + amenities.time_list[i].utiliz_term_fg +" "+ amenities.time_list[i].fr_tm + " - "+amenities.time_list[i].to_tm;
+					}
+				}
+				time_list+= "</p>";
+				$('#timelist').html(time_list);
+				$('#timelist').show();
+			}else{
+				$('#timelist').hide();
+			}
+			
+			// 공사 기간
+			var constructionDateList = '';
+			if(amenities.construction_date_list != null && amenities.construction_date_list.length > 0) {
+				constructionDateList += "<p class='timeField'>";
+				constructionDateList += "<span class='iconSmall icon7'></span>공사기간 " + amenities.construction_date_list[0].costrt_fr_dt + " ~ " + amenities.construction_date_list[0].costrt_to_dt;
+				constructionDateList+= "</p>";
+				$('#constructionDateList').html(constructionDateList);
+				$('#constructionDateList').show();
+			} else {
+				$('#constructionDateList').hide();
+			}
+			
+			// 공사영형도로표기 overlay 모두 삭제, 초기화
+			var len = constructionOverlays.length;
+			for (var i = 0; i < len; i++) {
+				constructionOverlays[i].setMap(null);
+		    }
+			constructionOverlays = [];
+			
+			// 공사영향도로표기 - 차량혼잡구간 
+			var car_conf_sect_line_list = amenities.car_conf_sect_line_list;
+			if(car_conf_sect_line_list != null && car_conf_sect_line_list.length > 0) {
+				for (var i = 0; i < car_conf_sect_line_list.length; i++) {
+					var path = [];
+					var line = car_conf_sect_line_list[i];
+					for (var j = 0; j < line.length; j++) {
+						path.push(new kakao.maps.LatLng(line[j].lat, line[j].lon));
+					}
+					
+					var polyline = new kakao.maps.Polyline({
+			            map: map,
+			            path: path,
+			            strokeColor: '#ffC000'
+			        });
+					constructionOverlays.push(polyline);
+				}
+			}
+			
+			// 공사영향도로표기 - 차량통행불가 
+			var car_pass_impb_sect_line_list = amenities.car_pass_impb_sect_line_list;
+			if(car_pass_impb_sect_line_list != null && car_pass_impb_sect_line_list.length > 0) {
+				for (var i = 0; i < car_pass_impb_sect_line_list.length; i++) {
+					var path = [];
+					var line = car_pass_impb_sect_line_list[i];
+					for (var j = 0; j < line.length; j++) {
+						path.push(new kakao.maps.LatLng(line[j].lat, line[j].lon));
+					}
+					
+					var polyline = new kakao.maps.Polyline({
+			            map: map,
+			            path: path,
+			            strokeColor: '#ff0000'
+			        });
+					constructionOverlays.push(polyline);
+				}
+			}
+
+			var event_list ='';
+			var event_kor_nm='';
+			if(amenities.event_list != null){
+				if(amenities.event_list.length == 0){$('#eventlist').hide();}
+				for(var i=0; i<amenities.event_list.length;i++){
+					if(langType == 'eng'){ // 영문
+						event_kor_nm = amenities.event_list[i].event_eng_nm;
+					} else { // 국문
+						event_kor_nm = amenities.event_list[i].event_kor_nm;
+					}
+					if(i == 0){
+						event_list += "<p><span class='iconSmall icon5'></span><a href='/web/event_detail.action?event_seq="+amenities.event_list[i].event_seq+"'>("+amenities.event_list[i].event_knd_fg+")&nbsp;"+event_kor_nm+"</a></p>";
+					}else{
+						event_list += "<p><span class='iconSmall icon5'></span><a href='/web/event_detail.action?event_seq="+amenities.event_list[i].event_seq+"'>("+amenities.event_list[i].event_knd_fg+")&nbsp;"+event_kor_nm+"</a></p>";
+					}
+				}
+				$('#eventlist').html(event_list);
+			}
+
+
+			if((convin_inst_knd_cd == "27") || (convin_inst_knd_cd == "30")){	// 지상/지하 주차장
+				parkingLotPath = amenities.path_list;
+				for(var i  = 0 ; i < parkingLotPath.length; i++){
+					if(i == 0){
+						map.setCenter(new daum.maps.LatLng(parkingLotPath[i].lat_val, parkingLotPath[i].lon_val));
+					}
+
+					path[i] = new daum.maps.LatLng(parkingLotPath[i].lat_val, parkingLotPath[i].lon_val);
+				}
+
+				if(amenities.convin_inst_knd_cd == "27"){
+					parkingLot.setOptions(upperPolygonOption);
+					parkingLotMarker.setImage(upperParkingLotImage2);
+				}else{
+					parkingLot.setOptions(underPolygonOption);
+					parkingLotMarker.setImage(underParkingLotImage2);
+				}
+
+				parkingLot.setPath(path);
+				parkingLot.setMap(map);
+
+				lat_val = amenities.lat_val;
+				lon_val = amenities.lon_val;
+
+				lat_val1 = amenities.lat_val1;
+				lon_val1 = amenities.lon_val1;
+
+				parkingLotMarker.setPosition(new daum.maps.LatLng(amenities.lat_val, amenities.lon_val));
+				parkingLotMarker.setMap(map);
+
+			}else if(convin_inst_knd_cd == "28"){	// 나들문
+
+				gatePath = amenities.path_list;
+				gateMarker.setPosition(new daum.maps.LatLng(amenities.path_list[0].lat_val, amenities.path_list[0].lon_val));
+
+				gateMarker.setImage(gateImage);
+				gateMarker.setMap(map);
+
+			}else{		// 이외 시설
+
+				var amenitiesPosition = new daum.maps.LatLng(amenities.lat_val, amenities.lon_val);
+
+				amenitiesMarker = new daum.maps.Marker({
+					    map: map,
+					    position: amenitiesPosition,
+
+				});
+				if(amenities.up_convin_inst_knd_cd == '1'){
+                	amenitiesMarker.setImage(libraryImage2);
+				} else if(amenities.up_convin_inst_knd_cd == '2'){
+					amenitiesMarker.setImage(informationImage2);
+				} else if(amenities.up_convin_inst_knd_cd == '3'){
+					amenitiesMarker.setImage(supportcenterImage2);
+				} else if(amenities.up_convin_inst_knd_cd == '4'){
+					amenitiesMarker.setImage(restaurantImage2);
+				} else if(amenities.up_convin_inst_knd_cd == '5'){
+					amenitiesMarker.setImage(cafeImage2);
+				} else if(amenities.up_convin_inst_knd_cd == '8'){
+					amenitiesMarker.setImage(bankImage2);
+				} else if(amenities.up_convin_inst_knd_cd == '12'){
+					amenitiesMarker.setImage(hospitalImage2);
+				} else if(amenities.up_convin_inst_knd_cd == '16'){
+					amenitiesMarker.setImage(bookstoreImage2);
+				} else if(amenities.up_convin_inst_knd_cd == '20'){
+					amenitiesMarker.setImage(disabled_supportImage2);
+				} else if(amenities.up_convin_inst_knd_cd == '21'){
+					amenitiesMarker.setImage(disabledImage2);
+				} else if(amenities.up_convin_inst_knd_cd == '22'){
+					amenitiesMarker.setImage(officeImage2);
+				} else {
+					amenitiesMarker.setImage(facilitiesImage2);
+				}
+				amenitiesMarker.setMap(map);
+			}
+
+		};
+
+		amenitiesViewFailCallback = function(request, status, error){
+		};
+
+		disabledView = function(){
+			var ajax_url = '/api/building/'+inst_seq+'.action?convinType='+convinType+'&current_lat_val='+current_lat_val+'&current_lon_val='+current_lon_val;
+			var param = '';
+
+			$.ajax({
+		        'type': 'GET',
+		        'url': ajax_url,
+		        'contentType': 'text/plain; charset=utf-8',
+		        'data': param,
+		        'dataType': 'json',
+		        'beforeSend':function(request){
+		        	request.setRequestHeader('access_token', '111');
+		        },
+		        'error':function(request,status,error){
+		        	disabledViewFailCallback(request,status,error); //실패 콜백함수 호출
+		        },
+		        'success': function(data){
+		        	disabledViewSuccessCallback(data); //성공 콜백함수 호출
+		        }
+		    });
+		};
+
+
+		disabledViewSuccessCallback = function(data){
+			cmd = 'U';
+
+			var building = data.building;
+
+
+			var inst_kor_nm = '';
+			var inst_kor_desct = '';
+			var noti_kor_ctnt = '';
+			var addr='';
+			var home_page_url='';
+
+			if(langType == 'eng'){ // 영문
+				inst_kor_nm = building.inst_eng_nm;
+				inst_kor_desct = building.inst_eng_desct;
+				noti_kor_ctnt = building.noti_eng_ctnt;
+				if(building.eng_addr != null){
+					addr = building.eng_addr;
+				}else{
+					addr = '08826 1, Gwanak-ro, Gwanak-gu, Seoul, Korea';
+				};
+			} else { // 국문
+				inst_kor_nm = building.inst_kor_nm;
+				inst_kor_desct = building.inst_kor_desct;
+				noti_kor_ctnt = building.noti_kor_ctnt;
+				addr = building.addr;
+			}
+			if(building.home_page_url != null){
+				if(building.home_page_url.lastIndexOf('http://') > -1 || building.home_page_url.lastIndexOf('https://') > -1){
+					home_page_url = building.home_page_url;
+				}else{
+					home_page_url = 'http://'+building.home_page_url;
+				}
+			}
+
+			if( building.vil_dong_nm != null || building.vil_dong_nm == ''){
+				// $('#other_error').show();
+				$('#other_error').attr('href',"http://sfims.snu.ac.kr/m/voc.jsp?dong_cd="+building.vil_dong_nm+"&fg_cd=07");
+			}
+
+			if(building.vil_dong_nm == null || building.vil_dong_nm == ''){
+				$('#convin_inst_kor_nm').html(inst_kor_nm);
+			}else{
+				$('#convin_inst_kor_nm').html(inst_kor_nm + '(' + building.vil_dong_nm + '동)');
+			}
+			if(inst_kor_desct == null){$('#inst_kor_desct').hide();};
+			$('#inst_kor_desct').html('<p><span class="iconSmall icon3"></span>'+inst_kor_desct+'</p>');
+			if(noti_kor_ctnt == null){$('#noti_kor_ctnt').hide();}
+			$('#noti_kor_ctnt').html('<p><span class="iconSmall icon4"></span>'+noti_kor_ctnt+'</p>');
+			if(building.addr == null){$('#addr').hide();}
+			$('#addr').html('<p><span class="iconSmall icon2"></span>'+addr+'</p>');
+			if(building.home_page_url == null){$('#home_page_url').hide();}
+			$('#home_page_url').html('<p><span class="iconSmall icon9"></span><a href="'+home_page_url+'" target="_blank">'+home_page_url+'</a></p>');
+			if(building.prntmt_url == null || building.prntmt_url === 'null'){$('.imgDetail').hide();} // [보안수정]
+			$('#detail_picture').attr('src', '/api'+(building.prntmt_url && building.prntmt_url !== 'null' ? building.prntmt_url : ''));
+			$('#detail_picture').attr('alt',inst_kor_nm+' 아이콘');
+			$('#error').attr('href',"/web/place_info_error.action?inst_kor_nm="+building.inst_kor_nm+"&vil_dong_nm="+building.vil_dong_nm+"&lat_val="+building.lat_val+"&lon_val="+building.lon_val+"&inst_seq="+inst_seq+"&convin_inst_seq=&breu_seq=");
+			var start_url ='';
+			start_url += '/web/search_road.action?sName=';
+			if(building.vil_dong_nm != '' && building.vil_dong_nm != null){
+				if(langType == 'eng'){ // 영문
+					start_url += building.inst_eng_nm+'('+ building.vil_dong_nm +'DONG)';
+				} else {
+					start_url += building.inst_kor_nm+'('+ building.vil_dong_nm +'동)';
+				}
+			}
+			start_url += '&start_lat='+building.lat_val+'&start_lon='+building.lon_val;
+			$('#start').attr('onClick',"location.href='"+start_url+"'");
+			var end_url ='';
+			end_url += '/web/search_road.action?eName=';
+			if(building.vil_dong_nm != '' && building.vil_dong_nm != null){
+				if(langType == 'eng'){ // 영문
+					end_url += building.inst_eng_nm+'('+ building.vil_dong_nm +'DONG)';
+				} else {
+					end_url += building.inst_kor_nm+'('+ building.vil_dong_nm +'동)';
+				}
+			}
+			end_url += '&end_lat='+building.lat_val+'&end_lon='+building.lon_val;
+			$('#end').attr('onClick',"location.href='"+end_url+"'");
+
+			if(building.convin_road_yn == 'Y'){
+				$('.info1').show();
+				$('#convin_road_yn').html('<span class="iconSmall icon3"></span>'+'경사로 있음');
+			} else if(building.convin_road_yn == 'N'){
+				$('#convin_road_yn').html('<span class="iconSmall icon3"></span>'+'경사로 없음');
+			}else{
+				$('#convin_road_yn').html('');
+			}
+			$('#toilet').html('<span class="iconSmall icon3"></span>'+building.toilet);
+			if(building.toilet == null){$('#toilet').hide();}
+			if(building.toilet != null){
+				$('.info3').show();
+			}
+			if(building.elevator == 'Y'){
+				$('.info2').show();
+				$('#elevator').html('<span class="iconSmall icon3"></span>'+'엘리베이터 있음');
+			} else if(building.elevator == 'N') {
+				$('#elevator').html('<span class="iconSmall icon3"></span>'+'엘리베이터 없음');
+			}else{
+				$('#elevator').html('');
+			}
+
+			var amenities_list = '';
+			if(building.amenities_list != null) {
+				if(building.amenities_list == 0){$('#amenities_list').hide();}
+
+				var convin_inst_kor_nm = '';
+					var amenities_img='';
+				for(var i=0; i<building.amenities_list.length; i++){
+					if(langType == 'eng'){ // 영문
+						convin_inst_kor_nm = building.amenities_list[i].convin_inst_eng_nm;
+					} else { // 국문
+						convin_inst_kor_nm = building.amenities_list[i].convin_inst_kor_nm;
+					}
+					if(building.amenities_list[i].convin_inst_knd_cd == '1'){
+					amenities_img ='/web/common/images/marker/marker_facilities_1.png';
+					} else if(building.amenities_list[i].convin_inst_knd_cd == '2'){
+					amenities_img ='/web/common/images/marker/marker_facilities_2.png';
+					} else if(building.amenities_list[i].convin_inst_knd_cd == '3'){
+					amenities_img ='/web/common/images/marker/marker_facilities_3.png';
+					} else if(building.amenities_list[i].convin_inst_knd_cd == '4'){
+					amenities_img ='/web/common/images/marker/marker_facilities_4.png';
+					} else if(building.amenities_list[i].convin_inst_knd_cd == '5' || building.amenities_list[i].convin_inst_knd_cd == '6' || building.amenities_list[i].convin_inst_knd_cd == '7'){
+					amenities_img ='/web/common/images/marker/marker_facilities_5.png';
+					} else if(building.amenities_list[i].convin_inst_knd_cd == '8' || building.amenities_list[i].convin_inst_knd_cd == '9' || building.amenities_list[i].convin_inst_knd_cd == '10' || building.amenities_list[i].convin_inst_knd_cd == '11'){
+					amenities_img ='/web/common/images/marker/marker_facilities_8.png';
+					} else if(building.amenities_list[i].convin_inst_knd_cd == '12' || building.amenities_list[i].convin_inst_knd_cd == '13' || building.amenities_list[i].convin_inst_knd_cd == '14' || building.amenities_list[i].convin_inst_knd_cd == '15'){
+					amenities_img ='/web/common/images/marker/marker_facilities_12.png';
+					} else if(building.amenities_list[i].convin_inst_knd_cd == '16'  || building.amenities_list[i].convin_inst_knd_cd == '17' || building.amenities_list[i].convin_inst_knd_cd == '18' || building.amenities_list[i].convin_inst_knd_cd == '19'){
+					amenities_img ='/web/common/images/marker/marker_facilities_16.png';
+					} else if(building.amenities_list[i].convin_inst_knd_cd == '20'){
+					amenities_img ='/web/common/images/marker/marker_facilities_20.png';
+					} else if(building.amenities_list[i].convin_inst_knd_cd == '21'){
+					amenities_img ='/web/common/images/marker/marker_facilities_21.png';
+					} else if(building.amenities_list[i].convin_inst_knd_cd == '22' || building.amenities_list[i].convin_inst_knd_cd == '23' || building.amenities_list[i].convin_inst_knd_cd == '24'){
+					amenities_img ='/web/common/images/marker/marker_facilities_22.png';
+					} else if(building.amenities_list[i].convin_inst_knd_cd == '27' || building.amenities_list[i].convin_inst_knd_cd == '30'){
+					amenities_img ='/web/common/images/marker/marker_facilities_27.png';
+					} else if(building.amenities_list[i].convin_inst_knd_cd == '28'){
+					amenities_img ='/web/common/images/marker/marker_facilities_30.png';
+					} else {
+					amenities_img ='/web/common/images/marker/marker_facilities_0.png';
+					}
+					if( i == 0) {
+						if(building.amenities_list[i].flr_nm != null && convin_inst_kor_nm != null){
+							if(langType == 'eng'){ // 영문
+								amenities_list += "<span class='smallIcons'><img src='"+amenities_img+"' alt=\'카테고리아이콘\'/><a href='/web/facility_detail.action?convin_inst_knd_cd="+building.amenities_list[i].convin_inst_knd_cd+"&convin_inst_seq="+building.amenities_list[i].convin_inst_seq+"&lat_val="+building.lat_val+"&lon_val="+building.lon_val+"'>"+building.amenities_list[i].flr_cd +" "+ convin_inst_kor_nm+"</a></span>";
+							} else { // 국문
+								amenities_list += "<span class='smallIcons'><img src='"+amenities_img+"' alt=\'카테고리아이콘\'/><a href='/web/facility_detail.action?convin_inst_knd_cd="+building.amenities_list[i].convin_inst_knd_cd+"&convin_inst_seq="+building.amenities_list[i].convin_inst_seq+"&lat_val="+building.lat_val+"&lon_val="+building.lon_val+"'>"+building.amenities_list[i].flr_nm +" "+ convin_inst_kor_nm+"</a></span>";
+							}
+						}
+					} else {
+						if(building.amenities_list[i].flr_nm != null && convin_inst_kor_nm != null){
+							if(langType == 'eng'){ // 영문
+								amenities_list += "<span class='smallIcons'><img src='"+amenities_img+"' alt=\'카테고리아이콘\'/><a href='/web/facility_detail.action?convin_inst_knd_cd="+building.amenities_list[i].convin_inst_knd_cd+"&convin_inst_seq="+building.amenities_list[i].convin_inst_seq+"&lat_val="+building.lat_val+"&lon_val="+building.lon_val+"'>"+building.amenities_list[i].flr_cd +" "+ convin_inst_kor_nm+"</a></span>";
+							} else { // 국문
+								amenities_list += "<span class='smallIcons'><img src='"+amenities_img+"' alt=\'카테고리아이콘\'/><a href='/web/facility_detail.action?convin_inst_knd_cd="+building.amenities_list[i].convin_inst_knd_cd+"&convin_inst_seq="+building.amenities_list[i].convin_inst_seq+"&lat_val="+building.lat_val+"&lon_val="+building.lon_val+"'>"+building.amenities_list[i].flr_nm +" "+ convin_inst_kor_nm+"</a></span>";
+							}
+						}
+					}
+				}
+				$('#amenities_list').html(amenities_list);
+			}
+
+			var event_list ='';
+			var event_kor_nm='';
+			if(building.event_list != null){
+				if(building.event_list.length == 0){$('#eventlist').hide();}
+				for(var i=0; i<building.event_list.length;i++){
+					if(langType == 'eng'){ // 영문
+						event_kor_nm = building.event_list[i].event_eng_nm;
+					} else { // 국문
+						event_kor_nm = building.event_list[i].event_kor_nm;
+					}
+					if(i == 0){
+						event_list += "<p><span class='iconSmall icon5'></span><a href='/web/event_detail.action?event_seq="+building.event_list[i].event_seq+"'>("+building.event_list[i].event_knd_fg+")&nbsp;"+event_kor_nm+"</a></p>";
+					}else{
+						event_list += "<p><span class='iconSmall icon5'></span><a href='/web/event_detail.action?event_seq="+building.event_list[i].event_seq+"'>("+building.event_list[i].event_knd_fg+")&nbsp;"+event_kor_nm+"</a></p>";
+					}
+				}
+				$('#eventlist').html(event_list);
+			}
+
+
+
+
+			var buildingPosition = new daum.maps.LatLng(building.lat_val, building.lon_val);
+
+			buildingMarker = new daum.maps.Marker({
+				    map: map,
+				    position: buildingPosition,
+				  	image  : facilitiesImage2,
+				});
+
+			buildingMarker.setMap(map);
+		};
+
+		disabledViewFailCallback = function(request, status, error){
+		};
+
+		organizationView = function(){
+			var ajax_url = '/api/organization/'+breu_seq+'.action?current_lat_val='+current_lat_val+'&current_lon_val='+current_lon_val;
+			var param = '';
+
+			$.ajax({
+		        'type': 'GET',
+		        'url': ajax_url,
+		        'contentType': 'text/plain; charset=utf-8',
+		        'data': param,
+		        'dataType': 'json',
+		        'beforeSend':function(request){
+		        	request.setRequestHeader('access_token', '111');
+		        },
+		        'error':function(request,status,error){
+		        	organizationViewFailCallback(request,status,error); //실패 콜백함수 호출
+		        },
+		        'success': function(data){
+		        	organizationViewSuccessCallback(data); //성공 콜백함수 호출
+		        }
+		    });
+		};
+
+		organizationViewSuccessCallback = function(data){
+			cmd = 'U';
+			var dept_kor_nm = '';
+			var breu_intro_kor_desct = '';
+			var noti_kor_ctnt = '';
+			var addr='';
+			var home_page_url='';
+			var vil_dong_nm = '';
+			var organization = data.organization;
+			if(langType == 'eng'){ // 영문
+				dept_kor_nm = organization.dept_eng_nm;
+				breu_intro_kor_desct = organization.breu_intro_eng_desct;
+				noti_kor_ctnt = organization.noti_eng_ctnt;
+				addr = '08826 1, Gwanak-ro, Gwanak-gu, Seoul, Korea';
+				if( organization.vil_dong_nm != null || organization.vil_dong_nm == '' ){
+					vil_dong_nm = organization.bd_eng_nm + '(' + organization.vil_dong_nm + ')';
+				}else{
+					vil_dong_nm = organization.bd_eng_nm;
+				}
+			} else { // 국문
+				dept_kor_nm = organization.dept_kor_nm;
+				breu_intro_kor_desct = organization.breu_intro_kor_desct;
+				noti_kor_ctnt = organization.noti_kor_ctnt;
+				addr = '서울특별시 관악구 신림동 관악로1';
+				if( organization.vil_dong_nm != null || organization.vil_dong_nm == '' ){
+					vil_dong_nm = organization.bd_nm + '(' + organization.vil_dong_nm + ')';
+				}else{
+					vil_dong_nm = organization.bd_nm;
+				}
+			}
+
+			if( organization.vil_dong_nm != null || organization.vil_dong_nm == '' ){
+				// $('#other_error').show();
+				$('#other_error').attr('href',"http://sfims.snu.ac.kr/m/voc.jsp?dong_cd="+organization.vil_dong_nm+"&fg_cd=07");
+			}
+
+			$('#convin_inst_kor_nm').html(dept_kor_nm);
+
+			if(organization.home_page_nm != null){
+				if(organization.home_page_nm.lastIndexOf('http://') > -1 || organization.home_page_nm.lastIndexOf('https://') > -1){
+					home_page_url = organization.home_page_nm;
+				}else{
+					home_page_url = 'http://'+organization.home_page_nm;
+				}
+			}
+			if(organization.single_bd_yn == 'N'){$('#vil_dong_nm').hide();}
+			$('#vil_dong_nm').html('<p><span class="iconSmall icon3"></span>'+vil_dong_nm+'</p>');
+			$('#addr').html('<p><span class="iconSmall icon2"></span>'+addr+'</p>');
+			if(breu_intro_kor_desct == null){$('#inst_kor_desct').hide();}
+			$('#inst_kor_desct').html('<p><span class="iconSmall icon3"></span>'+breu_intro_kor_desct+'</p>');
+			if(noti_kor_ctnt == null){$('#noti_kor_ctnt').hide();}
+			$('#noti_kor_ctnt').html('<p><span class="iconSmall icon4"></span>'+noti_kor_ctnt+'</p>');
+			if(organization.prntmt_url == null || organization.prntmt_url === 'null'){$('.imgDetail').hide();} // [보안수정]
+			$('#detail_picture').attr('src', '/api'+(organization.prntmt_url && organization.prntmt_url !== 'null' ? organization.prntmt_url : ''));
+			$('#detail_picture').attr('alt', dept_kor_nm+' 아이콘');
+			if(organization.home_page_nm == null){$('#home_page_url').hide();}
+			$('#home_page_url').html('<p><span class="iconSmall icon9"></span><a href="'+home_page_url+'" target="_blank">'+home_page_url+'</a></p>');
+			$('#error').attr('href',"/web/place_info_error.action?inst_kor_nm="+organization.bd_nm+"&vil_dong_nm="+organization.vil_dong_nm+"&lat_val="+organization.lat_val+"&lon_val="+organization.lon_val+"&breu_seq="+breu_seq+"&inst_seq=&convin_inst_seq=");
+			var start_url ='';
+			start_url += '/web/search_road.action?sName=';
+			if(organization.vil_dong_nm != '' && organization.vil_dong_nm != null){
+				if(langType == 'eng'){ // 영문
+					start_url += organization.bd_eng_nm+'('+ organization.vil_dong_nm +'DONG)';
+				} else {
+					start_url += organization.bd_nm+'('+ organization.vil_dong_nm +'동)';
+				}
+			}
+			start_url += '&start_lat='+organization.lat_val+'&start_lon='+organization.lon_val;
+			$('#start').attr('onClick',"location.href='"+start_url+"'");
+			var end_url ='';
+			end_url += '/web/search_road.action?eName='+organization.bd_nm;
+			if(organization.vil_dong_nm != '' && organization.vil_dong_nm != null){
+				if(langType == 'eng'){ // 영문
+					end_url += organization.bd_eng_nm+'('+ organization.vil_dong_nm +'DONG)';
+				} else {
+					end_url += organization.bd_nm+'('+ organization.vil_dong_nm +'동)';
+				}
+			}
+			end_url += '&end_lat='+organization.lat_val+'&end_lon='+organization.lon_val;
+			$('#end').attr('onClick',"location.href='"+end_url+"'");
+
+			var event_list ='';
+			var event_kor_nm='';
+			if(organization.event_list != null){
+				if(organization.event_list.length==0){$('#eventlist').hide();}
+				for(var i=0; i<organization.event_list.length;i++){
+					if(langType == 'eng'){ // 영문
+						event_kor_nm = organization.event_list[i].event_eng_nm;
+					} else { // 국문
+						event_kor_nm = organization.event_list[i].event_kor_nm;
+					}
+					if(i == 0){
+						event_list += "<span class='iconSmall icon5'></span><a href='/web/event_detail.action?event_seq="+organization.event_list[i].event_seq+"'>("+organization.event_list[i].event_knd_fg+")&nbsp;"+event_kor_nm+"</a></p>";
+					}else{
+						event_list += "<p><span class='iconSmall icon5'></span><a href='/web/event_detail.action?event_seq="+organization.event_list[i].event_seq+"'>("+organization.event_list[i].event_knd_fg+")&nbsp;"+event_kor_nm+"</a></p>";
+					}
+				}
+				$('#eventlist').html(event_list);
+			}
+
+			var organizationPosition = new daum.maps.LatLng(organization.lat_val, organization.lon_val);
+
+			organizationMarker = new daum.maps.Marker({
+				    map: map,
+				    position: organizationPosition,
+				  	image  : facilitiesImage2,
+				});
+
+			organizationMarker.setMap(map);
+		};
+
+		organizationViewFailCallback = function(request, status, error){
+		};
+
+		function leadingZeros(n, digits) {
+			  var zero = '';
+			  n = n.toString();
+
+			  if (n.length < digits) {
+			    for (var i = 0; i < digits - n.length; i++)
+			      zero += '0';
+			  }
+			  return zero + n;
+		}
+
+		menuView = function(code, day){
+			var today = year + '-' + month + '-' + day;
+
+			var ajax_url = '/api/restaurant/menu.action?code='+code+'&date='+today;
+			var param = '';
+
+			$.ajax({
+		        'type': 'GET',
+		        'url': ajax_url,
+		        'contentType': 'text/plain; charset=utf-8',
+		        'data': param,
+		        'dataType': 'json',
+		        'beforeSend':function(request){
+		        	request.setRequestHeader('access_token', '111');
+		        },
+		        'error':function(request,status,error){
+		        	menuViewFailCallback(request,status,error); //실패 콜백함수 호출
+		        },
+		        'success': function(data){
+		        	menuViewSuccessCallback(data); //성공 콜백함수 호출
+		        }
+		    });
+		};
+
+		menuViewSuccessCallback = function(data){
+			cmd = 'U';
+
+			var menu = data.rows;
+			if( menu.length == 0){
+				$('#today_menu').parent().hide();
+				$('.detail_container').hide();
+				$('.swiper-button-prev').hide();
+				$('.swiper-button-next').hide();
+				$('#today_menu').parent().hide();
+			} else {
+				$('#today_menu').parent().show();
+				$('.detail_container').show();
+				$('.swiper-button-prev').show();
+				$('.swiper-button-next').show();
+				$('#today_menu').parent().show();
+			}
+
+			if(langType == 'eng'){ // 영문
+				$('#today_menu').text('today');
+			} else {
+				$('#today_menu').text('오늘');
+			}
+
+			var hour = leadingZeros(date.getHours(), 2);
+			var min = leadingZeros(date.getMinutes(), 2);
+			var hourmin = hour+""+min;
+
+			for(var i=0; i<menu.length; i++){
+				var menuhtml = '';
+				menuhtml += "<div class='swiper-slide'>";
+				menuhtml += "	<div class='swiper_top text_center'>";
+				menuhtml += "		<p id='res_date"+menu[i].date+"' class='txtTitle'>"+menu[i].date+" 아침</p>";
+				menuhtml += "	</div>";
+				menuhtml += "	<div class='swiper_content'>";
+				menuhtml += "		<ul>";
+				menuhtml += "			<li id='menu"+menu[i].date+"' class='menu'>"+menu[i].menu1+"</li>";
+				menuhtml += "		</ul>";
+				menuhtml += "	</div>";
+				menuhtml += "</div>";
+
+				menuhtml += "<div class='swiper-slide'>";
+				menuhtml += "	<div class='swiper_top text_center'>";
+				menuhtml += "		<p id='res_date"+menu[i].date+"' class='txtTitle'>"+menu[i].date+" 점심</p>";
+				menuhtml += "	</div>";
+				menuhtml += "	<div class='swiper_content'>";
+				menuhtml += "		<ul>";
+				menuhtml += "			<li id='menu"+menu[i].date+"' class='menu'>"+menu[i].menu2+"</li>";
+				menuhtml += "		</ul>";
+				menuhtml += "	</div>";
+				menuhtml += "</div>";
+
+				menuhtml += "<div class='swiper-slide'>";
+				menuhtml += "	<div class='swiper_top text_center'>";
+				menuhtml += "		<p id='res_date"+menu[i].date+"' class='txtTitle'>"+menu[i].date+" 저녁</p>";
+				menuhtml += "	</div>";
+				menuhtml += "	<div class='swiper_content'>";
+				menuhtml += "		<ul>";
+				menuhtml += "			<li id='menu"+menu[i].date+"' class='menu'>"+menu[i].menu3+"</li>";
+				menuhtml += "		</ul>";
+				menuhtml += "	</div>";
+				menuhtml += "</div>";
+
+				swiper.appendSlide(menuhtml);
+			}
+			if(eval(hourmin) < eval('1130')){
+// 				swiper.slideTo(0, 500, false);
+			} else if((eval(hourmin) >= eval('1130')) && (eval(hourmin) < eval('1630'))){
+// 				swiper.slideTo(1, 500, false);
+				swiper.removeSlide(0);
+			} else if((eval(hourmin) >= eval('1630')) && (eval(hourmin) < eval('2000'))){
+// 				swiper.slideTo(2, 500, false);
+				swiper.removeSlide([0, 1]);
+			} else if (eval(hourmin) >= eval('2000')) {
+// 				swiper.slideTo(3, 500, false);
+				swiper.removeSlide([0, 1, 2]);
+			}
+
+		};
+
+		menuViewFailCallback = function(request, status, error){
+		};
+
+		// 주차장 팝업 안내 불러오기
+		pakringLotPopup = function(){
+			var ajax_url = '/api/amenities/parkingNoti.action';
+			$.ajax({
+		        'type': 'GET',
+		        'url': ajax_url,
+		        'contentType': 'text/plain; charset=utf-8',
+				'dataType': 'json',
+		        'beforeSend':function(request){
+		        	request.setRequestHeader('access_token', '111');
+		        },
+		        'error':function(request,status,error){
+		        },
+		        'success': function(data){
+		        	$('#parking_noti').html(' <span class="iconSmall icon4"></span>'+ data.parkingNoti.park_pl_noti_desct);
+		        }
+		    });
+		};
+
+		function pop_show(obj) {
+			$("#"+obj).show();
+			$("#mask").show();
+		}
+
+		function pop_hide(obj) {
+			$("#"+obj).hide();
+			$("#mask").hide();
+		}
+
+		saveScor = function(){
+			var restaurant = {};
+			restaurant.convin_inst_seq = convin_inst_seq;
+			//restaurant.scor = $('.appraisalNum').text();
+			restaurant.scor = $('#appraisalNumber').val();
+			restaurant.resn = null;
+
+			console.log('restaurant ::::', restaurant);
+
+			$.ajax({
+		        'type': 'POST',
+		        'contentType': 'application/extJs+sua; charset=utf-8',
+		        'url': '/api/restaurant/grade.action',
+		        'data': '{"SNU":['+$.toJSON(restaurant)+']}',
+				'cache':false,
+		        'beforeSend':function(request){
+		        	request.setRequestHeader('access_token', '111');
+		        },
+		        'error':function(request,status,error){
+		        	restaurantCreateFailCallback(request,status,error); //실패 콜백함수 호출
+		        },
+		        'success': function(data){
+		        	restaurantCreateSuccessCallback(data); //성공 콜백함수 호출
+		        }
+		    });
+		};
+
+		restaurantCreateSuccessCallback = function(data){
+			if(langType == 'eng'){ // 영문
+				alert('The ratings are registered.');
+			}
+			else{	//한글
+				alert('등록되었습니다.');
+			}
+
+			location.href="/web/facility_detail.action?convin_inst_seq="+convin_inst_seq+"&convin_inst_knd_cd="+convin_inst_knd_cd+"&convin_inst_knd_kor_nm="+name+"&lat_val="+center_lat_val+"&lon_val="+center_lon_val;
+		};
+
+		restaurantCreateFailCallback = function(request, status, error){
+		};
+		   //]]>
+		</script>
+</body>
+</html>

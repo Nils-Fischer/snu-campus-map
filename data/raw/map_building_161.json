@@ -1,0 +1,4 @@
+
+
+
+{"total":0,"records":0,"page_info":{"total_count":0,"current_page":0},"page":0,"message":{"msg":"SUCCESS","statusCode":200},"rows":[],"building":{"noti_eng_ctnt":null,"inst_eng_desct":null,"event_list":[],"bd_no":"11I1400","telno":null,"lat_val1":"490019","convin_road_yn":"0","dis":"0m","inst_kor_nm":"국제대학원","addr":"서울특별시 관악구 관악로 1","lon_val1":"1101349","inst_kor_desct":null,"eng_addr":"1 Gwanak-ro, Gwanak-gu, Seoul","home_page_url":null,"prntmt_url":"\/upload\/default\/F_BUILD_0000158.jpg","extra_list":[],"lon_val":"126.95487","room_out_inst_yn":"Y","pht_attach_no":"158","file_nm":"140.JPG","noti_kor_ctnt":null,"amenities_list":[{"flr_cd":"FL02","convin_inst_seq":93,"flr_nm":"지상2층","convin_inst_knd_cd":"6","convin_inst_knd_kor_nm":"카페","up_convin_inst_knd_cd":"5","convin_inst_kor_nm":"CNN CAFE","convin_inst_eng_nm":"CNN CAFE"}],"inst_eng_nm":"Graduate School of International Studies","inst_seq":161,"lat_val":"37.46427","vil_dong_nm":"140"}}

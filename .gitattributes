@@ -1,0 +1,14 @@
+* text=auto
+*.py text eol=lf
+*.swift text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+
+# Preserve dataset bytes so source and package checksums survive a checkout.
+data/** -text
+data/raw/** binary
+*.parquet binary
+*.duckdb binary
+*.zip binary
+*.pdf binary

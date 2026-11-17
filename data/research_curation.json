@@ -1,0 +1,1659 @@
+{
+  "review_date": "2026-11-17",
+  "method": "Primary source text and tables checked; no field visit. Historical and undated claims are labelled.",
+  "observations": [
+    {
+      "source_id": "research_quantum_home",
+      "source_locator": "footer:address",
+      "name_ko": "하이브리드 양자컴퓨팅센터",
+      "category": "research_institute",
+      "location_text": "56-1동 김철수 물리관 2층",
+      "phone": "02-880-6757",
+      "access_notes": "Research centre; no published walk-in access or hours verified."
+    },
+    {
+      "source_id": "research_ivi",
+      "source_locator": "headquarters:contact",
+      "name_ko": "국제백신연구소 본부",
+      "category": "research_institute",
+      "location_text": "950동 국제백신연구소",
+      "building": "950",
+      "phone": "02-872-2801",
+      "access_notes": "Headquarters contact at SNU Research Park; public tours or walk-in laboratory access not established."
+    },
+    {
+      "source_id": "research_startup",
+      "source_locator": "institution:address",
+      "name_ko": "유전공학특화 창업보육센터",
+      "category": "support_center",
+      "location_text": "105-1동",
+      "facilities_text": "Public incubator programme; applicants and tenant businesses subject to selection.",
+      "access_notes": "Programme eligibility and application required; public entry unverified."
+    },
+    {
+      "source_id": "research_irf",
+      "source_locator": "equipment:HRXRD:room",
+      "name_ko": "고분해능 X-선 회절분석기 분석실",
+      "category": "research_facility",
+      "location_text": "139-1동 254호",
+      "floor": "2",
+      "room": "254",
+      "phone": "02-880-6498",
+      "access_notes": "Prior contact and instrument reservation; operator notes exclude lunch from staff working hours.",
+      "hours_notes": "담당자 근무시간 9시~18시, 점심시간 제외; 예약 분석"
+    },
+    {
+      "source_id": "research_wind",
+      "source_locator": "contact:wind-tunnel",
+      "name_ko": "공력 시뮬레이션 풍동 실험실",
+      "category": "research_facility",
+      "location_text": "40동 110호",
+      "floor": "1",
+      "room": "110",
+      "access_notes": "Research laboratory; visitor access not published."
+    },
+    {
+      "source_id": "research_sloshing",
+      "source_locator": "facility:3",
+      "name_ko": "슬로싱 실험시설",
+      "category": "research_facility",
+      "location_text": "42-1동",
+      "access_notes": "Research test facility; general public entry not established."
+    },
+    {
+      "source_id": "research_ag_library",
+      "source_locator": "agricultural_library:description",
+      "name_ko": "농학도서관",
+      "category": "library",
+      "location_text": "202동(제3식당)",
+      "map_amenity_id": "5",
+      "facilities_text": "College page uses 202동 for the third dining/library site; preserve as an unresolved historical/alternate number, not a coordinate assignment.",
+      "record_scope": "historical_or_alternate_location_claim"
+    },
+    {
+      "source_id": "research_imbg_rooms",
+      "source_locator": "space:105-2:131",
+      "name_ko": "세미나실",
+      "category": "research_facility",
+      "location_text": "105-2동 131호",
+      "floor": "1",
+      "room": "131",
+      "effective_date": "2025-12-31",
+      "access_notes": "Institute space inventory; reservation or public entry policy not supplied."
+    },
+    {
+      "source_id": "research_imbg_rooms",
+      "source_locator": "space:105-2:132",
+      "name_ko": "강당",
+      "category": "research_facility",
+      "location_text": "105-2동 132호",
+      "floor": "1",
+      "room": "132",
+      "effective_date": "2025-12-31",
+      "access_notes": "Institute space inventory; reservation or public entry policy not supplied."
+    },
+    {
+      "source_id": "research_imbg_rooms",
+      "source_locator": "space:105-2:231",
+      "name_ko": "공동기기실",
+      "category": "research_facility",
+      "location_text": "105-2동 231호",
+      "floor": "2",
+      "room": "231",
+      "effective_date": "2025-12-31",
+      "access_notes": "Institute space inventory; reservation or public entry policy not supplied."
+    },
+    {
+      "source_id": "research_imbg_rooms",
+      "source_locator": "space:105-2:232",
+      "name_ko": "공동기기실2",
+      "category": "research_facility",
+      "location_text": "105-2동 232호",
+      "floor": "2",
+      "room": "232",
+      "effective_date": "2025-12-31",
+      "access_notes": "Institute space inventory; reservation or public entry policy not supplied."
+    },
+    {
+      "source_id": "research_imbg_rooms",
+      "source_locator": "space:105-2:331",
+      "name_ko": "공동기기 및 현미경실",
+      "category": "research_facility",
+      "location_text": "105-2동 331호",
+      "floor": "3",
+      "room": "331",
+      "effective_date": "2025-12-31",
+      "access_notes": "Institute space inventory; reservation or public entry policy not supplied."
+    },
+    {
+      "source_id": "research_imbg_rooms",
+      "source_locator": "space:105-2:332",
+      "name_ko": "공동기기실",
+      "category": "research_facility",
+      "location_text": "105-2동 332호",
+      "floor": "3",
+      "room": "332",
+      "effective_date": "2025-12-31",
+      "access_notes": "Institute space inventory; reservation or public entry policy not supplied."
+    },
+    {
+      "source_id": "research_imbg_rooms",
+      "source_locator": "space:105-1:102",
+      "name_ko": "공동기기실(현미경실)",
+      "category": "research_facility",
+      "location_text": "105-1동 102호",
+      "floor": "1",
+      "room": "102",
+      "effective_date": "2025-12-31",
+      "access_notes": "Institute space inventory; public entry policy not supplied."
+    },
+    {
+      "source_id": "research_imbg_rooms",
+      "source_locator": "space:105-1:103",
+      "name_ko": "오픈플랫폼",
+      "category": "research_facility",
+      "location_text": "105-1동 103호",
+      "floor": "1",
+      "room": "103",
+      "effective_date": "2025-12-31",
+      "access_notes": "Institute space inventory; public entry policy not supplied."
+    },
+    {
+      "source_id": "research_dorm_917",
+      "source_locator": "lounge:floor:1",
+      "name_ko": "글로벌생활관 917동 휴게실",
+      "category": "lounge",
+      "location_text": "917동 1층",
+      "access_notes": "Residence common space. Resident access; external entry controlled."
+    },
+    {
+      "source_id": "research_dorm_917",
+      "source_locator": "lounge:floor:2",
+      "name_ko": "글로벌생활관 917동 휴게실",
+      "category": "lounge",
+      "location_text": "917동 2층",
+      "access_notes": "Residence common space. Resident access; external entry controlled."
+    },
+    {
+      "source_id": "research_dorm_917",
+      "source_locator": "lounge:floor:3",
+      "name_ko": "글로벌생활관 917동 휴게실",
+      "category": "lounge",
+      "location_text": "917동 3층",
+      "access_notes": "Residence common space. Resident access; external entry controlled."
+    },
+    {
+      "source_id": "research_dorm_917",
+      "source_locator": "lounge:floor:5",
+      "name_ko": "글로벌생활관 917동 휴게실",
+      "category": "lounge",
+      "location_text": "917동 5층",
+      "access_notes": "Residence common space. Resident access; external entry controlled."
+    },
+    {
+      "source_id": "research_dorm_917",
+      "source_locator": "lounge:floor:7",
+      "name_ko": "글로벌생활관 917동 휴게실",
+      "category": "lounge",
+      "location_text": "917동 7층",
+      "access_notes": "Residence common space. Resident access; external entry controlled."
+    },
+    {
+      "source_id": "research_dorm_917",
+      "source_locator": "lounge:floor:9",
+      "name_ko": "글로벌생활관 917동 휴게실",
+      "category": "lounge",
+      "location_text": "917동 9층",
+      "access_notes": "Residence common space. Resident access; external entry controlled."
+    },
+    {
+      "source_id": "research_dorm_917",
+      "source_locator": "seminar:floor:1",
+      "name_ko": "글로벌생활관 917동 세미나실",
+      "category": "study_space",
+      "location_text": "917동 1층",
+      "access_notes": "Residence common space. External entry controlled."
+    },
+    {
+      "source_id": "research_dorm_917",
+      "source_locator": "seminar:floor:2",
+      "name_ko": "글로벌생활관 917동 세미나실",
+      "category": "study_space",
+      "location_text": "917동 2층",
+      "access_notes": "Residence common space. External entry controlled."
+    },
+    {
+      "source_id": "research_dorm_917",
+      "source_locator": "seminar:floor:4",
+      "name_ko": "글로벌생활관 917동 세미나실",
+      "category": "study_space",
+      "location_text": "917동 4층",
+      "access_notes": "Residence common space. External entry controlled."
+    },
+    {
+      "source_id": "research_dorm_917",
+      "source_locator": "seminar:floor:6",
+      "name_ko": "글로벌생활관 917동 세미나실",
+      "category": "study_space",
+      "location_text": "917동 6층",
+      "access_notes": "Residence common space. External entry controlled."
+    },
+    {
+      "source_id": "research_dorm_917",
+      "source_locator": "seminar:floor:8",
+      "name_ko": "글로벌생활관 917동 세미나실",
+      "category": "study_space",
+      "location_text": "917동 8층",
+      "access_notes": "Residence common space. External entry controlled."
+    },
+    {
+      "source_id": "research_dorm_917",
+      "source_locator": "resident_assistant:floor:1",
+      "name_ko": "917동 조교실",
+      "category": "administrative_office",
+      "location_text": "917동 1층",
+      "phone": "02-881-9017",
+      "hours_notes": "평일 19:00~23:00",
+      "access_notes": "Resident interviews and external visitor access control."
+    },
+    {
+      "source_id": "research_dorm_food",
+      "source_locator": "table:0:dining",
+      "name_ko": "기숙사식당",
+      "category": "restaurant",
+      "location_text": "919A동 지하 1층",
+      "map_amenity_id": "44",
+      "floor": "B1",
+      "weekday_hours_raw": "11:30~13:30; 17:30~19:00",
+      "saturday_hours_raw": "휴점",
+      "sunday_holiday_hours_raw": "11:30~13:30; 17:30~19:00",
+      "hours_notes": "Operator table has no breakfast interval. No per-row effective date.",
+      "access_notes": "Residence dining; visitor eligibility not specified."
+    },
+    {
+      "source_id": "research_dorm_food",
+      "source_locator": "table:1:dining",
+      "name_ko": "아워홈 식당",
+      "category": "restaurant",
+      "location_text": "901동 1층",
+      "map_amenity_id": "62",
+      "hours_notes": "조식 08:00~09:30; 중식 11:30~13:30; 석식 17:30~19:30; see original table for merged weekend cells."
+    },
+    {
+      "source_id": "research_dorm_food",
+      "source_locator": "table:2:shop",
+      "name_ko": "기숙사 편의점",
+      "category": "convenience_store",
+      "location_text": "919A동 1층",
+      "map_amenity_id": "113",
+      "phone": "02-881-9068",
+      "hours_notes": "24시간; 08:00~24:00 유인 운영"
+    },
+    {
+      "source_id": "research_dorm_food",
+      "source_locator": "table:3:shop",
+      "name_ko": "글로벌생활관 편의점",
+      "category": "convenience_store",
+      "location_text": "916동 1층",
+      "phone": "02-881-9241",
+      "hours_notes": "24시간; 08:00~24:00 유인 운영"
+    },
+    {
+      "source_id": "research_space_inventory",
+      "source_locator": "pdf:105:room:30:203",
+      "name_ko": "나노구조나노소자연구실",
+      "category": "research_facility",
+      "location_text": "30동 203호",
+      "floor": "2",
+      "room": "203",
+      "record_scope": "historical_room_reference",
+      "publication_date": null,
+      "access_notes": "Historical room inventory attachment to a 2021 notice; current purpose and access require confirmation."
+    },
+    {
+      "source_id": "research_space_inventory",
+      "source_locator": "pdf:105:room:41:203",
+      "name_ko": "선박구조설계연구실2",
+      "category": "research_facility",
+      "location_text": "41동 203호",
+      "floor": "2",
+      "room": "203",
+      "record_scope": "historical_room_reference",
+      "publication_date": null,
+      "access_notes": "Historical room inventory attachment to a 2021 notice; current purpose and access require confirmation."
+    },
+    {
+      "source_id": "research_space_inventory",
+      "source_locator": "pdf:105:room:42:203",
+      "name_ko": "행정실",
+      "category": "administrative_office",
+      "location_text": "42동 203호",
+      "floor": "2",
+      "room": "203",
+      "record_scope": "historical_room_reference",
+      "publication_date": null,
+      "access_notes": "Historical room inventory attachment to a 2021 notice; current purpose and access require confirmation."
+    },
+    {
+      "source_id": "research_space_inventory",
+      "source_locator": "pdf:105:room:44:203",
+      "name_ko": "공력소음연구실",
+      "category": "research_facility",
+      "location_text": "44동 203호",
+      "floor": "2",
+      "room": "203",
+      "record_scope": "historical_room_reference",
+      "publication_date": null,
+      "access_notes": "Historical room inventory attachment to a 2021 notice; current purpose and access require confirmation."
+    },
+    {
+      "source_id": "research_space_inventory",
+      "source_locator": "pdf:106:room:68:203",
+      "name_ko": "(주)원방기업사무실",
+      "category": "administrative_office",
+      "location_text": "68동 203호",
+      "floor": "2",
+      "room": "203",
+      "record_scope": "historical_room_reference",
+      "publication_date": null,
+      "access_notes": "Historical room inventory attachment to a 2021 notice; current purpose and access require confirmation."
+    },
+    {
+      "source_id": "research_space_inventory",
+      "source_locator": "pdf:106:room:99-1:203",
+      "name_ko": "사무실",
+      "category": "administrative_office",
+      "location_text": "99-1동 203호",
+      "floor": "2",
+      "room": "203",
+      "record_scope": "historical_room_reference",
+      "publication_date": null,
+      "access_notes": "Historical room inventory attachment to a 2021 notice; current purpose and access require confirmation."
+    },
+    {
+      "source_id": "cooperative_notice_view_11517",
+      "source_locator": "board_body:opening",
+      "name_ko": "프레퍼스",
+      "category": "restaurant",
+      "location_text": "113동 동원생활관 1층",
+      "publication_date": "2025-04-15",
+      "weekday_hours_raw": "08:00~20:00",
+      "saturday_hours_raw": "11:00~19:00",
+      "hours_notes": "토요일·공휴일 11:00~19:00; Sunday is not explicitly stated.",
+      "operating_status": "opening_announced",
+      "historical_name_claim": true
+    },
+    {
+      "source_id": "cooperative_notice_view_11394",
+      "source_locator": "board_body:opening",
+      "name_ko": "버거운버거",
+      "category": "restaurant",
+      "location_text": "101동 아시아연구소 1층",
+      "publication_date": "2025-02-24",
+      "effective_date": "2025-02-26",
+      "weekday_hours_raw": "09:00~20:00",
+      "saturday_hours_raw": "10:00~20:00",
+      "hours_notes": "토요일·공휴일 10:00~20:00; source opening schedule is historical and does not supersede the later 2026 guide.",
+      "operating_status": "historical_opening_announcement",
+      "record_scope": "historical_listing"
+    }
+  ],
+  "buildings": [
+    {
+      "building_number": "60-1",
+      "name_ko": "잔디광장 지하주차장",
+      "physical_type": "underground_parking_structure",
+      "evidence_source_ids": [
+        "research_safety_plan_2026",
+        "research_lawn_parking"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "2026 safety plan PDF p100 and the official outage notice identify the underground lawn parking structure as 60-1.",
+      "identity_status": "independently_confirmed",
+      "point_from_search": [
+        "research_map_search_잔디광장",
+        904
+      ]
+    },
+    {
+      "building_number": "71-1",
+      "name_ko": "체육문화연구동",
+      "physical_type": "building",
+      "evidence_source_ids": [
+        "research_sports_directions",
+        "sports_facilities"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Sports operator directions identify 71-1 separately from gym 71.",
+      "identity_status": "independently_confirmed",
+      "point_from_amenity": "733"
+    },
+    {
+      "building_number": "104-4",
+      "name_ko": "반도체공동연구소 인재양성관",
+      "physical_type": "building",
+      "evidence_source_ids": [
+        "research_isrc_home",
+        "map_amenity_1077"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Institute address independently lists 104, 104-1 and 104-4; map AED names 104-4.",
+      "identity_status": "independently_confirmed",
+      "point_from_amenity": "1077"
+    },
+    {
+      "building_number": "303",
+      "name_ko": "해동첨단공학관",
+      "physical_type": "building",
+      "evidence_source_ids": [
+        "research_haec"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Operator gives building 303 and a 2024-04-25 completion ceremony.",
+      "identity_status": "independently_confirmed",
+      "point_from_amenity": "1049"
+    },
+    {
+      "building_number": "500",
+      "physical_type": "complex",
+      "evidence_source_ids": [
+        "research_science_access",
+        "research_science_facilities"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "2026 notice explicitly includes 501–504 within 500; one map record cannot establish four physical building geometries.",
+      "identity_status": "confirmed_part_of_complex"
+    },
+    {
+      "building_number": "501",
+      "name_ko": "자연과학대학 501동",
+      "physical_type": "building_wing",
+      "evidence_source_ids": [
+        "research_science_access",
+        "research_science_facilities"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Official college sources identify this numbered wing inside complex 500. It is not merged into 500.",
+      "identity_status": "confirmed_part_of_complex",
+      "parent_building_id": "gwanak:500",
+      "relations": [
+        {
+          "number": "500",
+          "relation": "part_of"
+        }
+      ],
+      "point_from_amenity": "75"
+    },
+    {
+      "building_number": "502",
+      "name_ko": "자연과학대학 502동",
+      "physical_type": "building_wing",
+      "evidence_source_ids": [
+        "research_science_access",
+        "research_science_facilities"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Official college sources identify this numbered wing inside complex 500. It is not merged into 500.",
+      "identity_status": "confirmed_part_of_complex",
+      "parent_building_id": "gwanak:500",
+      "relations": [
+        {
+          "number": "500",
+          "relation": "part_of"
+        }
+      ]
+    },
+    {
+      "building_number": "503",
+      "name_ko": "자연과학대학 503동",
+      "physical_type": "building_wing",
+      "evidence_source_ids": [
+        "research_science_access",
+        "research_science_facilities"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Official college sources identify this numbered wing inside complex 500. It is not merged into 500.",
+      "identity_status": "confirmed_part_of_complex",
+      "parent_building_id": "gwanak:500",
+      "relations": [
+        {
+          "number": "500",
+          "relation": "part_of"
+        }
+      ]
+    },
+    {
+      "building_number": "504",
+      "name_ko": "자연과학대학 504동",
+      "physical_type": "building_wing",
+      "evidence_source_ids": [
+        "research_science_access",
+        "research_science_facilities"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Official college sources identify this numbered wing inside complex 500. It is not merged into 500.",
+      "identity_status": "confirmed_part_of_complex",
+      "parent_building_id": "gwanak:500",
+      "relations": [
+        {
+          "number": "500",
+          "relation": "part_of"
+        }
+      ]
+    },
+    {
+      "building_number": "500A",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "cooperative_stores",
+        "research_science_facilities"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Operator uses 500A while the college places a shop in 501. Shared phone supports a facility crosswalk, but does not prove a building-number alias.",
+      "identity_status": "unresolved",
+      "relations": [
+        {
+          "number": "501",
+          "relation": "possible_alias_unverified"
+        }
+      ]
+    },
+    {
+      "building_number": "901",
+      "name_ko": "관악학생생활관 901동",
+      "physical_type": "residential_building",
+      "evidence_source_ids": [
+        "research_dorm_summary",
+        "research_dorm_food"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Current SNU residence summary identifies 901, while the food operator lists dining there.",
+      "identity_status": "independently_confirmed",
+      "point_from_amenity": "753"
+    },
+    {
+      "building_number": "908",
+      "name_ko": "옛 외국인학생기숙사 908동 (reference)",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "research_student_map",
+        "snu_amenities",
+        "research_dorm_summary",
+        "research_dorm_food"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Printed map and general directory cite 908, but current residence sources use 915–917 and locate the same shop phone at 916. A number-to-number alias or demolition is unproven.",
+      "identity_status": "unresolved",
+      "relations": [
+        {
+          "number": "916",
+          "relation": "same_shop_phone_not_building_alias"
+        }
+      ]
+    },
+    {
+      "building_number": "910",
+      "name_ko": "옛 관악사 구관 후생동",
+      "physical_type": "historical_reference",
+      "evidence_source_ids": [
+        "research_old_dorm_demolition",
+        "graduate_guide_2026"
+      ],
+      "inventory_confidence": "medium",
+      "inventory_reason": "A 2007 SNU notice planned demolition of 910, while the 2026 guide still cites ATMs there. This establishes a historical reference, not demolition completion or present identity. Facilities Management must confirm the structure and successor locations.",
+      "identity_status": "historical_reference_current_identity_unresolved",
+      "physical_status": "demolition_announced_historically"
+    },
+    {
+      "building_number": "919",
+      "physical_type": "complex",
+      "evidence_source_ids": [
+        "research_dorm_summary",
+        "research_dorm_919"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Residence sources distinguish 919A–D; retain 919 as the parent map identifier.",
+      "identity_status": "confirmed_part_of_complex"
+    },
+    {
+      "building_number": "919A",
+      "name_ko": "관악학생생활관 919A동",
+      "physical_type": "residential_wing",
+      "evidence_source_ids": [
+        "research_dorm_summary",
+        "research_dorm_919"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Current residence sources explicitly enumerate 919A–D; retain each as a part of 919.",
+      "identity_status": "confirmed_part_of_complex",
+      "parent_building_id": "gwanak:919",
+      "relations": [
+        {
+          "number": "919",
+          "relation": "part_of"
+        }
+      ],
+      "point_from_amenity": "628"
+    },
+    {
+      "building_number": "919B",
+      "name_ko": "관악학생생활관 919B동",
+      "physical_type": "residential_wing",
+      "evidence_source_ids": [
+        "research_dorm_summary",
+        "research_dorm_919"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Current residence sources explicitly enumerate 919A–D; retain each as a part of 919.",
+      "identity_status": "confirmed_part_of_complex",
+      "parent_building_id": "gwanak:919",
+      "relations": [
+        {
+          "number": "919",
+          "relation": "part_of"
+        }
+      ]
+    },
+    {
+      "building_number": "919C",
+      "name_ko": "관악학생생활관 919C동",
+      "physical_type": "residential_wing",
+      "evidence_source_ids": [
+        "research_dorm_summary",
+        "research_dorm_919"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Current residence sources explicitly enumerate 919A–D; retain each as a part of 919.",
+      "identity_status": "confirmed_part_of_complex",
+      "parent_building_id": "gwanak:919",
+      "relations": [
+        {
+          "number": "919",
+          "relation": "part_of"
+        }
+      ]
+    },
+    {
+      "building_number": "919D",
+      "name_ko": "관악학생생활관 919D동",
+      "physical_type": "residential_wing",
+      "evidence_source_ids": [
+        "research_dorm_summary",
+        "research_dorm_919"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Current residence sources explicitly enumerate 919A–D; retain each as a part of 919.",
+      "identity_status": "confirmed_part_of_complex",
+      "parent_building_id": "gwanak:919",
+      "relations": [
+        {
+          "number": "919",
+          "relation": "part_of"
+        }
+      ]
+    },
+    {
+      "building_number": "946",
+      "physical_type": "complex",
+      "evidence_source_ids": [
+        "research_dorm_bk"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Residence operator distinguishes family wing 946A and studio wing 946B.",
+      "identity_status": "confirmed_part_of_complex"
+    },
+    {
+      "building_number": "946A",
+      "name_ko": "BK생활관 946A동",
+      "physical_type": "residential_wing",
+      "evidence_source_ids": [
+        "research_dorm_bk"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Operator room-type table explicitly identifies this wing, separately from parent 946.",
+      "identity_status": "confirmed_part_of_complex",
+      "parent_building_id": "gwanak:946",
+      "relations": [
+        {
+          "number": "946",
+          "relation": "part_of"
+        }
+      ]
+    },
+    {
+      "building_number": "946B",
+      "name_ko": "BK생활관 946B동",
+      "physical_type": "residential_wing",
+      "evidence_source_ids": [
+        "research_dorm_bk"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Operator room-type table explicitly identifies this wing, separately from parent 946.",
+      "identity_status": "confirmed_part_of_complex",
+      "parent_building_id": "gwanak:946",
+      "relations": [
+        {
+          "number": "946",
+          "relation": "part_of"
+        }
+      ]
+    },
+    {
+      "building_number": "944",
+      "name_ko": "삼성전자서울대연구소",
+      "physical_type": "building",
+      "evidence_source_ids": [
+        "research_network_inventory",
+        "research_space_inventory",
+        "research_student_map"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Independent network service notice, historical room inventory and printed campus map include 944, absent from the map building list.",
+      "identity_status": "independently_confirmed"
+    },
+    {
+      "building_number": "16A",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "research_network_inventory"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Explicit number in a 2024 campus network service notice. A wing/renumbering crosswalk and present physical identity are not public in the sources checked.",
+      "identity_status": "unresolved"
+    },
+    {
+      "building_number": "16M",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "research_network_inventory"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Explicit number in a 2024 campus network service notice. A wing/renumbering crosswalk and present physical identity are not public in the sources checked.",
+      "identity_status": "unresolved"
+    },
+    {
+      "building_number": "58-1",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "research_network_inventory"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Explicit number in a 2024 campus network service notice. A wing/renumbering crosswalk and present physical identity are not public in the sources checked.",
+      "identity_status": "unresolved"
+    },
+    {
+      "building_number": "200A",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "research_network_inventory"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Explicit number in a 2024 campus network service notice. A wing/renumbering crosswalk and present physical identity are not public in the sources checked.",
+      "identity_status": "unresolved"
+    },
+    {
+      "building_number": "200B",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "research_network_inventory"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Explicit number in a 2024 campus network service notice. A wing/renumbering crosswalk and present physical identity are not public in the sources checked.",
+      "identity_status": "unresolved"
+    },
+    {
+      "building_number": "122A",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "research_network_inventory"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Explicit number in a 2024 campus network service notice. A wing/renumbering crosswalk and present physical identity are not public in the sources checked.",
+      "identity_status": "unresolved"
+    },
+    {
+      "building_number": "122C",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "research_network_inventory"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Explicit number in a 2024 campus network service notice. A wing/renumbering crosswalk and present physical identity are not public in the sources checked.",
+      "identity_status": "unresolved"
+    },
+    {
+      "building_number": "122D",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "research_network_inventory"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Explicit number in a 2024 campus network service notice. A wing/renumbering crosswalk and present physical identity are not public in the sources checked.",
+      "identity_status": "unresolved"
+    },
+    {
+      "building_number": "122E",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "research_network_inventory"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Explicit number in a 2024 campus network service notice. A wing/renumbering crosswalk and present physical identity are not public in the sources checked.",
+      "identity_status": "unresolved"
+    },
+    {
+      "building_number": "122F",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "research_network_inventory"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Explicit number in a 2024 campus network service notice. A wing/renumbering crosswalk and present physical identity are not public in the sources checked.",
+      "identity_status": "unresolved"
+    },
+    {
+      "building_number": "122G",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "research_network_inventory"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Explicit number in a 2024 campus network service notice. A wing/renumbering crosswalk and present physical identity are not public in the sources checked.",
+      "identity_status": "unresolved"
+    },
+    {
+      "building_number": "122H",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "research_network_inventory"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Explicit number in a 2024 campus network service notice. A wing/renumbering crosswalk and present physical identity are not public in the sources checked.",
+      "identity_status": "unresolved"
+    },
+    {
+      "building_number": "122I",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "research_network_inventory"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Explicit number in a 2024 campus network service notice. A wing/renumbering crosswalk and present physical identity are not public in the sources checked.",
+      "identity_status": "unresolved"
+    },
+    {
+      "building_number": "907",
+      "physical_type": "historical_reference",
+      "evidence_source_ids": [
+        "research_student_map",
+        "research_dorm_summary"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Printed campus map groups 907–909 as international residences; current residence summary instead uses 915–917. Identity and present physical status require Facilities Management.",
+      "identity_status": "historical_reference"
+    },
+    {
+      "building_number": "909",
+      "physical_type": "historical_reference",
+      "evidence_source_ids": [
+        "research_student_map",
+        "research_dorm_summary"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Printed campus map groups 907–909 as international residences; current residence summary instead uses 915–917. Identity and present physical status require Facilities Management.",
+      "identity_status": "historical_reference"
+    },
+    {
+      "building_number": "106",
+      "physical_type": "demolished_site",
+      "physical_status": "demolished",
+      "evidence_source_ids": [
+        "research_hidden_spaces",
+        "research_pool_demolition"
+      ],
+      "inventory_confidence": "high",
+      "inventory_reason": "Official college article explicitly reports demolition in 2021 and describes remaining wall/tank traces and a park.",
+      "identity_status": "independently_confirmed",
+      "purpose_notes": "Former outdoor pool site; not an operating swimming pool.",
+      "access_notes": "Current site access and trail conditions not verified."
+    },
+    {
+      "building_number": "100",
+      "physical_type": "outdoor_site",
+      "evidence_source_ids": [
+        "research_student_map",
+        "research_space_inventory"
+      ],
+      "inventory_confidence": "medium",
+      "inventory_reason": "Map labels an outdoor lawn/performance area; historical room inventory also names a club room. It is not a proven single physical building.",
+      "identity_status": "source_number_retained"
+    },
+    {
+      "building_number": "202",
+      "physical_type": "unresolved_reference",
+      "evidence_source_ids": [
+        "research_ag_library",
+        "map_building_96"
+      ],
+      "inventory_confidence": "low",
+      "inventory_reason": "Undated college library text calls the third dining/library site 202, while the map links library 5 to 75-1. A former-number or source-error crosswalk remains unverified.",
+      "identity_status": "unresolved",
+      "relations": [
+        {
+          "number": "75-1",
+          "relation": "possible_historical_alias_or_source_error"
+        }
+      ]
+    }
+  ],
+  "coverage_checks": [
+    {
+      "building_number": "917",
+      "source_ids": [
+        "research_dorm_917",
+        "research_dorm_summary",
+        "research_dorm_shops"
+      ],
+      "notes": "Official map lists 관악 917동[외국인학생기숙사]. No current public amenity details found in the checked sources; this is not proof of no facilities.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "122-3",
+      "source_ids": [
+        "research_campus_courses_2025",
+        "research_admission_map",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 교수아파트3. No current public amenity details found in the checked sources; this is not proof of no facilities. Residential use is published. Private rooms are not public amenities.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "42-1",
+      "source_ids": [
+        "research_engineering_pest",
+        "research_engineering_history",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 슬로싱실험동. No current public amenity details found in the checked sources; this is not proof of no facilities. Engineering sources give teaching, test or storage purpose; laboratory entry is unverified.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "68-2",
+      "source_ids": [
+        "research_safety_plan_2026",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 영선공장. No current public amenity details found in the checked sources; this is not proof of no facilities. Utility or management structure; current access conditions unavailable.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "42",
+      "source_ids": [
+        "research_engineering_pest",
+        "research_engineering_history",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 선형수조실험동. No current public amenity details found in the checked sources; this is not proof of no facilities. Engineering sources give teaching, test or storage purpose; laboratory entry is unverified.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "99-1",
+      "source_ids": [
+        "research_safety_plan_2026",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 정구장관리실. No current public amenity details found in the checked sources; this is not proof of no facilities. Utility or management structure; current access conditions unavailable.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "117",
+      "source_ids": [
+        "research_safety_plan_2026",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 양수장. No current public amenity details found in the checked sources; this is not proof of no facilities. Utility or management structure; current access conditions unavailable.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "31-1",
+      "source_ids": [
+        "research_engineering_pest",
+        "research_engineering_history",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 가속기제작실. No current public amenity details found in the checked sources; this is not proof of no facilities. Engineering sources give teaching, test or storage purpose; laboratory entry is unverified.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "106",
+      "source_ids": [
+        "research_hidden_spaces",
+        "research_pool_demolition",
+        "research_student_map"
+      ],
+      "notes": "Official map lists 수영장. No current public amenity details found in the checked sources; this is not proof of no facilities. College article discusses former pool and abandoned bungalows; individual bungalow conditions are unverified.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "945",
+      "source_ids": [
+        "research_student_map",
+        "research_admission_map",
+        "research_network_inventory"
+      ],
+      "notes": "Official map lists 웅진R&D센터. No current public amenity details found in the checked sources; this is not proof of no facilities. Research centre label remains; tenant and visitor access are unverified.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "128",
+      "source_ids": [
+        "research_admission_map",
+        "research_hoam_reservations"
+      ],
+      "notes": "Official map lists 호암창고. No current public amenity details found in the checked sources; this is not proof of no facilities. Published label identifies storage. No visitor service or access right is published. Hoam website returned only a short redirect response; room-level service and access details remain unavailable.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "56-1",
+      "source_ids": [
+        "research_physics_admin",
+        "research_quantum_home",
+        "research_quantum_contact"
+      ],
+      "notes": "Official map lists 관악 56-1동[김철수물리관]. No current public amenity details found in the checked sources; this is not proof of no facilities.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "115",
+      "source_ids": [
+        "research_student_map",
+        "research_admission_map"
+      ],
+      "notes": "Official map lists 정문수위실. No current public amenity details found in the checked sources; this is not proof of no facilities. Printed maps are contextual evidence with unknown revision dates.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "950",
+      "source_ids": [
+        "research_ivi",
+        "research_admission_map"
+      ],
+      "notes": "Official map lists 국제백신연구소. No current public amenity details found in the checked sources; this is not proof of no facilities.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "207",
+      "source_ids": [
+        "research_art",
+        "research_art_access",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 야외조각실습장1. No current public amenity details found in the checked sources; this is not proof of no facilities. Art practice area or studio; current room-level public services unavailable.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "252",
+      "source_ids": [
+        "research_safety_plan_2026"
+      ],
+      "notes": "Official map explicitly names a connecting passage and both linked building numbers. Checked map detail, number search and guide; no separate public amenity is published in those sources. A connector is not counted as a separate building for visits.",
+      "checked_no_published_public_amenities": true,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "40",
+      "source_ids": [
+        "research_engineering_pest",
+        "research_engineering_history",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 풍동실험동1. No current public amenity details found in the checked sources; this is not proof of no facilities. Engineering sources give teaching, test or storage purpose; laboratory entry is unverified.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "30-1",
+      "source_ids": [
+        "research_engineering_pest",
+        "research_engineering_history",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 위험물옥내저장소. No current public amenity details found in the checked sources; this is not proof of no facilities. Engineering sources give teaching, test or storage purpose; laboratory entry is unverified.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "30",
+      "source_ids": [
+        "research_engineering_pest",
+        "research_engineering_history",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 공학관1. No current public amenity details found in the checked sources; this is not proof of no facilities. Engineering sources give teaching, test or storage purpose; laboratory entry is unverified.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "68-1",
+      "source_ids": [
+        "research_safety_plan_2026",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 신림변전소. No current public amenity details found in the checked sources; this is not proof of no facilities. Utility or management structure; current access conditions unavailable.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "121",
+      "source_ids": [
+        "research_campus_courses_2025",
+        "research_admission_map",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 공관. No current public amenity details found in the checked sources; this is not proof of no facilities. Residential use is published. Private rooms are not public amenities.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "255",
+      "source_ids": [
+        "research_safety_plan_2026"
+      ],
+      "notes": "Official map explicitly names a connecting passage and both linked building numbers. Checked map detail, number search and guide; no separate public amenity is published in those sources. A connector is not counted as a separate building for visits.",
+      "checked_no_published_public_amenities": true,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "936",
+      "source_ids": [
+        "research_campus_courses_2025",
+        "research_admission_map",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 교직원아파트. No current public amenity details found in the checked sources; this is not proof of no facilities. Residential use is published. Private rooms are not public amenities.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "68",
+      "source_ids": [
+        "research_safety_plan_2026",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 파워플랜트. No current public amenity details found in the checked sources; this is not proof of no facilities. Utility or management structure; current access conditions unavailable.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "122-2",
+      "source_ids": [
+        "research_campus_courses_2025",
+        "research_admission_map",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 교수아파트2. No current public amenity details found in the checked sources; this is not proof of no facilities. Residential use is published. Private rooms are not public amenities.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "110",
+      "source_ids": [
+        "research_student_map",
+        "research_admission_map"
+      ],
+      "notes": "Official map lists 간이식당1. No current public amenity details found in the checked sources; this is not proof of no facilities. Printed maps are contextual evidence with unknown revision dates.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "330",
+      "source_ids": [
+        "research_safety_plan_2026",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 제2파워플랜트. No current public amenity details found in the checked sources; this is not proof of no facilities. Utility or management structure; current access conditions unavailable.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "107-3",
+      "source_ids": [
+        "research_hidden_spaces",
+        "research_pool_demolition",
+        "research_student_map"
+      ],
+      "notes": "Official map lists 방가로3. No current public amenity details found in the checked sources; this is not proof of no facilities. College article discusses former pool and abandoned bungalows; individual bungalow conditions are unverified.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "41",
+      "source_ids": [
+        "research_engineering_pest",
+        "research_engineering_history",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 선체구조실험동. No current public amenity details found in the checked sources; this is not proof of no facilities. Engineering sources give teaching, test or storage purpose; laboratory entry is unverified.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "105-1",
+      "source_ids": [
+        "research_imbg_home",
+        "research_imbg_rooms",
+        "research_startup"
+      ],
+      "notes": "Official map lists 창업보육센터및유전공학연구소. No current public amenity details found in the checked sources; this is not proof of no facilities.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "107-2",
+      "source_ids": [
+        "research_hidden_spaces",
+        "research_pool_demolition",
+        "research_student_map"
+      ],
+      "notes": "Official map lists 방가로2. No current public amenity details found in the checked sources; this is not proof of no facilities. College article discusses former pool and abandoned bungalows; individual bungalow conditions are unverified.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "126",
+      "source_ids": [
+        "research_admission_map",
+        "research_hoam_reservations"
+      ],
+      "notes": "Official map lists 호암동관. No current public amenity details found in the checked sources; this is not proof of no facilities. Hoam website returned only a short redirect response; room-level service and access details remain unavailable.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "107-1",
+      "source_ids": [
+        "research_hidden_spaces",
+        "research_pool_demolition",
+        "research_student_map"
+      ],
+      "notes": "Official map lists 방가로1. No current public amenity details found in the checked sources; this is not proof of no facilities. College article discusses former pool and abandoned bungalows; individual bungalow conditions are unverified.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "122-5",
+      "source_ids": [
+        "research_campus_courses_2025",
+        "research_admission_map",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 교수아파트5. No current public amenity details found in the checked sources; this is not proof of no facilities. Residential use is published. Private rooms are not public amenities.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "85-1",
+      "source_ids": [
+        "research_safety_plan_2026"
+      ],
+      "notes": "Official map lists 수의대시약보관창고. No current public amenity details found in the checked sources; this is not proof of no facilities. Published label identifies storage. No visitor service or access right is published.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "144",
+      "source_ids": [
+        "research_student_map",
+        "research_admission_map"
+      ],
+      "notes": "Official map lists 후문수위실. No current public amenity details found in the checked sources; this is not proof of no facilities. Printed maps are contextual evidence with unknown revision dates.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "139-1",
+      "source_ids": [
+        "research_irf"
+      ],
+      "notes": "Official map lists 정전가속기동. No current public amenity details found in the checked sources; this is not proof of no facilities.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "250",
+      "source_ids": [
+        "research_safety_plan_2026"
+      ],
+      "notes": "Official map explicitly names a connecting passage and both linked building numbers. Checked map detail, number search and guide; no separate public amenity is published in those sources. A connector is not counted as a separate building for visits.",
+      "checked_no_published_public_amenities": true,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "302-1",
+      "source_ids": [
+        "research_engineering_pest",
+        "research_engineering_history",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 공대위험물저장창고. No current public amenity details found in the checked sources; this is not proof of no facilities. Engineering sources give teaching, test or storage purpose; laboratory entry is unverified.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "52-2",
+      "source_ids": [
+        "research_art",
+        "research_art_access",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 야외조각실습장2. No current public amenity details found in the checked sources; this is not proof of no facilities. Art practice area or studio; current room-level public services unavailable.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "122-4",
+      "source_ids": [
+        "research_campus_courses_2025",
+        "research_admission_map",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 교수아파트4. No current public amenity details found in the checked sources; this is not proof of no facilities. Residential use is published. Private rooms are not public amenities.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "100",
+      "source_ids": [
+        "research_hidden_spaces",
+        "research_pool_demolition",
+        "research_student_map"
+      ],
+      "notes": "Official map lists 버들골 풍산마당. No current public amenity details found in the checked sources; this is not proof of no facilities. College article discusses former pool and abandoned bungalows; individual bungalow conditions are unverified.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "104-3",
+      "source_ids": [
+        "research_safety_plan_2026",
+        "map_amenity_874",
+        "research_isrc_home"
+      ],
+      "notes": "Official map lists 반도체연구소수소창고. No current public amenity details found in the checked sources; this is not proof of no facilities. Published label identifies storage. No visitor service or access right is published.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "122-6",
+      "source_ids": [
+        "research_campus_courses_2025",
+        "research_admission_map",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 교수아파트6. No current public amenity details found in the checked sources; this is not proof of no facilities. Residential use is published. Private rooms are not public amenities.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "104-2",
+      "source_ids": [
+        "research_safety_plan_2026",
+        "map_amenity_874",
+        "research_isrc_home"
+      ],
+      "notes": "Official map lists 반도체연구소화공약품창고. No current public amenity details found in the checked sources; this is not proof of no facilities. Published label identifies storage. No visitor service or access right is published.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "332",
+      "source_ids": [
+        "research_safety_plan_2026",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 다목적차량보관소. No current public amenity details found in the checked sources; this is not proof of no facilities. Utility or management structure; current access conditions unavailable.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "506",
+      "source_ids": [
+        "research_safety_plan_2026",
+        "research_506"
+      ],
+      "notes": "Official map lists 자연대 생명과학부 시약보관창고. No current public amenity details found in the checked sources; this is not proof of no facilities. Published label identifies storage. No visitor service or access right is published.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "122-7",
+      "source_ids": [
+        "research_campus_courses_2025",
+        "research_admission_map",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 교수아파트7. No current public amenity details found in the checked sources; this is not proof of no facilities. Residential use is published. Private rooms are not public amenities.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "254",
+      "source_ids": [
+        "research_safety_plan_2026"
+      ],
+      "notes": "Official map explicitly names a connecting passage and both linked building numbers. Checked map detail, number search and guide; no separate public amenity is published in those sources. A connector is not counted as a separate building for visits.",
+      "checked_no_published_public_amenities": true,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "105-2",
+      "source_ids": [
+        "research_imbg_home",
+        "research_imbg_rooms",
+        "research_startup"
+      ],
+      "notes": "Official map lists 유전공학연구소 신관. No current public amenity details found in the checked sources; this is not proof of no facilities.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "120",
+      "source_ids": [
+        "research_safety_plan_2026"
+      ],
+      "notes": "Official map lists 위험물저장고. No current public amenity details found in the checked sources; this is not proof of no facilities. Published label identifies storage. No visitor service or access right is published.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "44",
+      "source_ids": [
+        "research_engineering_pest",
+        "research_engineering_history",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 풍동실험동2. No current public amenity details found in the checked sources; this is not proof of no facilities. Engineering sources give teaching, test or storage purpose; laboratory entry is unverified.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "52-1",
+      "source_ids": [
+        "research_art",
+        "research_art_access",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 미대교양실습동. No current public amenity details found in the checked sources; this is not proof of no facilities. Art practice area or studio; current room-level public services unavailable.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "21-1",
+      "source_ids": [
+        "research_safety_plan_2026"
+      ],
+      "notes": "Official map lists 약대시약창고. No current public amenity details found in the checked sources; this is not proof of no facilities. Published label identifies storage. No visitor service or access right is published.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "122-1",
+      "source_ids": [
+        "research_campus_courses_2025",
+        "research_admission_map",
+        "research_space_inventory"
+      ],
+      "notes": "Official map lists 교수아파트1. No current public amenity details found in the checked sources; this is not proof of no facilities. Residential use is published. Private rooms are not public amenities.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "251",
+      "source_ids": [
+        "research_safety_plan_2026"
+      ],
+      "notes": "Official map explicitly names a connecting passage and both linked building numbers. Checked map detail, number search and guide; no separate public amenity is published in those sources. A connector is not counted as a separate building for visits.",
+      "checked_no_published_public_amenities": true,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "125-2",
+      "source_ids": [
+        "research_admission_map",
+        "research_hoam_reservations"
+      ],
+      "notes": "Official map lists 게스트하우스. No current public amenity details found in the checked sources; this is not proof of no facilities. Hoam website returned only a short redirect response; room-level service and access details remain unavailable.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "127-1",
+      "source_ids": [
+        "research_admission_map",
+        "research_hoam_reservations"
+      ],
+      "notes": "Official map lists 호암교수회관관리실. No current public amenity details found in the checked sources; this is not proof of no facilities. Hoam website returned only a short redirect response; room-level service and access details remain unavailable.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "98-2",
+      "source_ids": [
+        "research_safety_plan_2026"
+      ],
+      "notes": "Official map lists 폐기물창고. No current public amenity details found in the checked sources; this is not proof of no facilities. Published label identifies storage. No visitor service or access right is published.",
+      "checked_no_published_public_amenities": false,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    },
+    {
+      "building_number": "253",
+      "source_ids": [
+        "research_safety_plan_2026"
+      ],
+      "notes": "Official map explicitly names a connecting passage and both linked building numbers. Checked map detail, number search and guide; no separate public amenity is published in those sources. A connector is not counted as a separate building for visits.",
+      "checked_no_published_public_amenities": true,
+      "next_verification": "For a physical census, ask Facilities Management for the current structure/wing register; ask the manager about public services and access."
+    }
+  ],
+  "facility_crosswalks": [
+    {
+      "source_id": "cooperative_stores",
+      "source_locator": "table:0:row:9",
+      "map_amenity_id": "547",
+      "reason": "Same branch phone and explicit operator/college location evidence; this is a facility crosswalk, not a building alias."
+    },
+    {
+      "source_id": "graduate_guide_2026",
+      "source_locator": "pdf:62:table:0:row:15",
+      "map_amenity_id": "44",
+      "reason": "Same branch phone and explicit operator/college location evidence; this is a facility crosswalk, not a building alias."
+    }
+  ],
+  "notice_reviews": [
+    {
+      "source_id": "cooperative_notice_view_12461",
+      "source_image_id": "notice_media_0ff41c923a413372",
+      "notice_id": "12461",
+      "review_status": "selected_facts_visually_checked",
+      "effective_start": "2026-05-09",
+      "effective_end": "2026-05-10",
+      "disposition": "expired_temporary_exception",
+      "facts": "Gong Cha 63 closed 2026-05-09; 2026-05-10 shortened hours 14:00–20:00. Does not resolve the regular November schedule."
+    },
+    {
+      "source_id": "cooperative_notice_view_12223",
+      "source_image_id": "notice_media_490c57e4d5bc70bb",
+      "notice_id": "12223",
+      "review_status": "selected_facts_visually_checked",
+      "effective_start": "2026-01-26",
+      "effective_end": "2026-02-20",
+      "disposition": "expired_temporary_exception",
+      "facts": "Student Center dining suspended January 26–February 20, with normal operation announced from February 23. Delivery zone and convenience shop remained available. This is not an indefinite closure or proof of November hours."
+    },
+    {
+      "source_id": "cooperative_notice_view_11661",
+      "source_image_id": null,
+      "notice_id": "11661",
+      "review_status": "primary_html_text_checked",
+      "effective_start": "2025-08-01",
+      "effective_end": "2025-08-04",
+      "disposition": "expired_temporary_exception",
+      "facts": "Burger closure for inspection/construction was limited to August 1–4, 2025; not a present closure."
+    },
+    {
+      "source_id": "cooperative_notice_view_12162",
+      "source_image_id": null,
+      "notice_id": "12162",
+      "review_status": "primary_html_text_checked",
+      "effective_start": "2025-12-19",
+      "effective_end": null,
+      "disposition": "temporary_relocation_end_unverified",
+      "facts": "Student Center travel agency temporarily moved to 940 floor 3, phone 02-888-1666. No return date or continuing occupancy is established; do not replace its permanent building with an assumed current move."
+    },
+    {
+      "source_id": "cooperative_notice_view_11373",
+      "source_image_id": null,
+      "notice_id": "11373",
+      "review_status": "primary_html_text_checked",
+      "effective_start": "2025-02-27",
+      "effective_end": null,
+      "disposition": "historical_reopening_no_hours",
+      "facts": "Gonggan (30-2) and 301 student dining reopening announced for 2025-02-27; no regular hours in the body. Does not resolve current schedule differences."
+    },
+    {
+      "source_id": "cooperative_notice_view_11517",
+      "source_image_id": null,
+      "notice_id": "11517",
+      "review_status": "primary_html_text_checked",
+      "effective_start": null,
+      "effective_end": null,
+      "disposition": "dated_opening_hours_claim",
+      "facts": "Prepper opening body explicitly places it at 113 floor 1, weekdays 08:00–20:00 and Saturday/public holidays 11:00–19:00. Sunday is not separately specified."
+    },
+    {
+      "source_id": "cooperative_notice_view_11394",
+      "source_image_id": null,
+      "notice_id": "11394",
+      "review_status": "primary_html_text_checked",
+      "effective_start": "2025-02-26",
+      "effective_end": null,
+      "disposition": "historical_opening_hours_claim",
+      "facts": "Burger opening at 101 floor 1 is a 2025 claim. Preserve the later guide break-time and weekend differences as unresolved."
+    }
+  ]
+}

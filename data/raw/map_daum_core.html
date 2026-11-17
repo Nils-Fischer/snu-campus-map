@@ -1,0 +1,188 @@
+// daum_map_core.js
+// Kakao Maps SDK를 안전하게 로드하고 모든 지도 기능을 초기화합니다.
+
+(function() {
+  /* * [보안 수정 1] 중요정보 평문 전송 방지 (위험도: 높음)
+   * 기존: http/https 자동 감지로 인해 보안이 취약한 http로 로드될 수 있었음
+   * 수정: 반드시 https://로 로드하도록 고정하여 데이터 전송 시 암호화 보장
+   */
+  const sdkUrl = 'https://dapi.kakao.com/v2/maps/sdk.js?appkey=e3a44bd8c7b111989f6ad5b05f9afd9a&libraries=services,clusterer,drawing&autoload=false';
+
+  const script = document.createElement('script');
+  script.src = sdkUrl;
+  script.crossOrigin = "anonymous"; // SRI 대응을 위한 설정
+  script.onload = function() {
+    kakao.maps.load(initKakaoMapCore);
+  };
+  document.head.appendChild(script);
+
+  function initKakaoMapCore() {
+    console.log('[daum_map_core] Kakao Maps SDK loaded safely');
+
+    // === 지도 관련 전역 변수 (기존 기능 유지) ===
+    let map;
+    let CAR = false;
+    let PUBTRANS = false;
+    let WALK = false;
+
+    let sName, sX, sY;
+    let eName, eX, eY;
+
+    let markers = [];
+    let polyline = null;
+    let polygon = null;
+
+    const geocoder = new kakao.maps.services.Geocoder();
+
+    // === 지도 생성 함수 ===
+    window.initMap = function(containerId = 'map') {
+      const container = document.getElementById(containerId);
+      if (!container) {
+        console.error(`[daum_map_core] 지도 컨테이너 #${containerId}를 찾을 수 없습니다.`);
+        return;
+      }
+      map = new kakao.maps.Map(container, {
+        center: new kakao.maps.LatLng(37.4664, 126.9438),
+        level: 4
+      });
+      console.log('[daum_map_core] Map initialized');
+    };
+
+    // === 폴리라인 옵션 (기존 설정 유지) ===
+    const carPolyline = { strokeWeight: 2, strokeColor: '#0000FF', strokeOpacity: 0.8, strokeStyle: 'solid' };
+    const pubtransPolyline = { strokeWeight: 2, strokeColor: '#FF00FF', strokeOpacity: 0.8, strokeStyle: 'solid' };
+    const walkPolyline = { strokeWeight: 2, strokeColor: '#FF0000', strokeOpacity: 0.8, strokeStyle: 'solid' };
+
+    // === 마커 이미지 설정 (기존 이미지 경로 및 사이즈 유지) ===
+    const spotMarkerImage = new kakao.maps.MarkerImage(
+      '/mob/img/marker/flag_spot.png',
+      new kakao.maps.Size(48, 48),
+      { offset: new kakao.maps.Point(23, 47) }
+    );
+
+    const publicBusStationImage = new kakao.maps.MarkerImage(
+      '/mob/img/marker/gate_marker.png',
+      new kakao.maps.Size(48, 48)
+    );
+
+    const shuttleBusStationImage = new kakao.maps.MarkerImage(
+      '/m/img/marker/marker_facilities_bus_nor.png',
+      new kakao.maps.Size(24, 35),
+      { offset: new kakao.maps.Point(13, 34) }
+    );
+
+    const upperParkingLotImage = new kakao.maps.MarkerImage(
+      '/mob/img/marker/parking_f.png',
+      new kakao.maps.Size(48, 48)
+    );
+
+    const underParkingLotImage = new kakao.maps.MarkerImage(
+      '/mob/img/marker/parking_b.png',
+      new kakao.maps.Size(48, 48)
+    );
+
+    const gateImage = new kakao.maps.MarkerImage(
+      '/m/img/marker/marker_facilities_gate_nor.png',
+      new kakao.maps.Size(25, 25)
+    );
+
+    // === 좌표 → 주소 변환 (기존 로직 유지) ===
+    window.searchDetailAddrFromCoords = function(lat, lng, flag) {
+      geocoder.coord2Address(lng, lat, (result, status) => {
+        // 1. 상태값이 OK가 아니거나 결과값이 없으면 즉시 중단
+        if (status !== kakao.maps.services.Status.OK || !result || result.length === 0) {
+          console.warn("주소 정보를 찾을 수 없는 좌표입니다.");
+          return;
+        }
+
+        // 2. 각 주소 객체가 존재하는지 단계별로 체크 (Optional Chaining 활용)
+        // road_address가 없으면 지번 주소(address)를 사용하고, 둘 다 없으면 빈 값을 넣음
+        const road = (result[0].road_address && result[0].road_address.address_name) ? result[0].road_address.address_name : '';
+        const jibun = (result[0].address && result[0].address.address_name) ? result[0].address.address_name : '';
+        
+        const detailAddr = road || jibun || '주소 정보 없음';
+
+        // 3. 결과값 할당
+        if (flag === 'S') {
+          sName = detailAddr;
+          console.log("출발지 설정됨:", sName);
+        } else if (flag === 'E') {
+          eName = detailAddr;
+          console.log("도착지 설정됨:", eName);
+        }
+      });
+    };
+
+    // === 경로 그리기 (기존 로직 유지) ===
+    window.drawPolyline = function(path, mode) {
+      if (!map) return;
+      if (polyline) polyline.setMap(null);
+      polyline = new kakao.maps.Polyline({ map, path });
+      switch (mode) {
+        case 'car': polyline.setOptions(carPolyline); break;
+        case 'pubtrans': polyline.setOptions(pubtransPolyline); break;
+        case 'walk': polyline.setOptions(walkPolyline); break;
+        default: polyline.setOptions(carPolyline);
+      }
+    };
+
+    // === 마커 표시/삭제 (기존 로직 유지) ===
+    window.setMarkers = function(visible) {
+      markers.forEach(m => m.setMap(visible ? map : null));
+    };
+    window.removeMarkersAndPolyLine = function() {
+      setMarkers(false);
+      if (polyline) polyline.setMap(null);
+    };
+
+    // === 폴리곤 중심 계산 (기존 로직 유지) ===
+    window.getCentroidOfPolygonByWGS84 = function(path) {
+      let area2 = 0, cx = 0, cy = 0;
+      const n = path.length;
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n;
+        const xi = path[i].getLng(), yi = path[i].getLat();
+        const xj = path[j].getLng(), yj = path[j].getLat();
+        const f = (xi * yj) - (xj * yi);
+        area2 += f;
+        cx += (xi + xj) * f;
+        cy += (yi + yj) * f;
+      }
+      const factor = 1 / (3 * area2);
+      return { lat: cy * factor, lng: cx * factor };
+    };
+
+    // === 지도 확대/축소 ===
+    window.zoomIn = function() { if (map) map.setLevel(map.getLevel() - 1, { animate: true }); };
+    window.zoomOut = function() { if (map) map.setLevel(map.getLevel() + 1, { animate: true }); };
+
+    /* * [보안 수정 2] 현재 위치 표시 보안 강화 (위험도: 높음)
+     * Geolocation API 사용 시 HTTPS 권고 로직 및 예외 처리 추가
+     */
+    window.getLocation = function() {
+      if (!navigator.geolocation) {
+        alert("이 브라우저는 위치 정보를 지원하지 않습니다.");
+        return;
+      }
+      if (location.protocol !== 'https:') {
+        console.warn("[보안 권고] 위치 정보는 HTTPS 환경에서 안전하게 보호됩니다.");
+      }
+      navigator.geolocation.getCurrentPosition(showPosition, (err) => {
+        console.error("위치 정보 획득 실패:", err);
+      });
+    };
+
+    function showPosition(position) {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+      const myLocation = new kakao.maps.Marker({
+        map,
+        position: new kakao.maps.LatLng(lat, lng)
+      });
+      markers.push(myLocation);
+      map.setCenter(new kakao.maps.LatLng(lat, lng));
+    }
+
+    console.log('[daum_map_core] All core functions loaded with security patches');
+  }
+})();

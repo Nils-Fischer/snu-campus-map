@@ -1,0 +1,2844 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="utf-8">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+	<meta name="robots" content="index, nofollow">
+	<meta name="description" content="서울대학교 반도체공동연구소 (Inter-university Semiconductor Research Center, ISRC)는 국내 최초로 대학에 설립된 반도체 분야 연구 및 교육을 담당하는 연구소로서, 대한민국의 반도체 산업 발전에 중요한 역할을 수행하며 함께 성장해왔습니다." />
+	<meta name="keywords" content="ISRC, 서울대학교 반도체공동연구소, 반도체 연구소, 서울대 반도체, Institute of Semiconductor Research, Seoul National University Inter-university Semiconductor Research Center" />
+
+	<!-- ✅ Open Graph (SNS/검색 노출 품질 향상) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ISRC 서울대학교 반도체공동연구소" />
+    <meta property="og:description" content="서울대학교 반도체공동연구소(ISRC) 공식 홈페이지" />
+    <meta property="og:url" content="https://isrc.snu.ac.kr/" />
+
+	<link rel="canonical" href="https://isrc.snu.ac.kr/" />
+	<!-- <meta name="viewport" content="width=1280,user-scalable=1"> -->
+	<title>ISRC 서울대학교 반도체공동연구소</title>
+	<meta name="author" content="ISRC" />
+	<meta name="keyword" content="ISRC" />
+	<link rel="shortcut icon" href="/resources/images/favicon.ico" type="image/png" />
+	
+
+<!-- css -->
+<link rel="stylesheet" type="text/css" href="/resources/css/reset.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+<link rel="stylesheet" type="text/css" href="/resources/css/isrc/common.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+<link rel="stylesheet" type="text/css" href="/resources/css/isrc/edu.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+<link rel="stylesheet" type="text/css" href="/resources/css/file.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+
+<link rel="stylesheet" type="text/css" href="/resources/plugins/jquery-easyui-1.4.2/themes/default/easyui.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+<link rel="stylesheet" type="text/css" href="/resources/plugins/jquery-easyui-1.4.2/themes/default/tabs.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+<link rel="stylesheet" type="text/css" href="/resources/plugins/jquery-easyui-1.4.2/themes/icon.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+<link rel="stylesheet" type="text/css" href="/resources/plugins/jquery-easyui-1.4.2/themes/color.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+
+<!-- plugins -->
+<link rel="stylesheet" type="text/css" href="/resources/plugins/jquery-ui-1.9.2/css/jquery-ui-1.9.2.custom.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3" />
+<link rel="stylesheet" type="text/css" href="/resources/plugins/jquery-fileupload/css/jquery.fileupload-ui.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3" />
+<link rel="stylesheet" type="text/css" href="/resources/plugins/colorpicker-master/css/evol.colorpicker.min.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3" />
+<link rel="stylesheet" type="text/css" href="/resources/plugins/fullcalendar-2.6.1/fullcalendar.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+<link rel="stylesheet" type="text/css" href="/resources/plugins/fullcalendar-2.6.1/fullcalendar.print.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3" media="print" />
+<link rel="stylesheet" type="text/css" href="/resources/plugins/fullcalendar-2.6.1/fullcalendar.min.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+<link rel="stylesheet" type="text/css" href="/resources/plugins/fullcalendar-scheduler-1.2.1/scheduler.min.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+<link rel="stylesheet" type="text/css" href="/resources/plugins/jquery-easyui-1.4.2/themes/default/easyui.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+<link rel="stylesheet" type="text/css" href="/resources/plugins/jquery-easyui-1.4.2/themes/default/tabs.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+<link rel="stylesheet" type="text/css" href="/resources/plugins/jquery-easyui-1.4.2/themes/icon.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+<link rel="stylesheet" type="text/css" href="/resources/plugins/jquery-easyui-1.4.2/themes/color.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+<link rel="stylesheet" type="text/css" href="/resources/plugins/air-datepicker-master/css/datepicker.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+
+<link rel="stylesheet" type="text/css" href="/resources/css/kion.css;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"/>
+
+	
+
+
+<!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
+<!--[if lt IE 9]>
+    <script src="/resources/js/html5shiv.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>   
+    <script src="/resources/js/excanvas.min.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<![endif]-->
+
+<!-- jshashtable -->
+<script type="text/javascript" src="/resources/plugins/jshashtable-3.0/hashset.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/jshashtable-3.0/hashtable.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+
+<!-- jquery -->
+<script type="text/javascript" src="/resources/js/jquery-1.11.2.min.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/js/jquery-ui-1.10.4.custom.min.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/jquery-form/jquery.form.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/jquery-validate/jquery.validate.min.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/jquery-validate/messages_ko.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/jquery-tmpl/jquery.tmpl.min.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/jquery-cookie/jquery.cookie.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/numberformat/jquery.numberformatter-1.2.3.min.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/maskedinput/jquery.maskedinput.min.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/monthpicker/jquery.mtz.monthpicker.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+
+<!-- jquery-easyui -->
+<script type="text/javascript" src="/resources/plugins/jquery-easyui-1.4.2/jquery.portal.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/jquery-easyui-1.4.2/jquery.easyui.min.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/jquery-easyui-1.4.2/jquery.edatagrid.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/jquery-easyui-1.4.2/datagrid-detailview.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/jquery-easyui-1.4.2/datagrid-dnd.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/jquery-easyui-1.4.2/datagrid-filter.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+
+
+
+<script type="text/javascript">
+if(!$.fn.jqui_datepicker){
+	$.fn.jqui_datepicker = $.fn.datepicker;
+	window.jquiDatepicker = $.datepicker;
+}
+</script>
+
+<!-- datepicker -->
+<script type="text/javascript" src="/resources/plugins/air-datepicker-master/js/datepicker.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/air-datepicker-master/js/i18n/datepicker.en.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/air-datepicker-master/js/i18n/datepicker.ko.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+
+<!-- fullcalendar -->
+<script type="text/javascript" src='/resources/plugins/fullcalendar-2.6.1/lib/moment.min.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3'></script>
+<script type="text/javascript" src='/resources/plugins/fullcalendar-2.6.1/fullcalendar.min.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3'></script>
+<script type="text/javascript" src='/resources/plugins/fullcalendar-scheduler-1.2.1/scheduler.min.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3'></script>
+<script type="text/javascript" src='/resources/plugins/fullcalendar-2.6.1/lang-all.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3'></script>
+
+<!-- ckeditor -->
+<script type="text/javascript" src="/resources/plugins/ckeditor5/build/ckeditor.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+
+<!-- paging -->
+<script type="text/javascript" src='/resources/js/paging.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3'></script>
+
+<!-- print -->
+<script type="text/javascript" src="/resources/js/printThis.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+
+<!-- pdf -->
+<script type="text/javascript" src="/resources/plugins/html2canvas/html2canvas.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script> 			 <!-- 화면을 canvas로 이미지로 만들어줌 -->
+<script type="text/javascript" src="/resources/plugins/es6-promise-4.1.1/es6-promise.auto.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script> <!-- html2canvas 가 promise 방식이용.. promise는 IE에 없기때문에 플로그인으로 기능만들어줌.. -->
+<script type="text/javascript" src="/resources/plugins/jsPDF-master/jspdf.umd.min.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>   			
+
+
+<!-- file -->
+<script type="text/javascript" src="/resources/plugins/jquery-fileupload/js/vendor/jquery.ui.widget.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/jquery-fileupload/js/jquery.iframe-transport.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/plugins/jquery-fileupload/js/jquery.fileupload.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/js/fileUpload.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+
+<!-- countdown -->
+<script type="text/javascript" src="/resources/js/jquery.countdown.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+
+<!-- js -->
+<script type="text/javascript" src='/resources/js/rk-utils.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3'></script>
+<script type="text/javascript" src="/resources/js/collabi.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/js/collabi.regex.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/js/collabi.form.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/js/collabi.event.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/js/collabi.formatter.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/js/common.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/js/gnb.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+<script type="text/javascript" src="/resources/js/collabi.qrcode.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+
+<!-- map -->
+
+<script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=06044ac4ea69ab436a30dbe114f424b7&libraries=services"></script>
+
+<!-- ========================================================================================================= -->
+
+<script type="text/javascript">
+
+var CONTEXTPATH 	= "https://isrc.snu.ac.kr:443";
+var INDICATOR 		= "/resources/images/common/ajax_loader.gif;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3";
+var NOIMAGE 		= "/resources/images/common/noimage.png;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3";
+
+var ajaxErrorMsg 	= "오류가 발생했습니다.";
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+<!-- arguments="{1},{2},{...}" 를 붙이고, 해당 message.properties 메세지 내용에 {0},{1},{...} (arguments 배열 index) 를 넣으면 해당 배열의 요소들을 출력할 수 있음. -->
+
+<!-- Common -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Error -->
+
+
+
+
+
+
+
+<!-- Board -->
+
+
+
+
+
+
+
+<!-- User -->
+
+
+
+
+
+
+
+
+<!-- Mail -->
+
+
+
+
+
+<!-- Reservation -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- System -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+	<style>
+		.section2 #board li { padding: 8px 0; line-height: 20px; }
+		.section2 #board li a { font-size: 16px; max-width: calc(100% - 130px); display: inline-block; vertical-align: top; }
+		.section2 #board li span { font-size: 13px; float: right; }
+		.section2 #board li div.new-badge { margin-top: 0; }
+	</style>
+
+	<script type="text/javascript" src="/resources/js/jquery.bxslider.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+	<script type="text/javascript" src="/resources/js/common_rolling.js;jsessionid=E8DA8BE0A24C5FC134BC42E3AB0B0EF3"></script>
+</head>
+
+
+<body>
+	
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script id="popup_template" type="text/html">
+<div class="isrc_popup">
+	<input type="hidden" name="POPUP_SKEY" value="${POPUP_SKEY}" />
+	<div class="popup_content ck ck-content"></div>
+	<ul class="btn_popup">
+		<li><a href="javascript:void(0);" class="pop_close_week">일주일간 보지 않기</a></li>
+		<li><a href="javascript:void(0);" class="pop_close_day">오늘 하루 닫기</a></li>
+	</ul>
+</div>
+</script>
+
+<script id="popup_template_typeA" type="text/html">
+<div class="isrc_popup popup_typeA">
+	<input type="hidden" name="POPUP_SKEY" value="${POPUP_SKEY}" />
+	<div class="popup_content ck ck-content"></div>
+	<ul class="btn_popup">
+		<li><a href="javascript:void(0);" class="pop_close_week">일주일간 보지 않기</a></li>
+		<li><a href="javascript:void(0);" class="pop_close_day">오늘 하루 닫기</a></li>
+	</ul>
+</div>
+</script>
+
+<script id="popup_template_typeB" type="text/html">
+<div class="isrc_popup popup_typeB">
+	<input type="hidden" name="POPUP_SKEY" value="${POPUP_SKEY}" />
+	<div class="popup_content ck ck-content"></div>
+	<ul class="btn_popup">
+		<li><a href="javascript:void(0);" class="pop_close_week">일주일간 보지 않기</a></li>
+		<li><a href="javascript:void(0);" class="pop_close_day">오늘 하루 닫기</a></li>
+	</ul>
+</div>
+</script>
+<!-- 슬라이드 템플릿 -->
+<script id="slide_popup_template" type="text/html">
+	<div class="main_pop_wrap">
+		<input type="hidden" name="POPUP_SKEY" value="${POPUP_SKEY}" />
+		<div class="pop_box">
+			<div class="popup_content">
+			
+			</div>
+			<div class="popup_bottom">
+				<span class="pop_close_day"><span>하루닫기</span></span>
+				<div class="slide_btn">
+					<a href="javascript:void(0);" class="prev">이전</a>
+					<p><span class="current">1</span> / <span id="slide_length"></span></p>
+					<a href="javascript:void(0);" class="next">다음</a>
+				</div>
+				<span class="pop_close"><span>닫기</span></span>
+			</div>
+		</div>
+	</div>
+</script>
+
+
+<script type="text/javascript">
+var mobileFlag = 'N';
+
+// showPopup();
+showPopupSlide();
+/*	
+function showPopup(){
+
+    var systemPrefix = "";
+	
+    var POPUP_EQ_ROOM_SKEY = "";
+    
+	// 활성에 레이어[지금은] 팝업인것만 보여줌
+	var param = {
+		"STATUS" 	 : "A",
+		"POPUP_TYPE" : "L",
+		"EQ_ROOM_SKEY" : POPUP_EQ_ROOM_SKEY,
+		"POPUP_OPEN_TYPE" : "ALL,MAIN"
+	};
+
+	var url = systemPrefix + "/main/popup/json";
+	
+	ajaxJsonResultCallNoLoading(
+        url,
+		param,
+		function(obj){
+			if(obj.success){
+				
+				// 팝업 위치 변수
+				var cnt = 0;	// 순번	
+				var Z = 9999;   // z-index
+				var XI = 35;	// X 증가값
+				var YI = 20;		// Y 증가값
+		
+				var rows = obj.data;
+				var FX = 0;
+				$.each(rows, function(index,value){
+					var POPUP_SKEY = value.POPUP_SKEY;
+					var CENTER_FLAG = value.CENTER_FLAG;
+					var KEY = "popup"+POPUP_SKEY;
+					var cookie = $.cookie(KEY);
+					var BACK_TYPE = value.BACK_TYPE;
+
+					if(isEmpty(CENTER_FLAG)){
+                        CENTER_FLAG = "N";
+					}
+
+					// 쿠기값이 존재하면 동작안함
+					if(cookie == "Y"){
+						
+					}
+					// 없을때 팝업셋팅
+					else{
+						var data = [{"POPUP_SKEY" : POPUP_SKEY}];
+
+						// 팝업 크기
+						var PX = value.POPSIZE_X;
+						var PY = value.POPSIZE_Y;
+						if(PX == null || PX == "" || PX == undefined){PX = "auto";}
+						if(PY == null || PY == "" || PY == undefined){PY = "auto";}
+												
+						// 팝업 위치
+						if(CENTER_FLAG == "Y"){
+                            if(index == 0) {
+                                FX = $(window).width()/2 - eval(value.POPSIZE_X)/2;
+                            }else {
+                                FX = ($(window).width()/2 - eval(value.POPSIZE_X)) + eval(XI);
+                            }
+						}else if(CENTER_FLAG == "R"){			// 화면우측
+							 if(index == 0) {
+	                                FX = $(window).width() - eval(PX);
+	                            }else {
+	                                FX = ($(window).width() - eval(PX)) - eval(XI);
+	                            }
+						}else if(CENTER_FLAG == "L"){			// 화면좌측
+							 if(index == 0) {
+	                                FX = 20;
+	                            }else {
+	                            	FX = eval(XI);
+	                            }
+						}else {
+                            if(index == 0) {
+                                FX = 20 ;			// 가로에 두개만 보이게
+                            }else {
+                                FX += eval(PX) + 20;
+                            }
+						}
+                        var FY = 50 + (YI * parseInt(cnt/2));
+						cnt++; 
+						Z++;
+						XI+=XI;
+						
+						var tmpl = $("#popup_template").tmpl(data);
+						
+						if(BACK_TYPE == "A"){
+							tmpl = $("#popup_template_typeA").tmpl(data);
+						}else if(BACK_TYPE == "B"){
+							tmpl = $("#popup_template_typeB").tmpl(data);
+						}
+						
+                        tmpl.css({"position":"fixed", "width":PX, "height":PY, "top":FY+"px", "left":FX+"px", "z-index": Z});
+						tmpl.prependTo("body");
+						tmpl.find(".popup_content").html(value.HTML);
+						
+						// 이미지가 아닌 글이 들어갈때는 기본 padding 값을 줌
+						if(tmpl.find("img").size() == 0){
+							tmpl.find(".popup_content").css("padding", "15px");
+						}
+						
+						tmpl.draggable();
+						
+						// 백그라운드 셋팅
+// 						var set_back = value.BACK_TYPE;
+// 						if(!isEmpty(set_back)){
+// 							tmpl.find(".popup_content").addClass("back_type").addClass(set_back);
+// 						}
+					}
+
+				})
+			}
+		}
+	)
+	
+}
+	*/
+
+	function showPopup() {
+
+		var systemPrefix = "";
+	    var POPUP_EQ_ROOM_SKEY = "";
+	    var param = {
+	        "STATUS": "A",
+	        "POPUP_TYPE": "L",
+	        "EQ_ROOM_SKEY": POPUP_EQ_ROOM_SKEY,
+	        "POPUP_OPEN_TYPE": "ALL,MAIN"
+	    };
+	    var url = systemPrefix + "/main/popup/json";
+
+	    ajaxJsonResultCallNoLoading(
+	        url,
+	        param,
+	        function(obj) {
+	            if (obj.success) {
+	                var cnt = 0;	// 팝업 순번
+	                var Z 	= 9999;	// z-index
+	                var XI 	= 35;	// X 증가값
+	                var YI 	= 20;	// Y 증가값
+
+	                var rows = obj.data;
+
+	                $.each(rows, function(index, value) {
+	                    var POPUP_SKEY 	= value.POPUP_SKEY;
+	                    var CENTER_FLAG = value.CENTER_FLAG;
+	                    var KEY			= "popup" + POPUP_SKEY;
+	                    var cookie 		= $.cookie(KEY);
+	                    var BACK_TYPE 	= value.BACK_TYPE;
+	                    var FX = 0;
+	                    var mobileFlag = 'N';
+	                    
+	                    if (isEmpty(CENTER_FLAG)) {
+	                        CENTER_FLAG = "N";
+	                    }
+
+	                    if (cookie == "Y") {	// 쿠키 값이 존재하면 동작하지 않음
+	                        
+	                    } else {	//없을때 팝업셋팅
+
+	                    	var data = [{"POPUP_SKEY": POPUP_SKEY}];
+	                        var tmpl = $("#popup_template").tmpl(data);
+	                        
+	                    	//셋팅된 팝업의 크기
+	                        var PX = value.POPSIZE_X || "auto";
+	                        var PY = value.POPSIZE_Y || "auto";
+	                       
+	                        if($(window).width() < 770){	//모바일 화면일때
+	             		        PX = $(window).width();
+	                        	PY = 450;
+	                        	mobileFlag = 'Y';
+	                        }
+	                      	//팝업의 위치
+	                        FX = calculatePopupPosition(index, CENTER_FLAG, PX, XI, FX, mobileFlag);
+	                        var FY = 50 + (YI * parseInt(cnt / 2)); // 2개씩 마다 조금씩 아래로 내려감
+	                        cnt++;
+	                        Z++;
+	                        XI += XI;
+	                        //배경타입
+	                        if (BACK_TYPE == "A") {
+	                            tmpl = $("#popup_template_typeA").tmpl(data);
+	                        } else if (BACK_TYPE == "B") {
+	                            tmpl = $("#popup_template_typeB").tmpl(data);
+	                        } else {
+	                            tmpl = $("#popup_template").tmpl(data);
+	                        }
+	                        tmpl.css({"position":"fixed", "width":PX, "height":PY, "top":FY+"px", "left":FX+"px", "z-index": Z});
+							tmpl.prependTo("body");
+							tmpl.find(".popup_content").html(value.HTML);
+
+							// 이미지가 아닌 글이 들어갈때는 기본 padding 값을 줌
+							if(tmpl.find("img").size() == 0){
+								tmpl.find(".popup_content").css({"padding":"15px"});
+							}
+							tmpl.draggable();
+	                        tmpl.prependTo("body").find(".popup_content").html(value.HTML);
+	                    }
+	                });
+	            }
+	        }
+	    );
+	}
+
+	function calculatePopupPosition(index, CENTER_FLAG, PX, XI, FX, mobileFlag) {
+	    var FXResult;
+
+	    if(mobileFlag === 'Y'){	//모바일 화면일때 
+	    	if (CENTER_FLAG == "Y") { // 화면 중앙
+//		        FXResult = (index == 0) ? ($(window).width() / 2 - eval(PX) / 2) : ($(window).width() / 2 - eval(PX)) + eval(XI);
+		        FXResult = ($(window).width() / 2 - eval(PX) / 2);
+		    } else if (CENTER_FLAG == "R") { // 화면 우측
+//		        FXResult = (index == 0) ? ($(window).width() - eval(PX)) : ($(window).width() - eval(PX)) - eval(XI);
+		        FXResult = ($(window).width() - eval(PX));
+		    } else if (CENTER_FLAG == "L") { // 화면 좌측
+		        FXResult = 20;
+		    } else { // 그 외의 경우
+		        FXResult = 20; // 가로에 두개만 보이게
+		    }
+	    
+	    } else if(mobileFlag === 'N'){
+		    if (CENTER_FLAG == "Y") { // 화면 중앙
+		        FXResult = (index == 0) ? ($(window).width() / 2 - eval(PX) / 2) : ($(window).width() / 2 - eval(PX)) + eval(XI);
+		    } else if (CENTER_FLAG == "R") { // 화면 우측
+		        FXResult = (index == 0) ? ($(window).width() - eval(PX)) : ($(window).width() - eval(PX)) - eval(XI);
+		    } else if (CENTER_FLAG == "L") { // 화면 좌측
+		        FXResult = (index == 0) ? 20 : eval(XI);
+		    } else { // 그 외의 경우
+		        FXResult = (index == 0) ? 20 : FX + eval(PX) + 20; // 가로에 두개만 보이게
+		    }
+	    }
+	    return FXResult;
+	}
+	
+	//슬라이드 팝업
+	function showPopupSlide(){
+
+	    var systemPrefix = "";
+	    var POPUP_EQ_ROOM_SKEY = "";
+	    var $main_pop_wrap = $(".main_pop_wrap");
+	    var imgList ="";
+	    
+		// 활성에 레이어[지금은] 팝업인것만 보여줌
+		var param = {
+			"STATUS"			: "A",
+			"SITE_TYPE" 		: "P",
+			"EQ_ROOM_SKEY"		: POPUP_EQ_ROOM_SKEY,
+			"POPUP_OPEN_TYPE"	: "ALL,MAIN"
+		};
+
+		var url = systemPrefix + "/main/popup/json";
+
+		ajaxJsonResultCallNoLoading(
+	        url,
+			param,
+			function(obj){
+				if(!isEmpty(obj.data)){				
+					
+					// 팝업 위치 변수
+					var cnt = 0;	// 순번	
+					var Z = 9999;   // z-index
+					var XI = 35;	// X 증가값
+					var YI = 5;		// Y 증가값
+					
+					var popupListLength = obj.data.length;	//팝업리스트
+					var settingWidth;						//셋팅할 넓이
+					var settingHeight;						//셋팅할 높이
+					var FX = 0;								
+					var POPUP_SKEY	= obj.data[0].POPUP_SKEY;
+					var CENTER_FLAG	= obj.data[0].CENTER_FLAG;
+					var KEY 		= "popup"+POPUP_SKEY;
+					var cookie 		= $.cookie(KEY);
+
+					if(isEmpty(CENTER_FLAG)){
+                        CENTER_FLAG = "N";
+					}
+					if(cookie == "Y"){	// 쿠키값이 존재하면 동작안함
+						
+					}
+					// 없을때 팝업셋팅
+					else{
+						var data = [{"POPUP_SKEY" : POPUP_SKEY}];
+						// 팝업 크기
+						var PX = obj.data[0].POPSIZE_X;
+						var PY = obj.data[0].POPSIZE_Y;
+						if(PX == null || PX == "" || PX == undefined){PX = "auto";}
+						if(PY == null || PY == "" || PY == undefined){PY = "auto";}
+						
+						// 팝업 위치
+						if(CENTER_FLAG == "Y"){
+                            if(popupListLength > 0) {
+                                FX = $(window).width()/2 - eval(PX)/2;
+                            }else {
+                                FX = bFX + 30;
+                            }
+						}else {
+                            if(popupListLength > 0) {
+                                FX = 10 + (XI * (cnt%2)) ;			// 가로에 두개만 보이게
+                            }else {
+                                FX = bFX + 30;
+                            }
+						}
+
+						var FY = 10 + (YI * parseInt(cnt/2));	// 2개씩 마다 조금씩 아래로 내려감
+						
+						cnt++; 
+						Z++;
+
+						var tmpl = $("#slide_popup_template").tmpl(data);
+                       	//tmpl.css({"width":PX, "height":PY, "top":"10%", "left":FX+"px", "z-index": Z, "position": "absolute"});
+						
+                        tmpl.prependTo("body");
+
+                        if (popupListLength > 0) {
+                            for (let i = 0; i < popupListLength; i++) {
+                            	const BACK_TYPE = obj.data[i].BACK_TYPE;		//백그라운드 셋팅
+                                let backType = '';
+                                if (BACK_TYPE === 'A') {
+                                    backType = 'popup_typeA';
+                                } else if (BACK_TYPE === 'B') {
+                                    backType = 'popup_typeB';
+                                }
+
+                                imgList += '<span class="slide_img ' + backType + '" id="result' + i + '">'
+                                            + obj.data[i].HTML
+                                            + '</span>';
+                            }
+                        }
+                        
+                        tmpl.find(".popup_content").html(imgList);
+                        
+//                         settingWidth = "600px";
+                        settingWidth = $(window).width();
+						// TODO nareun130 기존 팝업 세로크기 상한 프로세스 - 고정 상한(450/650)이라 POPSIZE_Y가 그보다 크면 무시됨 (ISRC #457)
+						// settingHeight = $(window).height() < 800 ? 450 : 650;
+						settingHeight = $(window).height() - 100;	// 가로와 동일하게 뷰포트 기준 상한. 100 = 하단 버튼바(약 41px) + 상하 여백
+						PX = parseInt(PX);
+						PY = parseInt(PY);
+						
+                        if(PX < settingWidth){		//첫번째의 셋팅 팝업가로길이가 settingWidth 보다 작은경우 셋팅
+                        	settingWidth = PX;
+                        }
+                        
+                        if(PY < settingHeight){		//첫번째의 셋팅 팝업가로길이가 settingHeight 보다 작은경우 셋팅
+                        	settingHeight = PY;
+                        }
+                        var imgCount = tmpl.find("img").size();
+                        
+                        if(imgCount > 0){	//컨텐츠에 이미지 존재시
+                        	// TODO nareun130 기존 팝업 이미지 크기 프로세스 - 세로를 상한값으로 강제해 화면보다 큰 설정 시 이미지가 눌림 (ISRC #457)
+                        	// tmpl.find("img").css({"width":settingWidth+'px', "height":settingHeight+'px'});
+                        	tmpl.find("img").css({
+                        		"width" : settingWidth+'px',
+                        		"height": (PY > settingHeight) ? "auto" : settingHeight+'px'	// 설정 세로가 화면보다 크면 비율 유지 + 스크롤
+                        	});
+                        }
+                        tmpl.find(".popup_content").css({
+                        	"overflow": "auto",
+					        "max-height": settingHeight+'px',
+					        "width"		: settingWidth+'px'
+                        });
+
+						/*
+						// 백그라운드 셋팅
+						var set_back =  obj.data[0].BACK_TYPE;
+						if(!isEmpty(set_back)){
+							tmpl.find(".popup_content").addClass("back_type").addClass(set_back);
+						}
+						*/
+						$("span#slide_length").text(popupListLength);
+
+						settingHeight = parseInt(settingHeight); //숫자로 변환
+						settingWidth = parseInt(settingWidth); //숫자로 변환
+						configurePopupSlider(settingHeight,settingWidth);
+					}
+					bFX=parseInt(PX);
+				}
+			}
+		)
+		
+	}
+
+	var popupSlider;
+
+	function configurePopupSlider(settingHeight,settingWidth){
+		// 배너 슬라이드
+	    popupSlider = $(".popup_content").bxSlider({
+	    	slideWidth			: settingWidth,
+	        auto				: true,		// 슬라이드 자동시작
+	        infiniteLoop 		: true,		// 무한 loop
+	        pager 				: false,	// pager 여부
+	        controls			: false,	// [prev/next] 버튼
+	        autoControls		: false,	// [start/stop] 버튼
+	        autoControlsCombine : false,  	// [start/stop] 버튼 하나로
+	        speed				: 500,		// 스피드 0.5초
+	        pause				: 5000, 	// 대기시간 5초
+	        onSlideAfter		: function($slideElement, oldIndex, newIndex){
+	        	$(".slide_btn").find(".current").text(Number(newIndex)+1);
+	    	} 
+		});
+		
+	    // TODO nareun130 기존 슬라이더 뷰포트 프로세스 - bxSlider가 강제한 overflow:hidden 때문에 상한 초과분이 스크롤 없이 잘림 (ISRC #457)
+	    // $(".bx-viewport").css("maxHeight", settingHeight);
+	    // $(".bx-viewport").css("maxWidth", settingWidth);
+	    $(".bx-viewport").css({
+	    	"maxHeight" : settingHeight,
+	    	"maxWidth"  : settingWidth,
+	    	"overflowX" : "hidden",	// 슬라이드 트랙은 계속 가려야 함
+	    	"overflowY" : "auto"	// 세로 초과분만 스크롤 허용
+	    });
+		
+		$(".popup_bottom .slide_btn").on("click",".prev", function(){
+			popupSlider.goToPrevSlide();
+		})
+		$(".popup_bottom .slide_btn").on("click",".next", function(){
+			popupSlider.goToNextSlide();
+		})
+		
+	}
+//닫기
+$(document).on("click", ".pop_close", function(){
+	// 팝업 지우기
+	$(this).closest(".popup_wrap").remove();
+	$(this).closest(".main_pop_wrap").remove();
+})	
+//하루 닫기
+$(document).on("click", ".pop_close_day", function(){
+	
+	// 쿠키셋팅
+	var POPUP_SKEY = $(this).closest(".isrc_popup").find("[name=POPUP_SKEY]").val();
+	var KEY = "popup"+POPUP_SKEY;
+	$.cookie(KEY, "Y" , {expires:1});
+	
+	// 슬라이드 팝업 쿠키셋팅
+	var LIST_POPUP_SKEY = $(this).closest(".main_pop_wrap").find("[name=POPUP_SKEY]").val();
+	var LIST_KEY = "popup"+LIST_POPUP_SKEY;
+	$.cookie(LIST_KEY, "Y" , {expires:1});
+	
+	// 팝업지우기
+	$(this).closest(".isrc_popup").remove();
+	$(this).closest(".main_pop_wrap").remove();
+})	
+//일주일 닫기
+$(document).on("click", ".pop_close_week", function(){
+	
+	// 쿠키셋팅
+	var POPUP_SKEY = $(this).closest(".isrc_popup").find("[name=POPUP_SKEY]").val();
+	var KEY = "popup"+POPUP_SKEY;
+	$.cookie(KEY, "Y" , {expires:7});
+	
+	// 슬라이드 팝업 쿠키셋팅
+	var LIST_POPUP_SKEY = $(this).closest(".main_pop_wrap").find("[name=POPUP_SKEY]").val();
+	var LIST_KEY = "popup"+LIST_POPUP_SKEY;
+	$.cookie(LIST_KEY, "Y" , {expires:1});
+	
+	// 팝업지우기
+	$(this).closest(".isrc_popup").remove();
+	$(this).closest(".main_pop_wrap").remove();
+})	
+
+$(document).ready(function() {
+	var figure = $(".popup_content").find("figure");
+	figure.removeAttr('style');
+	//console.log(figure);
+	
+});
+	
+</script>
+
+
+
+
+	
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="utf-8">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="Content-Script-Type" content="text/javascript" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+
+	
+	<meta name="robots" content="index, nofollow">
+
+	<!-- <meta name="viewport" content="width=1280,user-scalable=1"> -->
+	<title>ISRC 서울대학교 반도체공동연구소</title>
+	<meta name="author" content="ISRC" />
+	<meta name="keyword" content="ISRC" />
+	<link rel="shortcut icon" href="/resources/images/favicon.ico" type="image/png" />
+	
+</head>
+
+
+<body>
+	<div class="isrc_wrap">
+		<div id="header">
+			<div class="top_menu">
+				<div class="inner">
+					<ul class="top_util">
+						<li>
+							
+						</li>
+						<li onclick="postGoto('/edu',null,'_tab')">
+							<a href="javascript:void(0);">교육 홈페이지</a>
+						</li>
+						
+							
+								<li>
+									<!-- 로그인  -->
+									<a href="javascript:void(0);" onclick="goPageMove('/login');">로그인</a>
+									<!-- <a href="">로그아웃</a> -->
+								</li>
+								<li>
+									<!-- 회원가입 -->
+									<a href="javascript:void(0);" onclick="goPageMove('/user/join/provision');">회원가입</a>
+								</li>
+							
+							
+						
+						
+						<li style="display:none">
+						<ul>
+							<li class="dep1" data-url="/hm/route/progress/material/detail" data-menu="마이페이지,공정의뢰현황" style="display: none;"></li>
+							<li class="dep1" data-url="/hm/route/request/sorder/list" data-menu="마이페이지,공정의뢰현황" style="display: none;"></li>
+							<li class="dep1" data-url="/hm/route/request/sorder/revision" data-menu="마이페이지,공정의뢰현황" style="display: none;"></li>
+							<li class="dep1" data-url="/hm/route/progress/schedule/list" data-menu="마이페이지,공정의뢰현황" style="display: none;"></li>
+							
+							<li class="dep1" data-url="/myPage/hm/reservation/list" data-menu="마이페이지,예약현황" style="display: none;"></li>	<!-- 예약현황 -->
+							<li class="dep1" data-url="/myPage/hm/usage/fee" data-menu="마이페이지,이용료결제" style="display: none;"></li>	<!-- 이용료 결제 -->
+							<li class="dep1" data-url="/oncard/hm/kginis" data-menu="마이페이지,이용료결제" style="display: none;"></li>	<!-- 이용료 결제 -->
+							
+							<li class="dep1" data-url="/myPage/hm/admission/detail/list" data-menu="마이페이지,입소자격현황" style="display: none;"></li>	<!-- 입소자격현황 -->
+							<li class="dep1" data-url="/account/hm/list" data-menu="마이페이지,계정관리" style="display: none;"></li>	<!-- 계정관리 -->
+							<li class="dep1" data-url="/account/hm/list/apply" data-menu="마이페이지,계정관리" style="display: none;"></li>	<!-- 계정관리 -->
+							<li class="dep1" data-url="/account/hm/edit" data-menu="마이페이지,계정관리" style="display: none;"></li>	<!-- 계정관리 -->
+							<li class="dep1" data-url="/myPage/hm/counsel/req/list" data-menu="마이페이지,상담현황" style="display: none;"></li>	<!-- 상담현황 -->
+							
+							<li class="dep1" data-url="/myPage/hm/user/info" data-menu="마이페이지,회원정보" style="display: none;"></li>	<!-- 회원정보 -->
+							<li class="dep1" data-url="/myPage/hm/pubFacility/list" data-menu="마이페이지,이용현황" style="display: none;"></li>	<!-- 이용현황 -->
+							<li class="dep1" data-url="/myPage/hm/auth/list" data-menu="마이페이지,이용권한" style="display: none;"></li>	<!-- 이용권한 -->
+							<li class="dep1" data-url="/myPage/hm/black/resultHist/list" data-menu="마이페이지,벌점현황" style="display: none;"></li>	<!-- 벌점현황 -->
+							<li class="dep1" data-url="/myPage/hm/equipFavorites" data-menu="마이페이지,관심기기" style="display: none;"></li>	<!-- 관심기기 -->
+							<li class="dep1" data-url="/route/calculate/hm/change/invoice" data-menu="마이페이지,연구비조정" style="display: none;"></li>	<!-- 연구비조정 -->
+							
+							<li class="dep1" data-url="/material/request/hm/list" data-menu="마이페이지,재료구매" style="display: none;"></li>	<!-- 재료구매 -->
+								
+
+							
+							<!--숨김처리-->
+							<li class="dep1" data-url="/myPage/hm/cleanRoomReq/list" data-menu="마이페이지,야간/공휴일 청정실 사용신청 현황" style="display: none;"></li>	<!-- 야간/공휴일 청정실 사용신청 현황 -->
+						</ul>
+						</li>
+						
+							<li>
+								<a href="javascript:void(0);" class="lang lang_change en">ENG</a>
+							</li>
+						
+								
+					</ul>
+				</div>
+			</div>
+			<div class="top_gnb inner">
+				<h1>
+					<div class="logo_wrap1">
+						<a href="/"><span class="logo">서울대학교 반도체공동연구소</span><span class="n_logo">N-Facility 국가연구시설</span></a>
+					</div>
+					<div class="logo_wrap2">
+						<a href="https://www.moafab.kr" target="_blank"><span class="m_logo">MOAFAB</span></a>
+					</div>
+				</h1>
+				<ul>
+					<li class="depth1" id="visual1">
+						<!-- 연구소 소개 -->
+						<a href="javascript:void(0);" class="main_depth"  data-url="/hm/info/greeting" data-menu="연구소 소개">연구소 소개</a>
+						<div class="depth2">
+							<div class="inner">
+								<h3>연구소 소개</h3><!-- 연구소 소개 -->
+								<div class="depth2_box">
+									<ul>
+										<li>
+											<a href="javascript:void(0);" class="sub_depth sub_depth1" data-target="visual1" data-url="/hm/info/greeting" data-menu="연구소 소개,인사말" onclick = "goPageMove('/hm/info/greeting')">인사말</a><!-- 인사말 -->
+											
+											
+											<a href="javascript:void(0);" class="sub_depth sub_depth1" data-url="/hm/info/vision" data-menu="연구소 소개,비전 및 설립목적" onclick = "goPageMove('/hm/info/vision')">비전 및 설립목적</a> <!-- 비전 및 설립목적 -->
+											<div class="depth3">
+												<a href="javascript:void(0);" class="sub_depth lastSub" data-url="/hm/info/vision" data-menu="연구소 소개,비전 및 설립목적" onclick = "goPageMove('/hm/info/vision')">비전</a> <!-- 비전 -->
+												<a href="javascript:void(0);" class="sub_depth lastSub" data-url="/hm/info/establishmentPurpose" data-menu="연구소 소개,비전 및 설립목적" onclick = "goPageMove('/hm/info/establishmentPurpose')">설립목적</a> <!-- 설립목적 -->
+											</div>
+											<a href="javascript:void(0);" class="sub_depth sub_depth1" data-url="/hm/info/formerProfessor" data-menu="연구소 소개,역대소장" onclick = "goPageMove('/hm/info/formerProfessor')">역대소장</a> <!-- 역대소장 -->
+											<a href="javascript:void(0);" class="sub_depth sub_depth1" data-url="/hm/info/history" data-menu="연구소 소개,연혁" onclick = "goPageMove('/hm/info/history')">연혁</a>	<!-- 연혁 -->
+											<a href="javascript:void(0);" class="sub_depth sub_depth1" data-url="/hm/mou/collection/list" data-menu="연구소 소개,MOU체결현황" onclick = "goPageMove('/hm/mou/collection/list')">MOU체결현황</a>	<!-- MOU체결현황 -->
+										</li>
+										<li>
+											<a href="javascript:void(0);" class="sub_depth sub_depth1" data-url="/hm/info/organization" data-menu="연구소 소개,조직도, 직원안내" onclick="goPageMove('/hm/info/organization')">조직도, 직원안내</a> <!-- 조직도, 직원안내 -->
+											<a href="javascript:void(0);" class="sub_depth sub_depth1 param" data-url="/hm/info/people" data-menu="연구소 소개,연구진" data-keys="OUT_MEMBER_TYPE" data-values="IP">연구진</a> <!-- 연구진 -->
+											<div class="depth3">
+												<a href="javascript:void(0);" class="sub_depth lastSub param" data-url="/hm/info/people" data-menu="연구소 소개,연구진" data-keys="OUT_MEMBER_TYPE" data-values="IP">교수진</a> <!-- 교수진 -->
+												<a href="javascript:void(0);" class="sub_depth lastSub param" data-url="/hm/info/people" data-menu="연구소 소개,연구진" data-keys="OUT_MEMBER_TYPE" data-values="IAR">조교</a> <!-- 조교 -->
+												<div class="depth4">
+													<a href="javascript:void(0);" class="sub_depth lastSub param" data-url="/hm/info/people" data-menu="연구소 소개,연구진" data-keys="OUT_MEMBER_TYPE" data-values="IAR">연구조교</a> <!-- 연구조교 -->
+													<a href="javascript:void(0);" class="sub_depth lastSub param" data-url="/hm/info/people" data-menu="연구소 소개,연구진" data-keys="OUT_MEMBER_TYPE" data-values="IAE">교육조교</a>	<!-- 교육조교 -->									
+													<a href="javascript:void(0);" class="sub_depth lastSub param" data-url="/hm/info/people" data-menu="연구소 소개,연구진" data-keys="OUT_MEMBER_TYPE" data-values="IAA">보조조교</a> <!-- 보조조교 -->
+												</div>
+												<a href="javascript:void(0);" class="sub_depth lastSub param" data-url="/hm/info/people" data-menu="연구소 소개,연구진" data-keys="OUT_MEMBER_TYPE" data-values="IE">직원</a> <!-- 직원 -->
+											</div>
+										</li>
+										<li>	
+											<a href="javascript:void(0);" class="sub_depth sub_depth1" data-url="/hm/info/center" data-menu="연구소 소개,센터소개" onclick="goPageMove('/hm/info/center')">센터소개</a>	<!-- 센터소개 -->								
+											<a href="javascript:void(0);" class="sub_depth sub_depth1" data-url="/hm/award/list" data-menu="연구소 소개,도연상" onclick="goPageMove('/hm/award/list')">도연상</a> <!-- 도연상 -->
+											<a href="javascript:void(0);" class="sub_depth sub_depth1" data-url="/hm/info/majorPerfoResults" data-menu="연구소 소개,주요실적" onclick="goPageMove('/hm/info/majorPerfoResults')">주요실적</a> <!-- 주요실적 -->
+											<a href="javascript:void(0);" class="sub_depth sub_depth1" data-url="/hm/info/promotionalVideo" data-menu="연구소 소개,홍보영상" onclick="goPageMove('/hm/info/promotionalVideo')">홍보영상</a> <!-- 홍보영상 -->
+											<a href="javascript:void(0);" class="sub_depth sub_depth1" data-url="/hm/info/InfoGuide" data-menu="연구소 소개,이용안내" onclick="goPageMove('/hm/info/InfoGuide')">이용안내</a> <!-- 이용안내 -->
+											<a href="javascript:void(0);" class="sub_depth sub_depth1" data-url="/hm/info/location" data-menu="연구소 소개,찾아오시는길" onclick="goPageMove('/hm/info/location')">찾아오시는길</a> <!-- 찾아오시는길 -->
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</li>
+					
+					<!-- layout_default_home 배경 및 제목 표시용 -->
+			<li style="display:none">
+				<ul>
+					<li class="dep1" data-url="/hm/info/greeting" data-menu="연구소 소개,인사말" style="display: none;"></li>
+					
+					
+					<li class="dep1" data-url="/hm/info/vision" data-menu="연구소 소개,비전 및 설립목적" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/vision" data-menu="연구소 소개,비전" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/establishmentPurpose" data-menu="연구소 소개,설립목적" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/formerProfessor" data-menu="연구소 소개,역대소장" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/mou/collection/list" data-menu="연구소 소개,MOU체결현황" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/history" data-menu="연구소 소개,연혁" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/organization" data-menu="연구소 소개,조직도/직원안내" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/people" data-menu="연구소 소개,연구진" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/people" data-menu="연구소 소개,교수진" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/people" data-menu="연구소 소개,조교" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/people" data-menu="연구소 소개,연구조교" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/people" data-menu="연구소 소개,교육조교" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/people" data-menu="연구소 소개,보조조교" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/people" data-menu="연구소 소개,직원" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/center" data-menu="연구소 소개,센터소개" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/award/list" data-menu="연구소 소개,도연상" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/majorPerfoResults" data-menu="연구소 소개,주요실적" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/promotionalVideo" data-menu="연구소 소개,홍보영상" style="display: none;"></li>	<!-- 홍보영상 -->
+					<li class="dep1" data-url="/hm/board/promotionalVideo/write" data-menu="연구소 소개,홍보영상" style="display: none;"></li>	<!-- 홍보영상 -->
+					<li class="dep1" data-url="/hm/board/promotionalVideo/modify" data-menu="연구소 소개,홍보영상" style="display: none;"></li>	<!-- 홍보영상 -->
+					<li class="dep1" data-url="/hm/board/promotionalVideo/read" data-menu="연구소 소개,홍보영상" style="display: none;"></li>	<!-- 홍보영상 -->
+					<li class="dep1" data-url="/hm/info/InfoGuide" data-menu="연구소 소개,이용안내" style="display: none;"></li>
+					<li class="dep1" data-url="/hm/info/location" data-menu="연구소소개,찾아오시는 길" style="display: none;"></li>
+				</ul>
+			</li>
+			
+			<li class="depth1" id="visual2">
+			<!-- 연구활동 -->
+				<a href="javascript:void(0);" class="main_depth lab_main_depth" data-target="연구활동" data-url="/hm/content/lab/info/AI"  data-menu="연구활동">연구활동</a>
+				<div class="depth2 depth2_lab">
+					<div class="inner">
+						<h3>연구활동</h3><!-- 연구활동 -->
+						<div class="depth2_box">
+							<ul>
+								<li class="lab_menu1">
+								</li>
+								<li class="lab_menu2">
+								</li>
+							</ul>
+						</div>
+					</div>						
+				</div>
+			</li>
+			<!-- layout_default_home 배경 및 제목 표시용(연구활동) -->
+			<li style="display:none">
+				<ul class="lab_dep1"></ul>
+			</li>	
+			
+					<li class="depth1" id="visual3">
+					<!-- 시설안내 -->
+						<a href="javascript:void(0);" class="main_depth" data-url="/hm/facility/researchFacilities" data-menu="시설안내">시설안내</a>
+						<div class="depth2">
+							<div class="inner">
+								<h3>시설안내</h3><!-- 시설안내 -->
+								<div class="depth2_box">
+									<ul>
+										<li>
+											<a href="javascript:void(0);" class="sub_depth sub_depth3" data-url="/hm/facility/researchFacilities" data-menu="시설안내,연구시설" onclick = "goPageMove('/hm/facility/researchFacilities')">연구시설</a> <!-- 연구시설 -->
+										
+											<a href="javascript:void(0);" class="sub_depth sub_depth3" data-url="/hm/admission/list" data-menu="시설안내,입소안내" onclick="goPageMove('/hm/admission/list');">입소안내</a> <!-- 입소안내 -->
+											<a href="javascript:void(0);" class="sub_depth sub_depth3" data-url="/hm/facility/process_info" data-menu="시설안내,공정안내" onclick = "goPageMove('/hm/facility/process_info')">공정안내</a> <!-- 공정안내 -->
+											<a href="javascript:void(0);" class="sub_depth sub_depth3" data-url="/hm/equipInfo/list" data-menu="시설안내,장비소개" onclick = "goPageMove('/hm/equipInfo/list')">장비소개</a> <!-- 장비소개 -->
+											<a href="javascript:void(0);" class="sub_depth sub_depth3" data-url="/hm/content/board/main" data-menu="시설안내,장비배치현황" onclick="goPageMoveBlank('/hm/content/board/main');">장비배치현황</a> <!-- 장비현황 -->
+											<a href="javascript:void(0);" class="sub_depth sub_depth3" data-url="/hm/equipInfo/reservation" data-menu="시설안내,장비예약현황 " onclick="goPageMove('/hm/equipInfo/reservation');">장비예약현황 </a> <!-- 장비예약현황 -->
+										</li>
+										<li>
+											<a href="javascript:void(0);" class="sub_depth sub_depth3" data-url="/hm/facility/0_5uCMOS" data-menu="시설안내,표준공정" onclick = "goPageMove('/hm/facility/0_5uCMOS')">표준공정</a> <!-- 표준공정 -->
+											<div class="depth3">
+												<a href="javascript:void(0);" class="sub_depth lastSub" data-url="/hm/facility/0_5uCMOS" data-menu="시설안내,표준공정" onclick = "goPageMove('/hm/facility/0_5uCMOS')">Standard 0.5um CMOS 표준공정</a> <!-- 0.5um CMOS 표준공정 -->
+												<a href="javascript:void(0);" class="sub_depth lastSub" data-url="/hm/facility/0_5uPolyTFT" data-menu="시설안내,표준공정" onclick = "goPageMove('/hm/facility/0_5uPolyTFT')">0.5um poly TFT</a>
+												<a href="javascript:void(0);" class="sub_depth lastSub" data-url="/hm/facility/0_25uCMOS" data-menu="시설안내,표준공정" onclick = "goPageMove('/hm/facility/0_25uCMOS')">Standard 0.25um CMOS 표준공정</a> <!-- 0.25um CMOS 표준공정 -->
+											</div>
+											<a href="javascript:void(0);" class="sub_depth sub_depth3" data-url="/hm/equipInfo/charge" data-menu="시설안내,장비 사용료 " onclick = "goPageMove('/hm/equipInfo/charge')">장비 사용료 </a>	<!-- 장비사용료 -->
+											<a href="javascript:void(0);" class="sub_depth sub_depth3" data-url="/hm/counsel/list" data-menu="시설안내,상담" onclick="goPageMove('/hm/counsel/list')">상담</a> <!-- 상담 -->
+										
+										</li>
+									</ul>	
+								</div>
+							</div>						
+						</div>
+					</li>
+					<!-- layout_default_home 배경 및 제목 표시용 -->
+			<li style="display:none">
+				<ul>
+					<li class="dep1" data-url="/hm/facility/researchFacilities" data-menu="시설안내,연구시설" style="display: none;"></li>	<!-- 연구시설 -->
+				
+					<li class="dep1" data-url="/hm/admission/list" data-menu="시설안내,입소안내" style="display: none;"></li>	<!-- 입소안내 -->
+					<li class="dep1" data-url="/hm/facility/process_info" data-menu="시설안내,공정안내" style="display: none;"></li>	<!-- 공정안내 -->
+					<li class="dep1" data-url="/hm/equipInfo/list" data-menu="시설안내,장비소개" style="display: none;"></li>	<!-- 장비소개 -->
+					<li class="dep1" data-url="/hm/equipInfo/detail" data-menu="시설안내,장비소개" style="display: none;"></li>	<!-- 장비소개 -->
+					<li class="dep1" data-url="" data-menu="시설안내,장비배치현황" style="display: none;"></li>	<!-- 장비현황 -->
+					<li class="dep1" data-url="/hm/facility/0_5uCMOS" data-menu="시설안내,표준공정" style="display: none;"></li>	<!-- 표준공정 -->
+					<li class="dep1" data-url="/hm/facility/0_5uCMOS" data-menu="시설안내,표준공정" style="display: none;"></li>	<!-- 표준공정 -->
+					<li class="dep1" data-url="/hm/facility/0_5uPolyTFT" data-menu="시설안내,표준공정" style="display: none;"></li>	<!-- 표준공정 -->
+					<li class="dep1" data-url="/hm/facility/0_25uCMOS" data-menu="시설안내,표준공정" style="display: none;"></li>	<!-- 표준공정 -->
+					<li class="dep1" data-url="/hm/facility/chipProcess" data-menu="시설안내,표준공정" style="display: none;"></li>	<!-- 표준공정 -->
+					<li class="dep1" data-url="/hm/equipInfo/charge" data-menu="시설안내,장비 사용료 " style="display: none;"></li>	<!-- 장비사용료 -->
+					<li class="dep1" data-url="/hm/counsel/list" data-menu="시설안내,상담" style="display: none;"></li>	<!-- 상담 -->
+					<li class="dep1" data-url="/hm/counsel/progress" data-menu="시설안내,상담" style="display: none;"></li>	<!-- 상담 -->
+					<li class="dep1" data-url="/hm/counsel/request" data-menu="시설안내,상담" style="display: none;"></li>	<!-- 상담 -->
+					<li class="dep1" data-url="/hm/equipInfo/reservation" data-menu="시설안내,장비예약현황 " style="display: none;"></li>	<!-- 상담 -->
+				</ul>
+			</li>	
+			<li class="depth1" id="visual4">
+			<!-- 신청 -->
+				<a href="javascript:void(0);" class="main_depth" data-url="/hm/admission/detail" data-menu="신청">신청</a>
+				<div class="depth2">
+					<div class="inner">
+						<h3>신청</h3><!-- 신청 -->
+						<div class="depth2_box">
+							<ul>
+								<li>
+									<a href="javascript:void(0);" class="sub_depth sub_depth4" data-url="/hm/admission/detail" data-menu="신청,입소신청" onclick="goPageMove('/hm/admission/detail')">입소신청</a> <!-- 입소신청 -->
+									<a href="javascript:void(0);" class="sub_depth sub_depth4" data-url="/account/hm/list" data-menu="신청,계정관리" onclick="goPageMove('/account/hm/list')">계정관리</a> <!-- 계정관리 -->
+									 <!-- 계정관리 -->
+									
+									<!-- <a href="javascript:void(0);" class="sub_depth sub_depth4" data-url="" data-menu="신청,교육영상">교육영상</a> -->
+									
+									<a href="javascript:void(0);" class="sub_depth sub_depth4" data-url="/hm/route/request/sorder/form" data-menu="신청,공정접수" onclick="goPageMove('/hm/route/request/sorder/form')">공정접수</a> <!-- 공정접수 -->
+									<a href="javascript:void(0);" class="sub_depth sub_depth4" data-url="/hm/equipReservation/list" data-menu="신청,측정장비 예약" onclick="goPageMove('/hm/equipReservation/list')">측정장비 예약</a> <!-- 측정장비 예약 -->
+									<a href="javascript:void(0);" class="sub_depth sub_depth4" data-url="/hm/material/list" data-menu="신청,재료판매" onclick="goPageMove('/hm/material/list')">재료판매</a>	<!-- 재료판매 -->	
+									<a href="javascript:void(0);" class="sub_depth sub_depth4" data-url="/hm/quotation/request" data-menu="신청,견적서" onclick="goPageMove('/hm/quotation/request')">견적서</a> <!-- 견적서 -->
+								</li>
+								<li>
+									<a href="javascript:void(0);" class="sub_depth sub_depth4" data-url="/hm/event/equip" data-menu="신청,장비 사용자 교육 신청" onclick="goPageMove('/hm/event/equip')">장비 사용자 교육 신청 </a> <!-- 장비 사용자 교육 신청 -->
+
+									<a href="javascript:void(0);" class="sub_depth sub_depth4" data-url="/hm/route/request/designEnvSup" data-menu="신청,설계환경지원" onclick="goPageMove('/hm/route/request/designEnvSup')">설계환경지원</a> <!-- 설계환경지원 -->
+
+									<a href="javascript:void(0);" class="sub_depth sub_depth4" data-url="/hm/pubFacility/list" data-menu="신청,실 예약(회의실 세미나실 공용좌석)" onclick="goPageMove('/hm/pubFacility/list')">실 예약(회의실 세미나실 공용좌석)</a> <!-- 실 예약(회의실 세미나실) -->		
+
+									<!--숨김처리-->
+                                    
+									<a href="javascript:void(0);" class="sub_depth sub_depth4" data-url="/hm/cleanRoom/form-n" data-menu="신청,야간/공휴일 청정실 사용신청" onclick="goPageMove('/hm/cleanRoom/form-n')">야간/공휴일 청정실 사용신청</a> <!-- 야간/공휴일 청정실 사용신청 -->
+								</li>
+							</ul>	
+						</div>
+					</div>						
+				</div>
+			</li>
+			
+			<li style="display:none">
+				<ul>
+					<li class="dep1" data-url="/hm/admission/deatil" data-menu="신청,입소신청" style="display: none;"></li>	<!-- 입소신청 -->
+					<li class="dep1" data-url="/hm/admission/detail" data-menu="신청,입소신청" style="display: none;"></li>	<!-- 입소신청 -->
+					<li class="dep1" data-url="" data-menu="신청,교육영상" style="display: none;"></li>	<!-- 교육영상 -->
+					
+					<li class="dep1" data-url="/account/hm/list" data-menu="신청,계정관리" style="display: none;"></li>	<!-- 계정관리 -->
+					<li class="dep1" data-url="/account/hm/list/apply" data-menu="신청,계정관리" style="display: none;"></li>	<!-- 계정관리 -->
+					<li class="dep1" data-url="/account/hm/edit" data-menu="신청,계정관리" style="display: none;"></li>	<!-- 계정관리 -->
+					<li class="dep1" data-url="/account/hm/memberList" data-menu="신청,계정관리" style="display: none;"></li>	<!-- 계정관리 -->
+					<li class="dep1" data-url="/account/hm/member/apply" data-menu="신청,계정관리" style="display: none;"></li>	<!-- 계정관리 -->
+					
+					<li class="dep1" data-url="/hm/route/request/procRecepEquipResrv" data-menu="신청,공정접수 및 장비 예약" style="display: none;"></li>	<!-- 공정접수 및 장비 예약 -->
+					<li class="dep1" data-url="/hm/route/request/sorder/form" data-menu="신청,공정접수" style="display: none;"></li>	<!-- 공정접수 -->
+					<li class="dep1" data-url="/hm/equipReservation/list" data-menu="신청,측정장비 예약" style="display: none;"></li>	<!-- 측정장비 예약 -->
+					<li class="dep1" data-url="/hm/equipReservation/reservation" data-menu="신청,측정장비 예약" style="display: none;"></li>	<!-- 측정장비 예약 -->
+					<li class="dep1" data-url="/hm/material/list" data-menu="신청,재료판매" style="display: none;"></li>	<!-- 재료판매 -->
+					<li class="dep1" data-url="/hm/quotation/request" data-menu="신청,견적서" style="display: none;"></li>	<!-- 견적서 -->
+					<li class="dep1" data-url="/hm/event/equip" data-menu="신청,장비 사용자 교육 신청" style="display: none;"></li>	<!-- 장비 사용자 교육 신청 -->
+					<li class="dep1" data-url="/hm/event/detail" data-menu="신청,장비 사용자 교육 신청" style="display: none;"></li>		<!-- 장비 사용자 교육 신청 -->
+					<li class="dep1" data-url="/hm/event/listEquip" data-menu="신청,장비 사용자 교육 신청" style="display: none;"></li>	<!-- 장비 사용자 교육 신청 -->
+					<li class="dep1" data-url="/hm/event/reservation/equip" data-menu="신청,장비 사용자 교육 신청" style="display: none;"></li>	<!-- 장비 사용자 교육 신청 -->
+					<li class="dep1" data-url="" data-menu="신청,장비별 교육영상" style="display: none;"></li>	<!-- 장비별 교육영상 -->
+
+					<li class="dep1" data-url="/hm/route/request/designEnvSup" data-menu="신청,설계환경지원" style="display: none;"></li> <!-- 신청,설계환경지원 -->
+
+					<li class="dep1" data-url="/hm/pubFacility/detail" data-menu="신청,실 예약(회의실 세미나실 공용좌석)" style="display: none;"></li>	<!-- 실 예약(회의실 세미나실) -->
+					<li class="dep1" data-url="/hm/pubFacility/list" data-menu="신청,실 예약(회의실 세미나실 공용좌석)" style="display: none;"></li>	<!-- 실 예약(회의실 세미나실) -->
+
+
+					<!--숨김처리-->
+					<li class="dep1" data-url="/hm/cleanRoom/form-n" data-menu="신청,야간/공휴일 청정실 사용신청" style="display: none;"></li>	<!-- 야간/공휴일 청정실 사용신청 -->
+				</ul>
+			</li>	
+			<li class="depth1" id="visual5">
+			<!-- 알림공간 -->
+				<a href="javascript:void(0);" class="main_depth" data-url="/hm/board/notice/list" data-menu="알림공간">알림공간</a>
+				<div class="depth2">
+					<div class="inner">
+						<h3>알림공간</h3><!-- 알림공간 -->
+						<div class="depth2_box">
+							<ul>
+								<li>
+									<a href="javascript:void(0);" class="sub_depth sub_depth5" data-url="/hm/board/notice/list" data-menu="알림공간,공지사항" onclick="goPageMove('/hm/board/notice/list')">공지사항</a> <!-- 공지사항 -->
+									<a href="javascript:void(0);" class="sub_depth sub_depth5" data-url="/hm/board/announce/list" data-menu="알림공간,장비소식" onclick="goPageMove('/hm/board/announce/list')">장비소식</a> <!-- 장비소식 -->
+									<a href="javascript:void(0);" class="sub_depth sub_depth5" data-url="/hm/board/news/list" data-menu="알림공간,보도자료" onclick="goPageMove('/hm/board/news/list')">보도자료</a> <!-- 보도자료 -->
+									<a href="javascript:void(0);" class="sub_depth sub_depth5" data-url="/hm/board/echoHealth/list" data-menu="알림공간,환경안전건강" onclick="goPageMove('/hm/board/echoHealth/list')">환경안전건강</a> <!-- 환경안전건강 -->
+									<a href="javascript:void(0);" class="sub_depth sub_depth5" data-url="/hm/board/qna/list" data-menu="알림공간,QnA" onclick="goPageMove('/hm/board/qna/list')">QnA</a>
+								</li>
+								<li>
+									<a href="javascript:void(0);" class="sub_depth sub_depth5" data-url="/hm/board/faq/list" data-menu="알림공간,FAQ" onclick="goPageMove('/hm/board/faq/list')">FAQ</a>
+									<a href="javascript:void(0);" class="sub_depth sub_depth5" data-url="/hm/board/sos/list" data-menu="알림공간,공정장비SOS" onclick="goPageMove('/hm/board/sos/list')">공정장비SOS</a> <!-- 공정장비SOS -->
+									<a href="javascript:void(0);" class="sub_depth sub_depth5" data-url="/hm/board/seminar/list" data-menu="알림공간,알림판" onclick="goPageMove('/hm/board/seminar/list')">알림판</a> <!-- 알림판 -->
+									<a href="javascript:void(0);" class="sub_depth sub_depth5" data-url="/hm/board/new/list" data-menu="알림공간,Hot news" onclick="goPageMove('/hm/board/new/list')">Hot news</a>
+									<a href="javascript:void(0);" class="sub_depth sub_depth5" data-url="/hm/board/anonymous-suggestion/list" data-menu="알림공간,익명건의함" onclick="goPageMove('/hm/board/anonymous-suggestion/list')">익명건의함</a> <!-- 익명건의함 -->
+								</li>
+							</ul>	
+						</div>
+					</div>						
+				</div>
+			</li>
+			<!-- layout_default_home 배경 및 제목 표시용 -->
+			<li style="display:none">
+				<ul>
+					<li class="dep1" data-url="/hm/board/notice/list" data-menu="알림공간,공지사항" style="display: none;"></li>	<!-- 알림공간,공지사항 -->
+					<li class="dep1" data-url="/hm/board/notice/read" data-menu="알림공간,공지사항" style="display: none;"></li>	<!-- 알림공간,공지사항 -->
+					<li class="dep1" data-url="/hm/board/notice/modify" data-menu="알림공간,공지사항" style="display: none;"></li>	<!-- 알림공간,공지사항 -->
+					<li class="dep1" data-url="/hm/board/announce/list" data-menu="알림공간,장비소식" style="display: none;"></li>	<!-- 알림공간,장비소식 -->
+					<li class="dep1" data-url="/hm/board/announce/read" data-menu="알림공간,장비소식" style="display: none;"></li>	<!-- 알림공간,장비소식 -->
+					<li class="dep1" data-url="/hm/board/announce/modify" data-menu="알림공간,장비소식" style="display: none;"></li>		<!-- 알림공간,장비소식 -->
+					<li class="dep1" data-url="/hm/board/news/list" data-menu="알림공간,보도자료" style="display: none;"></li>	<!-- 알림공간,보도자료 -->
+					<li class="dep1" data-url="/hm/board/news/read" data-menu="알림공간,보도자료" style="display: none;"></li>	<!-- 알림공간,보도자료 -->
+					<li class="dep1" data-url="/hm/board/news/modify" data-menu="알림공간,보도자료" style="display: none;"></li>		<!-- 알림공간,보도자료 -->
+					<li class="dep1" data-url="/hm/board/echoHealth/list" data-menu="알림공간,환경안전건강" style="display: none;"></li>	<!-- 알림공간,환경안전건강 -->
+					<li class="dep1" data-url="/hm/board/echoHealth/read" data-menu="알림공간,환경안전건강" style="display: none;"></li>	<!-- 알림공간,환경안전건강 -->
+					<li class="dep1" data-url="/hm/board/echoHealth/modify" data-menu="알림공간,환경안전건강" style="display: none;"></li>	<!-- 알림공간,환경안전건강 -->
+					<li class="dep1" data-url="/hm/board/qna/list" data-menu="알림공간,QnA" style="display: none;"></li>		<!-- 알림공간,QnA -->
+					<li class="dep1" data-url="/hm/board/qna/read" data-menu="알림공간,QnA" style="display: none;"></li>	<!-- 알림공간,QnA -->
+					<li class="dep1" data-url="/hm/board/qna/modify" data-menu="알림공간,QnA" style="display: none;"></li>	<!-- 알림공간,QnA -->
+					<li class="dep1" data-url="/hm/board/faq/list" data-menu="알림공간,FAQ" style="display: none;"></li>	<!-- 알림공간,FAQ -->
+					<li class="dep1" data-url="/hm/board/faq/read" data-menu="알림공간,FAQ" style="display: none;"></li>	<!-- 알림공간,FAQ -->
+					<li class="dep1" data-url="/hm/board/faq/modify" data-menu="알림공간,FAQ" style="display: none;"></li>	<!-- 알림공간,FAQ -->
+					<li class="dep1" data-url="/hm/board/sos/list" data-menu="알림공간,공정장비SOS" style="display: none;"></li>	<!-- 알림공간,공정장비SOS -->
+					<li class="dep1" data-url="/hm/board/sos/read" data-menu="알림공간,공정장비SOS" style="display: none;"></li>	<!-- 알림공간,공정장비SOS -->
+					<li class="dep1" data-url="/hm/board/sos/modify" data-menu="알림공간,공정장비SOS" style="display: none;"></li>	<!-- 알림공간,공정장비SOS -->
+					<li class="dep1" data-url="/hm/board/seminar/list" data-menu="알림공간,알림판" style="display: none;"></li>	<!-- 알림공간,알림판 -->
+					<li class="dep1" data-url="/hm/board/seminar/read" data-menu="알림공간,알림판" style="display: none;"></li>	<!-- 알림공간,알림판 -->
+					<li class="dep1" data-url="/hm/board/seminar/modify" data-menu="알림공간,알림판" style="display: none;"></li>	<!-- 알림공간,알림판 -->
+					<li class="dep1" data-url="/hm/board/new/list" data-menu="알림공간,Hot news" style="display: none;"></li>	<!-- 알림공간,Hot news -->
+					<li class="dep1" data-url="/hm/board/new/read" data-menu="알림공간,Hot news" style="display: none;"></li>	<!-- 알림공간,Hot news -->
+					<li class="dep1" data-url="/hm/board/new/modify" data-menu="알림공간,Hot news" style="display: none;"></li>	<!-- 알림공간,Hot news -->
+					<li class="dep1" data-url="/hm/board/anonymous-suggestion/list" data-menu="알림공간,익명건의함" style="display: none;"></li>	<!-- 알림공간,익명건의함 -->
+					<li class="dep1" data-url="/hm/board/anonymous-suggestion/read" data-menu="알림공간,익명건의함" style="display: none;"></li>	<!-- 알림공간,익명건의함-->
+				</ul>
+			</li>	
+			<li class="depth1" id="visual6">
+			<!-- 자료실 -->
+				<a href="javascript:void(0);" class="main_depth" data-url="/hm/board/form/list" data-menu="자료실">자료실</a>
+				
+				<div class="depth2">
+					<div class="inner">
+						<h3>자료실</h3><!-- 자료실 -->
+						<div class="depth2_box">
+							<ul>
+								<li>
+									<a href="javascript:void(0);" class="sub_depth sub_depth6" data-url="/hm/board/form/list" data-menu="자료실,신청양식" onclick="goPageMove('/hm/board/form/list')">신청양식</a> <!-- 신청양식 -->
+									<a href="javascript:void(0);" class="sub_depth sub_depth6" data-url="/hm/board/rule/list" data-menu="자료실,규정소개 및 안내책자" onclick="goPageMove('/hm/board/rule/list')">규정소개 및 안내책자</a> <!-- 규정소개 및 안내책자 -->
+									<a href="javascript:void(0);" class="sub_depth sub_depth6" data-url="/hm/board/qc_report/list" data-menu="자료실,QC report" onclick="goPageMove('/hm/board/qc_report/list')">QC Report</a>
+									<a href="javascript:void(0);" class="sub_depth sub_depth6" data-url="/hm/board/tec_report/list" data-menu="자료실,기술 보고서" onclick="goPageMove('/hm/board/tec_report/list')">기술 보고서</a> <!-- 기술 보고서 -->
+									<a href="javascript:void(0);" class="sub_depth sub_depth6" data-url="/hm/board/recipe/list" data-menu="자료실,공개 Recipe" onclick="goPageMove('/hm/board/recipe/list')">공개 Recipe</a> <!-- 공개 Recipe -->
+								</li>
+								<li>
+									<a href="javascript:void(0);" class="sub_depth sub_depth6" data-url="/hm/board/data/list" data-menu="자료실,연구소 자료" onclick="goPageMove('/hm/board/data/list')">연구소 자료</a> <!-- 연구소 자료 -->
+									<a href="javascript:void(0);" class="sub_depth sub_depth6" data-url="/hm/board/equip-oper-report/list" data-menu="자료실,장비운영보고서" onclick="goPageMove('/hm/board/equip-oper-report/list')">장비운영보고서</a> <!-- 장비운영보고서 -->
+									<a href="javascript:void(0);" class="sub_depth sub_depth6" data-url="/hm/info/relatedSite" data-menu="자료실,관련사이트"  onclick="goPageMove('/hm/info/relatedSite')">관련사이트</a> <!-- 관련 사이트 -->
+									<a href="javascript:void(0);" class="sub_depth sub_depth6" data-url="/hm/info/personalInfo" data-menu="자료실,개인정보처리방침"  onclick="goPageMove('/hm/info/personalInfo')">개인정보처리방침</a> <!-- 개인정보처리방침 -->
+								</li>
+							</ul>	
+						</div>
+					</div>						
+				</div>
+			</li>
+			<!-- layout_default_home 배경 및 제목 표시용 -->
+			<li style="display:none">
+				<ul>
+					<li><a href="javascript:void(0);" class="main_depth" onclick="goPageMove('/myPage/hm/reservation/list');"data-url="/myPage/hm/reservation/list" data-menu="마이페이지" style="display:none;" >MYPAGE</a></li>	<!-- 마이페이지 -->
+					<li class="dep1" data-url="/hm/board/form/list" data-menu="자료실,신청양식" style="display: none;"></li>	<!-- 자료실,신청양식 -->
+					<li class="dep1" data-url="/hm/board/form/read" data-menu="자료실,신청양식" style="display: none;"></li>	<!-- 자료실,신청양식 -->
+					<li class="dep1" data-url="/hm/board/form/modify" data-menu="자료실,신청양식" style="display: none;"></li>	<!-- 자료실,신청양식 -->
+					<li class="dep1" data-url="/hm/board/rule/list" data-menu="자료실,규정소개 및 안내책자" style="display: none;"></li>	<!-- 자료실,규정소개 및 안내책자 -->
+					<li class="dep1" data-url="/hm/board/rule/read" data-menu="자료실,규정소개 및 안내책자" style="display: none;"></li>	<!-- 자료실,규정소개 및 안내책자 -->
+					<li class="dep1" data-url="/hm/board/rule/modify" data-menu="자료실,규정소개 및 안내책자" style="display: none;"></li>	<!-- 자료실,규정소개 및 안내책자 -->
+					<li class="dep1" data-url="/hm/board/qc_report/list" data-menu="자료실,QC Report" style="display: none;"></li>	<!-- 자료실,QC Report -->
+					<li class="dep1" data-url="/hm/board/qc_report/read" data-menu="자료실,QC Report" style="display: none;"></li>	<!-- 자료실,QC Report -->
+					<li class="dep1" data-url="/hm/board/qc_report/modify" data-menu="자료실,QC Report" style="display: none;"></li>	<!-- 자료실,QC Report -->
+					<li class="dep1" data-url="/hm/board/tec_report/list" data-menu="자료실,기술 보고서" style="display: none;"></li>	<!-- 자료실,기술 보고서 -->
+					<li class="dep1" data-url="/hm/board/tec_report/read" data-menu="자료실,기술 보고서" style="display: none;"></li>	<!-- 자료실,기술 보고서 -->
+					<li class="dep1" data-url="/hm/board/tec_report/modify" data-menu="자료실,기술 보고서" style="display: none;"></li>	<!-- 자료실,기술 보고서 -->
+					<li class="dep1" data-url="/hm/board/recipe/list" data-menu="자료실,공개 Recipe" style="display: none;"></li>	<!-- 자료실,공개 Recipe -->
+					<li class="dep1" data-url="/hm/board/recipe/read" data-menu="자료실,공개 Recipe" style="display: none;"></li>	<!-- 자료실,공개 Recipe -->
+					<li class="dep1" data-url="/hm/board/recipe/modify" data-menu="자료실,공개 Recipe" style="display: none;"></li>	<!-- 자료실,공개 Recipe -->
+					<li class="dep1" data-url="/hm/board/data/list" data-menu="자료실,연구소 자료" style="display: none;"></li>	<!-- 자료실,연구소 자료 -->
+					<li class="dep1" data-url="/hm/board/data/read" data-menu="자료실,연구소 자료" style="display: none;"></li>	<!-- 자료실,연구소 자료 -->
+					<li class="dep1" data-url="/hm/board/data/modify" data-menu="자료실,연구소 자료" style="display: none;"></li>	<!-- 자료실,연구소 자료 -->
+					<li class="dep1" data-url="/hm/board/equip-oper-report/list" data-menu="자료실,장비운영보고서" style="display: none;"></li>	<!-- 자료실,장비운영보고서 -->
+					<li class="dep1" data-url="/hm/board/equip-oper-report/read" data-menu="자료실,장비운영보고서" style="display: none;"></li>	<!-- 자료실,장비운영보고서 -->
+					<li class="dep1" data-url="/hm/board/equip-oper-report/modify" data-menu="자료실,장비운영보고서" style="display: none;"></li>	<!-- 자료실,장비운영보고서 -->
+					<li class="dep1" data-url="/hm/info/relatedSite" data-menu="자료실,관련사이트" style="display: none;"></li>	<!-- 자료실,관련 사이트 -->
+					<li class="dep1" data-url="/hm/info/personalInfo" data-menu="자료실,개인정보처리방침" style="display: none;"></li>	<!-- 자료실, 개인정보처리방침 -->
+
+				</ul>
+			</li>
+			
+			<li style="display:none">
+				<ul>
+					<li class="sub_depth sub_depth7" data-url="/hm/route/request/sorder/list" data-menu="마이페이지,공정의뢰현황" style="display: none;"></li>	<!-- 마이페이지, 공정의뢰현황 -->
+					<li class="dep1" data-url="/hm/route/request/sorder/list" data-menu="마이페이지,공정의뢰현황" style="display: none;"></li>	<!-- 마이페이지, 공정의뢰현황 -->
+					<li class="dep1" data-url="/hm/route/progress/material/detail" data-menu="마이페이지,공정의뢰현황" style="display: none;"></li>	<!-- 마이페이지, 공정의뢰현황 -->
+					<li class="dep1" data-url="/hm/route/request/sorder/revision" data-menu="마이페이지,공정의뢰현황" style="display: none;"></li>	<!-- 마이페이지, 공정의뢰현황 -->
+					<li class="dep1" data-url="/hm/route/progress/schedule/list" data-menu="마이페이지,공정의뢰현황" style="display: none;"></li>	<!-- 마이페이지, 공정의뢰현황 -->
+				
+					<li class="sub_depth sub_depth7" data-url="/myPage/hm/reservation/list" data-menu="마이페이지,예약현황" style="display: none;"></li>	<!-- 마이페이지, 예약현황 -->
+					<li class="sub_depth sub_depth7" data-url="/myPage/hm/usage/fee" data-menu="마이페이지,이용료결제" style="display: none;"></li>	<!-- 마이페이지, 이용료결제 -->
+					
+					<li class="sub_depth sub_depth7" data-url="/myPage/hm/admission/detail/list" data-menu="마이페이지,입소자격현황" style="display: none;"></li>	<!-- 마이페이지, 입소자격현황 -->
+				
+					<li class="sub_depth sub_depth7" data-url="/account/hm/list" data-menu="마이페이지,계정관리" style="display: none;"></li>	<!-- 마이페이지, 계정관리 -->
+					
+					<li class="sub_depth sub_depth7" data-url="/myPage/hm/counsel/req/list" data-menu="마이페이지,상담현황" style="display: none;"></li>	<!-- 마이페이지, 상담현황 -->
+					<li class="dep1" data-url="/hm/counsel/progress/mypage" data-menu="마이페이지,상담현황" style="display: none;"></li>	<!-- 마이페이지, 상담현황 -->
+					<li class="dep1" data-url="/hm/counsel/request/mypage" data-menu="마이페이지,상담현황" style="display: none;"></li>	<!-- 마이페이지, 상담현황 -->
+					
+					
+					<li class="sub_depth sub_depth7" data-url="/myPage/hm/user/info" data-menu="마이페이지,회원정보" style="display: none;"></li>	<!-- 마이페이지, 회원정보 -->
+					<li class="sub_depth sub_depth7" data-url="/myPage/hm/pubFacility/list" data-menu="마이페이지,이용현황" style="display: none;"></li>	<!-- 마이페이지, 이용현황 -->
+					<li class="sub_depth sub_depth7" data-url="/myPage/hm/auth/list" data-menu="마이페이지,이용권한" style="display: none;"></li>	<!-- 마이페이지, 이용권한 -->
+					<li class="sub_depth sub_depth7" data-url="/myPage/hm/black/resultHist/list" data-menu="마이페이지,벌점현황" style="display: none;"></li>	<!-- 마이페이지, 벌점현황 -->
+					<li class="sub_depth sub_depth7" data-url="/myPage/hm/equipFavorites" data-menu="마이페이지,관심기기" style="display: none;"></li>	<!-- 마이페이지, 관심기기 -->
+					<li class="sub_depth sub_depth7" data-url="/route/calculate/hm/change/invoice" data-menu="마이페이지,연구비조정" style="display: none;"></li>	<!-- 마이페이지, 연구비조정 -->
+					
+					<li class="sub_depth sub_depth7" data-url="/material/request/hm/list" data-menu="마이페이지,재료구매" style="display: none;"></li>	<!-- 마이페이지, 재료구매 -->
+					<li class="sub_depth sub_depth7" data-url="/myPage/hm/cleanRoomReq/list" data-menu="마이페이지,야간/공휴일 청정실 사용신청 현황" style="display: none;"></li>	<!-- 마이페이지, 청정실 사용 신청 현황 -->
+						
+
+				</ul>
+			</li>	
+		</ul>
+				<div class="top_btn">
+				<!-- 기능 추가하고 주석 해제 예정 -->
+<!-- 					<a href="javascript:void(0);" class="top_search">검색</a> -->
+					<a href="javascript:void(0);" class="top_all_menu">전체메뉴</a>
+				</div>
+			</div>
+		</div>		
+		
+		<div class="allmenu_wrap" id="all_menu">
+			<div class="bg"></div>
+			<div class="allmenu_top">
+				<ul class="top_util">	
+					<li onclick="postGoto('/edu',null,'_tab')">
+						<a href="javascript:void(0);">교육</a>
+					</li>
+					
+								
+							<li>
+								<!-- 로그인  -->
+								<a href="javascript:void(0);" onclick="goPageMove('/login');">로그인</a>
+								<!-- <a href="">로그아웃</a> -->
+							</li>
+							<li>
+								<!-- 회원가입 -->
+								<a href="javascript:void(0);" onclick="goPageMove('/user/join/provision');">회원가입</a>
+							</li>
+						
+						
+					
+					
+					
+						<li>
+							<a href="javascript:void(0);" class="lang lang_change en">ENG</a>
+						</li>
+					
+					
+				</ul>	
+			</div>		
+			<div class="inner">		
+				<a href="javascript:void(0);" class="close">닫기</a>
+				<ul>
+					<li class="accordion">
+						<h2>연구소 소개</h2> <!-- 연구소 소개 -->
+						<div class="a_depth1">
+							<a href="javascript:void(0);" onclick = "goPageMove('/hm/info/greeting')">인사말</a> <!-- 인사말 -->
+							
+							
+							<a href="javascript:void(0);" onclick = "goPageMove('/hm/info/vision')">비전 및 설립목적</a> <!-- 비전 및 설립목적 -->
+							<div class="a_depth2">
+								<a href="javascript:void(0);" onclick = "goPageMove('/hm/info/vision')">비전</a> <!-- 비전 -->
+								<a href="javascript:void(0);" onclick = "goPageMove('/hm/info/establishmentPurpose')">설립목적</a> <!-- 설립목적 -->
+							</div>
+							<a href="javascript:void(0);" onclick = "goPageMove('/hm/info/formerProfessor')">역대소장</a> <!-- 역대소장 -->
+							<a href="javascript:void(0);" onclick = "goPageMove('/hm/info/history')">연혁</a> <!-- 연혁 -->
+
+							<a href="javascript:void(0);" onclick = "goPageMove('/hm/mou/collection/list')">MOU체결현황</a> <!-- MOU 체결 현황 -->
+
+							<a href="javascript:void(0);" onclick = "goPageMove('/hm/info/organization')">조직도, 직원안내</a> <!-- 조직도, 직원안내 -->
+							<a href="javascript:void(0);" class="active" onclick = "goPageMove('/hm/info/people')">연구진</a> <!-- 연구진 -->
+							<div class="a_depth2 active">
+								<a href="javascript:void(0);" class="param" data-url='/hm/info/people' data-keys="OUT_MEMBER_TYPE" data-values="IP">교수진</a> <!-- 교수진 -->
+								<a href="javascript:void(0);" class="param" data-url='/hm/info/people' data-keys="OUT_MEMBER_TYPE" data-values="IAR">조교</a> <!-- 조교 -->
+								<div class="a_depth3">
+									<a href="javascript:void(0);" class="param" data-url='/hm/info/people' data-keys="OUT_MEMBER_TYPE" data-values="IAR">연구조교</a> <!-- 연구조교 -->
+									<a href="javascript:void(0);" class="param" data-url='/hm/info/people' data-keys="OUT_MEMBER_TYPE" data-values="IAE">교육조교</a> <!-- 교육조교 -->													
+									<a href="javascript:void(0);" class="param" data-url='/hm/info/people' data-keys="OUT_MEMBER_TYPE" data-values="IAA">보조조교</a> <!-- 보조조교 -->
+								</div>
+								<a href="javascript:void(0);" class="param" data-url='/hm/info/people' data-keys="OUT_MEMBER_TYPE" data-values="IE">직원</a> <!-- 직원 -->
+							</div>
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/info/center')">센터소개</a> <!-- 센터소개 -->										
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/award/list')">도연상</a> <!-- 도연상 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/info/majorPerfoResults')">주요실적</a> <!-- 주요실적 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/info/promotionalVideo')">홍보영상</a> <!-- 홍보영상 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/info/InfoGuide')">이용안내</a> <!-- 이용안내 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/info/location')">찾아오시는길</a> <!-- 찾아오시는 길 -->
+						</div>
+					</li>
+					<li class="accordion">
+						<h2>연구활동</h2> <!-- 연구활동 -->
+						<div class="a_depth1 lab_accordion"></div>
+					</li>
+					<li class="accordion">
+						<h2>시설안내</h2> <!-- 시설안내 -->
+						<div class="a_depth1">
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/facility/researchFacilities')">연구시설</a> <!-- 연구시설 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/admission/list');">입소안내</a> <!-- 입소안내 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/facility/process_info')">공정안내</a> <!-- 공정안내 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/equipInfo/list')">장비소개</a> <!-- 장비소개 -->
+							<a href="javascript:void(0);" onclick="goPageMoveBlank('/hm/content/board/main');">장비배치현황</a> <!-- 장비현황 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/equipInfo/reservation');">장비예약현황 </a> <!-- 장비예약현황 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/facility/0_5uCMOS')">표준공정</a> <!-- 표준공정 -->
+							<div class="a_depth2">
+								<a href="javascript:void(0);" onclick="goPageMove('/hm/facility/0_5uCMOS')">Standard 0.5um CMOS 표준공정</a> <!-- 0.5um CMOS 표준공정 -->
+								<a href="javascript:void(0);" onclick="goPageMove('/hm/facility/0_5uPolyTFT')">0.5um poly TFT</a>
+								<a href="javascript:void(0);" onclick="goPageMove('/hm/facility/0_25uCMOS')">Standard 0.25um CMOS 표준공정</a> <!-- 0.25um CMOS 표준공정 -->
+							</div>
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/equipInfo/charge')">장비 사용료 </a> <!-- 장비사용료 -->	
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/counsel/list')">상담</a> <!-- 상담 -->						
+						</div>
+					</li>
+					<li class="accordion">
+						<h2>신청</h2> <!-- 신청 -->
+						<div class="a_depth1">
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/admission/detail')">입소신청</a> <!-- 입소신청 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/account/hm/list')">계정관리</a> <!-- 계정관리 -->
+							<!-- <a href="javascript:void(0);">교육영상</a> -->
+				     		<!-- <a href="javascript:void(0);" onclick="goPageMove('/hm/route/request/procRecepEquipResrv')">공정접수 및 장비 예약</a> -->
+				     		<!-- <div class="a_depth2"> -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/route/request/sorder/form')">공정접수</a> <!-- 공정접수 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/equipReservation/list')">측정장비 예약</a> <!-- 측정장비 예약 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/material/list')">재료판매</a> <!-- 재료판매 -->
+							<!-- </div> -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/quotation/request')">견적서</a> <!-- 견적서 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/event/equip')">장비 사용자 교육 신청</a> <!-- 장비 사용자 교육신청 -->
+
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/route/request/designEnvSup');">설계환경지원</a> <!-- 설계환경지원 -->
+
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/pubFacility/list')">실 예약(회의실 세미나실 공용좌석)</a> <!-- 실 예약(회의실 세미나실) -->
+
+							<!--숨김처리-->
+							
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/cleanRoom/form-n')">야간/공휴일 청정실 사용신청</a> <!-- 야간/공휴일 청정실 사용신청 -->
+						</div>
+					</li>
+					<li class="accordion">
+						<h2>알림공간</h2> <!-- 알림공간 -->
+						<div class="a_depth1">
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/notice/list')">공지사항</a> <!-- 공지사항 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/announce/list')">장비소식</a> <!-- 장비소식 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/news/list')">보도자료</a> <!-- 보도자료 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/echoHealth/list')">환경안전건강</a> <!-- 환경안전건강 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/qna/list')">QnA</a>
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/faq/list')">FAQ</a>
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/sos/list')">공정장비SOS</a> <!-- 공정장비SOS -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/seminar/list');">알림판</a> <!-- 알림판 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/new/list');">Hot news</a>
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/anonymous-suggestion/list');">익명건의함</a> <!-- 익명건의함 -->
+						</div>
+					</li>
+					<li class="accordion">
+						<h2>자료실</h2> <!-- 자료실 -->
+						<div class="a_depth1">
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/form/list')">신청양식</a> <!-- 신청양식 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/rule/list')">규정소개 및 안내책자</a> <!-- 규정소개 및 안내책자 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/qc_report/list')">QC Report</a>
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/tec_report/list')">기술 보고서</a> <!-- 기술 보고서 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/recipe/list')">공개 Recipe</a> <!-- 공개 Recipe -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/data/list')">연구소 자료</a> <!-- 연구소 자료 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/board/equip-oper-report/list')">장비운영보고서</a> <!-- 장비운영보고서 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/info/relatedSite')">관련사이트</a> <!-- 관련사이트 -->
+							<a href="javascript:void(0);" onclick="goPageMove('/hm/info/personalInfo')">개인정보처리방침</a> <!-- 개인정보처리방침 -->
+						</div>
+					</li>			
+				</ul>
+				
+			</div>
+			<div class="allmenu_b">
+	            
+            </div>
+		</div>
+	</div>
+</body>
+
+
+<script>
+var GB_LAYOUT_TYPE = "/main";
+var GB_LANG = "ko";
+var GB_MOBILE_FLAG = "";
+var GB_JOB_ACCESS_SKEY = null;
+
+var systemPrefix = "";
+var sshSsessionInfo = "N";
+var sshSystemInfoMod = "N";
+var sessionUser = "";
+var THIRD_CHECK = "";
+
+if(!isEmpty(sessionUser) && isEmpty(THIRD_CHECK)) {
+	openPopupThird();
+}
+
+//언어변환
+$(".lang_change").on("click", function(){
+	var lang = "ko";
+	if($(this).hasClass("en")){
+		lang = "en";
+	}
+	
+	ajaxJsonResultCallNoLoading("/lang/change", {"lang" : lang}, function(obj){
+		if(obj.success){
+			location.reload();
+		} else{
+			jAlert(null, obj.message ? obj.message : ajaxErrorMsg);
+		}
+	})
+})
+
+//페이지 이동
+$(document).on("click", ".goPageMove", function(){
+	var url = $(this).data("url");
+	goPageMove(url);
+});
+
+function goPageMove(URL) {
+	getPostByAccessInfo(URL);
+	postGoto("" + URL, null, "_self", "get");
+}
+
+function goPageMoveBlank(URL) {
+	getPostByAccessInfo(URL);
+	postGoto("" + URL, null, "_blank", "get");
+}
+
+function openPopupThird() {
+	jPopup(
+			"이용약관 개정안내",
+			"/user/hm/pop/third_check",
+			null,
+			"userSelectBtn",
+			[
+				{"btnId" : 'thirdSave', "btnName" : '확인', "btnIcon": 'icon-ok'},
+			],
+			null,
+			"popThirdCheck"
+	);
+}
+
+
+$(".isrc_wrap").on("click",".param", function(){
+	var URL = $(this).attr("data-url");
+	var keys = $(this).attr("data-keys");
+	var values= $(this).attr("data-values");
+	var param = {};
+	
+	if(keys && values){
+		
+		keys = keys.includes(",") ? keys.split(",") : [keys];
+		values =values.includes(",") ? values.split(",") : [values];
+		
+		$.each(keys, function(idx){
+			param[keys[idx]] = values[idx];
+		})
+	}
+	
+	getPostByAccessInfo(URL);
+	postGoto("" + URL, param, "_self", "get");
+});
+
+//로그아웃
+$(".logout_btn").on("click", function(){
+	logOut();
+})
+
+const user = navigator.userAgent;
+if ( user.indexOf("iPhone") > -1 || user.indexOf("Android") > -1 || user.indexOf("Mobile ") > -1) {
+	$("#btn_mobile_result").show();
+}
+
+$("#btn_mobile_result").on("click", function(){
+    postGoto("/route/result/hm/main", null, "_blank");
+})
+
+function logOut(){
+    var id = "";
+
+    fnMoveAccessPageHistory("", "N");
+
+    ajaxJsonResultCall('/user/logout', null, function(obj) {
+        if (obj.success) {
+            location.href = "";
+        } else {
+            jAlert(null, obj.message ? obj.message : ajaxErrorMsg);
+        }
+    });
+}
+
+$(function(){	
+	// 서브 페이지에서 헤더 폰트 색상 변경
+	var path = location.pathname;
+	if(path != "/" && path != null && path != "" && path != "/nhome/"){
+		$("#header").addClass("active");
+	}	
+	$(".top_gnb > ul").hover(function(){
+		$("#header").stop().animate({"height":"417px"},300);
+		$("#header").addClass("active");		
+	});
+	$(".top_gnb > ul").mouseleave(function(){
+		$("#header").stop().animate({"height":"117px"},200);
+		
+		if(path == "/" || path == null || path == "" || path == "/nhome/"){
+			$("#header").removeClass("active");
+		}
+		$("#header .depth1 .depth2").css("display","none");
+	});		
+	$("#header .depth1").hover(function(){
+		$("#header .depth1 .depth2").css("display","none");
+		$(this).find(">div").css("display","block");		
+	});
+})
+
+
+/* // navigator 설정 ,background 사진 설정
+	function setMenum(){
+		
+		var path = location.pathname; 
+		
+		$(".dep1").each(function(){
+			var url = $(this).data("url");
+			// 페이지 url, 메뉴 url 매칭시 셋팅
+			
+			 if(url == path){
+				// -- start --
+				var $menu = $(this).data("menu").split(",");
+				var navi_title ="";
+				
+				/* // navi 셋팅
+				$.each($menu, function(i,v){
+					$(".lacation .navi").append("<li>"+v+"</li>");
+					navi_title = v;
+				})
+				
+				$(".lacation").append("<h2 class='navi_title'>"+navi_title+"</h2>"); 
+				
+				// -- end --
+				return false;
+			} 
+		})
+		
+		//background 사진 설정
+		$(".dep1").each(function(){
+			var url = $(this).data("url");
+			
+			//li의 index로 class추가
+			/* if(url == path){
+				var index = $(this).parent().parent().index() + 1;
+				var $bg = $(".addClass");
+				$bg.addClass("sub_visual"+index);
+			} 
+		})
+	} */
+
+//전체 메뉴 세팅
+$('.top_all_menu').click(function(){
+	//스크롤 중복 방지
+	document.querySelector('body').style.overflow = "hidden";
+	
+	if (window.innerWidth > 1280) {
+		//화면 가로 크기가 1280 이상이면
+		document.getElementById('all_menu').className = "allmenu_wrap";
+		//서브메뉴 - 열림
+		$(".a_depth2").show();
+		$(".a_depth1").show();
+		$('.allmenu_wrap').show("slide", {direction: "right"}, 1000);
+	}else{
+		//화면 가로 크기가 1280 이하면
+		//서브메뉴 닫혀있음
+		$(".a_depth1").hide();
+		//서브-서브 메뉴 - 닫힘
+		$(".a_depth2").hide();
+		
+		//클래스명 모바일 전용으로 변경
+		document.getElementById('all_menu').className = "allmenu_m";
+		$('.allmenu_m').children('.inner').css( "overflow", "auto" );
+		$('.allmenu_m').animate({width: 'toggle'});
+		if(!isEmpty(sessionUser)) {
+			$(".allmenu_m").children(".inner").addClass("on");
+		}
+	}
+});
+
+//전체 메뉴 닫기
+$('.close').click(function(){
+	if (window.innerWidth > 1280) {
+		document.getElementById('all_menu').className = "allmenu_wrap";
+		$('#all_menu').hide("slide", { direction: "right" }, 1000);
+	}else{
+		
+		$('#all_menu').children('.inner').css( "overflow", "hidden" );
+		$('#all_menu').animate({width: 'toggle'});
+		
+		//열려있는 메뉴 닫힘
+		$(".accordion").siblings("li").children("div").slideUp(500);
+		$(".accordion").siblings("li").removeClass('active');
+	}
+	
+	//스크롤 다시 생성
+	document.querySelector('body').style.overflow = "auto";
+});
+
+//모바일 전체 메뉴 아코디언
+$(".accordion").click(function(){
+    var thisLi = $(this).children('.a_depth1');	
+	if (window.innerWidth < 1280) {
+	    //클릭 메뉴 활성
+	    $(this).addClass('active');
+	    thisLi.slideToggle(500);	//열려있으면 닫힘, 닫혀있으면 열림
+
+	    //$(this) 외의 요소에 적용
+	    $(this).siblings("li").children("div").slideUp(500);
+	   	$(this).siblings("li").removeClass('active');
+	}
+});
+
+//서브 메뉴 클릭하면 내려오게 * 2단까지
+$(".a_depth2").prev().on('click', function() {
+	//모바일일때만
+	if (window.innerWidth < 1280) {
+	    var thisNext = $(this).next();
+	    if (thisNext && thisNext.is(':visible')) {
+	      thisNext.slideUp();
+	      return false;
+	    }
+	    if (thisNext && !(thisNext.is(':visible'))) {
+	      thisNext.slideDown();
+	      return false;
+	    }
+	}
+});
+
+function getPostByAccessInfo(PAGE_URL){
+	GB_JOB_ACCESS_SKEY = fnMoveAccessPageHistory(PAGE_URL, 'N');
+}
+</script>
+
+</html>
+
+	<div id="wrap" class="isrc_wrap">
+
+		<div class="section section1">
+			<div class="inner">					
+				<div class="new_wrap">
+					<div class="btn_wrap">
+						<a href="javascript:void(0);" class="prev">이전</a>
+						<a href="javascript:void(0);" id="new_controll">정지</a>
+						<a href="javascript:void(0);" class="next">다음</a>
+						<a href="/hm/board/new/list" class="more">더보기</a>
+					</div>
+					<div class="new_con">
+					
+					</div>
+				</div>
+			</div>
+			<div class="quick_wrap">
+				<ul>
+					<li>
+						<a href="javascript:void(0);" onclick="goPageMove('/hm/admission/list');" class="quick1">입소신청</a> <!-- 입소신청 -->
+					</li>
+					<li>
+						<a href="javascript:void(0);" onclick="goPageMove('/hm/route/request/procRecepEquipResrv');" class="quick2">공정접수 및<br/>장비예약</a> <!-- 공정접수 및<br/>장비예약 -->
+					</li>
+					<li>
+						<a href="javascript:void(0);" onclick="goPageMove('/hm/event/equip');" class="quick3">장비사용자<br/>교육신청</a> <!-- 장비사용자<br/>교육신청 -->
+					</li>
+					<li>
+						<a href="javascript:void(0);" onclick="goPageMove('/hm/material/list')" class="quick4">재료판매</a> <!-- 재료판매 -->
+					</li>
+					<li>
+						<a href="javascript:void(0);" onclick="goPageMove('/hm/route/request/eBeamProRecep')" class="quick5">E-beam<br/>공정접수</a> <!-- E-beam<br/>공정접수 -->
+					</li>
+					<li>
+						<a href="javascript:void(0);" onclick="goPageMove('/hm/pubFacility/list')" class="quick6">실예약 바로가기	</a> <!-- 실예약 바로가기 -->
+					</li>
+ 					<li>
+ 						<a href="javascript:void(0);" class="quick7 process_info_file">공정접수절차<br/>PDF다운로드</a><!-- 공정접수 절차<br/>(PDF)다운로드 -->
+					</li>
+				</ul>
+			</div>
+			<div class="bg"></div>
+		</div>
+		
+		<div class="section section2">
+			<div class="inner">
+				<h2><span>NEWS</span>알림공간</h2> <!-- NEWS 알림공간 -->
+				<ul class="board">
+					<li>
+						<div class="tt_box">
+							<ul class="news_tab">
+								<li><a href="javascript:void(0);" onClick="newsTab(1);" class="active">공지사항</a></li> <!-- 공지사항 -->
+								<li><a href="javascript:void(0);" onClick="newsTab(2);">보도자료</a></li> <!-- 보도자료 -->
+								<li><a href="javascript:void(0);" onClick="newsTab(3);">장비소식</a></li> <!-- 장비소식 -->
+							</ul>
+							<div class="main_btn">
+								<a href="/hm/board/notice/list" id="boardMore" class="more">더보기</a> <!-- 더보기 -->
+							</div>								
+						</div>
+						<ul class="noticeBoard" id="board">
+						</ul>
+						<ul class="newsBoard" id="board" style="display:none;"></ul>
+						<ul class="announceBoard" id="board" style="display:none;"></ul>
+					</li>
+					<li class="popzone">
+						<div class="tt_box">
+							<h2>알림판</h2> <!-- 알림판 -->
+							<div class="main_btn">
+								<a href="javascript:void(0);" class="prev">이전</a>
+								<a href="javascript:void(0);" id="popzone_controll" class="stop">정지</a>
+								<a href="javascript:void(0);" class="next">다음</a>								
+							</div>
+						</div>
+						<div class="main_slide">
+						</div>
+					</li>
+				</ul>
+				<ul class="news_btn">
+					<li class="news_b1">
+						<a href="/hm/info/promotionalVideo">
+							<span>MEDIA</span>
+							반도체공동연구소<br/>홍보영상 <!-- 반도체공동연구소<br/>홍보영상 -->
+						</a>
+					</li>
+					<li class="news_b2">
+						<a href="/hm/board/tec_report/list">
+							<span>REPORT</span>
+							반도체공동연구소<br/>기술보고서 <!-- 반도체공동연구소<br/>기술보고서 -->
+						</a>
+					</li>
+					<li class="news_b3">
+						<a href="/hm/board/qna/list">
+							<span>Q&A</span>
+							반도체공동연구소에<br/>관련된 질문과 답변 <!-- 반도체공동연구소에<br/>관련된 질문과 답변  -->
+						</a>
+					</li>
+					<li class="news_b4">
+						<a href="/hm/board/faq/list">
+							<span>FAQ</span>
+							자주 묻는 질문 <!-- 자주 묻는 질문 -->
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+		
+		<div class="section section3">
+			<div class="main_isrc">
+				<div>
+					<div class="inner">
+						<div class="isrc_box">
+							<span>ABOUT US</span>
+							<h2>ISRC</h2>
+							
+							
+							<h3>ISRC는 공공성을 목적으로 <br/>설립되었습니다.</h3>
+							<p>반도체 기초연구와 고급 인재 양성을 목적으로 문교부(현 교육부) 주도하에 <br/>대한민국 최고의 고가 연구장비 공동활용 시설로 구축 </p>
+							
+							
+							
+							<a href="" class="b_isrc1">환경안전 교육 동영상 보기</a> <!-- 환경안전 교육 동영상 보기 -->
+							<a href="javascript:void(0);" class="b_isrc2 process_info_file">공정접수 절차 다운로드</a> <!-- 공정접수 절차 다운로드 -->
+							<a href="" class="b_isrc3">공정접수 체크리스트 다운로드</a> <!-- 공정접수 체크리스트 다운로드 -->
+						</div>
+				
+						<div class="vision_box">
+							<ul>
+								<li class="vision">
+									<h4>비전 및 설립목적</h4> <!-- 비전 -->
+									<h5>VISION</h5>
+									<a href="/hm/info/humanResourcesDevelopment">비전</a> <!-- 인재양성 -->
+									<a href="/hm/info/publicity">설립목적</a> <!-- 공공성 -->
+								</li>
+								<li class="history">
+									<h4>연혁</h4> <!-- 연혁 -->
+									<h5>HISTORY</h5>
+									<a href="/hm/info/humanResourcesDevelopment">SINCE 1985</a>
+								</li>
+							</ul>
+						</div>						
+					</div>		
+				</div>
+			</div>
+			<div class="site_link">
+				<div class="inner">
+					<ul>
+						<li class="site_logo">
+							<ul>
+								<li>
+									<a href="https://www.msit.go.kr" target="_blank" rel="noopener noreferrer"><img src="/resources/images/isrc/main/logo/01.png" alt="과학기술정보통신부"></a>
+								</li>							
+								<li>
+									<a href="https://www.ksia.or.kr" target="_blank" rel="noopener noreferrer"><img src="/resources/images/isrc/main/logo/02.png" alt="한국반도체산업협회"></a>
+								</li>
+								<li>
+									<a href="https://www.3n.or.kr/tfl/facility_lists" target="_blank" rel="noopener noreferrer"><img src="/resources/images/isrc/main/logo/03.png" alt="N-Facility"></a>
+								</li>
+								<li>
+									<a href="https://www.kanc.re.kr" target="_blank" rel="noopener noreferrer"><img src="/resources/images/isrc/main/logo/04.png" alt="한국나노기술원"></a>
+								</li>
+								<li>
+									<a href="https://www.nano.re.kr" target="_blank" rel="noopener noreferrer"><img src="/resources/images/isrc/main/logo/05.png" alt="포항공과대학교 나노융합기술원"></a>
+								</li>
+								<li>
+									<a href="https://www.nnfc.re.kr" target="_blank" rel="noopener noreferrer"><img src="/resources/images/isrc/main/logo/06.png" alt="나노종합기술원"></a>
+								</li>
+								<li>
+									<a href="https://www.etri.re.kr" target="_blank" rel="noopener noreferrer"><img src="/resources/images/isrc/main/logo/07.png" alt="한국전자통신연구원"></a>
+								</li>
+								<li>
+									<a href="https://www.dgist.ac.kr" target="_blank" rel="noopener noreferrer"><img src="/resources/images/isrc/main/logo/08.png" alt="대구경북과학기술원"></a>
+								</li>
+								<li>
+									<a href="https://www.kitech.re.kr" target="_blank" rel="noopener noreferrer"><img src="/resources/images/isrc/main/logo/09.png" alt="한국생산기술연구원"></a>
+								</li>
+								<li>
+									<a href="https://www.kimm.re.kr" target="_blank" rel="noopener noreferrer"><img src="/resources/images/isrc/main/logo/10.png" alt="한국기계연구원"></a>
+								</li>
+							</ul>
+						</li>
+						<li class="main_btn">
+							<a href="" class="prev">이전</a>
+							<a href="javascript:void(0);" class="controll">정지</a>
+							<!-- <a href="" class="play">시작</a> -->
+							<a href="" class="next">다음</a>					
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="scroll_box">
+		<ul>
+			<li class="scroll1 active">
+				<a href="javascript:void(0);"><span>MAIN</span></a>
+				<div></div>
+			</li>
+			<li class="scroll2">
+				<a href="javascript:void(0);"><span>NEWS</span></a>
+				<div></div>
+			</li>
+			<li class="scroll3">
+				<a href="javascript:void(0);"><span>ISRC</span></a>
+				<div></div>
+			</li>
+		</ul>
+		
+	</div>
+	
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+$(document).ready(function() {
+	$(".p_policy").click(function() {
+		postGoto("/hm/info/personalInfo", null, null,"get");
+	});
+	// 건의함 메일 주소는 클릭할 때 조립한다 - HTML 원문에 이메일을 남기지 않음 (ISRC #638 WSCAN 이메일 노출)
+	$(".mail_suggest").click(function() {
+		location.href = "mailto:" + $(this).attr("data-id") + "@" + $(this).attr("data-domain");
+	});
+
+	$(".no_email").click(function() {
+		$(".popup_900.no_email_pop").css("display","block");
+	});
+	$(".no_email_pop .close").click(function() {
+		$(".popup_900.no_email_pop").css("display","none");
+	});
+});
+</script>
+
+<!-- footer -->
+<div id="footer">
+	<div class="footer_menu">
+		<div class="inner">
+			<a href="javascript:void(0);" class="p_policy">개인정보처리방침<!-- 개인정보처리방침 --> </a><a href="javascript:void(0);" class="no_email">이메일무단수집거부<!-- 이메일주소 무단 수집거부 --> </a><a href="/hm/info/InfoGuide">이용안내<!-- 이용안내 --></a><a href="javascript:void(0);" class="mail_suggest" data-id="isrc" data-domain="snu.ac.kr">건의함<!-- 건의함 --></a><a href="/hm/info/location">찾아오시는길<!-- 찾아오시는 길 --></a>
+		</div>
+	</div>
+	<div class="footer_con inner">
+		<h2>서울대학교 반도체공동연구소</h2> <!-- 서울대학교 반도체공동연구소 -->
+
+		
+			
+				<p>서울특별시 관악구 관악로 1, 서울대학교 반도체공동연구소(104동, 104-1, 104-4)</p>
+			
+			
+		
+		<p>상호명 : 서울대학교 반도체공동연구소&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;대표 : 이혁재 </p>
+		<p>사업자등록번호 : 119-82-11767</p>
+		<p>회원가입 및 계정 : 02-880-8640 / 공정 접수 : 02-880-5458 / 정산 및 결제 : 02-880-5461</p>
+		<br/>
+		<p>Copyright(c) 2022 Seoul National University. Inter-university Semiconductor Research Center. All rights reserved.</p>
+	</div>
+</div>
+
+<div class="popup_900 no_email_pop">
+	<div class="popup_wrap">
+
+		<h3>이메일주소 무단 수집거부<a href="javascript:void(0);" class="close">닫기</a></h3>
+		<div>
+			본 웹사이트에 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적 장치를 이용하여 무단으로 수집하는 것을 거부하며,<br/>이를 위반 시 정보통신망법에 의해 형사 처벌됨을 유념하시기 바랍니다.<br/>
+			[게시일 2008년 2월 12일]
+		</div>
+
+
+<!-- 		<h3>Prohibition of the unauthorized collection of email addresses<a href="javascript:void(0);" class="close">닫기</a></h3> -->
+<!-- 		<div> -->
+<!-- 			The ISRC prohibits the unauthorized collection of email addresses published on this website using email address collection programs or other technical devices. <br/>Please note that all violations are subject to criminal prosecution under the Act on Promotion of Information and Communications Network Utilization and Information Protection.<br/> -->
+<!-- 			[Posted December 27, 2023] -->
+<!-- 		</div> -->
+
+	</div>
+</div>
+
+
+
+
+</body>
+
+
+<script>
+var section2Top = $(".section2").offset().top;
+var section3Top = $(".section3").offset().top;
+
+window.onload = function () {
+	if (window.innerWidth > 1280) {
+		$(".section").each(function (i) {
+            // 개별적으로 Wheel 이벤트 적용
+            $(this).on("mousewheel DOMMouseScroll", function (e) {
+                e.preventDefault();
+                	
+                var delta = 0;
+                if (!event) event = window.event;
+                if (event.wheelDelta) {
+                    delta = event.wheelDelta / 120;
+                    if (window.opera) delta = -delta;
+                } else if (event.detail) delta = -event.detail / 3;
+                var moveTop = null;
+                var scrollHeight = $(document).height() - 211;
+                // 마우스휠을 위에서 아래로
+                if (delta < 0) {
+                    if ($(this).next() != undefined) {
+                    	
+                    	// 마지막 section -> footer 스크롤 이동
+                        if($(this).hasClass('section3')){
+                        	 moveTop = $(document).height();
+                        }else{
+	                        moveTop = $(this).next().offset().top;
+                        }
+                    }
+                // 마우스휠을 아래에서 위로
+                } else {
+                	 if ($(this).prev() != undefined) {
+	                	 if($(document).scrollTop() > $('.section3').offset().top){
+	                		 moveTop = $('.section3').offset().top;
+	                	 }else{
+	                		 moveTop = $(this).prev().offset().top;
+	                	 }
+                	 }
+                }
+                // 화면 이동 0.8초(800)
+                $("html,body").stop().animate({
+                    scrollTop: moveTop + 'px'
+                }, {
+                    duration: 800, complete: function () {
+                    }
+                });
+                
+                // 우측 아이콘 - 슬라이드 위치에 따라 동적 변경
+                if(section2Top > moveTop){
+                	$(".scroll1").addClass("active");
+                	$(".scroll2").removeClass("active");
+                	$(".scroll3").removeClass("active");
+                }else if(section3Top <= moveTop){
+                	$(".scroll3").addClass("active");
+                	$(".scroll2").removeClass("active");
+                	$(".scroll1").removeClass("active");
+                }else if((section2Top <= moveTop) && (section3Top > moveTop)){
+                	$(".scroll2").addClass("active");
+                	$(".scroll3").removeClass("active");
+                	$(".scroll1").removeClass("active");
+                }
+            });
+        });
+	}
+}
+
+$(function(){
+	// main set
+	set_main();
+	
+	// 최신뉴스 공지사항 display none 해제
+	$(".noticeBoard").css("display", "block");
+	
+	if(!isEmpty("")){
+		jAlert(null, "");
+	}
+})
+
+
+var whatsNewSlider;
+var seminarBig;
+var seminarSmall;
+var seminarInfoSlider;
+
+//===========반응형 슬라이드 세팅 ====================
+function configureSlider() {
+	//화면 크기
+	var width = window.innerWidth;
+
+//===== Hot news 슬라이드 =======================================
+	var whatsNewConfig = {
+	    auto				: true,		// 슬라이드 자동시작
+	    infiniteLoop 		: true,		// 무한 loop
+	    pager 				: false,	// pager 여부
+	    controls			: false,	// [prev/next] 버튼
+	    autoControls		: true,		// [start/stop] 버튼
+	    autoControlsCombine : true,  	// [start/stop] 버튼 하나로
+		wrapperClass		: 'new_con-wrapper',
+		autoControlsSelector: '.btn_wrap .controll',
+		startText			: '시작',
+		stopText			: '정지',
+		pause				: 2500,
+		moveSlides			: 1,
+	}
+
+	if(whatsNewSlider){
+		if(width < 1280){
+			whatsNewSlider.reloadSlider(whatsNewConfig);
+		}else if(width < 768){
+			whatsNewSlider.reloadSlider(whatsNewConfig);
+		}else if(width < 500){
+			whatsNewSlider.reloadSlider(whatsNewConfig);
+		}else if(width < 350){
+			whatsNewSlider.reloadSlider(whatsNewConfig);
+		}
+	}
+
+//===== 알림판 슬라이드 =======================================
+	
+	pagerCustom:"#custom_pager"
+
+	var bigConfig = {
+		       auto					: true,		// 슬라이드 자동시작
+		       infiniteLoop 		: true,		// 무한 loop
+		       pager 				: false,	// pager 여부
+		       controls				: false,	// [prev/next] 버튼
+		       autoControls			: false,	// [start/stop] 버튼
+		       autoControlsCombine 	: false,  	// [start/stop] 버튼 하나로
+		       speed				: 500,		// 스피드 0.5초
+		       pause				: 5000,		// 대기시간 5초
+		       slideWidth			: '589px',
+		       minSlides			: 1,
+		       maxSlides			: 1,
+		       moveSlides			: 1,
+		       wrapperClass			: 'section2-wrapper',
+			   onSlideBefore: function ($slideElement, oldIndex, newIndex){
+				 //현재 페이지
+                 var current_index = seminarBig.getCurrentSlide()+1;
+                 if(current_index > 0){
+                	 $(".changePage").html(current_index);
+                 }else{
+                	$(".changePage").html(current_index);
+                 };
+               }
+
+		};
+	
+// 	var smallConfig = {
+// 			auto				: true,			// 슬라이드 자동시작
+// 			infiniteLoop 		: true,			// 무한 loop
+// 	        pager 				: false,		// pager 여부
+// 	        controls			: false,		// [prev/next] 버튼
+// 	        autoControls		: false,		// [start/stop] 버튼
+// 	        autoControlsCombine	: false,  		// [start/stop] 버튼 하나로
+// 	        speed				: 500,			// 스피드 0.5초
+// 	        pause				: 5000,			// 대기시간 5초
+// 	        slideWidth			: 185,
+// 	        minSlides			: 3,
+// 	        maxSlides			: 3,
+// 	        moveSlides			: 1,
+// 	        startSlide			: 1,
+// 	        touchEnabled 		: false,		// a링크 사용 시 추가 필수
+// 	        wrapperClass		: 'section2-wrapper-sub'
+// 		}
+	
+// 	var infoConfig = {
+// 			auto				: true,			// 슬라이드 자동시작
+// 			infiniteLoop 		: true,			// 무한 loop
+// 	        pager 				: false,		// pager 여부
+// 	        controls			: false,		// [prev/next] 버튼
+// 	        autoControls		: false,		// [start/stop] 버튼
+// 	        autoControlsCombine	: false,  		// [start/stop] 버튼 하나로
+// 	        speed				: 500,			// 스피드 0.5초
+// 	        pause				: 5000,			// 대기시간 5초
+// 	        moveSlides			: 1,
+// 	        wrapperClass		: 'section2-wrapper-info',
+
+// 		};
+	
+	if(seminarBig){
+		if(width < 1000){
+			  seminarBig.reloadSlider(bigConfig);
+			 $('.section2-wrapper .bx-viewport').css('height', '250px');
+		}else{
+			seminarBig.reloadSlider(bigConfig);
+			$('.section2-wrapper .bx-viewport').css('height', '330px');
+		}
+	}
+}
+
+$(window).on("orientationchange resize", configureSlider);
+configureSlider();
+
+
+//===========메인 페이지 정보, html ========================================
+function set_main() {
+	ajaxJsonResultCall ('/school/main/json', null, function(obj) { 
+
+//====== What’s New html set ===========================================
+		var mainNewList = obj.mainNewList;
+		var html = "";
+		//* 메인 노출이 하나도 없으면 error 발생 -> 분기처리
+		if(mainNewList.length>0){
+			for(var i=0; i<mainNewList.length; i++) {
+			// 이미지 셋팅
+			var img = "";
+			var FILE_SKEY = mainNewList[i].FILE_SKEY;
+			// FILE_SKEY→FILE_CRT_INFO 2안 전환: HomeFacadeImpl.selectMain()이 이제 FILE_CRT_INFO를 채워서 내려줌
+			var FILE_CRT_INFO = mainNewList[i].FILE_CRT_INFO;
+			var PHOTO_URL = mainNewList[i].PHOTO_URL;
+			var TITLE = mainNewList[i].SUBJECT;
+			var CONTENT = mainNewList[i].CONTENT;
+			var CREATE_DATE = mainNewList[i].CREATE_DATE;
+			var imgFind = CONTENT.indexOf('/attach');
+
+			// 외부 이미지
+			if(PHOTO_URL && PHOTO_URL.indexOf("http") == 0){
+				img  = '<img src="'+PHOTO_URL+'">';
+			}
+			// 내부 메인이미지
+			else if(FILE_SKEY){
+				// 기존 코드: img = makeFileImage(FILE_SKEY);
+				img = makeFileImage(FILE_CRT_INFO);
+			}
+			// 없음
+			else{
+				img  = '<img src="/resources/images/isrc/main/new_img.png" alt="ISRC 0.5um CMOS 표준공정ISRC 0.5um 공정ISRC 0.5um 이미지">';
+			}
+
+			CONTENT = CONTENT.replaceAll('<p>', '');
+			CONTENT = CONTENT.replaceAll('</p>', '');
+			CONTENT = CONTENT.replaceAll('<br>', '');
+			
+			html += '<ul>';
+			html += '<li>';
+			html += 	'<h2>Hot News</h2>';			
+		
+			if(imgFind == -1){
+				html += '<h3>'+TITLE+'</h3>';
+				html += '<div class="text">';
+			}
+		//	html += 	'<span>'+CREATE_DATE+'</span>';
+		//	html += 	'<a href="javascript:void(0);" class="gotoDetail" data-skey="'+mainNewList[i].BOARD_SKEY+'" data-id="'+mainNewList[i].BOARD_ID+'">자세히보기</a>';
+			html += CONTENT;
+			html += '</div></li>';
+			html += '<li>';
+			html +=  img;
+			html += '</li>';
+			html += '</ul>';
+			
+		};
+		}else{
+			html += '<ul>';
+			html += '<li>';
+			html += 	'<h2>Hot News</h2>';	
+			html += '<div class="text">';
+			//메인 노출 글이 없는 경우 CONTENT 대체
+			html += '현재 게시된 소식이없습니다.';
+			
+			html += '</li>';
+			html += '</ul>';
+		}
+		
+		
+		$(".new_con").html(html); 	
+// 		$(".text p").css("white-space", "nowrap");
+	
+		// What’s New slider
+		//초기 세팅 화면이 1280 이상일때
+		//메인 노출 글이 있을 때만 슬라이더 실행
+		if(mainNewList.length>0){
+			whatsNewSlider = $('.new_con').bxSlider({
+		    auto				: true,		// 슬라이드 자동시작
+	        infiniteLoop 		: true,		// 무한 loop
+	        pager 				: false,	// pager 여부
+	        controls			: false,	// [prev/next] 버튼
+	        autoControls		: true,		// [start/stop] 버튼
+	        autoControlsCombine : true,  	// [start/stop] 버튼 하나로
+			wrapperClass		: 'new_con-wrapper',
+			autoControlsSelector: '.new_top .controll',	
+			startText			: '시작',
+			stopText			: '정지',
+			pause				: 3500,
+			moveSlides			: 1,
+
+		});
+		}
+		
+		
+		
+//====== 알림판 html set ===========================================	
+
+		var mainSeminarList = obj.mainSeminarList;
+		var htmlForSeminar1 = "";
+		var htmlForSeminar2 = "";
+
+		for(var i=0; i<mainSeminarList.length; i++) {
+			// 이미지 셋팅
+			var img = "";
+			var FILE_SKEY = mainSeminarList[i].FILE_SKEY;
+			// FILE_SKEY→FILE_CRT_INFO 2안 전환: HomeFacadeImpl.selectMain()이 이제 FILE_CRT_INFO를 채워서 내려줌
+			var FILE_CRT_INFO = mainSeminarList[i].FILE_CRT_INFO;
+			var PHOTO_URL = mainSeminarList[i].PHOTO_URL;
+			var BOARD_SKEY = mainSeminarList[i].BOARD_SKEY;
+			var BOARD_ID = mainSeminarList[i].BOARD_ID;
+			var TITLE = mainSeminarList[i].TITLE;
+			// 외부 이미지
+
+			if(PHOTO_URL && PHOTO_URL.indexOf("http") == 0){
+				img  = '<img src="'+PHOTO_URL+'">';
+			}
+			// 내부 메인이미지
+			else if(FILE_SKEY){
+				// 기존 코드: img = '<img class="gotoDetail" src="' + systemPrefix + '/attach/download?FILE_SKEY=' + FILE_SKEY + '" alt="이미지" data-skey="'+BOARD_SKEY+'" data-id="'+BOARD_ID+'">';
+				img = '<img class="gotoDetail" src="' + systemPrefix + '/attach/download?FILE_CRT_INFO=' + FILE_CRT_INFO + '" alt="이미지" data-skey="'+BOARD_SKEY+'" data-id="'+BOARD_ID+'">';
+			}
+			// 없음
+			else{	//이미지가 없는경우 기본이미지 x 보여주지 않음으로 수정
+// 				img  = '<img src="/resources/images/isrc/main/new_img.png" alt="ISRC 0.5um CMOS 표준공정ISRC 0.5um 공정ISRC 0.5um 이미지">';
+			}
+
+			htmlForSeminar1 += img;
+		};
+
+		$('.section2 .main_slide').html(htmlForSeminar1);
+	
+		//알림판 슬라이드
+		seminarBig = $(".section2 .main_slide").bxSlider({
+			auto				: true,		// 슬라이드 자동시작
+			infiniteLoop 		: true,		// 무한 loop
+	        pager 				: false,	// pager 여부
+	        controls			: true,	// [prev/next] 버튼
+	        autoControls		: true,	// [start/stop] 버튼
+	        autoControlsCombine	: false,  	// [start/stop] 버튼 하나로
+	        speed				: 500,		// 스피드 0.5초
+	        pause				: 5000,		// 대기시간 5초
+	        slideWidth			: '589px',
+			minSlides			: 1,
+			maxSlides			: 1,
+			moveSlides			: 1,
+	        wrapperClass		: 'section2-wrapper'
+	});
+	
+		var slideQty = seminarBig.getSlideCount();
+		
+		var str = ' / '+slideQty;
+		$('.slide_btn > span').append(str);
+		$('.changePage').html(1);
+		
+//========== 작은 알림판 슬라이드 ===================================================
+	
+// 		var mainSeminarSubList = obj.mainSeminarList;
+// 		var htmlForSeminar1 = "";
+// 		var htmlForSeminar2 = "";
+		
+// 		for(var i=0; i<mainSeminarSubList.length; i++) {
+// 			// 이미지 셋팅
+// 			var img = "";
+// 			var FILE_SKEY = mainSeminarSubList[i].FILE_SKEY;
+// 			var PHOTO_URL = mainSeminarSubList[i].PHOTO_URL;
+// 			var TITLE = mainSeminarSubList[i].TITLE;			
+// 			// 외부 이미지 
+			
+// 			if(PHOTO_URL && PHOTO_URL.indexOf("http") == 0){
+// 				img  = '<img src="'+PHOTO_URL+'">';
+// 			}
+// 			// 내부 메인이미지
+// 			else if(FILE_SKEY){
+// 				img = makeFileImage(FILE_SKEY);	
+// 			}	
+// 			// 없음
+// 			else{
+// 				img  = '<img src="/resources/images/isrc/main/new_img.png" alt="ISRC 0.5um CMOS 표준공정ISRC 0.5um 공정ISRC 0.5um 이미지">';
+// 			}
+	
+// 			//htmlForSeminar2 += '<ul><li>';
+// 			htmlForSeminar2 += '<a href="javascript:void(0);" class="gotoDetail" data-skey="'+mainSeminarSubList[i].BOARD_SKEY+'" data-id="'+mainSeminarSubList[i].BOARD_ID+'">';
+// 			htmlForSeminar2 += img;
+// 			htmlForSeminar2 += '</a>';
+// 			//htmlForSeminar2 += '</li>';
+// 		};
+		
+		
+// 		$('.section2Box .sub_slide').html(htmlForSeminar2); 	
+
+// 		//작은 알림판 슬라이드
+// 		seminarSmall = $(".section2Box .sub_slide").bxSlider({
+// 			auto				: true,			// 슬라이드 자동시작
+// 			infiniteLoop 		: true,			// 무한 loop
+// 	        pager 				: false,		// pager 여부
+// 	        controls			: false,		// [prev/next] 버튼
+// 	        autoControls		: false,		// [start/stop] 버튼
+// 	        autoControlsCombine	: false,  		// [start/stop] 버튼 하나로
+// 	        speed				: 500,			// 스피드 0.5초
+// 	        pause				: 5000,			// 대기시간 5초
+// 	        slideWidth			: 185,
+// 	        minSlides			: 3,
+// 	        maxSlides			: 3,
+// 	        moveSlides			: 1,
+// 	        startSlide			: 1,
+// 	        touchEnabled 		: false,		// a링크 사용 시 추가 필수
+// 	        wrapperClass		: 'section2-wrapper-sub'
+// 		})
+		
+	
+		
+//========== 작은 알림판 html, 슬라이드 ===================================================
+		
+// 		var mainSeminarSubInfos = obj.mainSeminarList;
+// 		var info = "";
+// 		for(var i=0; i<mainSeminarSubInfos.length; i++) {
+// 			var content = "";
+// 			if(mainSeminarSubInfos[i].CONTENT != null && mainSeminarSubInfos[i].CONTENT != ""){
+// 				content = mainSeminarSubInfos[i].CONTENT;
+// 			}
+// 			info += '<li>'
+// 			info += '<a href="javascript:void(0);" class="gotoDetail" data-skey="'+mainSeminarSubList[i].BOARD_SKEY+'" data-id="'+mainSeminarSubList[i].BOARD_ID+'">'+mainSeminarSubInfos[i].SUBJECT+'</a>';
+// 			info += '<p>'+content+'</p></li>';
+// 		};
+		
+// 		$('.section2Box .seminarInfo').html(info); 	
+	
+// 		// 알림판 텍스트 슬라이드
+// 		seminarInfoSlider = $(".section2Box .seminarInfo").bxSlider({
+// 			auto				: true,			// 슬라이드 자동시작
+// 			infiniteLoop 		: true,			// 무한 loop
+// 	        pager 				: false,		// pager 여부
+// 	        controls			: false,		// [prev/next] 버튼
+// 	        autoControls		: false,		// [start/stop] 버튼
+// 	        autoControlsCombine	: false,  		// [start/stop] 버튼 하나로
+// 	        speed				: 500,			// 스피드 0.5초
+// 	        pause				: 5000,			// 대기시간 5초
+// 	        slideWidth			: 185,
+// 	        minSlides			: 1,
+// 	        maxSlides			: 1,
+// 	        moveSlides			: 1,
+// 	        wrapperClass		: 'section2-wrapper-info'
+// 		});
+		
+//====== 최신뉴스 html set ===========================================
+		
+		var mainNewsAllList = obj.mainNewsAllList;
+		var htmlForNews = "";
+		var noticeHtml = "";
+		var newsHtml = "";
+		var announceHtml = "";
+		
+		for(var i=0; i<mainNewsAllList.length; i++) {
+			var TITLE = mainNewsAllList[i].TITLE;		
+			var BOARD_SKEY = mainNewsAllList[i].BOARD_SKEY;
+			var BOARD_ID = mainNewsAllList[i].BOARD_ID;
+			var SUBJECT = mainNewsAllList[i].SUBJECT;
+			var CONTENT = "";
+			if(mainNewsAllList[i].CONTENT != null && mainNewsAllList[i].CONTENT != ""){
+				CONTENT = mainNewsAllList[i].CONTENT;
+			}
+			var CREATE_DATE = mainNewsAllList[i].CREATE_DATE
+			var THREE_DAYS_AGO = new Date();
+			THREE_DAYS_AGO.setDate(THREE_DAYS_AGO.getDate() - 15);
+            var isNew = new Date(CREATE_DATE) > THREE_DAYS_AGO;
+            var newBadgeHtml 	= isNew ? '<div class="new-badge">N</div>' : '';
+			
+			if(BOARD_ID == 'notice'){
+				noticeHtml += '<li class="gotoDetail" data-skey="'+BOARD_SKEY+'" data-id="'+BOARD_ID+'"><a href="javascript:void(0);">'+SUBJECT+'</a>'+ newBadgeHtml ;
+				noticeHtml += '<span>'+CREATE_DATE+'</span>';
+				noticeHtml += '</li>';
+			}else if(BOARD_ID == 'news'){
+				newsHtml += '<li class="gotoDetail" data-skey="'+BOARD_SKEY+'" data-id="'+BOARD_ID+'"><a href="javascript:void(0);">'+SUBJECT+'</a>'+ newBadgeHtml;
+				newsHtml += '<span class="date">'+CREATE_DATE+'</span>';
+				newsHtml += '</li>';
+			}else{
+				announceHtml += '<li class="gotoDetail" data-skey="'+BOARD_SKEY+'" data-id="'+BOARD_ID+'"><a href="javascript:void(0);">'+SUBJECT+'</a>'+ newBadgeHtml;
+				announceHtml += '<span class="date">'+CREATE_DATE+'</span>';
+				announceHtml += '</li>';
+			}
+		};
+
+		$('.noticeBoard').html(noticeHtml); 	
+		$('.newsBoard').html(newsHtml); 	
+		$('.announceBoard').html(announceHtml); 	
+	
+
+//====== site_link html set 관련사이트===========================================
+		
+	
+		var htmlForSite = "";
+		/*
+		
+		var mainContentRelatedSite = obj.mainContentRelatedSite;
+		
+		for(var i=0; i<mainContentRelatedSite.length; i++) {
+			// 이미지 셋팅
+			var img = "";
+			var FILE_SKEY = mainContentRelatedSite[i].PHOTO_SKEY;
+			var PHOTO_URL = mainContentRelatedSite[i].PHOTO_URL;	
+			var URL = mainContentRelatedSite[i].URL;
+			
+			// 외부 이미지 
+			if(PHOTO_URL && PHOTO_URL.indexOf("http") == 0){
+				img  = '<img src="'+PHOTO_URL+'">';
+			}
+			// 내부 메인이미지
+			else if(FILE_SKEY){
+				img = makeFileImage(FILE_SKEY);	
+			}	
+			// 없음
+			else{
+				img  = "";
+			}
+
+			htmlForSite += '<li>';
+			htmlForSite += 	'<a href="'+URL+'" class="gotoDetail">';
+			htmlForSite += img;
+			htmlForSite += 	'</a>';
+			htmlForSite += '</li>';
+		};
+
+		$('.site_logo').find('ul').html(htmlForSite); 	
+	
+		*/
+		//관련사이트 슬라이드
+		var siteSlider = $('.site_logo').find('ul').bxSlider({
+	        auto				: true,		// 슬라이드 자동시작
+	        infiniteLoop 		: true,		// 무한 loop
+	        pager 				: false,	// pager 여부
+	        controls			: true,		// [prev/next] 버튼
+	        autoControls		: true,		// [start/stop] 버튼
+	        autoControlsCombine : true,  	// [start/stop] 버튼 하나로
+	        wrapperClass		: 'site_logo-wrapper',
+	        speed				: 500,		// 스피드 0.5초
+	        pause				: 3000,		// 대기시간 5초
+	        slideWidth			: '',
+	        minSlides			: 1,
+	        maxSlides			: 7,
+	        moveSlides			: 1,
+	        nextSelector		: '.site_link .main_btn .next',
+	        prevSelector		: '.site_link .main_btn .prev',
+			autoControlsSelector: '.site_link .main_btn .controll',
+			nextText			: 'next',
+			prevText			: 'prev'
+		})
+		
+		//슬라이드 세팅
+		configureSlider();
+	});
+}
+
+//============ 슬라이더 버튼 ==============
+
+//Hot news 슬라이드 버튼 - next
+$(".new_wrap .next").on("click", function(){
+	whatsNewSlider.goToNextSlide();
+	whatsNewSlider.stopAuto();
+});
+
+//Hot news 슬라이드 버튼 - prev
+$(".new_wrap .prev").on("click", function(){
+	whatsNewSlider.goToPrevSlide();
+	whatsNewSlider.stopAuto();
+});
+
+//Hot news 슬라이드 버튼 - stop/start
+$('#new_controll').on("click", function(){
+	if($('#new_controll').attr('class') == 'new_stop'){
+		whatsNewSlider.startAuto();
+        $('#new_controll').removeClass('new_stop');
+    }else{
+    	whatsNewSlider.stopAuto();
+        $('#new_controll').addClass('new_stop');
+    }
+});
+
+//알림판 슬라이드 
+$(".section2 .popzone .next").on("click", function(){
+	seminarBig.goToNextSlide();
+	seminarBig.startAuto();
+});
+
+$(".section2 .popzone .prev").on("click", function(){
+	seminarBig.goToPrevSlide();
+	seminarBig.startAuto();
+});
+
+//알림판 슬라이드 - stop/start
+$('#popzone_controll').on("click", function(){
+	if($('#popzone_controll').attr('class') == 'stop'){
+		seminarBig.stopAuto();
+        $('#popzone_controll').removeClass('stop');
+        $('#popzone_controll').addClass('play');
+    }else{
+    	seminarBig.startAuto();
+    	$('#popzone_controll').removeClass('play');
+        $('#popzone_controll').addClass('stop');
+    }
+});
+
+
+//자세히 보기 클릭
+$(".new_con, .section2").on("click", ".gotoDetail",function(){
+    var boardSkey = $(this).data("skey");
+    var boardID = $(this).data("id");
+    if(boardSkey){
+    	read_detail(boardSkey, boardID);
+    }
+})
+
+//상세보기
+function read_detail(boardSkey, boardID){
+	var url = "/hm/board/"+boardID+"/read";
+	var param = {
+		BOARD_SKEY	:boardSkey,
+		BOARD_ID	:boardID
+	};
+	postGoto(url, param);
+}
+
+// 최신뉴스 탭
+function newsTab(num){
+	var newsTab = $(".news_tab li");
+	
+	if(num == "1"){
+		$(".noticeBoard").css("display", "block");
+		$(".newsBoard").css("display", "none");
+		$(".announceBoard").css("display", "none");
+		newsTab.not($(this)).removeClass("active");
+		newsTab.children(':not(:first)').removeClass("active");
+		newsTab.children(':first').addClass("active");
+		$("#boardMore").attr("href", "/hm/board/notice/list");
+	}else if(num == 2){
+		$(".newsBoard").css("display", "block");
+		$(".noticeBoard").css("display", "none");
+		$(".announceBoard").css("display", "none");
+		newsTab.children(':not(:eq(1))').removeClass("active");
+		newsTab.children(':eq(1)').addClass("active");
+		$("#boardMore").attr("href", "/hm/board/news/list");
+	}else{
+		$(".announceBoard").css("display", "block");
+		$(".noticeBoard").css("display", "none");
+		$(".newsBoard").css("display", "none");
+		newsTab.children(':not(:last)').removeClass("active");
+		newsTab.children(':last').addClass("active");
+		$("#boardMore").attr("href", "/hm/board/announce/list");
+	}
+}
+
+//공정접수 방법(PDF)
+$(".process_info_file").on("click",function(e){
+	postGoto("/attach/download/formatFile", {"FILE_ID": "process-info"}, "_self", "get");
+});
+
+// 헤더 연구활동 서브메뉴 CODE 가져와서 생성
+$(function(){
+	ajaxJsonResultCall('/hm/content/lab/code/json', null, function( obj ){
+		if(obj.success){
+			var data = obj.data;
+			var labMenuHtml1 = "";
+			var labMenuHtml2 = "";
+			var labMenuHtml3 = "<li class='.lab_menu3'></li>";
+			var labMenuHtml3_1 = "";
+			var labMenuHtml5 = "";
+			
+
+			$.each(data.labGroup, function(index, value){
+				var moveUrl = "/hm/content/lab/info/"+value.CODE;
+				var addHtml = '<a class="sub_depth sub_depth2" href="javascript:void(0);" onclick="goPageMove(\''+moveUrl+'\')" data-url="'+systemPrefix+'/hm/content/lab/info/'+value.CODE+'" data-menu="연구활동,'+value.NAME+'">'+value.NAME+'</a>';
+				labMenuHtml5 += '<a href="javascript:void(0);" onclick="goPageMove(\''+moveUrl+'\')">'+value.NAME+'</a>';
+				
+				if(index == 0){
+					$('.lab_main_depth').attr('href', moveUrl);
+				}
+				
+				if(value.SEQ < 6){
+					labMenuHtml1 += addHtml;
+				}else if(value.SEQ > 5 || value.SEQ < 11){
+					labMenuHtml2 += addHtml;
+				}else{
+					labMenuHtml3_1 += addHtml;
+				}
+			})
+			
+			$('.lab_menu1').append(labMenuHtml1);
+			$('.lab_menu2').append(labMenuHtml2);
+			
+			
+			if(labMenuHtml3_1 != null && labMenuHtml3_1 != ""){
+				$('.depth2_box ul').append(labMenuHtml3);
+				$('.lab_menu3').append(labMenuHtml3_1);
+			}
+			
+			$('.lab_accordion').append(labMenuHtml5);
+		}
+	});
+})
+
+</script>
+
+</html>

@@ -1,0 +1,4 @@
+
+
+
+{"parking_noti":"서울대학교는 주차 공간이 협소 하오니, 가급적 대중 교통 이용하시기 바랍니다","page_info":{"total_count":0,"current_page":0},"message":{"msg":"SUCCESS","statusCode":200},"search_list":[{"fac_type":"0","distance":0,"lon_val":"126.952975","area_path":[],"knd_cd":"0","floor_info":[{"flr_nm":"지상2층","convin_inst_knd_cd":"0","convin_inst_kor_nm":"반도체공동연구소 104-4동 2층"}],"lat_val1":"489598","ename":"Inter-University Semiconductor Research Center, 2nd FL, BLD.#104-4","img_url":"\/upload\/building\/d937c3cf-1748-4c70-b89f-725a93b4e146.png","lat_val":"37.454367","name":"반도체공동연구소 104-4동 2층","con_type":"B","vil_dong_nm":null,"lon_val1":"1098601","seq":1077}],"parking_list":[]}

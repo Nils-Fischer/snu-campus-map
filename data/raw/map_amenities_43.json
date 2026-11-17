@@ -1,0 +1,4 @@
+
+
+
+{"amenities":{},"total":0,"parkingNoti":{"park_pl_noti_desct":"서울대학교는 주차 공간이 협소 하오니, 가급적 대중 교통 이용하시기 바랍니다","park_pl_noti_eng_desct":"In SNU, parking spots are very limited, please take the public transportation."},"records":1,"page_info":{"total_count":1,"current_page":0},"page":0,"message":{"msg":"SUCCESS","statusCode":200},"rows":[{"flr_cd":"BF01","convin_inst_seq":663,"flr_nm":"지하1층","lon_val":"126.95872","convin_inst_knd_cd":"43","convin_inst_kor_nm":"세탁소","convin_inst_eng_nm":"Laundry","dis":"0m","path":null,"lat_val":"37.46306","vil_dong_nm":"919","convin_inst_knd_kor_nm":"기타 편의시설","up_convin_inst_knd_cd":"43"}]}

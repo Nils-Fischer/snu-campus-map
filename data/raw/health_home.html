@@ -1,0 +1,2628 @@
+
+  
+
+ 
+
+
+
+
+<!DOCTYPE html>
+<!--[if IE 8]> <html lang="ko" class="ie8"> <![endif]-->  
+<!--[if IE 9]> <html lang="ko" class="ie9"> <![endif]-->  
+<!--[if !IE]><!--><html lang="ko"><!--<![endif]-->
+	
+  
+
+ 
+
+
+
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- meta name="viewport" content="width=device-width, initial-scale=1.0" -->
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>서울대학교 보건진료소</title>
+	
+	<link rel="shortcut icon" href="/bluesky/layout/health4u_v3/images/favicon.ico;jsessionid=D3E96931806C5C4343999B1A37D16B5D">
+    <!-- Bootstrap Core CSS -->
+    <link href="/public/assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="/public/assets/font-awesome4/css/font-awesome.min.css" rel="stylesheet">
+	<link href="/bluesky/layout/health4u_v3/css/non-responsive.css;jsessionid=D3E96931806C5C4343999B1A37D16B5D" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="/bluesky/layout/health4u_v3/css/layout_170824.css;jsessionid=D3E96931806C5C4343999B1A37D16B5D" rel="stylesheet">
+	<link href="/bluesky/layout/health4u_v3/css/main_170824.css;jsessionid=D3E96931806C5C4343999B1A37D16B5D" rel="stylesheet">
+
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+	<!-- Basic script -->	
+	<script type="text/javascript" src="/public/js/jquery/jquery-1.11.0.min.js"></script>
+	<script type="text/javascript" src='/public/js/jquery/jquery.form.js'></script>
+	<script type="text/javascript" src='/public/js/jquery/jquery.blockUI.js'></script>
+	<script type="text/javascript" src="/public/assets/bootstrap/js/bootstrap.min.js"></script>
+	<script type="text/javascript" src='/public/js/bluesky/towin.comlib_mobile.js'></script>
+
+	<!-- slider -->
+	<link href="/public/assets/bxslider/jquery.bxslider.css" rel="stylesheet" />
+	<script src="/public/assets/bxslider/jquery.bxslider.min.js"></script>
+    
+    <!-- Bootstrap Core JavaScript -->
+    <script src="/public/assets/bootstrap/js/bootstrap.min.js"></script>
+	<script src="/public/plugins/js/bootstrap-hover-dropdown.js"></script>
+	<script src="/public/plugins/js/jquery.placeholder.js"></script>
+
+	<script src="/bluesky/layout/health4u_v3/js/app.js;jsessionid=D3E96931806C5C4343999B1A37D16B5D"></script>
+	<script type="text/javascript">
+
+			<!--latestmenu On click Event -->
+			$(document).ready(function(){
+				App.init();
+				jQuery(function($){
+				// List Tab Navigation
+					var $tab_list = $('.notics-drop');
+	//				$tab_list.removeClass('.nav-tabs').find('.dropdown-menu').hide();
+	//				$tab_list.find('li.dropdown-menu').parents('li').addClass('active');
+					$tab_list.find('li.active > .dropdown-menu').show();
+	//				$tab_list.each(function(){
+	//					var $this = $(this);
+	//					$this.height($this.find('li.dropdown>.dropdown-menu').height()+40);
+	//				});
+					function listTabMenuToggle(event){
+						var $this = $(this);
+						$this.next('.dropdown-menu').show().parent('li').addClass('active').siblings('li').removeClass('active').find('> .dropdown-menu').hide();
+	//					$this.closest('.notics-drop').height($this.next('ul').height()+40);
+						if($this.attr('href') === '#'){
+							return false;
+						}
+					}
+					$tab_list.find('.nav-tabs > .dropdown > a').click(listTabMenuToggle).focus(listTabMenuToggle);
+				});
+			});
+			
+	</script>
+</head>	
+	<body>
+		<a href="#navbar-collapse" id="skippy" class="sr-only sr-only-focusable">
+			<div class="container">
+				<span class="skiplink-text">메뉴 바로가기</span>
+			</div>
+		</a>
+		<a href="#content" id="skippy2" class="sr-only sr-only-focusable">
+			<div class="container">
+				<span class="skiplink-text">컨텐츠 바로가기</span>
+			</div>
+		</a>
+		<header>
+			<!-- site_top -->
+			
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+<div class="top">
+    <div class="container">
+        <div class="navbar-header">
+            <a href="/home.do" class="navbar-brand">서울대학교 보건진료소</a>
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse" aria-expanded="false">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+        </div>
+        <div class="floating pull-right margin-top-5">
+            <ol class="breadcrumb">
+                <li><a href="/">HOME</a></li>
+                
+                
+                    <li><a href="https://health4u.snu.ac.kr:443/public/ssologin/_/loginForm.do">LOGIN</a></li>
+                
+                <li><a href="/en">ENGLISH</a></li>
+
+                <li><a href="https://health4u.snu.ac.kr:443/sitemap/sitemap/_/view.do">SITEMAP</a></li>
+            </ol>
+            <div class="form-group">
+                <div class="input-group form-inline">
+                    <form name="searchForm" id="searchForm" action="https://health4u.snu.ac.kr:443/public/search/_/search.do" method="POST">
+                        <input type="text" name="query" class="form-control" placeholder="검색어를 입력하세요">
+                        <span class="input-group-btn">
+						<a class="btn btn-dkblue" href="javascript:void(0)" onClick="javascript:$('#searchForm').submit();"><i class="fa fa-search"></i></a>
+					  </span>
+                    </form>
+                </div><!-- /input-group -->
+            </div>
+        </div>
+    </div>
+</div>
+
+			
+			<!-- top_menu -->	
+			
+ 
+  
+
+
+
+
+
+
+<nav class="navbar nav-drop" id="menu">
+	<div class="container">
+		<div class="collapse navbar-collapse" id="navbar-collapse">
+			<ul class="nav navbar-nav">
+				
+					
+					
+						<li class="dropdown  ">
+							
+							<a href="https://health4u.snu.ac.kr:443/info/greeting/_/view.do"   data-toggle="dropdown" data-hover="dropdown">보건진료소 소개</a>
+							<ul class="dropdown-menu">
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/info/greeting/_/view.do" >인사말</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/info/organization/_/view.do" >미션·비전</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/info/history/_/0/initview.do" >연혁</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/info/doctor/_/view.do" >직원 현황</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/info/manager/_/view.do" >주요 의료장비</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/info/letter/_/list.do" >소식지</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/info/yearbook/_/list.do" >연보</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/info/activity/_/list.do" >갤러리</a></li>
+									
+								
+									
+									
+								
+									
+									
+								
+									
+									
+								
+									
+									
+																
+							</ul>
+						</li>
+					
+				
+					
+					
+						<li class="dropdown  ">
+							
+							<a href="https://health4u.snu.ac.kr:443/operation/objectOfUtilizatio/_/view.do"   data-toggle="dropdown" data-hover="dropdown">이용안내</a>
+							<ul class="dropdown-menu">
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/operation/objectOfUtilizatio/_/view.do" >이용 대상</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/operation/useProcedure/_/view.do" >이용 절차</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/operation/emergency/_/view.do" >응급 안내</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/operation/publicProsecutor/_/0/initview.do" >검사안내</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/operation/medicalReport/_/view.do" >건강진단서</a></li>
+									
+								
+									
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/operation/medicalGuide/_/view.do" >연건분소 안내</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/operation/contact/_/view.do" >부서별 연락처</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/operation/guide/_/view.do" >오시는 길</a></li>
+									
+																
+							</ul>
+						</li>
+					
+				
+					
+					
+						<li class="dropdown  ">
+							
+							<a href="https://health4u.snu.ac.kr:443/medicalTreatment/PracticeSchedule/_/view.do"   data-toggle="dropdown" data-hover="dropdown">진료과/의료진</a>
+							<ul class="dropdown-menu">
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/medicalTreatment/PracticeSchedule/_/view.do" >진료시간표</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/medicalTreatment/TreatmentProcedure/_/view.do" >진료과 안내</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/medicalTreatment/medicalStaff/_/0/initview.do" >의료진 소개</a></li>
+									
+								
+									
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/medicalTreatment/newAppointment/_/init.do" >진료예약</a></li>
+									
+								
+									
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/medicalTreatment/reserveList/_/myReservList.do" >진료예약 조회/취소</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/medicalTreatment/vaccinationReserve/_/view.do" >예방접종 안내</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/medicalTreatment/ems/_/view.do" >응급 진료</a></li>
+									
+								
+									
+									
+								
+									
+									
+								
+									
+									
+								
+									
+									
+								
+									
+									
+								
+									
+									
+								
+									
+									
+								
+									
+									
+								
+									
+									
+								
+									
+									
+								
+									
+									
+								
+									
+									
+								
+									
+									
+								
+									
+									
+																
+							</ul>
+						</li>
+					
+				
+					
+					
+						<li class="dropdown  ">
+							
+							<a href="https://health4u.snu.ac.kr:443/checkup/checkupGuide/_/view.do"   data-toggle="dropdown" data-hover="dropdown">학생건강검진</a>
+							<ul class="dropdown-menu">
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/checkup/checkupGuide/_/view.do" >학생건강검진 안내</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/checkup/covid/_/view.do" >학생건강검진 유의사항(필독)</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/checkup/checkupReserve/_/reserveIntro.do" >건강검진 예약 신청</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/checkup/reserveReference/_/reserveList.do" >건강검진 예약 조회·변경</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/checkup/preparationItem/_/view.do" >검진 전 준비사항</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/checkup/healthcaSurvey/_/qst/snuStartKorea.do" >건강검진 설문작성</a></li>
+									
+								
+									
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/checkup/result/_/loginForm.do" >건강검진 결과조회</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/checkup/mindqst/_/loginForm.do" >온라인 단체 정신건강검진</a></li>
+									
+																
+							</ul>
+						</li>
+					
+				
+					
+					
+						<li class="dropdown  ">
+							
+							<a href="https://health4u.snu.ac.kr:443/healthCare/noSmoking/noSmokingGuide/_/view.do"   data-toggle="dropdown" data-hover="dropdown">SNU 건강증진</a>
+							<ul class="dropdown-menu">
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/healthCare/noSmoking/noSmokingGuide/_/view.do" >금연클리닉</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/healthCare/obesityGuide/_/view.do" >비만클리닉</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/healthCare/mentalHealth/_/view.do" >정신건강센터</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/healthCare/CPR/_/view.do" >심폐소생술 교육</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/healthCare/Inoculation/vaccination/_/view.do" >예방접종정보</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/healthCare/healthBasic/disease/_/list.do" >건강정보</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/healthCare/gwanak/gwanakGuide/_/view.do" >관악건강특강</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/healthCare/feedingRoom/_/view.do" >모유수유실</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/healthCare/management/_/view.do" >감염성질환 관리</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/healthCare/biological/support/_/view.do" >생물연구실 종사자 의료지원</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/healthCare/manual/guideline/_/view.do" >학내지침/매뉴얼</a></li>
+									
+								
+									
+									
+								
+									
+									
+																
+							</ul>
+						</li>
+					
+				
+					
+					
+						<li class="dropdown  ">
+							
+							<a href="https://health4u.snu.ac.kr:443/noti/notice/_/list.do"   data-toggle="dropdown" data-hover="dropdown">알림마당</a>
+							<ul class="dropdown-menu">
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/noti/notice/_/list.do" >공지사항</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/noti/qna/_/list.do" >질문과 답변</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/noti/faq/_/list.do" >자주하는 질문</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/noti/referencenoti/_/list.do" >자료실</a></li>
+									
+								
+									
+									
+										
+										<li><a href="https://health4u.snu.ac.kr:443/noti/form/_/list.do" >서식다운로드</a></li>
+									
+								
+									
+									
+								
+									
+									
+																
+							</ul>
+						</li>
+					
+				
+					
+					
+				
+					
+					
+				
+					
+					
+				
+				<li class="dropdown sitemap">
+						<a href="#" data-toggle="dropdown" data-hover="dropdown"><i class="fa fa-align-justify"></i></a>
+						<div class="dropdown-menu">
+							<div class="container">
+								<ul class="floating sitemap-area">
+									
+										
+										
+											<li>
+												<h5>보건진료소 소개</h5>
+												<ul class="list-unstyled">
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/info/greeting/_/view.do" >인사말</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/info/organization/_/view.do" >미션·비전</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/info/history/_/0/initview.do" >연혁</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/info/doctor/_/view.do" >직원 현황</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/info/manager/_/view.do" >주요 의료장비</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/info/letter/_/list.do" >소식지</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/info/yearbook/_/list.do" >연보</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/info/activity/_/list.do" >갤러리</a></li>
+														
+													
+														
+														
+													
+														
+														
+													
+														
+														
+													
+														
+														
+																										
+												</ul>
+											</li>
+										
+									
+										
+										
+											<li>
+												<h5>이용안내</h5>
+												<ul class="list-unstyled">
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/operation/objectOfUtilizatio/_/view.do" >이용 대상</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/operation/useProcedure/_/view.do" >이용 절차</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/operation/emergency/_/view.do" >응급 안내</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/operation/publicProsecutor/_/0/initview.do" >검사안내</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/operation/medicalReport/_/view.do" >건강진단서</a></li>
+														
+													
+														
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/operation/medicalGuide/_/view.do" >연건분소 안내</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/operation/contact/_/view.do" >부서별 연락처</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/operation/guide/_/view.do" >오시는 길</a></li>
+														
+																										
+												</ul>
+											</li>
+										
+									
+										
+										
+											<li>
+												<h5>진료과/의료진</h5>
+												<ul class="list-unstyled">
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/medicalTreatment/PracticeSchedule/_/view.do" >진료시간표</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/medicalTreatment/TreatmentProcedure/_/view.do" >진료과 안내</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/medicalTreatment/medicalStaff/_/0/initview.do" >의료진 소개</a></li>
+														
+													
+														
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/medicalTreatment/newAppointment/_/init.do" >진료예약</a></li>
+														
+													
+														
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/medicalTreatment/reserveList/_/myReservList.do" >진료예약 조회/취소</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/medicalTreatment/vaccinationReserve/_/view.do" >예방접종 안내</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/medicalTreatment/ems/_/view.do" >응급 진료</a></li>
+														
+													
+														
+														
+													
+														
+														
+													
+														
+														
+													
+														
+														
+													
+														
+														
+													
+														
+														
+													
+														
+														
+													
+														
+														
+													
+														
+														
+													
+														
+														
+													
+														
+														
+													
+														
+														
+													
+														
+														
+													
+														
+														
+																										
+												</ul>
+											</li>
+										
+									
+										
+										
+											<li>
+												<h5>학생건강검진</h5>
+												<ul class="list-unstyled">
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/checkup/checkupGuide/_/view.do" >학생건강검진 안내</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/checkup/covid/_/view.do" >학생건강검진 유의사항(필독)</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/checkup/checkupReserve/_/reserveIntro.do" >건강검진 예약 신청</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/checkup/reserveReference/_/reserveList.do" >건강검진 예약 조회·변경</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/checkup/preparationItem/_/view.do" >검진 전 준비사항</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/checkup/healthcaSurvey/_/qst/snuStartKorea.do" >건강검진 설문작성</a></li>
+														
+													
+														
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/checkup/result/_/loginForm.do" >건강검진 결과조회</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/checkup/mindqst/_/loginForm.do" >온라인 단체 정신건강검진</a></li>
+														
+																										
+												</ul>
+											</li>
+										
+									
+										
+										
+											<li>
+												<h5>SNU 건강증진</h5>
+												<ul class="list-unstyled">
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/healthCare/noSmoking/noSmokingGuide/_/view.do" >금연클리닉</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/healthCare/obesityGuide/_/view.do" >비만클리닉</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/healthCare/mentalHealth/_/view.do" >정신건강센터</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/healthCare/CPR/_/view.do" >심폐소생술 교육</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/healthCare/Inoculation/vaccination/_/view.do" >예방접종정보</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/healthCare/healthBasic/disease/_/list.do" >건강정보</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/healthCare/gwanak/gwanakGuide/_/view.do" >관악건강특강</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/healthCare/feedingRoom/_/view.do" >모유수유실</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/healthCare/management/_/view.do" >감염성질환 관리</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/healthCare/biological/support/_/view.do" >생물연구실 종사자 의료지원</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/healthCare/manual/guideline/_/view.do" >학내지침/매뉴얼</a></li>
+														
+													
+														
+														
+													
+														
+														
+																										
+												</ul>
+											</li>
+										
+									
+										
+										
+											<li>
+												<h5>알림마당</h5>
+												<ul class="list-unstyled">
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/noti/notice/_/list.do" >공지사항</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/noti/qna/_/list.do" >질문과 답변</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/noti/faq/_/list.do" >자주하는 질문</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/noti/referencenoti/_/list.do" >자료실</a></li>
+														
+													
+														
+														
+															
+															<li><a href="https://health4u.snu.ac.kr:443/noti/form/_/list.do" >서식다운로드</a></li>
+														
+													
+														
+														
+													
+														
+														
+																										
+												</ul>
+											</li>
+										
+									
+										
+										
+									
+										
+										
+									
+										
+										
+																		
+								</ul>
+							</div>
+						</div>
+				</li>
+			</ul>
+		</div>
+	</div>		
+</nav>
+
+		</header>
+		
+
+
+
+
+<!-- aside class="wing">
+						<ul class="list-unstyled">
+							<li>
+								<span class="icon"><i class="fa fa-university"></i></span>
+								<h4 class="color-blue">관악</h4>
+								<p>63동 학생회관 3층</p>
+							</li>
+							<li>
+								<span class="icon"><i class="fa fa-hospital-o"></i></span>
+								<h4 class="color-sea">연건</h4>
+								<p>의과대학 종합실습동 (4동 B07호)</p>
+							</li>
+							<li>
+								<span class="icon"><i class="fa fa-clock-o"></i></span>
+								<h4 class="color-pink">진료시간</h4>
+								<p><span>월 &nbsp;-&nbsp; 금</span> 09:00-17:30</p>
+								<p><span>점심시간</span> 12:00-13:30</p>
+							</li>
+							<li>
+								<span class="icon"><i class="fa fa-volume-control-phone"></i></span>
+								<h4 class="color-dblue">대표전화</h4>
+								<p>02-880-5338</p>
+							</li>
+							<li>
+								<span class="icon"><i class="fa fa-history"></i></span>
+								<h4 class="color-orange">점심시간 응급콜</h4>
+								<p>02-880-5342</p>
+							</li>
+							<li><h4 class="color-orange">중환자 긴급신호 <span class="color-red">119</span></h4></li>
+						</ul>
+					</aside -->		
+			
+		<section class="section-main">
+			<div class="visual-area">
+				<!-- main_slider -->                   
+				
+
+
+
+
+<div class="mainslider">
+    <div class="bxslider">
+        <div class="item item01 bgcover" style="background-image:url(/bluesky/layout/health4u_v2/images/mainslider20.jpg)">
+            <div class="container content-md">
+                <h2 class="text-right">
+                    <span class="color-white" style="display: none;">건강한 마음, 행복한 캠퍼스</span><br>
+                    <small style="color: #ddd; display: none;"><span class="color-pink" style="display: none;">서울대학교 보건진료소</span>에서 당신의 고민에 귀기울입니다.</small>
+                </h2>
+            </div>
+        </div>
+        <div class="item item02 bgcover" style="background-image:url(/bluesky/layout/health4u_v2/images/mainslider21_new.jpg)">
+            <div class="container content-md">
+                <h2 class="text-right">
+                    <span class="color-white" style="display: none;">건강한 삶의 시작</span><br>
+                    <small style="color: #ddd; display: none;"><span class="color-yellow" style="display: none;">편리하고 안전한 예방접종,</span> 서울대학교 보건진료소에서 도와드립니다.</small>
+                </h2>
+            </div>
+        </div>
+        <!-- <div class="item item03 bgcover" style="background-image:url(/bluesky/layout/health4u_v3/images/mainslider03.jpg)">
+            <div class="container content-md">
+                <h2>
+                    <span>건강한 미래를 위한 첫걸음,</span><span class="color-dblue">예방접종</span>
+                    <div class="small color-blue">서울대학교 보건진료소에서 함께 합니다.</div>
+                </h2>
+            </div>
+        </div>
+        <div class="item item04 bgcover" style="background-image:url(/bluesky/layout/health4u_v3/images/mainslider01.jpg)">
+            <div class="container content-md">
+                <h2>
+                    <span>건강한 마음,</span><span class="color-dblue">행복한 캠퍼스</span>
+                    <div class="small color-blue">서울대학교 보건진료소가 당신의 고민에 귀 기울입니다.</div>
+                </h2>
+            </div>
+        </div> -->
+    </div>
+</div>
+
+			</div>
+			<div class="content">
+				<!-- main_content -->
+				
+
+
+ 
+
+
+
+
+
+
+
+
+<script language='javascript'>
+    var todaydate = "";
+    $(document).ready(function () {
+        var week = new Array('일', '월', '화', '수', '목', '금', '토');
+
+        /*var date = new Date("2017-04-15");
+        var today = new Date("2017-04-15").getDay();*/
+
+        var date = new Date();
+        var today = new Date().getDay();
+
+        var todayLabel = week[today];
+
+        var year = date.getFullYear();
+        var month = date.getMonth() + 1; // 0부터 시작하므로 1더함 더함
+        var day = date.getDate();
+
+        if ('일' != todayLabel && '토' != todayLabel) {
+            if (("" + month).length == 1) {
+                month = "0" + month;
+            }
+            if (("" + day).length == 1) {
+                day = "0" + day;
+            }
+
+            todaydate = year + "-" + month + "-" + day;
+            var dayDate = year + "-" + month + "-" + day;
+            $("#itx_date").html(year + "-" + month + "-" + day);//itx_day
+            $("#itx_day").html("(" + todayLabel + ")");//itx_day
+            todayTable(todayLabel, dayDate);
+
+        } else {
+            if (("" + month).length == 1) {
+                month = "0" + month;
+            }
+            if (("" + day).length == 1) {
+                day = "0" + day;
+            }
+            todayNext(year + "-" + month + "-" + day);
+
+        }
+
+    });
+
+    function prevDay() {
+        var week = new Array('일', '월', '화', '수', '목', '금', '토');
+
+        var date = $("#itx_date").html();
+
+
+        var year = date.substring(0, 4);
+        var month = date.substring(5, 7);
+        var day = date.substring(8, 10) - 1;
+
+        if (("" + month).length == 1) {
+            month = "0" + month;
+        }
+        if (("" + day).length == 1) {
+            day = "0" + day;
+        }
+
+        var tt = new Date(year, month - 1, day);
+        var today = new Date(year, month - 1, day).getDay();
+        var todayLabel = week[today];
+
+        var firstDate = new Date(year, month - 1, 1);
+
+        var firstNum = 0;
+        if (tt.getTime() < firstDate.getTime()) {
+            if (month == 1) {
+                year = year - 1;
+            }
+            if (month == 1) {
+                month = 12;
+            } else {
+                month = month - 1;
+            }
+            day = new Date(year, month, 0).getDate();
+            firstNum = 1;
+        }
+
+        while (true) {
+            if ('일' != todayLabel && '토' != todayLabel) {
+                tt = new Date(year, month - 1, day);
+                firstDate = new Date(year, month - 1, 1);
+                if (tt.getTime() < firstDate.getTime() && firstNum == 0) {
+                    if (month == 1) {
+                        year = year - 1;
+                    }
+                    if (month == 1) {
+                        month = 12;
+                    } else {
+                        month = month - 1;
+                    }
+                    day = new Date(year, month, 0).getDate();
+
+                    if (("" + month).length == 1) {
+                        month = "0" + month;
+                    }
+                    if (("" + day).length == 1) {
+                        day = "0" + day;
+                    }
+
+                    today = new Date(year, month - 1, day).getDay();
+                    todayLabel = week[today];
+                }
+                break;
+            } else {
+                tt = new Date(year, month - 1, day);
+                firstDate = new Date(year, month - 1, 1);
+                if (tt.getTime() < firstDate.getTime()) {
+                    if (month == 1) {
+                        year = year - 1;
+                    }
+                    if (month == 1) {
+                        month = 12;
+                    } else {
+                        month = month - 1;
+                    }
+                    day = new Date(year, month, 0).getDate();
+                } else {
+                    day = day - 1;
+                }
+                today = new Date(year, month - 1, day).getDay();
+                todayLabel = week[today];
+
+                if (("" + month).length == 1) {
+                    month = "0" + month;
+                }
+                if (("" + day).length == 1) {
+                    day = "0" + day;
+                }
+
+            }
+        }
+
+        if (firstNum == 1) {
+            today = new Date(year, month - 1, day).getDay();
+            todayLabel = week[today];
+
+            if (("" + month).length == 1) {
+                month = "0" + month;
+            }
+            if (("" + day).length == 1) {
+                day = "0" + day;
+            }
+        }
+        var dayDate = year + "-" + month + "-" + day;
+        $("#itx_date").html(year + "-" + month + "-" + day);//itx_day
+        $("#itx_day").html("(" + todayLabel + ")");//itx_day
+
+        todayTable(todayLabel, dayDate);
+
+
+    }
+
+    function nextDay() {
+        var week = new Array('일', '월', '화', '수', '목', '금', '토');
+
+        var date = $("#itx_date").html();
+
+
+        var year = date.substring(0, 4);
+        var month = date.substring(5, 7);
+        var day = parseInt(date.substring(8, 10)) + 1;
+
+        if (("" + month).length == 1) {
+            month = "0" + month;
+        }
+        if (("" + day).length == 1) {
+            day = "0" + day;
+        }
+
+        var tt = new Date(year, month - 1, day);
+        var today = new Date(year, month - 1, day).getDay();
+        var todayLabel = week[today];
+
+        var lastDate = new Date(year, month, 0);
+
+
+        var lastNum = 0;
+        if (tt.getTime() > lastDate.getTime()) {
+            if (month == 12) {
+                year = parseInt(year) + 1;
+            }
+            if (month == 12) {
+                month = 1;
+            } else {
+                month = parseInt(month) + 1;
+            }
+            day = new Date(year, month - 1, 1).getDate();
+            lastNum = 1;
+        }
+        while (true) {
+            if ('일' != todayLabel && '토' != todayLabel) {
+                tt = new Date(year, month - 1, day);
+                lastDate = new Date(year, month, 0);
+                if (tt.getTime() > lastDate.getTime()) {
+                    if (month == 12) {
+                        year = parseInt(year) + 1;
+                    }
+                    if (month == 12) {
+                        month = 1;
+                    } else {
+                        month = parseInt(month) + 1;
+                    }
+                    day = new Date(year, month - 1, 1).getDate();
+
+                    if (("" + month).length == 1) {
+                        month = "0" + month;
+                    }
+                    if (("" + day).length == 1) {
+                        day = "0" + day;
+                    }
+
+                    today = new Date(year, month - 1, day).getDay();
+                    todayLabel = week[today];
+                }
+                break;
+            } else {
+                tt = new Date(year, month - 1, day);
+                lastDate = new Date(year, month, 0);
+                if (tt.getTime() > lastDate.getTime()) {
+                    if (month == 12) {
+                        year = parseInt(year) + 1;
+                    }
+                    if (month == 12) {
+                        month = 1;
+                    } else {
+                        month = parseInt(month) + 1;
+                    }
+                    day = new Date(year, month - 1, 1).getDate();
+                } else {
+                    day = parseInt(day) + 1;
+                }
+                today = new Date(year, month - 1, day).getDay();
+                todayLabel = week[today];
+
+                if (("" + month).length == 1) {
+                    month = "0" + month;
+                }
+                if (("" + day).length == 1) {
+                    day = "0" + day;
+                }
+            }
+        }
+
+        if (lastNum == 1) {
+            today = new Date(year, month - 1, day).getDay();
+            todayLabel = week[today];
+
+            if (("" + month).length == 1) {
+                month = "0" + month;
+            }
+            if (("" + day).length == 1) {
+                day = "0" + day;
+            }
+        }
+        var dayDate = year + "-" + month + "-" + day;
+        $("#itx_date").html(year + "-" + month + "-" + day);//itx_day
+        $("#itx_day").html("(" + todayLabel + ")");//itx_day
+
+        todayTable(todayLabel, dayDate);
+
+
+    }
+
+    function todayNext(date) {
+        var week = new Array('일', '월', '화', '수', '목', '금', '토');
+
+        var year = date.substring(0, 4);
+        var month = date.substring(5, 7);
+        var day = parseInt(date.substring(8, 10)) + 1;
+
+        if (("" + month).length == 1) {
+            month = "0" + month;
+        }
+        if (("" + day).length == 1) {
+            day = "0" + day;
+        }
+
+        var tt = new Date(year, month - 1, day);
+        var today = new Date(year, month - 1, day).getDay();
+        var todayLabel = week[today];
+
+        var lastDate = new Date(year, month, 0);
+
+
+        var lastNum = 0;
+        if (tt.getTime() > lastDate.getTime()) {
+            if (month == 12) {
+                year = parseInt(year) + 1;
+            }
+            if (month == 12) {
+                month = 1;
+            } else {
+                month = parseInt(month) + 1;
+            }
+            day = new Date(year, month - 1, 1).getDate();
+            lastNum = 1;
+        }
+        while (true) {
+            if ('일' != todayLabel && '토' != todayLabel) {
+                tt = new Date(year, month - 1, day);
+                lastDate = new Date(year, month, 0);
+                if (tt.getTime() > lastDate.getTime()) {
+                    if (month == 12) {
+                        year = parseInt(year) + 1;
+                    }
+                    if (month == 12) {
+                        month = 1;
+                    } else {
+                        month = parseInt(month) + 1;
+                    }
+                    day = new Date(year, month - 1, 1).getDate();
+
+                    if (("" + month).length == 1) {
+                        month = "0" + month;
+                    }
+                    if (("" + day).length == 1) {
+                        day = "0" + day;
+                    }
+
+                    today = new Date(year, month - 1, day).getDay();
+                    todayLabel = week[today];
+                }
+                break;
+            } else {
+                tt = new Date(year, month - 1, day);
+                lastDate = new Date(year, month, 0);
+                if (tt.getTime() > lastDate.getTime()) {
+                    if (month == 12) {
+                        year = parseInt(year) + 1;
+                    }
+                    if (month == 12) {
+                        month = 1;
+                    } else {
+                        month = parseInt(month) + 1;
+                    }
+                    day = new Date(year, month - 1, 1).getDate();
+                } else {
+                    day = parseInt(day) + 1;
+                }
+                today = new Date(year, month - 1, day).getDay();
+                todayLabel = week[today];
+
+                if (("" + month).length == 1) {
+                    month = "0" + month;
+                }
+                if (("" + day).length == 1) {
+                    day = "0" + day;
+                }
+            }
+        }
+
+        if (lastNum == 1) {
+            today = new Date(year, month - 1, day).getDay();
+            todayLabel = week[today];
+
+            if (("" + month).length == 1) {
+                month = "0" + month;
+            }
+            if (("" + day).length == 1) {
+                day = "0" + day;
+            }
+        }
+        var dayDate = year + "-" + month + "-" + day;
+        $("#itx_date").html(year + "-" + month + "-" + day);//itx_day
+        $("#itx_day").html("(" + todayLabel + ")");//itx_day
+
+        todayTable(todayLabel, dayDate);
+
+
+    }
+
+    function todayTable(day, dayDate) {
+        var todayHtml = "";
+
+        var preMonHtml = "";
+        var preTueHtml = "";
+        var preWedHtml = "";
+        var preThuHtml = "";
+        var preFriHtml = "";
+
+        var nextMonHtml = "";
+        var nextTueHtml = "";
+        var nextWedHtml = "";
+        var nextThuHtml = "";
+        var nextFriHtml = "";
+
+        
+        
+            
+            
+            
+                
+                    preMonHtml += '<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 17:30</span><span>접수마감</span></li>';
+                
+                
+                
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                    preMonHtml += '<li><span class="titled">내과</span><span class="dataed">13:30 - 17:30</span><span>접수마감</span></li>';
+                
+                
+                
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                    preMonHtml += '<li><span class="titled">정신건강의학과</span><span class="dataed">09:00 - 17:30</span><span>접수마감</span></li>';
+                
+                
+                
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                    preMonHtml += '<li><span class="titled">연건분소</span><span class="dataed">09:00 - 12:00</span><span>접수마감</span></li>';
+                
+                
+                
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                    preTueHtml += '<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 17:30</span><span>접수마감</span></li>';
+                
+                
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                    preTueHtml += '<li><span class="titled">정신건강의학과</span><span class="dataed">09:00 - 17:30</span><span>접수마감</span></li>';
+                
+                
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                    preTueHtml += '<li><span class="titled">비만클리닉</span><span class="dataed">14:00 - 17:00</span><span>접수마감</span></li>';
+                
+                
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                    preTueHtml += '<li><span class="titled">치과</span><span class="dataed">09:00 - 17:30</span><span>접수마감</span></li>';
+                
+                
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                    preTueHtml += '<li><span class="titled">연건분소</span><span class="dataed">09:00 - 17:30</span><span>접수마감</span></li>';
+                
+                
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                
+                    preWedHtml += '<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 17:30</span><span>접수마감</span></li>';
+                
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                
+                    preWedHtml += '<li><span class="titled">내과</span><span class="dataed">09:00 - 17:30</span><span>접수마감</span></li>';
+                
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                
+                    preWedHtml += '<li><span class="titled">정신건강의학과</span><span class="dataed">09:00 - 17:30</span><span>접수마감</span></li>';
+                
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                
+                    preWedHtml += '<li><span class="titled">연건분소</span><span class="dataed">09:00 - 12:00</span><span>접수마감</span></li>';
+                
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                
+                
+                    preThuHtml += '<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 17:30</span><span>접수마감</span></li>';
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                
+                
+                    preThuHtml += '<li><span class="titled">내과</span><span class="dataed">13:30 - 17:30</span><span>접수마감</span></li>';
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                
+                
+                    preThuHtml += '<li><span class="titled">정신건강의학과</span><span class="dataed">09:00 - 17:30</span><span>접수마감</span></li>';
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                
+                
+                    preThuHtml += '<li><span class="titled">치과</span><span class="dataed">09:00 - 17:30</span><span>접수마감</span></li>';
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                
+                
+                    preThuHtml += '<li><span class="titled">연건분소</span><span class="dataed">09:00 - 17:30</span><span>접수마감</span></li>';
+                
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                
+                
+                
+                    preFriHtml += '<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 16:30</span><span>접수마감</span></li>';
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                
+                
+                
+                    preFriHtml += '<li><span class="titled">내과</span><span class="dataed">09:00 - 12:00</span><span>접수마감</span></li>';
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                
+                
+                
+                    preFriHtml += '<li><span class="titled">정신건강의학과</span><span class="dataed">09:00 - 16:30</span><span>접수마감</span></li>';
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                
+                
+                
+                    preFriHtml += '<li><span class="titled">치과</span><span class="dataed">09:00 - 16:30</span><span>접수마감</span></li>';
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                
+                
+                
+                    preFriHtml += '<li><span class="titled">정형외과</span><span class="dataed">09:00 - 16:30</span><span>접수마감</span></li>';
+                
+            
+            
+        
+            
+            
+            
+                
+                
+                
+                
+                
+                    preFriHtml += '<li><span class="titled">연건분소</span><span class="dataed">09:00 - 12:00</span><span>접수마감</span></li>';
+                
+            
+            
+        
+            
+            
+            
+            
+                
+                    nextMonHtml += '<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 17:30</span><span>준비중</span></li>';
+                
+                
+                
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                    nextMonHtml += '<li><span class="titled">내과</span><span class="dataed">13:30 - 17:30</span><span>준비중</span></li>';
+                
+                
+                
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                    nextMonHtml += '<li><span class="titled">정신건강의학과</span><span class="dataed">09:00 - 17:30</span><span>준비중</span></li>';
+                
+                
+                
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                    nextMonHtml += '<li><span class="titled">연건분소</span><span class="dataed">09:00 - 12:00</span><span>준비중</span></li>';
+                
+                
+                
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                    nextTueHtml += '<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 17:30</span><span>준비중</span></li>';
+                
+                
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                    nextTueHtml += '<li><span class="titled">정신건강의학과</span><span class="dataed">09:00 - 17:30</span><span>준비중</span></li>';
+                
+                
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                    nextTueHtml += '<li><span class="titled">비만클리닉</span><span class="dataed">14:00 - 17:00</span><span>준비중</span></li>';
+                
+                
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                    nextTueHtml += '<li><span class="titled">치과</span><span class="dataed">09:00 - 17:30</span><span>준비중</span></li>';
+                
+                
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                    nextTueHtml += '<li><span class="titled">연건분소</span><span class="dataed">09:00 - 17:30</span><span>준비중</span></li>';
+                
+                
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                
+                    nextWedHtml += '<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 17:30</span><span>준비중</span></li>';
+                
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                
+                    nextWedHtml += '<li><span class="titled">내과</span><span class="dataed">09:00 - 17:30</span><span>준비중</span></li>';
+                
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                
+                    nextWedHtml += '<li><span class="titled">정신건강의학과</span><span class="dataed">09:00 - 17:30</span><span>준비중</span></li>';
+                
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                
+                    nextWedHtml += '<li><span class="titled">연건분소</span><span class="dataed">09:00 - 12:00</span><span>준비중</span></li>';
+                
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                
+                
+                    nextThuHtml += '<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 17:30</span><span>준비중</span></li>';
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                
+                
+                    nextThuHtml += '<li><span class="titled">내과</span><span class="dataed">13:30 - 17:30</span><span>준비중</span></li>';
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                
+                
+                    nextThuHtml += '<li><span class="titled">정신건강의학과</span><span class="dataed">09:00 - 17:30</span><span>준비중</span></li>';
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                
+                
+                    nextThuHtml += '<li><span class="titled">치과</span><span class="dataed">09:00 - 17:30</span><span>준비중</span></li>';
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                
+                
+                    nextThuHtml += '<li><span class="titled">연건분소</span><span class="dataed">09:00 - 17:30</span><span>준비중</span></li>';
+                
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                
+                
+                
+                    nextFriHtml += '<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 16:30</span><span>준비중</span></li>';
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                
+                
+                
+                    nextFriHtml += '<li><span class="titled">내과</span><span class="dataed">09:00 - 12:00</span><span>준비중</span></li>';
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                
+                
+                
+                    nextFriHtml += '<li><span class="titled">정신건강의학과</span><span class="dataed">09:00 - 16:30</span><span>준비중</span></li>';
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                
+                
+                
+                    nextFriHtml += '<li><span class="titled">치과</span><span class="dataed">09:00 - 16:30</span><span>준비중</span></li>';
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                
+                
+                
+                    nextFriHtml += '<li><span class="titled">정형외과</span><span class="dataed">09:00 - 16:30</span><span>준비중</span></li>';
+                
+            
+        
+            
+            
+            
+            
+                
+                
+                
+                
+                
+                    nextFriHtml += '<li><span class="titled">연건분소</span><span class="dataed">09:00 - 12:00</span><span>준비중</span></li>';
+                
+            
+        
+            
+            
+                
+                    
+                    
+                        todayHtml += '<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 17:30</span><span>접수가능</span></li>';
+                    
+                
+            
+            
+            
+        
+            
+            
+                
+                    
+                    
+                        todayHtml += '<li><span class="titled">정신건강의학과</span><span class="dataed">09:00 - 17:30</span><span>접수가능</span></li>';
+                    
+                
+            
+            
+            
+        
+            
+            
+                
+                    
+                    
+                        todayHtml += '<li><span class="titled">비만클리닉</span><span class="dataed">14:00 - 17:00</span><span>접수가능</span></li>';
+                    
+                
+            
+            
+            
+        
+            
+            
+                
+                    
+                        todayHtml += '<li><span class="titled">치과</span><span class="dataed">09:00 - 17:30</span><span style="color:red;">휴진</span></li>';
+                    
+                    
+                
+            
+            
+            
+        
+            
+            
+                
+                    
+                    
+                        todayHtml += '<li><span class="titled">연건분소</span><span class="dataed">09:00 - 17:30</span><span>접수가능</span></li>';
+                    
+                
+            
+            
+            
+        
+
+        if (dayDate == todaydate) { //오늘
+            $("#itx_table").html(todayHtml);
+        } else if (dayDate > todaydate) { // 오늘 이후
+            if ('월' == day) $("#itx_table").html(nextMonHtml);
+            else if ('화' == day) $("#itx_table").html(nextTueHtml);
+            else if ('수' == day) $("#itx_table").html(nextWedHtml);
+            else if ('목' == day) $("#itx_table").html(nextThuHtml);
+            else if ('금' == day) $("#itx_table").html(nextFriHtml);
+        } else { // 오늘 이전
+            if ('월' == day) $("#itx_table").html(preMonHtml);
+            else if ('화' == day) $("#itx_table").html(preTueHtml);
+            else if ('수' == day) $("#itx_table").html(preWedHtml);
+            else if ('목' == day) $("#itx_table").html(preThuHtml);
+            else if ('금' == day) $("#itx_table").html(preFriHtml);
+        }
+        /*
+        if ('월' == day) {
+            $("#itx_table").html('<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 17:30</span></li><li><span class="titled">이비인후과</span><span class="dataed">09:00 - 12:00</span></li><li><span class="titled">금연클리닉</span><span class="dataed">공지사항 참고</span></li><li><span class="titled">정신건강의학과</span><span class="dataed">13:30 - 17:30</span></li><li><span class="titled">연건분소</span><span class="dataed">10:00 - 17:00 </span></li>');
+        } else if ('화' == day) {
+            $("#itx_table").html('<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 17:30</span></li><li><span class="titled">내과</span><span class="dataed">09:00 - 12:00</span></li><li><span class="titled">부인과</span><span class="dataed">14:00 - 17:30</span></li><li><span class="titled">정신건강의학과</span><span class="dataed">09:00 - 17:30</span></li><li><span class="titled">치과</span><span class="dataed">09:00 - 12:00</span></li><li><span class="titled">연건분소</span><span class="dataed">10:00 - 17:00 </span></li><li><span class="titled">비만클리닉</span><span class="dataed">14:00 - 17:30 </span></li>');
+        } else if ('수' == day) {
+            $("#itx_table").html('<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 17:30</span></li><li><span class="titled">내과</span><span class="dataed">09:00 - 17:30</span></li><li><span class="titled">안과</span><span class="dataed">09:00 - 17:30</span></li><li><span class="titled">정신건강의학과</span><span class="dataed">09:00 - 17:30</span></li><li><span class="titled">치과</span><span class="dataed">09:00 - 17:30</span></li><li><span class="titled">연건분소</span><span class="dataed">10:00 - 17:00 </span></li>');
+        } else if ('목' == day) {
+            $("#itx_table").html('<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 17:30</span></li><li><span class="titled">내과</span><span class="dataed">13:30 - 17:30</span></li><li><span class="titled">피부과</span><span class="dataed">공지사항 참고</span></li><li><span class="titled">정신건강의학과</span><span class="dataed">09:00 - 17:30</span></li><li><span class="titled">치과</span><span class="dataed">09:00 - 17:30</span></li><li><span class="titled">연건분소</span><span class="dataed">10:00 - 17:00 </span></li>');
+        } else if ('금' == day) {
+            $("#itx_table").html('<li><span class="titled">가정의학과</span><span class="dataed">09:00 - 17:30</span></li><li><span class="titled">내과</span><span class="dataed">09:00 - 12:00</span></li><li><span class="titled">정형외과</span><span class="dataed">09:00 - 17:30</span></li><li><span class="titled">치과</span><span class="dataed">09:00 - 17:30</span></li><li><span class="titled">정신건강의학과</span><span class="dataed">09:00 - 17:30</span></li><li><span class="titled">연건분소</span><span class="dataed">10:00 - 17:00 </span></li>');
+        }
+        */
+    }
+
+</script>
+
+<div class="container">
+    <div class="row content-xs">
+        <div class="col-md-4">
+            <div class="quick boxed" style="height:350px;">
+                <ul class="list-unstyled">
+                    <li><a href="/checkupReserve"><span class="icon icon02"></span>학생검진예약</a></li>
+                    <li><a href="/healthcaSurvey"><span class="icon icon03"></span>학생검진설문</a></li>
+                    <li><a href="/result"><span class="icon icon04"></span>검진결과 조회</a></li>
+                    <li><a href="/appointment"><span class="icon icon01"></span>진료예약</a></li>
+                    <li><a href="http://wellbeing4u.snu.ac.kr"><span class="icon icon05"></span>정신건강센터</a></li>
+                    <li><a href="http://cpr.snu.ac.kr"><span class="icon icon06"></span>심폐소생술교육</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <div class="schedule boxed" style="height:350px;">
+
+                <h3 class="color-dblue">오늘의 진료과목 </h3>
+                <h5>
+                    <a href="javascript:void(0);" class="left" onclick="javascript:prevDay();"><i
+                            class="fa fa-caret-left color-blue"></i></a>
+                    <span id="itx_date">2017-02-17</span> <span id="itx_day">(목)</span>
+                    <a href="javascript:void(0);" class="right" onclick="javascript:nextDay();"><i
+                            class="fa fa-caret-right color-blue"></i></a>
+                </h5>
+                <ul class="list-unstyled" id="itx_table">
+                    <li>
+                        <span class="titled">가정의학과</span>
+                        <span class="dataed">09:00-17:30</span>
+                    </li>
+                    <li>
+                        <span class="titled">정형외과</span>
+                        <span class="dataed">09:00 - 17:30</span>
+                    </li>
+                    <li>
+                        <span class="titled">정신건강의학과</span>
+                        <span class="dataed">09:00-17:30</span>
+                    </li>
+                    <li>
+                        <span class="titled">치과스케일링</span>
+                        <span class="dataed">09:00-17:30</span>
+                    </li>
+                    <li>
+                        <span class="titled">연건분소</span>
+                        <span class="dataed">10:00-17:00</span>
+                    </li>
+                    <li>
+                        <span class="titled">가정의학과</span>
+                        <span class="dataed">09:00-17:30</span>
+                    </li>
+                </ul>
+                <p class="color-blue" style="margin: 0;text-align: center;padding-right: 20px;">
+                    <small style="font-weight: bold;">운영시간</small>
+                    <small class="color-dark">09:00 - 12:00 / 13:30 - 17:30 (금 16:30까지)</small>
+                </p>
+                <p class="color-dark" style="margin: 0;text-align: center;padding-right: 20px;">
+                    <small><b>※</b> 대기 인원에 따라 <b>현장 접수</b>는 조기 마감될 수 있습니다.</small>
+                </p>
+                <p class="color-dark" style="margin: 0;text-align: center;padding-right: 20px;">
+                    <small style="padding-right: 4px;"><b>※</b> 단, <b>사전 예약자</b>는 예약하신 시간까지 접수 가능합니다.</small>
+                </p>
+                <p class="color-dark">
+                    <small style="padding-right: 4px; font-size:12px;">
+                        <b>※</b> 연건분소 상기 시간은 <b>운영시간</b>이며, 진료시간은 <b>공지사항</b>을 참고하시기 바랍니다.</small>
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <div class="event">
+                <ul class="nav nav-tabs nav-justified">
+                    <li role="presentation" class="active"><a href="#studen" data-toggle="tab">학생건강검진 안내</a></li>
+                    <li role="presentation"><a href="#health" data-toggle="tab">이달의 헬스레터</a></li>
+                </ul>
+                <div class="tab-content" style="height:289px;">
+                    <div role="tabpanel" class="tab-pane active" id="studen">
+                        <style>
+                            .crop {
+                                float: left;
+
+                                overflow: hidden; /* this is important */
+                                border: 1px solid #ccc;
+                                height: 200px;
+                                width: 100%
+                            }
+
+                            /* input values to crop the image: top, right, bottom, left */
+                            .crop img {
+                                margin-top: 0px;
+                            }
+                        </style>
+                        
+                        
+                            <a href="/noti/healthGuideBasic/_/11719/view.do">
+                                <div class="crop">
+                                    <img src="/data/resource/RESOURCE/2026/20260312/10303/10303_0_ORG.jpg"
+                                         class="img-responsive" alt="" style="width:100%">
+                                </div>
+                            </a>
+                        
+                    </div>
+                    <div role="tabpanel" class="tab-pane" id="health">
+                        <style>
+                            .crop {
+                                float: left;
+
+                                overflow: hidden; /* this is important */
+                                border: 1px solid #ccc;
+                                height: 200px;
+                                width: 100%
+                            }
+
+                            /* input values to crop the image: top, right, bottom, left */
+                            .crop img {
+                                margin-top: 0px;
+                            }
+                        </style>
+                        
+                        
+                            <a href="/info/letter/_/11797/view.do">
+                                <div class="crop">
+                                    <img src="/data/resource/RESOURCE/2026/20261106/10313/10313_0_ORG.jpg"
+                                         class="img-responsive" alt="" style="width:100%">
+                                </div>
+                            </a>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="row content-xs">
+        <div class="col-md-4 col-sm-6">
+            <div class="notice boxed">
+                
+                <h3 class="color-dblue">공지사항 <small class="pull-right"><a href="/noti/notice/_/list.do"><img
+                        src="/bluesky/layout/health4u_v3/images/main-icon-plus.png" alt="더보기"></a></small></h3>
+                <ul class="list-unstyled">
+                    
+                        <li><a href="/noti/notice/_/11776/view.do" class="abbre">[알림] ★2026 독감(인플루엔자) 예방접종 안내★</a> <small>2026.09.21</small></li>
+                    
+                        <li><a href="/noti/notice/_/11799/view.do" class="abbre">[알림] 보건진료소 치과 휴진 안내 (11/17 화)</a> <small>2026.11.09</small></li>
+                    
+                        <li><a href="/noti/notice/_/11798/view.do" class="abbre">[알림] 연건캠퍼스 출장 학생건강검진 안내 (11/9~11/11)</a> <small>2026.11.09</small></li>
+                    
+                        <li><a href="/noti/notice/_/11796/view.do" class="abbre">[정신건강강좌] '마음의 기초 체력을 높이는 뇌회복의 기술' 강좌 신청 안내</a> <small>2026.11.04</small></li>
+                    
+                        <li><a href="/noti/notice/_/11795/view.do" class="abbre">[알림] 연건분소 11월 진료시간 안내</a> <small>2026.11.02</small></li>
+                    
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <div class="program boxed">
+                
+                <h3 class="color-dblue">프로그램 신청 <small class="pull-right"><a href="/healthCare/eduListCotent/_/notiList.do"><img
+                        src="/bluesky/layout/health4u_v3/images/main-icon-plus.png" alt="더보기"></a></small></h3>
+                <ul class="list-unstyled">
+                    
+                        
+                            <li><a href="/healthCare/gwanak/gwanakList/_/10077/notiDetail.do"
+                                   class="abbre">관악건강특강 - 탈모증의 진단과 치료</a> <small>2026.11.03</small></li>
+                        
+                        
+                    
+                        
+                        
+                            <li><a href="/healthCare/noSmoking/noSmokingList/_/10055/notiDetail.do"
+                                   class="abbre">2026 겨울 금연클리닉 참여자 모집</a> <small>2026.10.20</small></li>
+                        
+                    
+                        
+                        
+                            <li><a href="/healthCare/noSmoking/noSmokingList/_/10053/notiDetail.do"
+                                   class="abbre">2026 가을 금연클리닉 참여자 모집</a> <small>2026.09.02</small></li>
+                        
+                    
+                        
+                        
+                            <li><a href="/healthCare/noSmoking/noSmokingList/_/10052/notiDetail.do"
+                                   class="abbre">2024 겨울 금연클리닉 참여자 모집</a> <small>2024.10.21</small></li>
+                        
+                    
+                        
+                        
+                            <li><a href="/healthCare/noSmoking/noSmokingList/_/10050/notiDetail.do"
+                                   class="abbre">2024 가을 금연클리닉 참여자 모집</a> <small>2024.08.21</small></li>
+                        
+                    
+
+
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="using boxed">
+                <h3 class="color-dblue">이용안내</h3>
+                <ul class="list-unstyled list-group">
+                    <li class="list-group-item">
+                        <h4>관악</h4>
+                        <ul class="list-unstyled">
+                            <li>63동 학생회관 3층</li>
+                            <li>Tel. 02-880-5338</li>
+                            <li><small>점심시간 응급콜 <span class="space-xs">02-880-5342</span></small></li>
+                            <li class="color-red">중환자 긴급신고 <span class="space-xs">119</span></li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <h4>연건</h4>
+                        <ul class="list-unstyled">
+                            <li>의과대학 의대교육관 1층 109호</li>
+                            <li>Tel. 02-740-8108</li>
+                        </ul>
+
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+			</div>
+		</section>
+		<footer>
+			<!-- footer -->
+			
+
+
+
+
+<div class="tail-menu">
+    <div class="container">
+        <ul class="floating">
+            <!--정신건강 단체점김 로그인-->
+            <li><a href="https://health4u.snu.ac.kr/checkup/mindqst/_/loginForm.do"><img src="/bluesky/layout/health4u_v3/images/footer-banner01_210318_2.png" width="150" height="60" border="0" alt=""></a></li>
+            <!--정신건강-->
+            <li><a href="http://wellbeing4u.snu.ac.kr"><img src="/bluesky/layout/health4u_v3/images/footer-banner01.png" width="150" height="60" border="0" alt=""></a></li>
+            <!--심폐소생술-->
+            <li><a href="http://cpr.snu.ac.kr"><img src="/bluesky/layout/health4u_v3/images/footer-banner02.png" width="150" height="60" border="0" alt=""></a></li>
+            <!--서울대학교병원-->
+            <li><a href="https://www.snuh.org"><img src="/bluesky/layout/health4u_v3/images/footer-banner03.png" width="150" height="60" border="0" alt=""></a></li>
+            <!--보라매병원-->
+            <li><a href="https://www.brmh.org"><img src="/bluesky/layout/health4u_v3/images/footer-banner08.png" width="150" height="60" border="0" alt=""></a></li>
+            <!--분당서울대-->
+            <li><a href="https://www.snubh.org"><img src="/bluesky/layout/health4u_v3/images/footer-banner09.png" width="150" height="60" border="0" alt=""></a></li>
+            <!--서울대학교 치과병원-->
+            <li><a href="https://www.snudh.org/portal/index.do"><img src="/bluesky/layout/health4u_v3/images/footer-banner11.png" width="150" height="60" border="0" alt=""></a></li>
+            <!--관악 서울대학교 치과병원-->
+            <li><a href="https://www.snudhgw.org/gw/main/main.do"><img src="/bluesky/layout/health4u_v3/images/footer-banner12.png" width="150" height="60" border="0" alt=""></a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="copyright">
+    <div class="container">
+        <div class="row content-xs">
+            <div class="col-sm-5">
+                <div class="foot-brand"><img src="/bluesky/layout/health4u_v3/images/foot-brand.png" alt=""></div>
+            </div>
+            <div class="col-sm-7">
+                <p>
+                    <a href="/nformationPolicy" class="btn btn-xs">개인정보처리방침</a>
+                    <a href="/adhesionContracts" class="btn btn-xs">이용약관</a>
+                    <a class="btn btn-xs" href="javascript:void(0);" onclick="$('#emailModal').modal('show')">이메일주소무단수집거부</a>
+                </p>
+                <ul class="list-unstyled">
+                    <li>08826 서울시 관악구 관악로1 서울대학교 보건진료소	</li>
+                    <li>대표전화 <span class="color-orange">: 02-880-5338</span> <span class="space-xs">FAX <span class="color-orange">: 02-880-9274</span></span></li>
+                    <li>Copyright ⓒ 1998~2016 <span class="color-dblue">SEOUL UNIVERSITY HEALTH SERVICE CENTER</span> All Rights Reserved. <a href="mailto:snuhsc@snu.ac.kr"><i class="fa fa-envelope-o"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="emailModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" title="이메일주소수집거부 닫기버튼" aria-hidden="true">×</button>
+                <h4 class="modal-title" id="myModalLabel">이메일주소수집거부</h4>
+            </div>
+            <div class="modal-body">
+                <p>본 웹사이트에 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적 장치를 이용하여 무단으로
+                    수집되는 것을 거부하며, 이를 위반 시 정보통신망법에 의해 형사 처벌됨을 유념하시기 바랍니다.</p>
+                <!--span>[게시일 2013년 10월 30일]</span -->
+            </div>
+            <div class="modal-footer">
+                <a href="javascript:void(0);" class="btn btn-default" data-dismiss="modal" aria-hidden="true">닫기</a>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+<div tabindex="-1" class="modal fade" id="deptModal1" role="dialog" aria-hidden="true" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button title="이메일주소수집거부 닫기버튼" class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
+                <h4 class="modal-title" id="myModalLabel">알림</h4>
+            </div>
+            <div class="modal-body">
+                <h4>※ 정신건강의학과 예약</h4>
+                <p>방문 또는 전화예약을 이용해 주십시오.</p>
+                <p><strong>문의</strong> 880-5347</p>
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-default" aria-hidden="true" href="javascript:void(0);" data-dismiss="modal">닫기</a>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+<div tabindex="-1" class="modal fade" id="deptModal2" role="dialog" aria-hidden="true" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button title="이메일주소수집거부 닫기버튼" class="close" aria-hidden="true" type="button" data-dismiss="modal">×</button>
+                <h4 class="modal-title" id="myModalLabel">알림</h4>
+            </div>
+            <div class="modal-body">
+                <h4>※ 치과 예약</h4>
+                <p>방문 검진 후 예약이 가능합니다.</p>
+                <p><strong>문의</strong> 880-5341</p>
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-default" aria-hidden="true" href="javascript:void(0);" data-dismiss="modal">닫기</a>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+		</footer>
+		
+
+  
+
+ 
+
+
+
+
+<style type="text/css">
+/* ************************
+ ** 팝업윈도우 레이어 **
+************************* */
+	.layer-popup {opacity:1;visibility:visible;z-index:1000;cursor:move;}
+	.layer-popup .box-drop {padding-top:10px;}
+	.layer-popup .close {z-index:10023;float:none;position:absolute;top:5px;right:15px;font-size:30px;}		
+</style>
+
+
+
+
+
+
+
+		
+
+
+
+		
+	</body>
+</html>
