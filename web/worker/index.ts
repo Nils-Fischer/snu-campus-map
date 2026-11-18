@@ -43,13 +43,22 @@ async function listMarks(env: Env): Promise<Response> {
 
 async function putMark(id: string, request: Request, env: Env): Promise<Response> {
   if (!id || id.length > 200) return json({ error: "Place id is missing or too long." }, 400);
-  let body: Record<string, unknown>;
+  let value: unknown;
   try {
-    body = await request.json();
+    value = await request.json();
   } catch {
     return json({ error: "Body must be JSON." }, 400);
   }
-  const visitedAt = body.v ? String(body.vAt ?? new Date().toISOString()) : null;
+  if (value === null || typeof value !== "object" || Array.isArray(value))
+    return json({ error: "Body must be a JSON object." }, 400);
+  const body = value as Record<string, unknown>;
+  if (body.v && body.vAt != null && typeof body.vAt !== "string")
+    return json({ error: "vAt must be an ISO date." }, 400);
+  const visitedAt = body.v
+    ? typeof body.vAt === "string"
+      ? body.vAt
+      : new Date().toISOString()
+    : null;
   if (visitedAt && Number.isNaN(Date.parse(visitedAt))) {
     return json({ error: "vAt must be an ISO date." }, 400);
   }
@@ -77,8 +86,15 @@ export default {
 
     if (url.pathname === "/api/marks" && request.method === "GET") return listMarks(env);
     const match = /^\/api\/marks\/(.+)$/.exec(url.pathname);
-    if (match && request.method === "PUT")
-      return putMark(decodeURIComponent(match[1]), request, env);
+    if (match && request.method === "PUT") {
+      let id: string;
+      try {
+        id = decodeURIComponent(match[1]);
+      } catch {
+        return json({ error: "Place id has invalid encoding." }, 400);
+      }
+      return putMark(id, request, env);
+    }
     return json({ error: "Not found." }, 404);
   },
 } satisfies ExportedHandler<Env>;

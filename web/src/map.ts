@@ -5,7 +5,7 @@ import mapboxgl, {
 } from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import type { Feature, FeatureCollection, Point } from "geojson";
-import { GROUP_BY_KEY, GROUPS, PLACE_BY_ID, PLACES, type GroupKey } from "./data";
+import { GROUP_BY_KEY, GROUPS, PLACE_BY_ID, PLACES, type GroupKey, type Place } from "./data";
 import { CHECK_PATH, GLYPHS, type GlyphKey } from "./icons";
 import type { MarkStore } from "./store";
 
@@ -189,23 +189,26 @@ function addImages(map: mapboxgl.Map) {
 
 // ---------- map ----------
 export type CampusMap = {
-  map: mapboxgl.Map;
-  /** Redraw the markers: active group, ids that pass the list filter, selection. */
-  update(group: GroupKey, shownIds: Set<string>, selected: string | null): void;
+  update(
+    group: GroupKey,
+    shownIds: ReadonlySet<string>,
+    selected: string | null,
+    changedIds?: readonly string[],
+  ): void;
   flyTo(id: string): void;
   onPick(fn: (id: string) => void): void;
   onLocate(fn: (lat: number, lon: number) => void): void;
   onLocateError(fn: () => void): void;
-  locateMe(): void;
-  resize(): void;
+  locateMe(): boolean;
+  destroy(): void;
 };
 
 const INTERACTIVE = ["gp-plates", "gp-spots", "gp-names", "gp-dots"];
 
 export function createMap(container: HTMLElement, token: string, store: MarkStore): CampusMap {
-  mapboxgl.accessToken = token;
   const map = new mapboxgl.Map({
     container,
+    accessToken: token,
     style: "mapbox://styles/mapbox/standard",
     bounds: CAMPUS_BOUNDS,
     fitBoundsOptions: { padding: 24 },
@@ -220,7 +223,13 @@ export function createMap(container: HTMLElement, token: string, store: MarkStor
   });
   map.addControl(geolocate, "top-right");
   map.addControl(new mapboxgl.ScaleControl({ unit: "metric" }), "bottom-right");
-  map.on("error", (e) => console.error(e.error ?? e));
+  const status = document.createElement("p");
+  status.className = "map-error";
+  status.setAttribute("role", "status");
+  status.textContent = "The map could not load.";
+  map.on("error", () => {
+    if (!map.getSource("places")) container.append(status);
+  });
 
   let pick: (id: string) => void = () => {};
   let locate: (lat: number, lon: number) => void = () => {};
@@ -230,67 +239,59 @@ export function createMap(container: HTMLElement, token: string, store: MarkStor
   );
   geolocate.on("error", () => locateError());
 
-  let ready = false;
   let group: GroupKey = "b";
-  let shown = new Set<string>();
+  let shown: ReadonlySet<string> = new Set();
   let selected: string | null = null;
-  let lastData = "";
 
   // The selected place gets Mapbox's own marker, so it reads as "you are looking here".
   let pin: mapboxgl.Marker | null = null;
   let pinColor = "";
 
-  function features(): FeatureCollection<Point> {
+  function feature(p: Place): Feature<Point> {
     return {
-      type: "FeatureCollection",
-      features: PLACES.map((p): Feature<Point> => ({
-        type: "Feature",
+      type: "Feature",
+      id: p.id,
+      geometry: { type: "Point", coordinates: [p.mapLon, p.mapLat] },
+      properties: {
         id: p.id,
-        geometry: { type: "Point", coordinates: [p.mapLon, p.mapLat] },
-        properties: {
-          id: p.id,
-          kind: p.kind,
-          group: p.group,
-          glyph: p.glyph,
-          n: p.n ?? "",
-          name: p.name,
-          v: store.get(p.id).v ? 1 : 0,
-          a: p.group === group ? 1 : 0,
-          s: shown.has(p.id) ? 1 : 0,
-          sel: p.id === selected ? 1 : 0,
-        },
-      })),
+        kind: p.kind,
+        group: p.group,
+        glyph: p.glyph,
+        n: p.n ?? "",
+        name: p.name,
+        v: store.get(p.id).v ? 1 : 0,
+        a: p.group === group ? 1 : 0,
+        s: shown.has(p.id) ? 1 : 0,
+        sel: p.id === selected ? 1 : 0,
+      },
     };
   }
 
-  function sync() {
-    if (!ready) return;
-    const data = features();
-    const key = data.features
-      .map((f) => `${f.properties!.v}${f.properties!.a}${f.properties!.s}${f.properties!.sel}`)
-      .join("");
-    if (key !== lastData) {
-      lastData = key;
-      (map.getSource("places") as mapboxgl.GeoJSONSource).setData(data);
-    }
+  function movePin() {
     const place = selected ? PLACE_BY_ID.get(selected) : undefined;
     if (place) {
       const color = GROUP_BY_KEY[place.group].color;
-      if (!pin || color !== pinColor) {
+      if (color !== pinColor || !pin) {
         pin?.remove();
         pin = new mapboxgl.Marker({ color, anchor: "bottom" });
         pin.getElement().classList.add("gp-pin");
         pinColor = color;
       }
-      pin.setLngLat([place.mapLon, place.mapLat]).addTo(map);
+      pin.setLngLat([place.mapLon, place.mapLat]);
+      if (!pin.getElement().isConnected) pin.addTo(map);
     } else {
       pin?.remove();
     }
   }
 
   map.on("style.load", () => {
+    status.remove();
     addImages(map);
-    map.addSource("places", { type: "geojson", data: features(), promoteId: "id" });
+    const data: FeatureCollection<Point> = {
+      type: "FeatureCollection",
+      features: PLACES.map(feature),
+    };
+    map.addSource("places", { type: "geojson", data, dynamic: true });
 
     const active: ExpressionSpecification = ["==", ["get", "a"], 1];
     const shownExp: ExpressionSpecification = ["==", ["get", "s"], 1];
@@ -418,7 +419,7 @@ export function createMap(container: HTMLElement, token: string, store: MarkStor
       },
     });
 
-    // 5. The selected place's label, under the pin. Always drawn.
+    // 5. Give the selected label a second position when another label is in its way.
     map.addLayer({
       id: "gp-selected",
       type: "symbol",
@@ -435,9 +436,8 @@ export function createMap(container: HTMLElement, token: string, store: MarkStor
         "text-font": FONT_BOLD,
         "text-size": 13,
         "text-max-width": 10,
-        "text-anchor": "top",
-        "text-offset": [0, 0.4],
-        "text-allow-overlap": true,
+        "text-variable-anchor": ["top", "left", "right"],
+        "text-radial-offset": 0.4,
       },
       paint: {
         "text-color": labelColor,
@@ -446,36 +446,53 @@ export function createMap(container: HTMLElement, token: string, store: MarkStor
         "text-emissive-strength": 1,
       },
     });
-
-    map.on("click", (e: MapMouseEvent) => {
-      const box: [[number, number], [number, number]] = [
-        [e.point.x - 6, e.point.y - 6],
-        [e.point.x + 6, e.point.y + 6],
-      ];
-      const hits = map.queryRenderedFeatures(box, { layers: INTERACTIVE });
-      const score = (f: (typeof hits)[number]) =>
-        INTERACTIVE.indexOf(f.layer!.id) - (f.properties?.a === 1 ? 10 : 0);
-      const hit = hits.sort((a, b) => score(a) - score(b))[0];
-      const id = hit?.properties?.id as string | undefined;
-      if (id) pick(id);
-    });
-    for (const layer of INTERACTIVE) {
-      map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
-      map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
-    }
-
-    ready = true;
-    lastData = "";
-    sync();
   });
 
+  function isVisible(hit: mapboxgl.MapboxGeoJSONFeature) {
+    return hit.layer?.id !== "gp-dots" || hit.properties?.a === 1 || map.getZoom() > 16.4;
+  }
+
+  map.on("click", (e: MapMouseEvent) => {
+    if (!map.getSource("places")) return;
+    const box: [[number, number], [number, number]] = [
+      [e.point.x - 6, e.point.y - 6],
+      [e.point.x + 6, e.point.y + 6],
+    ];
+    const hits = map.queryRenderedFeatures(box, { layers: INTERACTIVE }).filter(isVisible);
+    const score = (f: (typeof hits)[number]) =>
+      INTERACTIVE.indexOf(f.layer?.id ?? "") - (f.properties?.a === 1 ? 10 : 0);
+    const hit = hits.sort((a, b) => score(a) - score(b))[0];
+    const id = hit?.properties?.id as string | undefined;
+    if (id) pick(id);
+  });
+  map.on("mousemove", INTERACTIVE, (e) => {
+    map.getCanvas().style.cursor = e.features?.some(isVisible) ? "pointer" : "";
+  });
+  map.on("mouseleave", INTERACTIVE, () => (map.getCanvas().style.cursor = ""));
+
   return {
-    map,
-    update(g, ids, sel) {
+    update(g, ids, sel, changedIds = []) {
+      const selectionChanged = sel !== selected;
+      if (g === group && ids === shown && !selectionChanged && !changedIds.length) return;
+      const source = map.getSource<mapboxgl.GeoJSONSource>("places");
+      const changes = new Set(changedIds);
+      if (source) {
+        if (g !== group) {
+          for (const p of PLACES) if (p.group === group || p.group === g) changes.add(p.id);
+        }
+        if (selectionChanged) {
+          if (selected) changes.add(selected);
+          if (sel) changes.add(sel);
+        }
+      }
       group = g;
       shown = ids;
       selected = sel;
-      sync();
+      if (source && changes.size) {
+        const features = [...changes].map((id) => feature(PLACE_BY_ID.get(id)!));
+        source.updateData({ type: "FeatureCollection", features });
+      }
+      if (selectionChanged) movePin();
     },
     flyTo(id) {
       const place = PLACE_BY_ID.get(id);
@@ -496,10 +513,11 @@ export function createMap(container: HTMLElement, token: string, store: MarkStor
       locateError = fn;
     },
     locateMe() {
-      geolocate.trigger();
+      return geolocate.trigger();
     },
-    resize() {
-      map.resize();
+    destroy() {
+      pin?.remove();
+      map.remove();
     },
   };
 }

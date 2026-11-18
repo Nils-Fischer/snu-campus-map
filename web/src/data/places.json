@@ -8,7 +8,7 @@
       "lat": 37.46027,
       "lon": 126.95234,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000001.jpg",
+      "photo": "F_BUILD_0000001",
       "phone": "02-880-6018",
       "ac": 3
     },
@@ -20,7 +20,7 @@
       "lat": 37.46038,
       "lon": 126.95295,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000002.jpg",
+      "photo": "F_BUILD_0000002",
       "phone": "02-880-6018",
       "ac": 4
     },
@@ -32,7 +32,7 @@
       "lat": 37.46071,
       "lon": 126.95355,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000003.jpg",
+      "photo": "F_BUILD_0000003",
       "phone": "02-880-6018",
       "ac": 3
     },
@@ -44,7 +44,7 @@
       "lat": 37.46089,
       "lon": 126.95326,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000004.jpg",
+      "photo": "F_BUILD_0000004",
       "phone": "02-880-2631",
       "ac": 8
     },
@@ -56,7 +56,7 @@
       "lat": 37.4606,
       "lon": 126.95393,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000005.jpg",
+      "photo": "F_BUILD_0000005",
       "phone": "02-880-6037",
       "ac": 7
     },
@@ -68,7 +68,7 @@
       "lat": 37.46073,
       "lon": 126.95452,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000006.jpg",
+      "photo": "F_BUILD_0000006",
       "phone": "02-880-6037",
       "ac": 5
     },
@@ -80,7 +80,7 @@
       "lat": 37.46022,
       "lon": 126.95436,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000007.jpg",
+      "photo": "F_BUILD_0000007",
       "phone": "02-880-6021",
       "ac": 3
     },
@@ -92,7 +92,7 @@
       "lat": 37.46016,
       "lon": 126.95398,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000008.jpg",
+      "photo": "F_BUILD_0000008",
       "phone": "02-880-6021",
       "ac": 1
     },
@@ -104,7 +104,7 @@
       "lat": 37.46017,
       "lon": 126.9548,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000009.jpg",
+      "photo": "F_BUILD_0000009",
       "ac": 2
     },
     {
@@ -115,7 +115,7 @@
       "lat": 37.46031,
       "lon": 126.95536,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000010.jpg",
+      "photo": "F_BUILD_0000010",
       "phone": "02-880-7622",
       "ac": 4
     },
@@ -127,7 +127,7 @@
       "lat": 37.45996,
       "lon": 126.95592,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000011.jpg",
+      "photo": "F_BUILD_0000011",
       "ac": 3
     },
     {
@@ -138,7 +138,7 @@
       "lat": 37.45979,
       "lon": 126.9552,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000012.jpg",
+      "photo": "F_BUILD_0000012",
       "ac": 13
     },
     {
@@ -149,7 +149,7 @@
       "lat": 37.45962,
       "lon": 126.95479,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000013.jpg",
+      "photo": "F_BUILD_0000013",
       "ac": 4
     },
     {
@@ -160,7 +160,7 @@
       "lat": 37.45927,
       "lon": 126.95389,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000014.jpg",
+      "photo": "F_BUILD_0000014",
       "phone": "02-880-6869",
       "ac": 5
     },
@@ -172,7 +172,7 @@
       "lat": 37.46093,
       "lon": 126.95499,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000015.jpg",
+      "photo": "F_BUILD_0000015",
       "ac": 7
     },
     {
@@ -183,7 +183,7 @@
       "lat": 37.46233,
       "lon": 126.95174,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000016.jpg",
+      "photo": "F_BUILD_0000016",
       "phone": "02-880-7544",
       "ac": 9
     },
@@ -195,7 +195,7 @@
       "lat": 37.46241,
       "lon": 126.95126,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000017.jpg",
+      "photo": "F_BUILD_0000017",
       "phone": "02-880-7544",
       "ac": 2
     },
@@ -207,7 +207,7 @@
       "lat": 37.46353,
       "lon": 126.95092,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000018.jpg",
+      "photo": "F_BUILD_0000018",
       "phone": "02-880-6318",
       "ac": 15
     },
@@ -219,7 +219,7 @@
       "lat": 37.46271,
       "lon": 126.951,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000019.jpg",
+      "photo": "F_BUILD_0000019",
       "phone": "02-880-6326",
       "ac": 9
     },
@@ -231,7 +231,7 @@
       "lat": 37.46284,
       "lon": 126.95187,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000020.jpg",
+      "photo": "F_BUILD_0000020",
       "phone": "02-880-8239",
       "ac": 1
     },
@@ -243,7 +243,7 @@
       "lat": 37.45678,
       "lon": 126.95277,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000021.jpg",
+      "photo": "F_BUILD_0000021",
       "ac": 4
     },
     {
@@ -254,7 +254,7 @@
       "lat": 37.45618,
       "lon": 126.95277,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000022.jpg",
+      "photo": "F_BUILD_0000022",
       "phone": "02-880-6519",
       "ac": 3
     },
@@ -266,7 +266,7 @@
       "lat": 37.45869,
       "lon": 126.95289,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000023.jpg",
+      "photo": "F_BUILD_0000023",
       "phone": "02-880-6517",
       "ac": 3
     },
@@ -278,7 +278,7 @@
       "lat": 37.45784,
       "lon": 126.95223,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000024.jpg",
+      "photo": "F_BUILD_0000024",
       "phone": "02-880-7830",
       "ac": 4
     },
@@ -290,7 +290,7 @@
       "lat": 37.45741,
       "lon": 126.95174,
       "t": "storage_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000025.jpg",
+      "photo": "F_BUILD_0000025",
       "ac": 0
     },
     {
@@ -301,7 +301,7 @@
       "lat": 37.45792,
       "lon": 126.95096,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000026.jpg",
+      "photo": "F_BUILD_0000026",
       "phone": "02-880-6516",
       "ac": 1
     },
@@ -313,7 +313,7 @@
       "lat": 37.4586,
       "lon": 126.95105,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000027.jpg",
+      "photo": "F_BUILD_0000027",
       "phone": "02-880-5057",
       "ac": 2
     },
@@ -325,7 +325,7 @@
       "lat": 37.45942,
       "lon": 126.94989,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000028.jpg",
+      "photo": "F_BUILD_0000028",
       "phone": "02-880-5057",
       "ac": 1
     },
@@ -337,7 +337,7 @@
       "lat": 37.45856,
       "lon": 126.94988,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000029.jpg",
+      "photo": "F_BUILD_0000029",
       "phone": "02-880-6515",
       "ac": 2
     },
@@ -349,7 +349,7 @@
       "lat": 37.45897,
       "lon": 126.94941,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000030.jpg",
+      "photo": "F_BUILD_0000030",
       "phone": "02-880-5057",
       "ac": 5
     },
@@ -361,7 +361,7 @@
       "lat": 37.45881,
       "lon": 126.95036,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000031.jpg",
+      "photo": "F_BUILD_0000031",
       "phone": "02-880-5057",
       "ac": 1
     },
@@ -373,7 +373,7 @@
       "lat": 37.45805,
       "lon": 126.95001,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000032.jpg",
+      "photo": "F_BUILD_0000032",
       "phone": "02-880-5057",
       "ac": 2
     },
@@ -385,7 +385,7 @@
       "lat": 37.45762,
       "lon": 126.95039,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000033.jpg",
+      "photo": "F_BUILD_0000033",
       "phone": "02-880-6518",
       "ac": 3
     },
@@ -397,7 +397,7 @@
       "lat": 37.4561,
       "lon": 126.95368,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000034.jpg",
+      "photo": "F_BUILD_0000034",
       "phone": "02-880-7833",
       "ac": 3
     },
@@ -409,7 +409,7 @@
       "lat": 37.45686,
       "lon": 126.95085,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000035.jpg",
+      "photo": "F_BUILD_0000035",
       "ac": 0
     },
     {
@@ -420,7 +420,7 @@
       "lat": 37.45659,
       "lon": 126.95068,
       "t": "storage_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000036.jpg",
+      "photo": "F_BUILD_0000036",
       "ac": 0
     },
     {
@@ -431,7 +431,7 @@
       "lat": 37.45727,
       "lon": 126.95079,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000037.jpg",
+      "photo": "F_BUILD_0000037",
       "ac": 2
     },
     {
@@ -442,7 +442,7 @@
       "lat": 37.45702,
       "lon": 126.95002,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000038.jpg",
+      "photo": "F_BUILD_0000038",
       "phone": "02-880-7017",
       "ac": 1
     },
@@ -454,7 +454,7 @@
       "lat": 37.45723,
       "lon": 126.94998,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000039.jpg",
+      "photo": "F_BUILD_0000039",
       "ac": 0
     },
     {
@@ -465,7 +465,7 @@
       "lat": 37.45648,
       "lon": 126.95009,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000040.jpg",
+      "photo": "F_BUILD_0000040",
       "phone": "02-880-7037",
       "ac": 6
     },
@@ -477,7 +477,7 @@
       "lat": 37.45619,
       "lon": 126.94976,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000041.jpg",
+      "photo": "F_BUILD_0000041",
       "phone": "02-880-4285",
       "ac": 5
     },
@@ -489,7 +489,7 @@
       "lat": 37.45625,
       "lon": 126.95084,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000042.jpg",
+      "photo": "F_BUILD_0000042",
       "phone": "02-880-7017",
       "ac": 2
     },
@@ -512,7 +512,7 @@
       "lat": 37.45665,
       "lon": 126.95211,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000043.jpg",
+      "photo": "F_BUILD_0000043",
       "phone": "02-880-7038,7017/9",
       "ac": 3
     },
@@ -524,7 +524,7 @@
       "lat": 37.45554,
       "lon": 126.95146,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000044.jpg",
+      "photo": "F_BUILD_0000044",
       "ac": 1
     },
     {
@@ -535,7 +535,7 @@
       "lat": 37.45572,
       "lon": 126.95075,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000045.jpg",
+      "photo": "F_BUILD_0000045",
       "phone": "02-880-7035",
       "ac": 1
     },
@@ -547,7 +547,7 @@
       "lat": 37.4549,
       "lon": 126.95062,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000046.jpg",
+      "photo": "F_BUILD_0000046",
       "phone": "02-880-7017",
       "ac": 10
     },
@@ -559,7 +559,7 @@
       "lat": 37.45465,
       "lon": 126.95157,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000047.jpg",
+      "photo": "F_BUILD_0000047",
       "phone": "02-880-7034,7019",
       "ac": 11
     },
@@ -571,7 +571,7 @@
       "lat": 37.45425,
       "lon": 126.95158,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000048.jpg",
+      "photo": "F_BUILD_0000048",
       "ac": 1
     },
     {
@@ -582,7 +582,7 @@
       "lat": 37.45563,
       "lon": 126.95264,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000049.jpg",
+      "photo": "F_BUILD_0000049",
       "ac": 0
     },
     {
@@ -593,7 +593,7 @@
       "lat": 37.4553,
       "lon": 126.95254,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000050.jpg",
+      "photo": "F_BUILD_0000050",
       "phone": "02-880-7041",
       "ac": 0
     },
@@ -605,7 +605,7 @@
       "lat": 37.45495,
       "lon": 126.95232,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000051.jpg",
+      "photo": "F_BUILD_0000051",
       "ac": 1
     },
     {
@@ -616,7 +616,7 @@
       "lat": 37.45722,
       "lon": 126.95173,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/building/1abc4a06-b880-4b6a-ac9a-2736e9fcf502.jpg",
+      "photo": "1abc4a06-b880-4b6a-ac9a-2736e9fcf502",
       "phone": "02-880-7042",
       "ac": 1
     },
@@ -628,7 +628,7 @@
       "lat": 37.45667,
       "lon": 126.95145,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000053.jpg",
+      "photo": "F_BUILD_0000053",
       "ac": 1
     },
     {
@@ -649,7 +649,7 @@
       "lat": 37.45478,
       "lon": 126.95209,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000054.jpg",
+      "photo": "F_BUILD_0000054",
       "ac": 0
     },
     {
@@ -660,7 +660,7 @@
       "lat": 37.4552,
       "lon": 126.95206,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000055.jpg",
+      "photo": "F_BUILD_0000055",
       "phone": "02-880-7422",
       "ac": 11
     },
@@ -672,7 +672,7 @@
       "lat": 37.45395,
       "lon": 126.95276,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000056.jpg",
+      "photo": "F_BUILD_0000056",
       "ac": 1
     },
     {
@@ -683,7 +683,7 @@
       "lat": 37.45706,
       "lon": 126.95427,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000057.jpg",
+      "photo": "F_BUILD_0000057",
       "ac": 1
     },
     {
@@ -694,7 +694,7 @@
       "lat": 37.45285,
       "lon": 126.95018,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000058.jpg",
+      "photo": "F_BUILD_0000058",
       "ac": 1
     },
     {
@@ -705,7 +705,7 @@
       "lat": 37.45394,
       "lon": 126.95421,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000059.jpg",
+      "photo": "F_BUILD_0000059",
       "ac": 1
     },
     {
@@ -716,7 +716,7 @@
       "lat": 37.4546,
       "lon": 126.95525,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000060.jpg",
+      "photo": "F_BUILD_0000060",
       "ac": 1
     },
     {
@@ -727,7 +727,7 @@
       "lat": 37.46344,
       "lon": 126.95425,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000061.jpg",
+      "photo": "F_BUILD_0000061",
       "ac": 4
     },
     {
@@ -738,7 +738,7 @@
       "lat": 37.46304,
       "lon": 126.95234,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000062.jpg",
+      "photo": "F_BUILD_0000062",
       "phone": "02-880-7460",
       "ac": 4
     },
@@ -750,7 +750,7 @@
       "lat": 37.46354,
       "lon": 126.95268,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000063.jpg",
+      "photo": "F_BUILD_0000063",
       "phone": "02-880-7460",
       "ac": 3
     },
@@ -762,7 +762,7 @@
       "lat": 37.46352,
       "lon": 126.95319,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000064.jpg",
+      "photo": "F_BUILD_0000064",
       "phone": "02-880-7460",
       "ac": 2
     },
@@ -785,7 +785,7 @@
       "lat": 37.46304,
       "lon": 126.95344,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000066.jpg",
+      "photo": "F_BUILD_0000066",
       "phone": "02-880-7919",
       "ac": 1
     },
@@ -797,7 +797,7 @@
       "lat": 37.4626,
       "lon": 126.95335,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000067.jpg",
+      "photo": "F_BUILD_0000067",
       "phone": "02-880-7919",
       "ac": 9
     },
@@ -809,7 +809,7 @@
       "lat": 37.46248,
       "lon": 126.95287,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000068.jpg",
+      "photo": "F_BUILD_0000068",
       "phone": "02-880-7919",
       "ac": 1
     },
@@ -821,7 +821,7 @@
       "lat": 37.4577,
       "lon": 126.9514,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000069.jpg",
+      "photo": "F_BUILD_0000069",
       "phone": "02-880-8140",
       "ac": 2
     },
@@ -833,7 +833,7 @@
       "lat": 37.458209,
       "lon": 126.951594,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/building/30e5e582-1901-4151-b120-18fa2b749663.png",
+      "photo": "30e5e582-1901-4151-b120-18fa2b749663",
       "ac": 1
     },
     {
@@ -844,7 +844,7 @@
       "lat": 37.46559,
       "lon": 126.95314,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000070.jpg",
+      "photo": "F_BUILD_0000070",
       "phone": "02-880-8550",
       "ac": 4
     },
@@ -856,7 +856,7 @@
       "lat": 37.46519,
       "lon": 126.95373,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000071.jpg",
+      "photo": "F_BUILD_0000071",
       "phone": "02-880-8550",
       "ac": 2
     },
@@ -868,7 +868,7 @@
       "lat": 37.46568,
       "lon": 126.95203,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000072.jpg",
+      "photo": "F_BUILD_0000072",
       "phone": "02-880-6905",
       "ac": 8
     },
@@ -880,7 +880,7 @@
       "lat": 37.46496,
       "lon": 126.95295,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000073.jpg",
+      "photo": "F_BUILD_0000073",
       "phone": "02-880-6905",
       "ac": 5
     },
@@ -891,7 +891,7 @@
       "lat": 37.464916,
       "lon": 126.952318,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/building/7d6f94b9-b529-47ab-be57-899ad17c751e.png",
+      "photo": "7d6f94b9-b529-47ab-be57-899ad17c751e",
       "phone": "02-880-6905",
       "ac": 3
     },
@@ -903,7 +903,7 @@
       "lat": 37.46002,
       "lon": 126.95129,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/building/415e399d-814f-44c2-973b-6fab7278676a.jpg",
+      "photo": "415e399d-814f-44c2-973b-6fab7278676a",
       "phone": "02-880-5171",
       "ac": 31
     },
@@ -915,7 +915,7 @@
       "lat": 37.45985,
       "lon": 126.95376,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000075.jpg",
+      "photo": "F_BUILD_0000075",
       "ac": 2
     },
     {
@@ -926,7 +926,7 @@
       "lat": 37.4594,
       "lon": 126.95199,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000076.jpg",
+      "photo": "F_BUILD_0000076",
       "phone": "02-880-5321",
       "ac": 18
     },
@@ -938,7 +938,7 @@
       "lat": 37.45903,
       "lon": 126.95247,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000077.jpg",
+      "photo": "F_BUILD_0000077",
       "phone": "02-880-1151",
       "ac": 12
     },
@@ -950,7 +950,7 @@
       "lat": 37.45932,
       "lon": 126.95058,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000078.jpg",
+      "photo": "F_BUILD_0000078",
       "phone": "02-880-5192",
       "ac": 31
     },
@@ -962,7 +962,7 @@
       "lat": 37.46383,
       "lon": 126.94937,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000079.jpg",
+      "photo": "F_BUILD_0000079",
       "phone": "02-880-4110",
       "ac": 3
     },
@@ -974,7 +974,7 @@
       "lat": 37.45781,
       "lon": 126.95387,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000080.jpg",
+      "photo": "F_BUILD_0000080",
       "ac": 4
     },
     {
@@ -985,7 +985,7 @@
       "lat": 37.4567,
       "lon": 126.95424,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000081.jpg",
+      "photo": "F_BUILD_0000081",
       "ac": 1
     },
     {
@@ -996,7 +996,7 @@
       "lat": 37.46353,
       "lon": 126.94973,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000082.jpg",
+      "photo": "F_BUILD_0000082",
       "phone": "02-880-6861",
       "ac": 8
     },
@@ -1008,7 +1008,7 @@
       "lat": 37.46627,
       "lon": 126.95488,
       "t": "utility_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000083.jpg",
+      "photo": "F_BUILD_0000083",
       "ac": 0
     },
     {
@@ -1019,7 +1019,7 @@
       "lat": 37.46666,
       "lon": 126.95488,
       "t": "utility_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000084.jpg",
+      "photo": "F_BUILD_0000084",
       "ac": 0
     },
     {
@@ -1030,7 +1030,7 @@
       "lat": 37.4659,
       "lon": 126.95557,
       "t": "utility_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000085.jpg",
+      "photo": "F_BUILD_0000085",
       "ac": 0
     },
     {
@@ -1051,7 +1051,7 @@
       "lat": 37.46454,
       "lon": 126.95235,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000086.jpg",
+      "photo": "F_BUILD_0000086",
       "phone": "02-880-8097",
       "ac": 1
     },
@@ -1063,7 +1063,7 @@
       "lat": 37.4676,
       "lon": 126.95238,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000087.jpg",
+      "photo": "F_BUILD_0000087",
       "phone": "02-880-5188",
       "ac": 9
     },
@@ -1075,7 +1075,7 @@
       "lat": 37.46828,
       "lon": 126.95165,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000088.jpg",
+      "photo": "F_BUILD_0000088",
       "phone": "02-880-2419",
       "ac": 5
     },
@@ -1087,7 +1087,7 @@
       "lat": 37.46182,
       "lon": 126.95189,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000089.jpg",
+      "photo": "F_BUILD_0000089",
       "phone": "02-880-5331",
       "ac": 4
     },
@@ -1099,7 +1099,7 @@
       "lat": 37.46159,
       "lon": 126.95104,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000090.jpg",
+      "photo": "F_BUILD_0000090",
       "phone": "02-880-5186",
       "ac": 1
     },
@@ -1111,7 +1111,7 @@
       "lat": 37.46193,
       "lon": 126.95312,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000091.jpg",
+      "photo": "F_BUILD_0000091",
       "phone": "02-880-7507",
       "ac": 4
     },
@@ -1123,7 +1123,7 @@
       "lat": 37.45609,
       "lon": 126.94909,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000092.jpg",
+      "photo": "F_BUILD_0000092",
       "ac": 2
     },
     {
@@ -1134,7 +1134,7 @@
       "lat": 37.45647,
       "lon": 126.94851,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000093.jpg",
+      "photo": "F_BUILD_0000093",
       "ac": 15
     },
     {
@@ -1145,7 +1145,7 @@
       "lat": 37.46073,
       "lon": 126.9557,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000094.jpg",
+      "photo": "F_BUILD_0000094",
       "ac": 4
     },
     {
@@ -1156,7 +1156,7 @@
       "lat": 37.46102,
       "lon": 126.95591,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000095.jpg",
+      "photo": "F_BUILD_0000095",
       "ac": 3
     },
     {
@@ -1167,7 +1167,7 @@
       "lat": 37.46822,
       "lon": 126.95324,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000096.jpg",
+      "photo": "F_BUILD_0000096",
       "phone": "02-880-1212",
       "ac": 4
     },
@@ -1179,7 +1179,7 @@
       "lat": 37.46813,
       "lon": 126.95348,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000097.jpg",
+      "photo": "F_BUILD_0000097",
       "phone": "02-880-1212",
       "ac": 2
     },
@@ -1191,7 +1191,7 @@
       "lat": 37.46698,
       "lon": 126.95425,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000098.jpg",
+      "photo": "F_BUILD_0000098",
       "phone": "02-880-1171",
       "ac": 2
     },
@@ -1203,7 +1203,7 @@
       "lat": 37.46237,
       "lon": 126.95409,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000099.jpg",
+      "photo": "F_BUILD_0000099",
       "phone": "02-880-5837",
       "ac": 4
     },
@@ -1215,7 +1215,7 @@
       "lat": 37.46344,
       "lon": 126.95168,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000100.jpg",
+      "photo": "F_BUILD_0000100",
       "ac": 1
     },
     {
@@ -1226,7 +1226,7 @@
       "lat": 37.46226,
       "lon": 126.95233,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000101.jpg",
+      "photo": "F_BUILD_0000101",
       "phone": "02-880-8239",
       "ac": 1
     },
@@ -1238,7 +1238,7 @@
       "lat": 37.46744,
       "lon": 126.95365,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000102.jpg",
+      "photo": "F_BUILD_0000102",
       "phone": "02-880-1212",
       "ac": 7
     },
@@ -1250,7 +1250,7 @@
       "lat": 37.46799,
       "lon": 126.95371,
       "t": "storage_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000103.jpg",
+      "photo": "F_BUILD_0000103",
       "phone": "02-880-1212",
       "ac": 0
     },
@@ -1262,7 +1262,7 @@
       "lat": 37.46899,
       "lon": 126.95304,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000104.jpg",
+      "photo": "F_BUILD_0000104",
       "phone": "02-880-2364",
       "ac": 6
     },
@@ -1274,7 +1274,7 @@
       "lat": 37.46634,
       "lon": 126.95073,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000105.jpg",
+      "photo": "F_BUILD_0000105",
       "ac": 1
     },
     {
@@ -1285,7 +1285,7 @@
       "lat": 37.46663,
       "lon": 126.95063,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000106.jpg",
+      "photo": "F_BUILD_0000106",
       "ac": 2
     },
     {
@@ -1296,7 +1296,7 @@
       "lat": 37.46676,
       "lon": 126.95094,
       "t": "storage_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000107.jpg",
+      "photo": "F_BUILD_0000107",
       "ac": 0
     },
     {
@@ -1307,7 +1307,7 @@
       "lat": 37.455668,
       "lon": 126.949761,
       "t": "utility_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000108.jpg",
+      "photo": "F_BUILD_0000108",
       "ac": 0
     },
     {
@@ -1318,7 +1318,7 @@
       "lat": 37.46328,
       "lon": 126.95015,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000110.jpg",
+      "photo": "F_BUILD_0000110",
       "phone": "02-880-2700",
       "ac": 14
     },
@@ -1330,7 +1330,7 @@
       "lat": 37.45962,
       "lon": 126.94927,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000111.jpg",
+      "photo": "F_BUILD_0000111",
       "phone": "02-880-5356",
       "ac": 7
     },
@@ -1342,7 +1342,7 @@
       "lat": 37.46226,
       "lon": 126.95028,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000112.jpg",
+      "photo": "F_BUILD_0000112",
       "phone": "02-880-5569",
       "ac": 2
     },
@@ -1354,7 +1354,7 @@
       "lat": 37.45477,
       "lon": 126.95301,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000113.jpg",
+      "photo": "F_BUILD_0000113",
       "ac": 4
     },
     {
@@ -1365,7 +1365,7 @@
       "lat": 37.45509,
       "lon": 126.95345,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000114.jpg",
+      "photo": "F_BUILD_0000114",
       "ac": 4
     },
     {
@@ -1376,7 +1376,7 @@
       "lat": 37.45537,
       "lon": 126.95329,
       "t": "storage_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000115.jpg",
+      "photo": "F_BUILD_0000115",
       "ac": 0
     },
     {
@@ -1387,7 +1387,7 @@
       "lat": 37.45543,
       "lon": 126.95329,
       "t": "storage_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000116.jpg",
+      "photo": "F_BUILD_0000116",
       "ac": 0
     },
     {
@@ -1398,7 +1398,7 @@
       "lat": 37.45432,
       "lon": 126.95364,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000117.jpg",
+      "photo": "F_BUILD_0000117",
       "phone": "02-880-6772",
       "ac": 3
     },
@@ -1410,7 +1410,7 @@
       "lat": 37.45446,
       "lon": 126.95353,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000118.jpg",
+      "photo": "F_BUILD_0000118",
       "ac": 3
     },
     {
@@ -1421,7 +1421,7 @@
       "lat": 37.45404,
       "lon": 126.953362,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000119.jpg",
+      "photo": "F_BUILD_0000119",
       "ac": 6
     },
     {
@@ -1432,7 +1432,7 @@
       "lat": 37.45501,
       "lon": 126.95586,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000121.jpg",
+      "photo": "F_BUILD_0000121",
       "ac": 0
     },
     {
@@ -1443,7 +1443,7 @@
       "lat": 37.4547,
       "lon": 126.95598,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000122.jpg",
+      "photo": "F_BUILD_0000122",
       "ac": 0
     },
     {
@@ -1454,7 +1454,7 @@
       "lat": 37.45434,
       "lon": 126.95574,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000123.jpg",
+      "photo": "F_BUILD_0000123",
       "ac": 0
     },
     {
@@ -1465,7 +1465,7 @@
       "lat": 37.46098,
       "lon": 126.95252,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000124.jpg",
+      "photo": "F_BUILD_0000124",
       "ac": 6
     },
     {
@@ -1476,7 +1476,7 @@
       "lat": 37.45738,
       "lon": 126.9551,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000125.jpg",
+      "photo": "F_BUILD_0000125",
       "ac": 0
     },
     {
@@ -1487,7 +1487,7 @@
       "lat": 37.45922,
       "lon": 126.95518,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000126.jpg",
+      "photo": "F_BUILD_0000126",
       "ac": 1
     },
     {
@@ -1498,7 +1498,7 @@
       "lat": 37.46504,
       "lon": 126.95175,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000127.jpg",
+      "photo": "F_BUILD_0000127",
       "ac": 13
     },
     {
@@ -1509,7 +1509,7 @@
       "lat": 37.466303,
       "lon": 126.948129,
       "t": "utility_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000128.jpg",
+      "photo": "F_BUILD_0000128",
       "ac": 0
     },
     {
@@ -1520,7 +1520,7 @@
       "lat": 37.46663,
       "lon": 126.95375,
       "t": "utility_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000129.jpg",
+      "photo": "F_BUILD_0000129",
       "ac": 0
     },
     {
@@ -1531,7 +1531,7 @@
       "lat": 37.45376,
       "lon": 126.95388,
       "t": "storage_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000130.jpg",
+      "photo": "F_BUILD_0000130",
       "ac": 0
     },
     {
@@ -1542,7 +1542,7 @@
       "lat": 37.46683,
       "lon": 126.95738,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000131.jpg",
+      "photo": "F_BUILD_0000131",
       "ac": 0
     },
     {
@@ -1553,7 +1553,7 @@
       "lat": 37.46709,
       "lon": 126.95717,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000132.jpg",
+      "photo": "F_BUILD_0000132",
       "ac": 0
     },
     {
@@ -1564,7 +1564,7 @@
       "lat": 37.4673,
       "lon": 126.95755,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000133.jpg",
+      "photo": "F_BUILD_0000133",
       "ac": 0
     },
     {
@@ -1575,7 +1575,7 @@
       "lat": 37.46742,
       "lon": 126.95716,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000134.jpg",
+      "photo": "F_BUILD_0000134",
       "ac": 0
     },
     {
@@ -1586,7 +1586,7 @@
       "lat": 37.46796,
       "lon": 126.95721,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000135.jpg",
+      "photo": "F_BUILD_0000135",
       "ac": 0
     },
     {
@@ -1597,7 +1597,7 @@
       "lat": 37.46819,
       "lon": 126.95697,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000136.jpg",
+      "photo": "F_BUILD_0000136",
       "ac": 0
     },
     {
@@ -1608,7 +1608,7 @@
       "lat": 37.46846,
       "lon": 126.95742,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000137.jpg",
+      "photo": "F_BUILD_0000137",
       "ac": 0
     },
     {
@@ -1619,7 +1619,7 @@
       "lat": 37.46857,
       "lon": 126.95705,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000138.jpg",
+      "photo": "F_BUILD_0000138",
       "ac": 0
     },
     {
@@ -1630,7 +1630,7 @@
       "lat": 37.46792,
       "lon": 126.95896,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000139.jpg",
+      "photo": "F_BUILD_0000139",
       "ac": 6
     },
     {
@@ -1641,7 +1641,7 @@
       "lat": 37.46804,
       "lon": 126.95987,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000140.jpg",
+      "photo": "F_BUILD_0000140",
       "phone": "02-880-0300",
       "ac": 2
     },
@@ -1653,7 +1653,7 @@
       "lat": 37.46768,
       "lon": 126.9602,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000141.jpg",
+      "photo": "F_BUILD_0000141",
       "ac": 0
     },
     {
@@ -1664,7 +1664,7 @@
       "lat": 37.46763,
       "lon": 126.95945,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000142.jpg",
+      "photo": "F_BUILD_0000142",
       "ac": 0
     },
     {
@@ -1675,7 +1675,7 @@
       "lat": 37.46735,
       "lon": 126.95891,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000143.jpg",
+      "photo": "F_BUILD_0000143",
       "ac": 1
     },
     {
@@ -1686,7 +1686,7 @@
       "lat": 37.46768,
       "lon": 126.95831,
       "t": "utility_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000144.jpg",
+      "photo": "F_BUILD_0000144",
       "ac": 0
     },
     {
@@ -1697,7 +1697,7 @@
       "lat": 37.46812,
       "lon": 126.95926,
       "t": "storage_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000145.jpg",
+      "photo": "F_BUILD_0000145",
       "ac": 0
     },
     {
@@ -1708,7 +1708,7 @@
       "lat": 37.4578,
       "lon": 126.94948,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000146.jpg",
+      "photo": "F_BUILD_0000146",
       "ac": 1
     },
     {
@@ -1719,7 +1719,7 @@
       "lat": 37.45429,
       "lon": 126.95079,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000147.jpg",
+      "photo": "F_BUILD_0000147",
       "ac": 3
     },
     {
@@ -1730,7 +1730,7 @@
       "lat": 37.45359,
       "lon": 126.95085,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000148.jpg",
+      "photo": "F_BUILD_0000148",
       "ac": 2
     },
     {
@@ -1741,7 +1741,7 @@
       "lat": 37.45487,
       "lon": 126.95407,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000149.jpg",
+      "photo": "F_BUILD_0000149",
       "phone": "02-880-8450",
       "ac": 2
     },
@@ -1753,7 +1753,7 @@
       "lat": 37.45439,
       "lon": 126.95043,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000150.jpg",
+      "photo": "F_BUILD_0000150",
       "phone": "02-880-8883",
       "ac": 1
     },
@@ -1765,7 +1765,7 @@
       "lat": 37.45439,
       "lon": 126.95227,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000151.jpg",
+      "photo": "F_BUILD_0000151",
       "ac": 1
     },
     {
@@ -1776,7 +1776,7 @@
       "lat": 37.46677,
       "lon": 126.95326,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000152.jpg",
+      "photo": "F_BUILD_0000152",
       "phone": "02-880-8580",
       "ac": 2
     },
@@ -1788,7 +1788,7 @@
       "lat": 37.4664,
       "lon": 126.95328,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000153.jpg",
+      "photo": "F_BUILD_0000153",
       "ac": 2
     },
     {
@@ -1799,7 +1799,7 @@
       "lat": 37.46647,
       "lon": 126.95385,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000154.jpg",
+      "photo": "F_BUILD_0000154",
       "ac": 4
     },
     {
@@ -1810,7 +1810,7 @@
       "lat": 37.45581,
       "lon": 126.95474,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000155.jpg",
+      "photo": "F_BUILD_0000155",
       "phone": "02-880-7043",
       "ac": 1
     },
@@ -1822,7 +1822,7 @@
       "lat": 37.45551,
       "lon": 126.95427,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000156.jpg",
+      "photo": "F_BUILD_0000156",
       "phone": "02-880-8031",
       "ac": 2
     },
@@ -1834,7 +1834,7 @@
       "lat": 37.4553,
       "lon": 126.95429,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000157.jpg",
+      "photo": "F_BUILD_0000157",
       "ac": 1
     },
     {
@@ -1845,7 +1845,7 @@
       "lat": 37.46427,
       "lon": 126.95487,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000158.jpg",
+      "photo": "F_BUILD_0000158",
       "ac": 3
     },
     {
@@ -1856,7 +1856,7 @@
       "lat": 37.46406,
       "lon": 126.9546,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000159.jpg",
+      "photo": "F_BUILD_0000159",
       "phone": "02-880-8510",
       "ac": 4
     },
@@ -1868,7 +1868,7 @@
       "lat": 37.46448,
       "lon": 126.95497,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000160.jpg",
+      "photo": "F_BUILD_0000160",
       "ac": 1
     },
     {
@@ -1879,7 +1879,7 @@
       "lat": 37.4557,
       "lon": 126.95376,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000161.jpg",
+      "photo": "F_BUILD_0000161",
       "ac": 1
     },
     {
@@ -1890,7 +1890,7 @@
       "lat": 37.45663,
       "lon": 126.9537,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000162.jpg",
+      "photo": "F_BUILD_0000162",
       "ac": 1
     },
     {
@@ -1901,7 +1901,7 @@
       "lat": 37.45828,
       "lon": 126.95308,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000163.jpg",
+      "photo": "F_BUILD_0000163",
       "phone": "02-880-2950",
       "ac": 2
     },
@@ -1913,7 +1913,7 @@
       "lat": 37.46466,
       "lon": 126.95774,
       "t": "utility_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000164.jpg",
+      "photo": "F_BUILD_0000164",
       "ac": 0
     },
     {
@@ -1924,7 +1924,7 @@
       "lat": 37.46447,
       "lon": 126.9507,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000165.jpg",
+      "photo": "F_BUILD_0000165",
       "ac": 1
     },
     {
@@ -1935,7 +1935,7 @@
       "lat": 37.46704,
       "lon": 126.95031,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000166.jpg",
+      "photo": "F_BUILD_0000166",
       "phone": "02-880-1322",
       "ac": 6
     },
@@ -1947,7 +1947,7 @@
       "lat": 37.4665,
       "lon": 126.94969,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000167.jpg",
+      "photo": "F_BUILD_0000167",
       "phone": "02-880-9514",
       "ac": 2
     },
@@ -1959,7 +1959,7 @@
       "lat": 37.46624,
       "lon": 126.95132,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000168.jpg",
+      "photo": "F_BUILD_0000168",
       "ac": 3
     },
     {
@@ -1970,7 +1970,7 @@
       "lat": 37.46657,
       "lon": 126.95119,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000169.jpg",
+      "photo": "F_BUILD_0000169",
       "ac": 4
     },
     {
@@ -1981,7 +1981,7 @@
       "lat": 37.46642,
       "lon": 126.95217,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000170.jpg",
+      "photo": "F_BUILD_0000170",
       "ac": 5
     },
     {
@@ -1992,7 +1992,7 @@
       "lat": 37.45769,
       "lon": 126.94868,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000171.jpg",
+      "photo": "F_BUILD_0000171",
       "phone": "02-880-4520",
       "ac": 22
     },
@@ -2004,7 +2004,7 @@
       "lat": 37.45687,
       "lon": 126.94852,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000172.jpg",
+      "photo": "F_BUILD_0000172",
       "ac": 2
     },
     {
@@ -2015,7 +2015,7 @@
       "lat": 37.45834,
       "lon": 126.94836,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000173.jpg",
+      "photo": "F_BUILD_0000173",
       "ac": 2
     },
     {
@@ -2026,7 +2026,7 @@
       "lat": 37.46451,
       "lon": 126.95424,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000175.jpg",
+      "photo": "F_BUILD_0000175",
       "phone": "02-880-4250",
       "ac": 16
     },
@@ -2038,7 +2038,7 @@
       "lat": 37.46489,
       "lon": 126.95469,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000176.jpg",
+      "photo": "F_BUILD_0000176",
       "phone": "02-880-2709",
       "ac": 3
     },
@@ -2050,7 +2050,7 @@
       "lat": 37.46437,
       "lon": 126.95318,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000177.jpg",
+      "photo": "F_BUILD_0000177",
       "phone": "02-880-6809",
       "ac": 7
     },
@@ -2084,7 +2084,7 @@
       "lat": 37.45016,
       "lon": 126.95259,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000178.jpg",
+      "photo": "F_BUILD_0000178",
       "phone": "02-880-7019",
       "ac": 18
     },
@@ -2096,7 +2096,7 @@
       "lat": 37.44887,
       "lon": 126.95265,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000179.jpg",
+      "photo": "F_BUILD_0000179",
       "phone": "02-880-7017,1600",
       "ac": 8
     },
@@ -2108,7 +2108,7 @@
       "lat": 37.44899,
       "lon": 126.95289,
       "t": "storage_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000180.jpg",
+      "photo": "F_BUILD_0000180",
       "ac": 0
     },
     {
@@ -2119,7 +2119,7 @@
       "lat": 37.44862,
       "lon": 126.95102,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000181.jpg",
+      "photo": "F_BUILD_0000181",
       "phone": "02-880-7017",
       "ac": 4
     },
@@ -2131,7 +2131,7 @@
       "lat": 37.44889,
       "lon": 126.95179,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000182.jpg",
+      "photo": "F_BUILD_0000182",
       "phone": "02-880-1574",
       "ac": 2
     },
@@ -2143,7 +2143,7 @@
       "lat": 37.45091,
       "lon": 126.95188,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000183.jpg",
+      "photo": "F_BUILD_0000183",
       "ac": 1
     },
     {
@@ -2154,7 +2154,7 @@
       "lat": 37.45123,
       "lon": 126.95197,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000184.jpg",
+      "photo": "F_BUILD_0000184",
       "phone": "02-880-7548",
       "ac": 2
     },
@@ -2166,7 +2166,7 @@
       "lat": 37.45178,
       "lon": 126.95243,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000185.jpg",
+      "photo": "F_BUILD_0000185",
       "ac": 1
     },
     {
@@ -2177,7 +2177,7 @@
       "lat": 37.44738,
       "lon": 126.95031,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000186.jpg",
+      "photo": "F_BUILD_0000186",
       "phone": "02-880-4316",
       "ac": 2
     },
@@ -2189,7 +2189,7 @@
       "lat": 37.44985,
       "lon": 126.95026,
       "t": "utility_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000187.jpg",
+      "photo": "F_BUILD_0000187",
       "ac": 0
     },
     {
@@ -2200,7 +2200,7 @@
       "lat": 37.44937,
       "lon": 126.95014,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000188.jpg",
+      "photo": "F_BUILD_0000188",
       "ac": 1
     },
     {
@@ -2211,7 +2211,7 @@
       "lat": 37.44964,
       "lon": 126.95006,
       "t": "utility_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000189.jpg",
+      "photo": "F_BUILD_0000189",
       "ac": 0
     },
     {
@@ -2222,7 +2222,7 @@
       "lat": 37.46009,
       "lon": 126.94822,
       "t": "storage_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000191.jpg",
+      "photo": "F_BUILD_0000191",
       "ac": 0
     },
     {
@@ -2233,7 +2233,7 @@
       "lat": 37.46149,
       "lon": 126.9581,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000192.jpg",
+      "photo": "F_BUILD_0000192",
       "phone": "02-881-9119",
       "ac": 14
     },
@@ -2245,7 +2245,7 @@
       "lat": 37.46156,
       "lon": 126.95729,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000194.jpg",
+      "photo": "F_BUILD_0000194",
       "phone": "02-881-9119",
       "ac": 2
     },
@@ -2257,7 +2257,7 @@
       "lat": 37.46107,
       "lon": 126.9576,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000195.jpg",
+      "photo": "F_BUILD_0000195",
       "phone": "02-881-9119",
       "ac": 1
     },
@@ -2269,7 +2269,7 @@
       "lat": 37.46043,
       "lon": 126.95763,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000196.jpg",
+      "photo": "F_BUILD_0000196",
       "phone": "02-881-9119",
       "ac": 1
     },
@@ -2281,7 +2281,7 @@
       "lat": 37.46114,
       "lon": 126.95854,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000197.jpg",
+      "photo": "F_BUILD_0000197",
       "phone": "02-881-9119",
       "ac": 1
     },
@@ -2293,7 +2293,7 @@
       "lat": 37.46248,
       "lon": 126.95835,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000198.jpg",
+      "photo": "F_BUILD_0000198",
       "phone": "02-881-9119",
       "ac": 3
     },
@@ -2304,7 +2304,7 @@
       "lat": 37.465012,
       "lon": 126.957503,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/building/92e72525-d47f-413b-a3bf-4e8b55c5fa4e.jpg",
+      "photo": "92e72525-d47f-413b-a3bf-4e8b55c5fa4e",
       "ac": 2
     },
     {
@@ -2314,7 +2314,7 @@
       "lat": 37.4654,
       "lon": 126.957139,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/building/02d2e01f-f57e-4a74-a475-11be6bdc260e.jpg",
+      "photo": "02d2e01f-f57e-4a74-a475-11be6bdc260e",
       "ac": 4
     },
     {
@@ -2324,7 +2324,7 @@
       "lat": 37.465821,
       "lon": 126.957455,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/building/5b81faad-a197-4bf1-85d1-be2b0757e265.jpg",
+      "photo": "5b81faad-a197-4bf1-85d1-be2b0757e265",
       "ac": 12
     },
     {
@@ -2335,7 +2335,7 @@
       "lat": 37.46058,
       "lon": 126.95867,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000199.jpg",
+      "photo": "F_BUILD_0000199",
       "phone": "02-881-9119",
       "ac": 1
     },
@@ -2347,7 +2347,7 @@
       "lat": 37.46394,
       "lon": 126.95905,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000201.jpg",
+      "photo": "F_BUILD_0000201",
       "phone": "02-881-9119",
       "ac": 4
     },
@@ -2359,7 +2359,7 @@
       "lat": 37.46335,
       "lon": 126.95903,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000202.jpg",
+      "photo": "F_BUILD_0000202",
       "phone": "02-881-9119",
       "ac": 1
     },
@@ -2371,7 +2371,7 @@
       "lat": 37.463,
       "lon": 126.95925,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000203.jpg",
+      "photo": "F_BUILD_0000203",
       "phone": "02-881-9119",
       "ac": 1
     },
@@ -2383,7 +2383,7 @@
       "lat": 37.46341,
       "lon": 126.95955,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000204.jpg",
+      "photo": "F_BUILD_0000204",
       "phone": "02-881-9119",
       "ac": 1
     },
@@ -2395,7 +2395,7 @@
       "lat": 37.46362,
       "lon": 126.95946,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000205.jpg",
+      "photo": "F_BUILD_0000205",
       "phone": "02-881-9119",
       "ac": 1
     },
@@ -2407,7 +2407,7 @@
       "lat": 37.46409,
       "lon": 126.9586,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000206.jpg",
+      "photo": "F_BUILD_0000206",
       "phone": "02-881-9119",
       "ac": 1
     },
@@ -2419,7 +2419,7 @@
       "lat": 37.46429,
       "lon": 126.95899,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000207.jpg",
+      "photo": "F_BUILD_0000207",
       "phone": "02-881-9119",
       "ac": 1
     },
@@ -2431,7 +2431,7 @@
       "lat": 37.46711,
       "lon": 126.95866,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000208.jpg",
+      "photo": "F_BUILD_0000208",
       "phone": "02-881-9042",
       "ac": 1
     },
@@ -2443,7 +2443,7 @@
       "lat": 37.46684,
       "lon": 126.95862,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000209.jpg",
+      "photo": "F_BUILD_0000209",
       "phone": "02-881-9042",
       "ac": 1
     },
@@ -2455,7 +2455,7 @@
       "lat": 37.46679,
       "lon": 126.95911,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000210.jpg",
+      "photo": "F_BUILD_0000210",
       "phone": "02-881-9042",
       "ac": 2
     },
@@ -2467,7 +2467,7 @@
       "lat": 37.46676,
       "lon": 126.95942,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000211.jpg",
+      "photo": "F_BUILD_0000211",
       "phone": "02-881-9042",
       "ac": 1
     },
@@ -2479,7 +2479,7 @@
       "lat": 37.46735,
       "lon": 126.95966,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000212.jpg",
+      "photo": "F_BUILD_0000212",
       "phone": "02-881-9042",
       "ac": 1
     },
@@ -2491,7 +2491,7 @@
       "lat": 37.46708,
       "lon": 126.95985,
       "t": "residential_building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000213.jpg",
+      "photo": "F_BUILD_0000213",
       "ac": 0
     },
     {
@@ -2502,7 +2502,7 @@
       "lat": 37.46588,
       "lon": 126.95952,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000214.jpg",
+      "photo": "F_BUILD_0000214",
       "ac": 11
     },
     {
@@ -2513,7 +2513,7 @@
       "lat": 37.46626,
       "lon": 126.95826,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000215.jpg",
+      "photo": "F_BUILD_0000215",
       "ac": 2
     },
     {
@@ -2524,7 +2524,7 @@
       "lat": 37.46589,
       "lon": 126.95876,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000216.jpg",
+      "photo": "F_BUILD_0000216",
       "ac": 2
     },
     {
@@ -2535,7 +2535,7 @@
       "lat": 37.46587,
       "lon": 126.96088,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000217.jpg",
+      "photo": "F_BUILD_0000217",
       "ac": 1
     },
     {
@@ -2546,7 +2546,7 @@
       "lat": 37.46637,
       "lon": 126.96059,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000218.jpg",
+      "photo": "F_BUILD_0000218",
       "ac": 2
     },
     {
@@ -2557,7 +2557,7 @@
       "lat": 37.46527,
       "lon": 126.96065,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000219.jpg",
+      "photo": "F_BUILD_0000219",
       "ac": 0
     },
     {
@@ -2568,7 +2568,7 @@
       "lat": 37.46478,
       "lon": 126.95992,
       "t": "building",
-      "photo": "https://map.snu.ac.kr/api/upload/default/F_BUILD_0000221.jpg",
+      "photo": "F_BUILD_0000221",
       "ac": 1
     }
   ],

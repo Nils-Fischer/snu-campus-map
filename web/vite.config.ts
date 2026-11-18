@@ -1,6 +1,29 @@
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  plugins: [
+    {
+      name: "preload-campus-map",
+      transformIndexHtml(_, { bundle }) {
+        const map = Object.values(bundle ?? {}).find(
+          (asset) => asset.type === "chunk" && asset.facadeModuleId?.endsWith("/src/map.ts"),
+        );
+        if (map) {
+          return [
+            {
+              tag: "link",
+              attrs: {
+                rel: "modulepreload",
+                href: `/${map.fileName}`,
+                fetchpriority: "low",
+                crossorigin: true,
+              },
+            },
+          ];
+        }
+      },
+    },
+  ],
   server: {
     // Run `vp run dev:api` beside `vp dev` for the sync API.
     proxy: { "/api": "http://localhost:8787" },

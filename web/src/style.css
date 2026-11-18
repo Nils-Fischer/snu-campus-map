@@ -198,7 +198,7 @@ svg {
   margin-left: 1px;
   opacity: 0.75;
 }
-.total span {
+.total > span {
   font-size: 11px;
   line-height: 1.3;
   opacity: 0.78;
@@ -597,9 +597,12 @@ svg {
   inset: 0;
 }
 .map-error {
+  position: absolute;
+  z-index: 1;
   margin: 0;
   padding: 24px;
   color: var(--muted);
+  pointer-events: none;
 }
 .gp-pin {
   cursor: default;
@@ -620,11 +623,23 @@ svg {
   z-index: 3;
 }
 .photo {
-  display: block;
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
   background: var(--soft);
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
 }
 .x {
   position: absolute;
@@ -953,8 +968,8 @@ dialog input {
   .count {
     padding-top: 8px;
   }
-  .mapboxgl-ctrl-bottom-left,
-  .mapboxgl-ctrl-bottom-right {
+  #map .mapboxgl-ctrl-bottom-left,
+  #map .mapboxgl-ctrl-bottom-right {
     bottom: 14px;
   }
   .detail {
