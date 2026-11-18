@@ -1,8 +1,7 @@
 import type { RouterHistory } from "@tanstack/solid-router";
 import { createClientOnlyFn } from "@tanstack/solid-start";
 import {
-  For,
-  Show,
+  createComponent,
   createEffect,
   createMemo,
   createSignal,
@@ -11,7 +10,9 @@ import {
   onSettled,
   untrack,
 } from "solid-js";
-import { PlaceList } from "./place-list";
+import { createApp } from "@reactivescript/runtime";
+import createCampusView from "./CampusView.rx";
+import { CampusViewContext, type GroupProgress, type PlacePhotos } from "./campus-view-state";
 import {
   FILTERS,
   groupProgress,
@@ -21,15 +22,12 @@ import {
   type Position,
 } from "./checklist";
 import { GROUPS, GROUP_BY_KEY, PLACE_BY_ID, type GroupKey } from "./data";
-import { bindKeys, holdKeys } from "./keys";
+import { bindKeys, holdKeys, type ShortcutHelp } from "./keys";
 import type { CampusMap } from "./map";
-import { PlaceDetail, type PlacePhotos } from "./place-detail";
-import { PhotoStore, type Photo } from "./photos";
-import { Profile, type GroupProgress } from "./profile";
+import { PhotoStore } from "./photos";
 import { Sheet, type Detent } from "./sheet";
 import { MarkStore, type Account, type Mark, type SyncState } from "./store";
 import { placeTitle, readHref, viewHref } from "./url";
-import { Close, Glyph } from "./visuals";
 
 const GRABBER_LABEL: Record<Detent, string> = {
   collapsed: "Expand panel",
@@ -73,6 +71,7 @@ export function CampusApp(props: {
   const [accountError, setAccountError] = createSignal("");
   const [photoVersion, setPhotoVersion] = createSignal(0);
   const [draftNote, setDraftNote] = createSignal<string>();
+  const [shortcuts, setShortcuts] = createSignal<ShortcutHelp>([]);
   const [mapError, setMapError] = createSignal(
     MAPBOX_TOKEN ? "" : "The map needs a Mapbox token (VITE_MAPBOX_TOKEN).",
   );
@@ -422,6 +421,13 @@ export function CampusApp(props: {
   });
 
   onSettled(() => {
+    mapElement = $<HTMLDivElement>("#map")!;
+    sheetElement = $("#sheet")!;
+    browseScroll = $<HTMLDivElement>("#browse-scroll")!;
+    detail = $("#detail")!;
+    search = $<HTMLInputElement>("#q")!;
+    groups = $<HTMLDivElement>("#groups")!;
+    help = $<HTMLDialogElement>("#keys")!;
     const events = new AbortController();
     const { signal } = events;
     const { marks: markStore, photos: photoStore } = makeBrowserStores();
@@ -547,7 +553,7 @@ export function CampusApp(props: {
       { signal },
     );
 
-    const stopKeys = bindKeys(
+    const keys = bindKeys(
       {
         focusSearch(text) {
           if (text !== undefined) {
@@ -631,6 +637,8 @@ export function CampusApp(props: {
       GROUPS.map((g) => g.label),
     );
 
+    setShortcuts(keys.shortcuts);
+
     const clock = setInterval(() => setNow(new Date()), 60_000);
     void document.fonts?.ready.then(() => {
       if (!signal.aborted) bottomSheet.layout();
@@ -663,7 +671,7 @@ export function CampusApp(props: {
       cancelAnimationFrame(frame);
       cancelAnimationFrame(searchFrame);
       releaseKeys?.();
-      stopKeys();
+      keys.dispose();
       stopHistory();
       subscription.unsubscribe();
       stopStatus();
@@ -676,236 +684,118 @@ export function CampusApp(props: {
     };
   });
 
-  return (
-    <>
-      <div class="app">
-        <div
-          class="map"
-          id="map"
-          ref={(element) => {
-            mapElement = element;
-          }}
-          onKeyDown={(event) => {
-            if (/^(Arrow|[-+=]$)/.test(event.key)) event.stopPropagation();
-          }}
-        >
-          <Show when={mapError()}>
-            <p class="map-error" role="status">
-              {mapError()}
-            </p>
-          </Show>
-        </div>
-        <section
-          class="sheet"
-          id="sheet"
-          ref={(element) => {
-            sheetElement = element;
-          }}
-          aria-label="Places"
-        >
-          <div class="grab" data-sheet-handle>
-            <button
-              class="grabber"
-              type="button"
-              aria-label={grabLabel()}
-              onClick={() =>
-                sheet?.detent === "large" ? sheet.snap("collapsed") : sheet?.nudge(1)
-              }
-              onKeyDown={(event) => {
-                if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
-                event.preventDefault();
-                sheet?.nudge(event.key === "ArrowUp" ? 1 : -1);
-              }}
-            >
-              <span />
-            </button>
-          </div>
-          <div class="view" id="browse" hidden={Boolean(selected())}>
-            <header class="head" data-sheet-handle data-sheet-peek>
-              <h1 class="vh">Gwanak Passport</h1>
-              <label class="search">
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                  <circle cx="8.5" cy="8.5" r="5.5" />
-                  <path d="m13 13 4 4" />
-                </svg>
-                <input
-                  id="q"
-                  ref={(element) => {
-                    search = element;
-                  }}
-                  type="search"
-                  enterkeyhint="search"
-                  placeholder="Search name, 한글, or number"
-                  autocomplete="off"
-                  aria-label="Search places"
-                  aria-keyshortcuts="/"
-                  value={query()}
-                  onInput={(event) => changeQuery(event.currentTarget.value)}
-                  onFocus={() => {
-                    if (sheet?.isMobile && sheet.detent !== "large") sheet.snap("large");
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter") event.currentTarget.blur();
-                  }}
-                />
-                <kbd class="key-hint" aria-hidden="true">
-                  /
-                </kbd>
-              </label>
-            </header>
-            <div
-              class="scroll"
-              id="browse-scroll"
-              ref={(element) => {
-                browseScroll = element;
-              }}
-              data-sheet-scroll
-            >
-              <div
-                class="groups"
-                id="groups"
-                ref={(element) => {
-                  groups = element;
-                }}
-                role="group"
-                aria-label="Place groups"
-              >
-                <For each={GROUPS}>
-                  {(item) => {
-                    const stat = () => progress()[item.key];
-                    return (
-                      <button
-                        class="grp"
-                        type="button"
-                        data-g={item.key}
-                        aria-pressed={item.key === group() ? "true" : "false"}
-                        style={{
-                          "--gc": item.color,
-                          "--p": `${stat().total ? (stat().visited / stat().total) * 100 : 0}%`,
-                        }}
-                        aria-label={`${item.label}, ${stat().visited} of ${stat().total} visited`}
-                        onClick={() => changeGroup(item.key)}
-                      >
-                        <span class="poi">
-                          <Glyph name={item.glyph} />
-                        </span>
-                        <span class="gl">{item.label}</span>
-                        <span class="gn">
-                          <b>{stat().visited}</b>/<span>{stat().total}</span>
-                        </span>
-                      </button>
-                    );
-                  }}
-                </For>
-              </div>
-              <div class="filterbar">
-                <div class="seg" role="group" aria-label="Show">
-                  <For each={FILTERS}>
-                    {([key, label]) => (
-                      <button
-                        class="chip"
-                        type="button"
-                        aria-pressed={filter() === key ? "true" : "false"}
-                        onClick={() => changeFilter(key)}
-                      >
-                        {label}
-                      </button>
-                    )}
-                  </For>
-                </div>
-                <button
-                  class="near"
-                  type="button"
-                  aria-pressed={near() ? "true" : "false"}
-                  aria-label="Nearest first"
-                  title="Nearest first"
-                  onClick={toggleNear}
-                >
-                  <svg viewBox="0 0 20 20" aria-hidden="true">
-                    <path d="M17 3 3 9.2l6.1 1.7L10.8 17z" />
-                  </svg>
-                </button>
-              </div>
-              <p class="count" aria-live="polite">
-                {count()}
-              </p>
-              <PlaceList
-                group={group()}
-                places={places()}
-                marks={marks}
-                selected={selected()}
-                here={here()}
-                now={now()}
-                emptyMessage={emptyMessage()}
-                onVisit={visit}
-                onFavourite={favourite}
-                onOpen={(id) => select(id, { fly: true })}
-                onFocusPlace={moveCursor}
-              />
-            </div>
-          </div>
-          <section
-            class={["view place", { "has-photo": Boolean(place()?.photo) }]}
-            style={{ "--gc": GROUP_BY_KEY[place()?.group ?? group()].color }}
-            id="detail"
-            ref={(element) => {
-              detail = element;
-            }}
-            hidden={!place()}
-            aria-label="Place details"
-          >
-            <Show when={place()} keyed>
-              {(currentPlace) => (
-                <PlaceDetail
-                  place={currentPlace}
-                  marks={marks}
-                  now={now()}
-                  signedIn={Boolean(account())}
-                  photos={placePhotos()}
-                  note={draftNote() ?? marks[currentPlace.id]?.note ?? ""}
-                  onNote={editNote}
-                  onFlushNote={flushNote}
-                  onVisit={visit}
-                  onFavourite={favourite}
-                  onOpen={openRelated}
-                  onClose={() => select(null)}
-                  onAddPhotos={(files) => void photos?.add(currentPlace.id, files)}
-                  onRemovePhoto={(photo: Photo) => void photos?.remove(photo)}
-                />
-              )}
-            </Show>
-          </section>
-        </section>
-        <Profile
-          account={account()}
-          state={sync()}
-          progress={progress()}
-          open={profileOpen()}
-          busy={accountBusy()}
-          error={accountError()}
-          onToggle={profileToggle}
-          onSignIn={signIn}
-          onSignOut={signOut}
-        />
-      </div>
-      <dialog
-        id="keys"
-        class="keys"
-        ref={(element) => {
-          help = element;
-        }}
-        aria-labelledby="keys-title"
-      >
-        <form method="dialog">
-          <header class="keys-head">
-            <h2 id="keys-title">Keyboard shortcuts</h2>
-            <button class="x" type="submit" aria-label="Close">
-              <Close />
-            </button>
-          </header>
-          <div class="keys-body" />
-        </form>
-      </dialog>
-    </>
-  );
+  const view = createCampusView(createApp({ root: null }));
+  return createComponent(CampusViewContext, {
+    value: {
+      get group() {
+        return group();
+      },
+      get filter() {
+        return filter();
+      },
+      get query() {
+        return query();
+      },
+      get places() {
+        return places();
+      },
+      get place() {
+        return place();
+      },
+      get selected() {
+        return selected();
+      },
+      marks,
+      get now() {
+        return now();
+      },
+      get near() {
+        return near();
+      },
+      get here() {
+        return here();
+      },
+      get count() {
+        return count();
+      },
+      get emptyMessage() {
+        return emptyMessage();
+      },
+      get progress() {
+        return progress();
+      },
+      get mapError() {
+        return mapError();
+      },
+      get grabLabel() {
+        return grabLabel();
+      },
+      get shortcuts() {
+        return shortcuts();
+      },
+      get note() {
+        return draftNote() ?? marks[selected() ?? ""]?.note ?? "";
+      },
+      get photos() {
+        return placePhotos();
+      },
+      get account() {
+        return account();
+      },
+      get sync() {
+        return sync();
+      },
+      get profileOpen() {
+        return profileOpen();
+      },
+      get accountBusy() {
+        return accountBusy();
+      },
+      get accountError() {
+        return accountError();
+      },
+      onVisit: visit,
+      onFavourite: favourite,
+      onFocusPlace: moveCursor,
+      onOpen: (id) => select(id, { fly: true }),
+      onRelatedPlace: openRelated,
+      onClosePlace: () => select(null),
+      onQuery: changeQuery,
+      onFocusSearch() {
+        if (sheet?.isMobile && sheet.detent !== "large") sheet.snap("large");
+      },
+      onGroup: changeGroup,
+      onFilter: changeFilter,
+      onNear: toggleNear,
+      onMapKeyDown(event) {
+        if (/^(Arrow|[-+=]$)/.test(event.key)) event.stopPropagation();
+      },
+      onGrab() {
+        if (sheet?.detent === "large") sheet.snap("collapsed");
+        else sheet?.nudge(1);
+      },
+      onGrabKeyDown(event) {
+        if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+        event.preventDefault();
+        sheet?.nudge(event.key === "ArrowUp" ? 1 : -1);
+      },
+      onNote: editNote,
+      onFlushNote: flushNote,
+      onPickPhotos: () => $<HTMLInputElement>("#place-photos-input")?.click(),
+      onAddPhotos(input) {
+        const id = selected();
+        if (id && input.files?.length) void photos?.add(id, Array.from(input.files));
+        input.value = "";
+      },
+      onRemovePhoto(photo) {
+        if (confirm("Delete this photo?")) void photos?.remove(photo);
+      },
+      onProfileToggle: profileToggle,
+      onSignIn: signIn,
+      onSignOut: signOut,
+    },
+    get children() {
+      return view();
+    },
+  });
 }

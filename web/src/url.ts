@@ -6,11 +6,7 @@
 import type { Filter } from "./checklist";
 import { GROUP_BY_KEY, PLACE_BY_ID, type GroupKey } from "./data";
 
-export type View = { place: string | null; group: GroupKey; filter: Filter; query: string };
-
-export function readHref(href: string) {
-  return readUrl(new URL(href, "https://gwanak.invalid"));
-}
+type View = { place: string | null; group: GroupKey; filter: Filter; query: string };
 
 export function placeTitle(id?: string | null) {
   const place = id ? PLACE_BY_ID.get(id) : undefined;
@@ -21,12 +17,13 @@ const BUILDING = "gwanak:";
 const DEFAULT_GROUP: GroupKey = "b";
 const FILTERS = new Set<string>(["all", "todo", "done", "fav"] satisfies Filter[]);
 
-export function readUrl(url: URL): {
+export function readHref(href: string): {
   place: string | null;
   group?: GroupKey;
   filter?: Filter;
   query?: string;
 } {
+  const url = new URL(href, "https://gwanak.invalid");
   let place: string | null = null;
   const match = /^\/([bp])\/([^/]+)\/?$/.exec(url.pathname);
   if (match) {

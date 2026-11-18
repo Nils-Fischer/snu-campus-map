@@ -1,4 +1,5 @@
 import { hydrate, render } from "@solidjs/web";
+import { createComponent } from "solid-js";
 import { hydrateStart, StartClient } from "@tanstack/solid-start/client";
 import { CampusApp } from "./campus";
 import { getRouter } from "./router";
@@ -10,10 +11,10 @@ if (document.documentElement.hasAttribute("data-offline-shell")) {
   const initial = { view: readHref(router.history.location.href), now: Date.now() };
   document.title = placeTitle(initial.view.place);
   root.replaceChildren();
-  render(() => <CampusApp initial={initial} history={router.history} />, root);
+  render(() => createComponent(CampusApp, { initial, history: router.history }), root);
 } else {
   void hydrateStart().then((router) => {
-    hydrate(() => <StartClient router={router} />, document);
+    hydrate(() => createComponent(StartClient, { router }), document);
   });
 }
 

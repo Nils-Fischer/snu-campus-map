@@ -1,0 +1,203 @@
+import { BUILDING_BY_NUMBER, GROUP_BY_KEY, PLACES, STATUS_LABEL } from "./data"
+import pure { kindLabel } from "./data"
+import pure { whereLabel } from "./checklist"
+import { DAY_LABEL } from "./hours"
+import pure { currentRow, openStatus, splitRanges } from "./hours"
+import pure { photoUrl } from "./photos"
+import pure { encodeUrlPart, phoneHref, photoDate, visitLabel } from "./campus-view-state"
+import { Badge, Check, Close, Star } from "./Icons.rx"
+
+days = ["wd", "sa", "su"]
+
+component HoursRows(props: { hours; today }) {
+  listedDays = days.filter(day => props.hours[day])
+
+  <dl class="hours">
+    {for day in listedDays {
+      ranges = splitRanges(props.hours[day])
+
+      <div class={["h-row", { today: day === props.today }]}>
+        <dt>{DAY_LABEL[day]}{if day === props.today { <span class="vh">, today</span> }}</dt>
+        <dd>{for range in ranges { <span>{range}</span> }}</dd>
+      </div>
+    }}
+  </dl>
+}
+
+component External() {
+  <svg viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M6 3H3.5A.5.5 0 0 0 3 3.5v9a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10M9 3h4v4M13 3 7.5 8.5" />
+  </svg>
+}
+
+component PlaceLinks(props: { place }) {
+  place = props.place
+  name = place.ko || place.name
+  naver = encodeUrlPart((place.n ? `서울대 ${place.n}동 ` : "서울대 ") + name)
+
+  <div class="links">
+    <a href={`https://map.kakao.com/link/map/${encodeUrlPart(name)},${place.lat},${place.lon}`}
+      target="_blank" rel="noopener">Kakao Map<External /></a>
+    <a href={`https://map.naver.com/p/search/${naver}`} target="_blank" rel="noopener">Naver Map<External /></a>
+    {if place.web {
+      <a href={place.web} target="_blank" rel="noopener">Website<External /></a>
+    }}
+    {if place.phone {
+      <a href={phoneHref(place.phone)}>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M5.2 2.5 3.4 2.6c-.6.1-1 .6-.9 1.2.6 5 4.5 8.9 9.5 9.5.6.1 1.1-.3 1.2-.9l.1-1.8-2.6-1.1-1.3 1.3a7.6 7.6 0 0 1-3.6-3.6l1.3-1.3z" />
+        </svg>
+        {place.phone}
+      </a>
+    }}
+  </div>
+}
+
+component ListedPhoto(props: { place; borrowed }) {
+  source failed := false
+  place = props.place
+  borrowed = props.borrowed
+  photo = `/photos/${encodeUrlPart(place.photo ?? borrowed?.photo)}`
+
+  <div class="photo">
+    <img src={`${photo}-480.webp`} srcset={`${photo}-480.webp 480w, ${photo}-768.webp 768w`}
+      sizes="(max-width: 760px) calc(100vw - 32px), 352px" width="480" height="270"
+      alt="" loading="lazy" decoding="async" hidden={failed} onError={() => { failed := true }} />
+    <span class="photo-fallback" hidden={!failed}>Photo unavailable</span>
+    {if borrowed {
+      <span class="photo-label">Building {borrowed.n}</span>
+    } else if place.pa {
+      <span class="photo-credit">Photo:{" "}
+        {if place.pu {
+          <a href={place.pu} target="_blank" rel="noopener">{place.pa}</a>
+        } else {
+          {place.pa}
+        }}
+        {" "}· Google
+      </span>
+    }}
+  </div>
+}
+
+component PersonalPhotos(props: { ui }) {
+  ui = props.ui
+  photos = ui.photos
+
+  <section class="shots" id="dphotos" aria-label="Your photos">
+    <div class="shot-row">
+      {for photo in photos.list {
+        href = photoUrl(photo)
+        date = photoDate(photo.at)
+
+        <div class="shot" style={{ "aspect-ratio": `${photo.w}/${photo.h}` }}>
+          <a href={href} target="_blank" rel="noopener">
+            <img src={href} width={photo.w} height={photo.h} alt={`Your photo from ${date}`}
+              loading="lazy" decoding="async" />
+          </a>
+          <button class="shot-x" type="button" aria-label={`Delete photo from ${date}`}
+            onClick={() => { ui.onRemovePhoto(photo) }}><Close /></button>
+        </div>
+      }}
+      <button class="shot-add" type="button" aria-busy={photos.busy ? "true" : undefined}
+        onClick={() => { ui.onPickPhotos() }}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.4-2h6.2l1.4 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z" />
+          <circle cx="12" cy="12.8" r="3.4" />
+        </svg>
+        <span>{photos.busy ? `Uploading ${photos.busy}…` : photos.list.length ? "Add" : "Add photos"}</span>
+      </button>
+    </div>
+    {if photos.error { <p class="shot-err" role="status">{photos.error}</p> }}
+    <input id="place-photos-input" type="file" accept="image/*" multiple hidden
+      onChange={(event) => { ui.onAddPhotos(event.currentTarget) }} />
+  </section>
+}
+
+export component PlaceDetail(props: { place; ui }) {
+  place = props.place
+  ui = props.ui
+  where = whereLabel(place)
+  location = where.startsWith("Building") ? "building" + where.slice(8) : where
+  kind = place.kind === "building" ? `${kindLabel(place)} ${place.n}`
+    : `${kindLabel(place)}${location ? ` in ${location}` : ""}`
+  building = place.kind === "spot" && place.n ? BUILDING_BY_NUMBER.get(place.n) : undefined
+  borrowed = !place.photo && building?.photo ? building : undefined
+  related = place.kind === "building" ? PLACES.filter(p => p.kind === "spot" && p.n === place.n)
+    : building ? [building] : []
+  hours = days.some(day => place[day])
+  vacation = days.some(day => place.vac?.[day])
+  hoursNote = place.note ?? place.hn
+  open = openStatus(place, ui.now)
+  today = currentRow(place, ui.now)
+  mark = ui.marks[place.id]
+  photoSection = ui.account && (mark?.v || ui.photos.list.length || ui.photos.busy || ui.photos.error)
+
+  <header class="d-head" data-sheet-handle data-sheet-peek>
+    <div class="d-top">
+      <h2 id="dtitle" tabindex={-1}>{place.name}</h2>
+      {if place.en && place.ko { <p class="ko" lang="ko">{place.ko}</p> }}
+      <p class="kind">{kind}</p>
+      {if open { <p class="d-open" data-tone={open.tone}>{open.text}</p> }}
+    </div>
+    <button class="x" id="dclose" type="button" aria-label="Close" onClick={() => { ui.onClosePlace() }}><Close /></button>
+  </header>
+  <div class="scroll" data-sheet-scroll>
+    <div class="d-body">
+      <div class="acts">
+        <button class="btn visit" id="dvisit" type="button" aria-pressed={mark?.v ? "true" : "false"}
+          onClick={() => { ui.onVisit(place.id) }}>
+          <Check /><span>{visitLabel(mark)}</span>
+        </button>
+        <button class="btn fav" id="dfav" type="button" aria-label="Favourite"
+          aria-pressed={mark?.s ? "true" : "false"} title={mark?.s ? "Remove from favourites" : "Add to favourites"}
+          onClick={() => { ui.onFavourite(place.id) }}>
+          <Star /><span>Favourite</span>
+        </button>
+      </div>
+      {if photoSection { <PersonalPhotos ui={ui} /> }}
+      {if place.photo || borrowed { <ListedPhoto place={place} borrowed={borrowed} /> }}
+      {if place.st { <p class="warn">{STATUS_LABEL[place.st] ?? place.st}. Check before you go.</p> }}
+      {if place.t === "storage_building" || place.t === "utility_building" {
+        <p class="warn">Storage or utility building. Students may not be allowed inside.</p>
+      }}
+      {if hours || vacation || hoursNote || place.seats {
+        <section class="d-sec">
+          <h3>Listed hours</h3>
+          <div class="hours-card">
+            {if open { <p class="h-status" data-tone={open.tone}>{open.text}</p> }}
+            {if hours { <HoursRows hours={place} today={today.vacation ? undefined : today.key} /> }}
+            {if vacation {
+              <p class="h-sub">During vacations</p>
+              <HoursRows hours={place.vac} today={today.vacation ? today.key : undefined} />
+            }}
+            {if hoursNote { <p class="h-note">{hoursNote}</p> }}
+            {if place.seats {
+              <dl class="hours h-seats"><div class="h-row"><dt>Seats</dt><dd>{place.seats}</dd></div></dl>
+            }}
+          </div>
+        </section>
+      }}
+      {if related.length {
+        <section class="d-sec">
+          <h3>{place.kind === "building" ? `Inside building ${place.n}` : "Building"}</h3>
+          <div class="inside">
+            {for item in related {
+              <button type="button" style={{ "--gc": GROUP_BY_KEY[item.group].color }}
+                onClick={() => { ui.onRelatedPlace(item.id) }}>
+                <Badge place={item} visited={!!ui.marks[item.id]?.v} /><span>{item.name}</span>
+              </button>
+            }}
+          </div>
+        </section>
+      }}
+      <section class="d-sec">
+        <h3><label for="dnote">Your notes</label></h3>
+        <textarea class="note" id="dnote" rows="3" maxlength={4000}
+          placeholder="Quiet tables on 3F, good outlets, best iced latte…" value={ui.note}
+          onInput={(event) => { ui.onNote(event.currentTarget.value) }}
+          onBlur={() => { ui.onFlushNote() }} />
+      </section>
+      <PlaceLinks place={place} />
+    </div>
+  </div>
+}

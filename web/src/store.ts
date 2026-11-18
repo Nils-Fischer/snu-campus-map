@@ -4,9 +4,9 @@ import { QueryClient } from "@tanstack/query-core";
 import { queryCollectionOptions } from "@tanstack/query-db-collection";
 
 export type Mark = { v?: true; vAt?: string; s?: true; note?: string };
-export type MarkPatch = { v?: boolean; vAt?: string; s?: boolean; note?: string };
+type MarkPatch = { v?: boolean; vAt?: string; s?: boolean; note?: string };
 type Mutation = Pick<PendingMutation, "key" | "type" | "modified">;
-export type MarkRow = Mark & { id: string };
+type MarkRow = Mark & { id: string };
 type MarkEdit = [id: string, mark: Mark];
 export type SyncState = "local" | "connecting" | "synced" | "saving" | "offline";
 /** `image` is the Google profile photo URL, if the account has one. */

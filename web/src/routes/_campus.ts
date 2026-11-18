@@ -1,4 +1,5 @@
 import { createFileRoute, useRouter } from "@tanstack/solid-router";
+import { createComponent } from "solid-js";
 import { CampusApp } from "../campus";
 import { readHref, placeTitle } from "../url";
 
@@ -11,5 +12,10 @@ export const Route = createFileRoute("/_campus")({
 function CampusRoute() {
   const router = useRouter();
   const initial = Route.useLoaderData();
-  return <CampusApp initial={initial()} history={router.history} />;
+  return createComponent(CampusApp, {
+    get initial() {
+      return initial();
+    },
+    history: router.history,
+  });
 }

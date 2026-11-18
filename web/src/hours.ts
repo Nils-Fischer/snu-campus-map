@@ -14,7 +14,7 @@ export const DAY_LABEL: Record<DayKey, string> = {
   su: "Sun & holidays",
 };
 
-export function parseDay(text?: string): Day | undefined {
+function parseDay(text?: string): Day | undefined {
   if (!text) return undefined;
   const t = text.trim();
   if (/^closed$/i.test(t)) return "closed";

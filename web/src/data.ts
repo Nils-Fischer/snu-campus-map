@@ -130,7 +130,7 @@ export const GROUP_BY_KEY = Object.fromEntries(GROUPS.map((g) => [g.key, g])) as
   Group
 >;
 
-export const CATEGORY_LABEL: Record<string, string> = {
+const CATEGORY_LABEL: Record<string, string> = {
   cafe: "Café",
   restaurant: "Restaurant",
   vegetarian_restaurant: "Vegetarian restaurant",
@@ -230,7 +230,7 @@ const naturalKey = (n?: string): [number, string] => {
   return m ? [Number(m[1]), m[2]] : [Number.MAX_SAFE_INTEGER, n ?? ""];
 };
 
-export function compareByNumber(a: Place, b: Place): number {
+function compareByNumber(a: Place, b: Place): number {
   const [x, xs] = naturalKey(a.n);
   const [y, ys] = naturalKey(b.n);
   return x - y || xs.localeCompare(ys) || a.name.localeCompare(b.name);

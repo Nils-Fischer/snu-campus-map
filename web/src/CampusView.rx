@@ -1,0 +1,107 @@
+import { GROUPS, GROUP_BY_KEY } from "./data"
+import { FILTERS } from "./checklist"
+import pure { useCampusView } from "./campus-view-state"
+import { Close, Glyph } from "./Icons.rx"
+import { PlaceList } from "./PlaceList.rx"
+import { PlaceDetail } from "./PlaceDetail.rx"
+import { Profile } from "./Profile.rx"
+
+export default component CampusView() {
+  ui = useCampusView()
+  detail key id = ui.place ? [ui.place] : []
+
+  <div class="app">
+    <div class="map" id="map" onKeyDown={(event) => { ui.onMapKeyDown(event) }}>
+      {if ui.mapError { <p class="map-error" role="status">{ui.mapError}</p> }}
+    </div>
+    <section class="sheet" id="sheet" aria-label="Places">
+      <div class="grab" data-sheet-handle>
+        <button class="grabber" type="button" aria-label={ui.grabLabel}
+          onClick={() => { ui.onGrab() }} onKeyDown={(event) => { ui.onGrabKeyDown(event) }}>
+          <span />
+        </button>
+      </div>
+      <div class="view" id="browse" hidden={!!ui.selected}>
+        <header class="head" data-sheet-handle data-sheet-peek>
+          <h1 class="vh">Gwanak Passport</h1>
+          <label class="search">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" />
+            </svg>
+            <input id="q" type="search" enterkeyhint="search" placeholder="Search name, 한글, or number"
+              autocomplete="off" aria-label="Search places" aria-keyshortcuts="/" value={ui.query}
+              onInput={(event) => { ui.onQuery(event.currentTarget.value) }}
+              onFocus={() => { ui.onFocusSearch() }}
+              onKeyDown={(event) => { if (event.key === "Enter") event.currentTarget.blur() }} />
+            <kbd class="key-hint" aria-hidden="true">/</kbd>
+          </label>
+        </header>
+        <div class="scroll" id="browse-scroll" data-sheet-scroll>
+          <div class="groups" id="groups" role="group" aria-label="Place groups">
+            {for group in GROUPS {
+              stats = ui.progress[group.key]
+              percentage = stats.total ? stats.visited / stats.total * 100 : 0
+
+              <button class="grp" type="button" data-g={group.key} aria-pressed={group.key === ui.group ? "true" : "false"}
+                style={{ "--gc": group.color, "--p": `${percentage}%` }}
+                aria-label={`${group.label}, ${stats.visited} of ${stats.total} visited`}
+                onClick={() => { ui.onGroup(group.key) }}>
+                <span class="poi"><Glyph name={group.glyph} /></span>
+                <span class="gl">{group.label}</span>
+                <span class="gn"><b>{stats.visited}</b>/<span>{stats.total}</span></span>
+              </button>
+            }}
+          </div>
+          <div class="filterbar">
+            <div class="seg" role="group" aria-label="Show">
+              {for item in FILTERS {
+                <button class="chip" type="button" aria-pressed={ui.filter === item[0] ? "true" : "false"}
+                  onClick={() => { ui.onFilter(item[0]) }}>{item[1]}</button>
+              }}
+            </div>
+            <button class="near" type="button" aria-pressed={ui.near ? "true" : "false"}
+              aria-label="Nearest first" title="Nearest first" onClick={() => { ui.onNear() }}>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 3 3 9.2l6.1 1.7L10.8 17z" /></svg>
+            </button>
+          </div>
+          <p class="count" aria-live="polite">{ui.count}</p>
+          <PlaceList checklist={ui} />
+        </div>
+      </div>
+      <section class={["view place", { "has-photo": !!ui.place?.photo }]}
+        style={{ "--gc": GROUP_BY_KEY[ui.place?.group ?? ui.group].color }}
+        id="detail" hidden={!ui.place} aria-label="Place details">
+        {for place in detail { <PlaceDetail place={place} ui={ui} /> }}
+      </section>
+    </section>
+    <Profile ui={ui} />
+  </div>
+  <dialog id="keys" class="keys" aria-labelledby="keys-title">
+    <form method="dialog">
+      <header class="keys-head">
+        <h2 id="keys-title">Keyboard shortcuts</h2>
+        <button class="x" type="submit" aria-label="Close"><Close /></button>
+      </header>
+      <div class="keys-body">
+        {for section in ui.shortcuts {
+          <section>
+            <h3>{section.group}</h3>
+            <dl>
+              {for shortcut in section.shortcuts {
+                <div>
+                  <dt>{shortcut.name}</dt>
+                  <dd>
+                    {for alternative in shortcut.alternatives {
+                      {if alternative.index { <span class="or">or</span> }}
+                      {for step in alternative.steps { <kbd>{step}</kbd>{" "} }}
+                    }}
+                  </dd>
+                </div>
+              }}
+            </dl>
+          </section>
+        }}
+      </div>
+    </form>
+  </dialog>
+}

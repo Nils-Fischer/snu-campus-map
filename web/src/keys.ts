@@ -12,7 +12,7 @@ import {
 } from "@tanstack/hotkeys";
 import type { Filter } from "./checklist";
 
-export type KeyActions = {
+type KeyActions = {
   focusSearch: (text?: string) => void;
   escape: () => void;
   step: (delta: 1 | -1) => void;
@@ -115,7 +115,7 @@ function table(
 }
 
 /** Open a modal dialog. While it is open, only its own keys work. */
-export function openModal(dialog: HTMLDialogElement) {
+function openModal(dialog: HTMLDialogElement) {
   if (dialog.open) return;
   const release = getHotkeyManager().activateScope(`dialog:${dialog.id}`, { exclusive: true });
   dialog.addEventListener("close", release, { once: true });
@@ -155,23 +155,24 @@ export function bindKeys(
     ),
   );
 
-  const kbd = (key: RegisterableHotkey) =>
-    (Array.isArray(key) ? key : [key])
-      .map((step) => `<kbd>${formatForDisplay(step)}</kbd>`)
-      .join(" ");
-  help.querySelector(".keys-body")!.innerHTML = sections
-    .map(
-      ([group, shortcuts]) =>
-        `<section><h3>${group}</h3><dl>${shortcuts
-          .map(
-            ({ keys, label, name }) =>
-              `<div><dt>${name}</dt><dd>${label ? `<kbd>${label}</kbd>` : keys.map(kbd).join('<span class="or">or</span>')}</dd></div>`,
-          )
-          .join("")}</dl></section>`,
-    )
-    .join("");
-  return () => {
-    if (help.open) help.close();
-    for (const handle of handles) handle.unregister();
+  return {
+    shortcuts: sections.map(([group, shortcuts]) => ({
+      group,
+      shortcuts: shortcuts.map(({ keys, label, name }) => ({
+        name,
+        alternatives: label
+          ? [{ index: 0, steps: [label] }]
+          : keys.map((key, index) => ({
+              index,
+              steps: (Array.isArray(key) ? key : [key]).map((step) => formatForDisplay(step)),
+            })),
+      })),
+    })),
+    dispose() {
+      if (help.open) help.close();
+      for (const handle of handles) handle.unregister();
+    },
   };
 }
+
+export type ShortcutHelp = ReturnType<typeof bindKeys>["shortcuts"];

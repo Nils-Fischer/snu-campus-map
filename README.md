@@ -35,7 +35,7 @@ Keep personal visits in a separate application database. The generated `visits` 
 
 ## Website
 
-`web/` uses TanStack Start, Solid 2, and Vite+. The place list is written in ReactiveScript. A Cloudflare Worker renders the site and serves `/api/*`. The site uses Mapbox GL, Better Auth for Google sign-in, prepared SQL against the D1 database `gwanak-passport`, and the R2 bucket `gwanak-passport-photos`.
+`web/` uses TanStack Start, Solid 2, and Vite+. The campus views are written in ReactiveScript. A Cloudflare Worker renders the site and serves `/api/*`. The site uses Mapbox GL, Better Auth for Google sign-in, prepared SQL against the D1 database `gwanak-passport`, and the R2 bucket `gwanak-passport-photos`.
 
 ```sh
 cd web
