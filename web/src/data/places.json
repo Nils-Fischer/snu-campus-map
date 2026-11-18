@@ -2113,6 +2113,16 @@
       "ac": 0
     },
     {
+      "id": "gwanak:303",
+      "n": "303",
+      "en": "Haedong Advanced Engineering Center",
+      "ko": "해동첨단공학관",
+      "lat": 37.450144,
+      "lon": 126.951665,
+      "t": "building",
+      "ac": 4
+    },
+    {
       "id": "gwanak:310",
       "n": "310",
       "en": "Engineer House",

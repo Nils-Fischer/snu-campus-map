@@ -2366,6 +2366,12 @@
       "source_en": "Back Gate Security Office",
       "context": "building 144",
       "en": "Back Gate Security Office"
+    },
+    {
+      "ko": "해동첨단공학관",
+      "source_en": "Haedong Advanced Engineering Center",
+      "context": "building 303",
+      "en": "Haedong Advanced Engineering Center"
     }
   ],
   "hours": [

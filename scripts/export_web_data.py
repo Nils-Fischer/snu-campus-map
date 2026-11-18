@@ -80,6 +80,8 @@ def load_places(db: duckdb.DuckDBPyConnection) -> tuple[list[dict], list[dict]]:
                  where a.building_id = b.building_id and record_scope = 'facility_record') ac
         from buildings b
         where visit_goal_candidate
+           -- SNU confirms the Haedong center independently of the building inventory feed.
+           or (b.building_id = 'gwanak:303' and latitude is not null and longitude is not null)
         """,
     )
     categories = ", ".join(f"'{c}'" for c in SPOT_CATEGORIES)
