@@ -13,6 +13,7 @@ declare module "@tanstack/solid-router" {
 
 declare module "@tanstack/history" {
   interface HistoryState {
-    gwanakDetail?: boolean;
+    gwanakUndo?: boolean;
+    gwanakDetailDepth?: number;
   }
 }

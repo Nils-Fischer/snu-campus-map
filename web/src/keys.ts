@@ -17,7 +17,8 @@ type KeyActions = {
   escape: () => void;
   step: (delta: 1 | -1) => void;
   open: () => void;
-  back: () => void;
+  closePlace: () => void;
+  undo: () => void;
   toggleVisit: () => void;
   toggleStar: () => void;
   focusNote: () => void;
@@ -50,7 +51,7 @@ function table(
     [
       "Search",
       [
-        { keys: ["/", "Mod+K"], name: "Search", run: () => a.focusSearch() },
+        { keys: ["I", "/", "Mod+K"], name: "Search", run: () => a.focusSearch() },
         {
           // In the search field or a note, ⌘F opens the browser's own find.
           keys: ["Mod+F"],
@@ -71,8 +72,9 @@ function table(
       [
         { keys: ["J", "ArrowDown"], name: "Next place", run: () => a.step(1) },
         { keys: ["K", "ArrowUp"], name: "Previous place", run: () => a.step(-1) },
-        { keys: ["Enter", "O", "L"], name: "Open place", run: a.open },
-        { keys: ["H", "ArrowLeft", "Backspace"], name: "Back to the list", run: a.back },
+        { keys: ["Enter", "O"], name: "Open place", run: a.open },
+        { keys: ["ArrowLeft", "Backspace"], name: "Back to the list", run: a.closePlace },
+        { keys: ["U"], name: "Undo view change", run: a.undo },
         { keys: ["Escape"], name: "Close, or clear the search", run: a.escape },
         { keys: ["V"], name: "Mark visited", run: a.toggleVisit },
         { keys: ["S"], name: "Favourite", run: a.toggleStar },
@@ -82,8 +84,8 @@ function table(
     [
       "Groups",
       [
-        { keys: ["]"], name: "Next group", run: () => a.stepGroup(1) },
-        { keys: ["["], name: "Previous group", run: () => a.stepGroup(-1) },
+        { keys: ["L"], name: "Next group", run: () => a.stepGroup(1) },
+        { keys: ["H"], name: "Previous group", run: () => a.stepGroup(-1) },
         // Shift and a digit, because the digits alone search by building number.
         ...groups.slice(0, 9).map((name, i): Shortcut => ({
           keys: [`Shift+${i + 1}` as Hotkey],

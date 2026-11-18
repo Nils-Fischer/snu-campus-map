@@ -236,7 +236,8 @@ export function createMap(
   container: HTMLElement,
   token: string,
   store: MarkStore,
-  inset: Padding = { top: 0, right: 0, bottom: 0, left: 0 },
+  inset: Padding,
+  onLoadError: (failed: boolean) => void,
 ): CampusMap {
   const map = new mapboxgl.Map({
     container,
@@ -263,12 +264,8 @@ export function createMap(
   });
   map.addControl(geolocate, "top-right");
   map.addControl(new mapboxgl.ScaleControl({ unit: "metric" }), "bottom-right");
-  const status = document.createElement("p");
-  status.className = "map-error";
-  status.setAttribute("role", "status");
-  status.textContent = "The map could not load.";
   map.on("error", () => {
-    if (!map.getSource("places")) container.append(status);
+    if (!map.getSource("places")) onLoadError(true);
   });
 
   let pick: (id: string) => void = () => {};
@@ -325,7 +322,7 @@ export function createMap(
   }
 
   map.on("style.load", () => {
-    status.remove();
+    onLoadError(false);
     addImages(map);
     const data: FeatureCollection<Point> = {
       type: "FeatureCollection",

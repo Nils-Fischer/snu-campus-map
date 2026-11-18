@@ -46,16 +46,19 @@ export function readHref(href: string): {
   };
 }
 
-/** The path and query for a view. A place link carries no list state. */
+/** The path and query preserve the view across reloads and history navigation. */
 export function viewHref({ place, group, filter, query }: View): string {
+  let path = "/";
   if (place) {
-    const path = place.startsWith(BUILDING) ? `/b/${place.slice(BUILDING.length)}` : `/p/${place}`;
-    return encodeURI(path);
+    path = encodeURI(
+      place.startsWith(BUILDING) ? `/b/${place.slice(BUILDING.length)}` : `/p/${place}`,
+    );
   }
   const params = new URLSearchParams();
-  if (group !== DEFAULT_GROUP) params.set("g", group);
+  const defaultGroup = (place && PLACE_BY_ID.get(place)?.group) || DEFAULT_GROUP;
+  if (group !== defaultGroup) params.set("g", group);
   if (filter !== "all") params.set("f", filter);
   if (query) params.set("q", query);
   const search = params.toString();
-  return search ? `/?${search}` : "/";
+  return search ? `${path}?${search}` : path;
 }

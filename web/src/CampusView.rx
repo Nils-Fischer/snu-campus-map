@@ -11,7 +11,7 @@ export default component CampusView() {
   detail key id = ui.place ? [ui.place] : []
 
   <div class="app">
-    <div class="map" id="map" onKeyDown={(event) => { ui.onMapKeyDown(event) }}>
+    <div class="map" id="map">
       {if ui.mapError { <p class="map-error" role="status">{ui.mapError}</p> }}
     </div>
     <section class="sheet" id="sheet" aria-label="Places">
@@ -32,6 +32,7 @@ export default component CampusView() {
               autocomplete="off" aria-label="Search places" aria-keyshortcuts="/" value={ui.query}
               onInput={(event) => { ui.onQuery(event.currentTarget.value) }}
               onFocus={() => { ui.onFocusSearch() }}
+              onBlur={() => { ui.onFinishSearch() }}
               onKeyDown={(event) => { if (event.key === "Enter") event.currentTarget.blur() }} />
             <kbd class="key-hint" aria-hidden="true">/</kbd>
           </label>
@@ -68,7 +69,7 @@ export default component CampusView() {
           <PlaceList checklist={ui} />
         </div>
       </div>
-      <section class={["view place", { "has-photo": !!ui.place?.photo }]}
+      <section class="view place"
         style={{ "--gc": GROUP_BY_KEY[ui.place?.group ?? ui.group].color }}
         id="detail" hidden={!ui.place} aria-label="Place details">
         {for place in detail { <PlaceDetail place={place} ui={ui} /> }}

@@ -36,6 +36,7 @@ const GRABBER_LABEL: Record<Detent, string> = {
 };
 const EMPTY_PHOTOS: PlacePhotos = { list: [], busy: 0, error: "" };
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN;
+const MAP_LOAD_ERROR = "The map could not load.";
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector);
 const makeBrowserStores = createClientOnlyFn(() => ({
@@ -53,7 +54,7 @@ export function CampusApp(props: {
 }) {
   const { view: initial, now: initialTime } = untrack(() => props.initial);
   const [group, setGroup] = createSignal<GroupKey>(
-    PLACE_BY_ID.get(initial.place ?? "")?.group ?? initial.group ?? "b",
+    initial.group ?? PLACE_BY_ID.get(initial.place ?? "")?.group ?? "b",
   );
   const [filter, setFilter] = createSignal<Filter>(initial.filter ?? "all");
   const [query, setQuery] = createSignal(initial.query ?? "");
@@ -140,6 +141,7 @@ export function CampusApp(props: {
   let detentBeforeDetail: Detent | undefined;
   let frame = 0;
   let searchFrame = 0;
+  let searchHasHistory = false;
   let releaseKeys: (() => void) | undefined;
   const changedMapIds = new Set<string>();
   let previousShown = new Set<string>();
@@ -217,35 +219,66 @@ export function CampusApp(props: {
       filter: filter(),
       query: query().trim(),
     });
-    if (href === history.location.href) return;
-    if (mode === "push") history.push(href, { gwanakDetail: true });
-    else history.replace(href, history.location.state);
+    if (href === history.location.href) return false;
+    const state = history.location.state;
+    if (mode === "push") {
+      const previousPlace = readHref(history.location.href).place;
+      const detailDepth = selected()
+        ? previousPlace
+          ? state.gwanakDetailDepth && state.gwanakDetailDepth + 1
+          : 1
+        : undefined;
+      history.push(href, { gwanakUndo: true, gwanakDetailDepth: detailDepth });
+    } else {
+      history.replace(href, {
+        ...state,
+        gwanakDetailDepth: selected() ? state.gwanakDetailDepth : undefined,
+      });
+    }
+    return true;
   }
 
-  function changeGroup(next: GroupKey, updateUrl = true) {
-    if (next === group()) return;
-    setGroup(next);
+  function updateGroup(next: GroupKey) {
+    if (next !== group()) {
+      setGroup(next);
+      setCursor(null);
+    }
+  }
+
+  function browse(next: { group?: GroupKey; filter?: Filter; query?: string } = {}) {
+    const nextGroup = next.group ?? group();
+    const nextFilter = next.filter ?? filter();
+    const nextQuery = next.query ?? query();
+    if (!selected() && nextGroup === group() && nextFilter === filter() && nextQuery === query())
+      return;
+    finishSearch();
+    updateGroup(nextGroup);
+    setFilter(nextFilter);
+    setQuery(nextQuery);
+    select(null);
     flush();
     savePreferences();
     revealGroup();
-    if (updateUrl) writeUrl("replace");
+    writeUrl("push");
   }
 
-  function changeFilter(next: Filter) {
-    if (next === filter()) return;
-    setFilter(next);
-    flush();
-    savePreferences();
-    writeUrl("replace");
+  function commitSearch() {
+    searchFrame = 0;
+    if (!selected() && writeUrl(searchHasHistory ? "replace" : "push")) searchHasHistory = true;
+  }
+
+  function finishSearch() {
+    if (searchFrame) {
+      cancelAnimationFrame(searchFrame);
+      flush();
+      commitSearch();
+    }
+    searchHasHistory = false;
   }
 
   function changeQuery(text: string) {
     setQuery(text);
-    if (searchFrame) return;
-    searchFrame = requestAnimationFrame(() => {
-      searchFrame = 0;
-      if (!selected()) writeUrl("replace");
-    });
+    if (!searchFrame) searchFrame = requestAnimationFrame(commitSearch);
   }
 
   function flushNote() {
@@ -271,10 +304,7 @@ export function CampusApp(props: {
     noteTimer = setTimeout(flushNote, 700);
   }
 
-  function select(
-    id: string | null,
-    options: { fly?: boolean; scroll?: boolean; fromHistory?: boolean } = {},
-  ) {
+  function select(id: string | null, options: { fly?: boolean; scroll?: boolean } = {}) {
     const previous = selected();
     if (previous !== id) {
       const restoreFocus =
@@ -288,7 +318,6 @@ export function CampusApp(props: {
       setSelected(id);
       if (id) setCursor(id);
       flush();
-      document.body.classList.toggle("has-detail", Boolean(id));
       sheet?.layout();
       document.title = placeTitle(id);
       if (id) {
@@ -301,21 +330,42 @@ export function CampusApp(props: {
         if (restoreFocus && previous)
           getRow(previous)?.querySelector<HTMLElement>(".main")?.focus({ preventScroll: true });
       }
-
-      if (!options.fromHistory) {
-        if (!previous) writeUrl("push");
-        else if (!id && props.history.location.state.gwanakDetail) props.history.back();
-        else writeUrl("replace");
-      }
     }
     if (id && options.fly) center(id);
     else pendingFlight = null;
     if (id && options.scroll) getRow(id)?.scrollIntoView({ block: "nearest" });
   }
 
-  function openRelated(id: string) {
-    changeGroup(PLACE_BY_ID.get(id)!.group, false);
-    select(id, { fly: true, scroll: true });
+  function openPlace(id: string, options: { fly?: boolean; scroll?: boolean }) {
+    if (id === selected()) {
+      select(id, options);
+      return;
+    }
+    const target = PLACE_BY_ID.get(id);
+    if (!target) return;
+    finishSearch();
+    updateGroup(target.group);
+    select(id, options);
+    savePreferences();
+    revealGroup();
+    writeUrl("push");
+  }
+
+  function closePlace() {
+    if (!selected()) return;
+    const depth = props.history.location.state.gwanakDetailDepth;
+    if (depth) props.history.go(-depth);
+    else {
+      select(null);
+      writeUrl("replace");
+    }
+  }
+
+  function undo() {
+    finishSearch();
+    const history = props.history;
+    if (history.location.state.gwanakUndo && history.canGoBack()) history.back();
+    else closePlace();
   }
 
   function visit(id: string) {
@@ -459,7 +509,8 @@ export function CampusApp(props: {
             const { id, v, vAt, s, note } = value;
             if (type === "delete") delete draft[id];
             else draft[id] = { v, vAt, s, note };
-            if (type === "delete" ? v : v !== previousValue?.v) changedMapIds.add(id);
+            if (PLACE_BY_ID.has(id) && (type === "delete" ? v : v !== previousValue?.v))
+              changedMapIds.add(id);
           }
         });
         if (!noteFor && savingNote) {
@@ -489,7 +540,6 @@ export function CampusApp(props: {
       onDetent: (detent) => setGrabLabel(GRABBER_LABEL[detent]),
     }));
     if (initial.place) {
-      document.body.classList.add("has-detail");
       detentBeforeDetail = bottomSheet.detent;
       bottomSheet.snap("medium");
       $("#dtitle")?.focus({ preventScroll: true });
@@ -516,6 +566,13 @@ export function CampusApp(props: {
       },
       { passive: false, signal },
     );
+    mapElement.addEventListener(
+      "keydown",
+      (event) => {
+        if (/^(Arrow|[-+=]$)/.test(event.key)) event.stopPropagation();
+      },
+      { signal },
+    );
     sheetElement.addEventListener(
       "scroll",
       (event) => {
@@ -529,10 +586,17 @@ export function CampusApp(props: {
 
     const stopHistory = props.history.subscribe(({ action, location }) => {
       if (action.type === "PUSH" || action.type === "REPLACE") return;
-      const { place: id } = readHref(location.href);
-      if (id) changeGroup(PLACE_BY_ID.get(id)!.group, false);
-      select(id, { fly: Boolean(id), scroll: true, fromHistory: true });
-      writeUrl("replace");
+      cancelAnimationFrame(searchFrame);
+      searchFrame = 0;
+      searchHasHistory = false;
+      const view = readHref(location.href);
+      updateGroup(view.group ?? PLACE_BY_ID.get(view.place ?? "")?.group ?? "b");
+      setFilter(view.filter ?? "all");
+      setQuery(view.query ?? "");
+      select(view.place, { fly: Boolean(view.place), scroll: true });
+      flush();
+      savePreferences();
+      revealGroup(false);
     });
     document.addEventListener(
       "visibilitychange",
@@ -556,17 +620,15 @@ export function CampusApp(props: {
     const keys = bindKeys(
       {
         focusSearch(text) {
-          if (text !== undefined) {
-            if (selected()) select(null);
-            changeQuery(text);
-          }
+          if (selected()) browse({ query: text });
+          else if (text !== undefined) changeQuery(text);
           search.focus();
           if (text === undefined) search.select();
         },
         escape() {
           const active = document.activeElement as HTMLElement | null;
           if (active?.id === "dnote") active.blur();
-          else if (selected()) select(null);
+          else if (selected()) closePlace();
           else if (cursor()) {
             active?.blur();
             moveCursor(null);
@@ -580,16 +642,15 @@ export function CampusApp(props: {
             index < 0
               ? list[delta > 0 ? 0 : list.length - 1]
               : list[Math.min(Math.max(index + delta, 0), list.length - 1)];
-          if (selected()) select(next.id, { fly: true, scroll: true });
+          if (selected()) openPlace(next.id, { fly: true, scroll: true });
           else focusRow(next.id);
         },
         open() {
           const id = cursor();
-          if (!selected() && id && getRow(id)) select(id, { fly: true });
+          if (!selected() && id && getRow(id)) openPlace(id, { fly: true });
         },
-        back() {
-          if (selected()) select(null);
-        },
+        closePlace,
+        undo,
         toggleVisit() {
           const id = current();
           if (id) visit(id);
@@ -603,18 +664,14 @@ export function CampusApp(props: {
         },
         stepGroup(delta) {
           const index = GROUPS.findIndex((g) => g.key === group());
-          if (selected()) select(null);
-          changeGroup(GROUPS[(index + delta + GROUPS.length) % GROUPS.length].key);
+          browse({ group: GROUPS[(index + delta + GROUPS.length) % GROUPS.length].key });
         },
         goGroup(index) {
           const target = GROUPS[index];
-          if (!target) return;
-          if (selected()) select(null);
-          changeGroup(target.key);
+          if (target) browse({ group: target.key });
         },
         setFilter(next) {
-          if (selected()) select(null);
-          changeFilter(next);
+          browse({ filter: next });
         },
         toggleNear,
         toggleMapFocus() {
@@ -648,19 +705,18 @@ export function CampusApp(props: {
       void loadMap()
         .then(({ createMap }) => {
           if (signal.aborted) return;
-          campus = createMap(mapElement, MAPBOX_TOKEN, markStore, mapPadding());
+          campus = createMap(mapElement, MAPBOX_TOKEN, markStore, mapPadding(), (failed) =>
+            setMapError(failed ? MAP_LOAD_ERROR : ""),
+          );
           campus.onPick((id) => {
-            const target = PLACE_BY_ID.get(id);
-            if (!target) return;
-            changeGroup(target.group, false);
-            select(id, { scroll: true });
+            openPlace(id, { scroll: true });
           });
           campus.onLocateError(() => setBlocked(true));
           campus.onLocate(setLocation);
           queueMapUpdate();
           if (pendingFlight) center(pendingFlight);
         })
-        .catch(() => setMapError("The map could not load."));
+        .catch(() => setMapError(MAP_LOAD_ERROR));
     }
     void loadFont().catch(() => {});
 
@@ -679,7 +735,6 @@ export function CampusApp(props: {
       markStore.dispose();
       bottomSheet.destroy();
       campus?.destroy();
-      document.body.classList.remove("has-detail");
       document.documentElement.style.removeProperty("--sheet-visible");
     };
   });
@@ -757,19 +812,17 @@ export function CampusApp(props: {
       onVisit: visit,
       onFavourite: favourite,
       onFocusPlace: moveCursor,
-      onOpen: (id) => select(id, { fly: true }),
-      onRelatedPlace: openRelated,
-      onClosePlace: () => select(null),
+      onOpen: (id) => openPlace(id, { fly: true }),
+      onRelatedPlace: (id) => openPlace(id, { fly: true, scroll: true }),
+      onClosePlace: closePlace,
       onQuery: changeQuery,
       onFocusSearch() {
         if (sheet?.isMobile && sheet.detent !== "large") sheet.snap("large");
       },
-      onGroup: changeGroup,
-      onFilter: changeFilter,
+      onFinishSearch: finishSearch,
+      onGroup: (group) => browse({ group }),
+      onFilter: (filter) => browse({ filter }),
       onNear: toggleNear,
-      onMapKeyDown(event) {
-        if (/^(Arrow|[-+=]$)/.test(event.key)) event.stopPropagation();
-      },
       onGrab() {
         if (sheet?.detent === "large") sheet.snap("collapsed");
         else sheet?.nudge(1);
