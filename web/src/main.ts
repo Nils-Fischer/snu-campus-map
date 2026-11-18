@@ -16,6 +16,7 @@ import { DAY_LABEL, currentRow, openStatus, splitRanges, type DayKey } from "./h
 import { checkSvg, glyphSvg } from "./icons";
 import { bindKeys, openModal } from "./keys";
 import type { CampusMap } from "./map";
+import { PhotoStore, photoUrl } from "./photos";
 import { Sheet, type Detent } from "./sheet";
 import { MarkStore, type Mark, type SyncState } from "./store";
 import { readUrl, viewHref } from "./url";
@@ -39,6 +40,7 @@ let campus: CampusMap | undefined;
 let pendingFlight: string | null = null;
 
 const store = new MarkStore();
+const photos = new PhotoStore();
 const ui = (() => {
   try {
     return JSON.parse(localStorage.getItem("gp-ui") ?? "{}") as {
@@ -70,6 +72,7 @@ const { visible, progress, visited, setView } = checklistQueries(store.marks, {
 });
 
 const search = $<HTMLInputElement>("#q");
+const dialog = $<HTMLDialogElement>("#account");
 if (initial.query) search.value = initial.query;
 
 const saveUi = () => {
@@ -180,7 +183,6 @@ const SYNC_TEXT: Record<SyncState, string> = {
   synced: "Synced",
   saving: "Saving…",
   offline: "Offline. Changes sync later.",
-  "bad-key": "Sync key was rejected",
 };
 /** Short labels for the status pill. The full text is its accessible name and tooltip. */
 const SYNC_SHORT: Record<SyncState, string> = {
@@ -189,14 +191,28 @@ const SYNC_SHORT: Record<SyncState, string> = {
   synced: "Synced",
   saving: "Saving…",
   offline: "Offline",
-  "bad-key": "Key rejected",
 };
+let photosFor: string | null = null;
 function renderSync() {
   const el = $("#sync");
-  setText(el, SYNC_SHORT[store.state]);
-  el.title = `${SYNC_TEXT[store.state]}. Change sync key.`;
-  el.setAttribute("aria-label", `${SYNC_TEXT[store.state]}. Change sync key`);
-  el.dataset.state = store.state;
+  const account = store.account;
+  if (!account) {
+    setText(el, "Sign in with Google");
+    el.title = "Visits are saved on this device. Sign in to sync them.";
+    el.setAttribute("aria-label", "Sign in with Google to sync your visits");
+    el.dataset.state = "signin";
+  } else {
+    setText(el, SYNC_SHORT[store.state]);
+    el.title = `${SYNC_TEXT[store.state]}. ${account.email}`;
+    el.setAttribute("aria-label", `${SYNC_TEXT[store.state]}. Account ${account.email}`);
+    el.dataset.state = store.state;
+  }
+  if (account && photosFor !== account.id && store.state === "synced") {
+    photosFor = account.id;
+    void photos.load();
+  }
+  if (account && dialog.open) setText($("#account-sync"), SYNC_TEXT[store.state]);
+  renderPhotos();
 }
 
 function setText(node: Node, text: string) {
@@ -344,6 +360,8 @@ const EXTERNAL =
 const PHONE =
   '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2.5 3.4 2.6c-.6.1-1 .6-.9 1.2.6 5 4.5 8.9 9.5 9.5.6.1 1.1-.3 1.2-.9l.1-1.8-2.6-1.1-1.3 1.3a7.6 7.6 0 0 1-3.6-3.6l1.3-1.3z"/></svg>';
 const CLOSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>';
+const CAMERA =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.4-2h6.2l1.4 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.4"/></svg>';
 const detail = $("#detail");
 
 function linkButtons(p: Place): string {
@@ -445,6 +463,7 @@ function renderDetail() {
         <button class="btn visit" id="dvisit" type="button">${checkSvg()}<span></span></button>
         <button class="btn fav" id="dfav" type="button" aria-label="Favourite">${STAR}<span>Favourite</span></button>
       </div>
+      <section class="shots" id="dphotos" aria-label="Your photos" hidden></section>
       ${
         photo
           ? `<div class="photo">
@@ -460,10 +479,46 @@ function renderDetail() {
       ${linkButtons(p)}
     </div>
     </div>`;
+  photosKey = "";
   patchDetail(store.get(p.id));
   detail.hidden = false;
   detail.classList.toggle("has-photo", Boolean(p.photo));
   document.body.classList.add("has-detail");
+}
+
+/** The user's own photos of the open place, with a button to add more. */
+let photosKey = "";
+function renderPhotos() {
+  const section = detail.querySelector<HTMLElement>("#dphotos");
+  const id = selected;
+  if (!section || !id) return;
+  const list = photos.forPlace(id);
+  const busy = photos.uploading.get(id) ?? 0;
+  const error = photos.errors.get(id) ?? "";
+  const show = store.signedIn && Boolean(store.get(id).v || list.length || busy || error);
+  const key = [id, show, busy, error, ...list.map((p) => p.id)].join("|");
+  if (key === photosKey && section.isConnected) return;
+  photosKey = key;
+  section.hidden = !show;
+  if (!show) {
+    section.replaceChildren();
+    return;
+  }
+  const date = (at: string) =>
+    new Date(at).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  const tiles = list
+    .map(
+      (p) => `<div class="shot" style="aspect-ratio:${p.w}/${p.h}">
+      <a href="${photoUrl(p)}" target="_blank" rel="noopener"><img src="${photoUrl(p)}" width="${p.w}" height="${p.h}" alt="Your photo from ${esc(date(p.at))}" loading="lazy" decoding="async"></a>
+      <button class="shot-x" type="button" data-del="${esc(p.id)}" aria-label="Delete photo from ${esc(date(p.at))}">${CLOSE}</button></div>`,
+    )
+    .join("");
+  section.innerHTML = `<div class="shot-row">${tiles}
+    <button class="shot-add" type="button" id="daddphoto"${busy ? ' aria-busy="true"' : ""}>${CAMERA}<span>${
+      busy ? `Uploading ${busy}…` : list.length ? "Add" : "Add photos"
+    }</span></button></div>
+    ${error ? `<p class="shot-err" role="status">${esc(error)}</p>` : ""}
+    <input type="file" id="dphotoinput" accept="image/*" multiple hidden>`;
 }
 
 function patchDetail(mark: Mark) {
@@ -480,6 +535,7 @@ function patchDetail(mark: Mark) {
   $("#dfav").title = mark.s ? "Remove from favourites" : "Add to favourites";
   const note = $<HTMLTextAreaElement>("#dnote");
   if (noteFor !== selected && note.value !== (mark.note ?? "")) note.value = mark.note ?? "";
+  renderPhotos();
 }
 
 // ---------- notes ----------
@@ -712,6 +768,15 @@ detail.addEventListener("input", (e) => {
   clearTimeout(noteTimer);
   noteTimer = window.setTimeout(flushNote, 700);
 });
+detail.addEventListener("change", (e) => {
+  const input = e.target as HTMLInputElement;
+  if (input.id !== "dphotoinput" || !selected || !input.files?.length) return;
+  void photos.add(selected, [...input.files]);
+  input.value = "";
+});
+photos.onChange((place) => {
+  if (!place || place === selected) renderPhotos();
+});
 detail.addEventListener("focusout", (e) => {
   if ((e.target as HTMLElement).id === "dnote") flushNote();
 });
@@ -719,7 +784,11 @@ detail.addEventListener("click", (e) => {
   const t = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
   if (!t || !selected) return;
   if (t.id === "dclose") select(null);
-  else if (t.id === "dvisit") toggleVisit(selected);
+  else if (t.id === "daddphoto") $<HTMLInputElement>("#dphotoinput").click();
+  else if (t.dataset.del) {
+    const photo = photos.forPlace(selected).find((p) => p.id === t.dataset.del);
+    if (photo && confirm("Delete this photo?")) void photos.remove(photo);
+  } else if (t.id === "dvisit") toggleVisit(selected);
   else if (t.id === "dfav") store.update(selected, { s: !store.get(selected).s });
   else if (t.dataset.go) {
     const p = PLACE_BY_ID.get(t.dataset.go)!;
@@ -758,22 +827,35 @@ function locationFound(lat: number, lon: number) {
   if (sort === "near") renderList();
 }
 
-// ---------- sync key dialog ----------
-const dialog = $<HTMLDialogElement>("#keydialog");
+// ---------- account ----------
 $("#sync").addEventListener("click", () => {
-  $<HTMLInputElement>("#keyinput").value = "";
-  $("#keyhelp").textContent = store.hasKey
-    ? "This device is syncing. Enter a new key to replace it."
-    : "Enter your sync key to save visits to your account and see them on every device.";
-  openModal(dialog);
+  const account = store.account;
+  if (account) {
+    setText($("#account-email"), account.email);
+    setText($("#account-sync"), SYNC_TEXT[store.state]);
+    openModal(dialog);
+    return;
+  }
+  flushNote();
+  store.signIn().catch(() => {
+    setText($("#sync"), "Sign-in failed");
+    setTimeout(renderSync, 3000);
+  });
 });
-$("#keyform").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const value = $<HTMLInputElement>("#keyinput").value;
-  dialog.close();
-  if (value.trim()) void store.setKey(value);
+$("#signout").addEventListener("click", async (e) => {
+  const button = e.currentTarget as HTMLButtonElement;
+  if (store.unsaved && !confirm("Some changes have not synced yet. Sign out and lose them?"))
+    return;
+  button.disabled = true;
+  try {
+    flushNote();
+    await store.signOut();
+    location.reload();
+  } catch {
+    setText($("#account-sync"), "Could not sign out. Check your connection.");
+    button.disabled = false;
+  }
 });
-$("#keycancel").addEventListener("click", () => dialog.close());
 
 // ---------- keyboard ----------
 function rowIds() {

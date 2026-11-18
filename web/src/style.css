@@ -380,9 +380,15 @@ kbd {
 .sync[data-state="connecting"]::before {
   background: var(--star);
 }
-.sync[data-state="offline"]::before,
-.sync[data-state="bad-key"]::before {
+.sync[data-state="offline"]::before {
   background: var(--bad);
+}
+.sync[data-state="signin"] {
+  color: var(--accent);
+  padding-inline: 12px;
+}
+.sync[data-state="signin"]::before {
+  display: none;
 }
 
 /* ---------- groups: one pill per group, filled as you visit ---------- */
@@ -877,6 +883,104 @@ kbd {
   place-items: center;
   color: var(--ink2);
 }
+/* The user's own photos: a row of tiles in their own shape, then an add button. */
+.shots {
+  display: grid;
+  gap: 6px;
+}
+.shot-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--pad));
+  padding-inline: var(--pad);
+  scroll-padding-inline: var(--pad);
+}
+.shot-row::-webkit-scrollbar {
+  display: none;
+}
+.shot,
+.shot-add {
+  position: relative;
+  flex: none;
+  height: 104px;
+  border-radius: 12px;
+}
+.shot {
+  max-width: 200px;
+  min-width: 64px;
+  overflow: hidden;
+  background: var(--fill2);
+}
+.shot a,
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.shot img {
+  object-fit: cover;
+}
+.shot-x {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgb(0 0 0 / 0.5);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.shot-x::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.shot-x svg {
+  width: 10px;
+  height: 10px;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.shot-add {
+  width: 104px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  background: var(--cell);
+  color: var(--gct);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.shot-add:hover {
+  background: var(--gtint);
+}
+.shot-add:active {
+  transform: scale(0.97);
+}
+.shot-add svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+.shot-add[aria-busy="true"] {
+  color: var(--ink2);
+}
+.shot-err {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--bad);
+}
 .warn {
   margin: 0;
   background: var(--warn-bg);
@@ -1088,7 +1192,7 @@ kbd {
   text-decoration: underline;
 }
 
-/* ---------- sync dialog ---------- */
+/* ---------- dialogs ---------- */
 dialog {
   border: 0;
   border-radius: 20px;
@@ -1124,6 +1228,11 @@ dialog input {
   color: var(--ink);
   font: inherit;
   font-size: 17px;
+}
+#account-email {
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 .dlg-acts {
   display: flex;

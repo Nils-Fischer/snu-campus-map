@@ -43,7 +43,7 @@
                 <h1>Gwanak Passport</h1>
                 <p id="total"></p>
               </div>
-              <button class="sync" id="sync" type="button">Saved on this device</button>
+              <button class="sync" id="sync" type="button">Sign in with Google</button>
             </div>
           </header>
           <div class="scroll" id="browse-scroll" data-sheet-scroll>
@@ -71,20 +71,13 @@
       </section>
     </div>
 
-    <dialog id="keydialog">
-      <form id="keyform" method="dialog">
-        <input type="text" autocomplete="username" value="gwanak-passport" hidden />
-        <h2>Sync your visits</h2>
-        <p id="keyhelp"></p>
-        <input
-          id="keyinput"
-          type="password"
-          autocomplete="current-password"
-          placeholder="Sync key"
-        />
+    <dialog id="account" aria-labelledby="account-title">
+      <form method="dialog">
+        <h2 id="account-title">Account</h2>
+        <p><span id="account-email"></span><br /><span id="account-sync"></span></p>
         <div class="dlg-acts">
-          <button type="button" class="btn" id="keycancel">Cancel</button>
-          <button type="submit" class="btn primary">Save key</button>
+          <button type="submit" class="btn">Close</button>
+          <button type="button" class="btn primary" id="signout">Sign out</button>
         </div>
       </form>
     </dialog>

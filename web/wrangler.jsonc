@@ -3,6 +3,8 @@
   "name": "gwanak-passport",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
+  // Better Auth uses AsyncLocalStorage from node:async_hooks.
+  "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "assets": {
     "directory": "./dist",
@@ -18,5 +20,6 @@
       "migrations_dir": "migrations",
     },
   ],
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "gwanak-passport-photos" }],
   "observability": { "enabled": true },
 }

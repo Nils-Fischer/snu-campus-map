@@ -1,0 +1,76 @@
+import { betterAuth } from "better-auth";
+
+export interface Env {
+  ASSETS: Fetcher;
+  DB: D1Database;
+  PHOTOS: R2Bucket;
+  BETTER_AUTH_SECRET: string;
+  BETTER_AUTH_URL?: string;
+  GOOGLE_CLIENT_ID: string;
+  GOOGLE_CLIENT_SECRET: string;
+  /** The rows from before accounts belong to this Google account. */
+  OWNER_EMAIL?: string;
+}
+
+/** Give the marks that have no user to the owner, when the owner signs in. */
+async function claimOwnerRows(env: Env, userId: string) {
+  if (!env.OWNER_EMAIL) return;
+  await env.DB.prepare(
+    `UPDATE marks SET user_id = ?1
+     WHERE user_id IS NULL
+       AND EXISTS (SELECT 1 FROM "user"
+                   WHERE id = ?1 AND emailVerified = 1 AND lower(email) = lower(?2))`,
+  )
+    .bind(userId, env.OWNER_EMAIL.trim())
+    .run();
+}
+
+function createAuth(env: Env) {
+  return betterAuth({
+    database: env.DB,
+    baseURL: env.BETTER_AUTH_URL,
+    basePath: "/api/auth",
+    secret: env.BETTER_AUTH_SECRET,
+    socialProviders: {
+      google: {
+        clientId: env.GOOGLE_CLIENT_ID,
+        clientSecret: env.GOOGLE_CLIENT_SECRET,
+        prompt: "select_account",
+      },
+    },
+    session: {
+      expiresIn: 60 * 60 * 24 * 90,
+      updateAge: 60 * 60 * 24,
+    },
+    databaseHooks: {
+      session: {
+        create: {
+          after: async (session) => {
+            await claimOwnerRows(env, session.userId);
+          },
+        },
+      },
+    },
+  });
+}
+
+type Auth = ReturnType<typeof createAuth>;
+
+// The D1 binding exists only inside a request, so build the instance from the first
+// request's env and reuse it while the env object stays the same.
+const cache = new WeakMap<Env, Auth>();
+
+export function auth(env: Env): Auth {
+  let instance = cache.get(env);
+  if (!instance) {
+    instance = createAuth(env);
+    cache.set(env, instance);
+  }
+  return instance;
+}
+
+/** The signed-in user's id, or null. */
+export async function userId(request: Request, env: Env): Promise<string | null> {
+  const session = await auth(env).api.getSession({ headers: request.headers });
+  return session?.user.id ?? null;
+}

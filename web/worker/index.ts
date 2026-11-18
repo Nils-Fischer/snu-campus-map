@@ -1,11 +1,18 @@
-interface Env {
-  ASSETS: Fetcher;
-  DB: D1Database;
-  SYNC_KEY: string;
-}
+import { auth, userId, type Env } from "./auth";
 
 type MarkRow = { id: string; visited_at: string | null; favorite: number; note: string | null };
 type Mark = { v?: true; vAt?: string; s?: true; note?: string };
+type PhotoRow = {
+  id: string;
+  place_id: string;
+  r2_key: string;
+  width: number;
+  height: number;
+  created_at: string;
+};
+
+const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
+const MAX_PHOTO_SIDE = 4096;
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -13,15 +20,7 @@ const json = (body: unknown, status = 200) =>
     headers: { "content-type": "application/json", "cache-control": "no-store" },
   });
 
-const encoder = new TextEncoder();
-
-function authorized(request: Request, env: Env): boolean {
-  const header = request.headers.get("authorization") ?? "";
-  const given = encoder.encode(header.replace(/^Bearer /, ""));
-  const expected = encoder.encode(env.SYNC_KEY ?? "");
-  if (!env.SYNC_KEY || given.byteLength !== expected.byteLength) return false;
-  return crypto.subtle.timingSafeEqual(given, expected);
-}
+const validPlaceId = (id: string | null): id is string => Boolean(id && id.length <= 200);
 
 function toMark(row: MarkRow): Mark {
   const mark: Mark = {};
@@ -34,15 +33,17 @@ function toMark(row: MarkRow): Mark {
   return mark;
 }
 
-async function listMarks(env: Env): Promise<Response> {
+async function listMarks(env: Env, user: string): Promise<Response> {
   const { results } = await env.DB.prepare(
-    "SELECT id, visited_at, favorite, note FROM marks",
-  ).all<MarkRow>();
+    "SELECT id, visited_at, favorite, note FROM marks WHERE user_id = ?",
+  )
+    .bind(user)
+    .all<MarkRow>();
   return json({ marks: Object.fromEntries(results.map((row) => [row.id, toMark(row)])) });
 }
 
-async function putMark(id: string, request: Request, env: Env): Promise<Response> {
-  if (!id || id.length > 200) return json({ error: "Place id is missing or too long." }, 400);
+async function putMark(id: string, request: Request, env: Env, user: string): Promise<Response> {
+  if (!validPlaceId(id)) return json({ error: "Place id is missing or too long." }, 400);
   let value: unknown;
   try {
     value = await request.json();
@@ -66,35 +67,178 @@ async function putMark(id: string, request: Request, env: Env): Promise<Response
   const note = typeof body.note === "string" && body.note.trim() ? body.note.slice(0, 4000) : null;
 
   if (!visitedAt && !favorite && !note) {
-    await env.DB.prepare("DELETE FROM marks WHERE id = ?").bind(id).run();
+    await env.DB.prepare("DELETE FROM marks WHERE user_id = ? AND id = ?").bind(user, id).run();
     return json({ id, mark: {} });
   }
   await env.DB.prepare(
-    `INSERT INTO marks (id, visited_at, favorite, note, updated_at) VALUES (?1, ?2, ?3, ?4, ?5)
-     ON CONFLICT(id) DO UPDATE SET visited_at = ?2, favorite = ?3, note = ?4, updated_at = ?5`,
+    `INSERT INTO marks (user_id, id, visited_at, favorite, note, updated_at)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+     ON CONFLICT(user_id, id) DO UPDATE SET visited_at = ?3, favorite = ?4, note = ?5, updated_at = ?6`,
   )
-    .bind(id, visitedAt, favorite, note, new Date().toISOString())
+    .bind(user, id, visitedAt, favorite, note, new Date().toISOString())
     .run();
   return json({ id, mark: toMark({ id, visited_at: visitedAt, favorite, note }) });
+}
+
+const photoJson = (row: PhotoRow) => ({
+  id: row.id,
+  place: row.place_id,
+  w: row.width,
+  h: row.height,
+  at: row.created_at,
+});
+
+async function listPhotos(env: Env, user: string): Promise<Response> {
+  const { results } = await env.DB.prepare(
+    "SELECT * FROM photos WHERE user_id = ? ORDER BY created_at",
+  )
+    .bind(user)
+    .all<PhotoRow>();
+  return json({ photos: results.map(photoJson) });
+}
+
+/** The image type from the first bytes, so the bucket only holds WebP or JPEG. */
+function imageType(bytes: Uint8Array): string | null {
+  const ascii = (from: number, to: number) => String.fromCharCode(...bytes.subarray(from, to));
+  if (ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP") return "image/webp";
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "image/jpeg";
+  return null;
+}
+
+/** The request body, or null as soon as it grows past `limit` bytes. */
+async function readLimited(request: Request, limit: number): Promise<Uint8Array | null> {
+  if (!request.body) return new Uint8Array();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  const reader = request.body.getReader();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return bytes;
+}
+
+async function uploadPhoto(request: Request, url: URL, env: Env, user: string) {
+  const place = url.searchParams.get("place");
+  const width = Number(url.searchParams.get("w"));
+  const height = Number(url.searchParams.get("h"));
+  if (!validPlaceId(place)) return json({ error: "Place id is missing or too long." }, 400);
+  const side = (n: number) => Number.isInteger(n) && n > 0 && n <= MAX_PHOTO_SIDE;
+  if (!side(width) || !side(height)) return json({ error: "Width or height is wrong." }, 400);
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_PHOTO_BYTES)
+    return json({ error: "The photo is too large." }, 413);
+  const bytes = await readLimited(request, MAX_PHOTO_BYTES);
+  if (!bytes) return json({ error: "The photo is too large." }, 413);
+  const type = imageType(bytes);
+  if (!type) return json({ error: "The photo must be WebP or JPEG." }, 415);
+
+  const row: PhotoRow = {
+    id: crypto.randomUUID(),
+    place_id: place,
+    r2_key: "",
+    width,
+    height,
+    created_at: new Date().toISOString(),
+  };
+  row.r2_key = `${user}/${row.id}.${type === "image/webp" ? "webp" : "jpg"}`;
+  await env.PHOTOS.put(row.r2_key, bytes, { httpMetadata: { contentType: type } });
+  try {
+    await env.DB.prepare(
+      `INSERT INTO photos (id, user_id, place_id, r2_key, width, height, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    )
+      .bind(row.id, user, row.place_id, row.r2_key, width, height, row.created_at)
+      .run();
+  } catch (error) {
+    await env.PHOTOS.delete(row.r2_key);
+    throw error;
+  }
+  return json({ photo: photoJson(row) }, 201);
+}
+
+async function ownPhoto(env: Env, user: string, id: string) {
+  return env.DB.prepare("SELECT * FROM photos WHERE id = ? AND user_id = ?")
+    .bind(id, user)
+    .first<PhotoRow>();
+}
+
+async function servePhoto(request: Request, env: Env, user: string, id: string) {
+  const row = await ownPhoto(env, user, id);
+  if (!row) return json({ error: "Not found." }, 404);
+  // A photo never changes, so its id is a strong ETag.
+  const etag = `"${row.id}"`;
+  const headers = new Headers({
+    "cache-control": "private, max-age=31536000, immutable",
+    etag,
+    vary: "Cookie",
+  });
+  if (request.headers.get("if-none-match") === etag)
+    return new Response(null, { status: 304, headers });
+  const object = await env.PHOTOS.get(row.r2_key);
+  if (!object) return json({ error: "Not found." }, 404);
+  headers.set("content-type", object.httpMetadata?.contentType ?? "image/webp");
+  headers.set("content-length", String(object.size));
+  return new Response(object.body, { headers });
+}
+
+async function deletePhoto(env: Env, user: string, id: string) {
+  const row = await ownPhoto(env, user, id);
+  if (!row) return json({ error: "Not found." }, 404);
+  // Delete the object first: if that fails, the row stays and a retry can find the key.
+  await env.PHOTOS.delete(row.r2_key);
+  await env.DB.prepare("DELETE FROM photos WHERE id = ? AND user_id = ?").bind(id, user).run();
+  return json({ id });
+}
+
+function decodedPath(part: string): string | null {
+  try {
+    return decodeURIComponent(part);
+  } catch {
+    return null;
+  }
+}
+
+async function api(request: Request, env: Env, url: URL): Promise<Response> {
+  if (url.pathname.startsWith("/api/auth/")) return auth(env).handler(request);
+
+  const user = await userId(request, env);
+  if (!user) return json({ error: "Sign in to sync." }, 401);
+  const { method } = request;
+  const path = url.pathname;
+
+  if (path === "/api/marks" && method === "GET") return listMarks(env, user);
+  const mark = /^\/api\/marks\/(.+)$/.exec(path);
+  if (mark && method === "PUT") {
+    const id = decodedPath(mark[1]);
+    if (id === null) return json({ error: "Place id has invalid encoding." }, 400);
+    return putMark(id, request, env, user);
+  }
+
+  if (path === "/api/photos" && method === "GET") return listPhotos(env, user);
+  if (path === "/api/photos" && method === "POST") return uploadPhoto(request, url, env, user);
+  const photo = /^\/api\/photos\/([\w-]{1,64})$/.exec(path);
+  if (photo && method === "GET") return servePhoto(request, env, user, photo[1]);
+  if (photo && method === "DELETE") return deletePhoto(env, user, photo[1]);
+
+  return json({ error: "Not found." }, 404);
 }
 
 export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
-    if (!authorized(request, env)) return json({ error: "The sync key is missing or wrong." }, 401);
-
-    if (url.pathname === "/api/marks" && request.method === "GET") return listMarks(env);
-    const match = /^\/api\/marks\/(.+)$/.exec(url.pathname);
-    if (match && request.method === "PUT") {
-      let id: string;
-      try {
-        id = decodeURIComponent(match[1]);
-      } catch {
-        return json({ error: "Place id has invalid encoding." }, 400);
-      }
-      return putMark(id, request, env);
-    }
-    return json({ error: "Not found." }, 404);
+    return api(request, env, url);
   },
 } satisfies ExportedHandler<Env>;

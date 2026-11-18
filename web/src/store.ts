@@ -8,12 +8,24 @@ export type MarkPatch = { v?: boolean; vAt?: string; s?: boolean; note?: string 
 type Mutation = Pick<PendingMutation, "key" | "type" | "modified">;
 export type MarkRow = Mark & { id: string };
 type MarkEdit = [id: string, mark: Mark];
-export type SyncState = "local" | "connecting" | "synced" | "saving" | "offline" | "bad-key";
+export type SyncState = "local" | "connecting" | "synced" | "saving" | "offline";
+export type Account = { id: string; email: string; name: string };
 
-const KEY_STORAGE = "gp-key";
+/** The signed-in account, kept so the page can show it before the session check returns. */
+const ACCOUNT_STORAGE = "gp-account";
+/** The account whose marks this device holds. Null: the marks are this device's own. */
+const OWNER_STORAGE = "gp-owner";
 const MARKS_STORAGE = "gp-db-marks";
-const SYNCED_STORAGE = "gp-db-synced";
 const QUERY_KEY = ["marks"] as const;
+
+// Storage from the shared sync key, before accounts.
+for (const old of ["gp-key", "gp-db-synced"]) {
+  try {
+    localStorage.removeItem(old);
+  } catch {
+    // Not important.
+  }
+}
 
 function read<T>(key: string, fallback: T): T {
   try {
@@ -48,8 +60,9 @@ const sameMark = (a: Mark, b: Mark) =>
 const markRow = (id: string, { v, vAt, s, note }: Mark): MarkRow => ({ id, v, vAt, s, note });
 
 export class MarkStore {
-  private key = read<string | null>(KEY_STORAGE, null);
-  private syncedBefore = read(SYNCED_STORAGE, false);
+  account = read<Account | null>(ACCOUNT_STORAGE, null);
+  private owner = read<string | null>(OWNER_STORAGE, null);
+  private sessionChecked = false;
   private verified = false;
   private stateListeners = new Set<() => void>();
   private pulling?: Promise<void>;
@@ -68,7 +81,7 @@ export class MarkStore {
       initialData: Object.entries(this.cached).map(([id, mark]) => markRow(id, mark)),
       enabled: false,
       networkMode: "always",
-      retry: (failures) => this.hasKey && failures < 2,
+      retry: (failures) => this.signedIn && failures < 2,
       retryDelay: (attempt) => 400 * (attempt + 1),
       queryFn: async ({ signal }): Promise<MarkRow[]> => {
         const response = await this.request("/api/marks", { signal });
@@ -87,24 +100,25 @@ export class MarkStore {
   private ready = Promise.all([this.marks.preload(), this.executor.waitForInit()]);
 
   constructor() {
-    const hashKey = new URLSearchParams(location.hash.slice(1)).get("key");
-    if (hashKey) {
-      this.key = hashKey;
-      write(KEY_STORAGE, hashKey);
-      history.replaceState(null, "", location.pathname + location.search);
-    }
+    // Another tab signed in, out or as someone else: reload, so this tab does not
+    // send the old account's edits with the new account's cookie.
+    addEventListener("storage", (e) => {
+      if (e.key !== ACCOUNT_STORAGE) return;
+      const next = e.newValue ? (JSON.parse(e.newValue) as Account | null) : null;
+      if ((next?.id ?? null) !== (this.account?.id ?? null)) location.reload();
+    });
     addEventListener("online", () => void this.sync());
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && this.state === "offline" && this.hasKey) void this.sync();
+      if (!document.hidden && this.state === "offline" && this.signedIn) void this.sync();
     });
     addEventListener("offline", () => {
       this.verified = false;
-      if (this.key) this.setState("offline");
+      if (this.signedIn) this.setState("offline");
     });
   }
 
-  get hasKey() {
-    return this.key !== null;
+  get signedIn() {
+    return this.account !== null;
   }
 
   get(id: string): Mark {
@@ -118,21 +132,85 @@ export class MarkStore {
   private setState(state: SyncState) {
     if (this.state === state) return;
     this.state = state;
+    this.emit();
+  }
+
+  private emit() {
     for (const listener of this.stateListeners) listener();
   }
 
-  async setKey(key: string) {
-    this.key = key.trim() || null;
-    write(KEY_STORAGE, this.key);
-    this.verified = false;
-    await this.queryClient.cancelQueries({ queryKey: QUERY_KEY });
-    await this.pulling;
-    return this.sync();
+  private setAccount(account: Account | null) {
+    if (this.account?.id === account?.id && this.account?.email === account?.email) return;
+    this.account = account;
+    write(ACCOUNT_STORAGE, account);
+    if (!account) {
+      this.verified = false;
+      this.state = "local";
+    }
+    this.emit();
+  }
+
+  /** Send the browser to Google. It comes back to this page, signed in. */
+  async signIn() {
+    const response = await fetch("/api/auth/sign-in/social", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        provider: "google",
+        callbackURL: location.pathname + location.search,
+      }),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const { url } = (await response.json()) as { url?: string };
+    if (!url) throw new Error("No sign-in URL");
+    location.assign(url);
+  }
+
+  /** The changes that did not reach the server yet. */
+  get unsaved() {
+    return this.executor.getPendingCount();
+  }
+
+  /** Sign out and remove the account's marks from this device. */
+  async signOut() {
+    await Promise.race([this.writing?.catch(() => {}), new Promise((r) => setTimeout(r, 3000))]);
+    const response = await fetch("/api/auth/sign-out", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: "{}",
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    await this.forgetLocal();
+    write(ACCOUNT_STORAGE, null);
+  }
+
+  /** Remove the marks and queued changes that belong to an account. */
+  private async forgetLocal() {
+    await this.executor.clearOutbox();
+    this.persistSnapshot({});
+    this.owner = null;
+    write(OWNER_STORAGE, null);
+  }
+
+  /** Ask the Worker who is signed in. A change of account replaces the marks here. */
+  private async loadSession() {
+    const response = await fetch("/api/auth/get-session", { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const body = (await response.json()) as { user?: Account } | null;
+    const user = body?.user;
+    this.sessionChecked = true;
+    if (user && this.owner && this.owner !== user.id) {
+      // These marks are another account's. Do not merge them into this one.
+      await this.forgetLocal();
+      this.owner = user.id;
+      write(OWNER_STORAGE, user.id);
+    }
+    this.setAccount(user ? { id: user.id, email: user.email, name: user.name } : null);
   }
 
   private startExecutor() {
     const detector = new WebOnlineDetector();
-    detector.isOnline = () => this.hasKey && this.verified && navigator.onLine;
+    detector.isOnline = () => this.signedIn && this.verified && navigator.onLine;
     return startOfflineExecutor({
       collections: { marks: this.marks },
       onlineDetector: detector,
@@ -142,19 +220,16 @@ export class MarkStore {
   }
 
   private async request(path: string, init?: RequestInit) {
-    const key = this.key;
-    if (!key) throw new Error("A sync key is required");
+    const user = this.account?.id;
+    if (!user) throw new Error("Not signed in");
     const response = await fetch(path, {
       ...init,
-      headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
+      headers: { "content-type": "application/json" },
     });
-    if (this.key !== key) throw new Error("The sync key changed");
+    if (this.account?.id !== user) throw new Error("The account changed");
     if (response.status === 401) {
-      this.verified = false;
-      this.key = null;
-      write(KEY_STORAGE, null);
-      this.setState("bad-key");
-      throw new Error("The sync key was rejected");
+      this.setAccount(null);
+      throw new Error("The session ended");
     }
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response;
@@ -194,7 +269,7 @@ export class MarkStore {
       }
       if (this.executor.getPendingCount() <= 1) this.setState("synced");
     } catch (error) {
-      if (this.state !== "bad-key") this.setState("offline");
+      if (this.signedIn) this.setState("offline");
       throw error;
     }
   }
@@ -233,7 +308,7 @@ export class MarkStore {
     void this.ready
       .then(async () => {
         const mark = patched(this.get(id), patch);
-        if (!this.key && !this.syncedBefore && !this.executor.getPendingCount()) {
+        if (!this.signedIn && !this.owner && !this.executor.getPendingCount()) {
           await this.applyConfirmed(id, mark);
         } else {
           if (!navigator.onLine) this.setState("offline");
@@ -241,7 +316,7 @@ export class MarkStore {
         }
       })
       .catch(() => {
-        if (this.state !== "bad-key") this.setState("offline");
+        if (this.signedIn) this.setState("offline");
       });
   }
 
@@ -256,34 +331,36 @@ export class MarkStore {
   private async pullMarks() {
     try {
       await this.ready;
-      const key = this.key;
-      if (!key) return;
       if (!navigator.onLine) {
-        this.setState("offline");
+        if (this.signedIn) this.setState("offline");
         return;
       }
+      if (!this.sessionChecked) await this.loadSession();
+      const user = this.account?.id;
+      if (!user) return;
       this.verified = false;
       this.setState("connecting");
       await this.writing?.catch(() => {});
-      if (this.key !== key) return;
+      if (this.account?.id !== user) return;
       const local = { ...this.cached };
       await this.marks.utils.refetch({ throwOnError: true });
-      if (this.key !== key) return;
+      if (this.account?.id !== user) return;
 
-      const edits = this.syncedBefore ? [] : await this.firstSyncEdits(local);
-      if (this.key !== key) return;
-      // Keep pre-key marks in the saved snapshot until the first upload settles.
+      // The first sync of this device merges its own marks into the account.
+      const edits = this.owner === user ? [] : await this.firstSyncEdits(local);
+      if (this.account?.id !== user) return;
+      // Keep the device's marks in the saved snapshot until the first upload settles.
       this.persistSnapshot({ ...this.received, ...Object.fromEntries(edits) });
       this.verified = true;
       if (edits.length)
         void this.enqueue(edits)
-          .then(() => this.recordFirstSync())
+          .then(() => this.recordOwner(user))
           .catch(() => {});
-      else this.recordFirstSync();
+      else this.recordOwner(user);
       this.setState(edits.length || this.executor.getPendingCount() ? "saving" : "synced");
       this.executor.getOnlineDetector().notifyOnline();
     } catch {
-      if (this.state !== "bad-key") this.setState("offline");
+      if (this.signedIn) this.setState("offline");
     }
   }
 
@@ -293,15 +370,32 @@ export class MarkStore {
         mutations.map(({ key }) => key),
       ),
     );
-    return Object.entries(local).filter(
-      ([id]) =>
-        !(id in this.received) && !pending.has(id) && !this.marks.get(id)?.$hasPendingWrites,
-    );
+    const edits: MarkEdit[] = [];
+    for (const [id, mine] of Object.entries(local)) {
+      if (pending.has(id) || this.marks.get(id)?.$hasPendingWrites) continue;
+      const theirs = this.received[id];
+      if (!theirs) {
+        edits.push([id, mine]);
+        continue;
+      }
+      // Merge each field, so a server mark does not drop the device's visit or note.
+      const notes = [theirs.note, mine.note].filter((n): n is string => Boolean(n?.trim()));
+      const merged = patched(theirs, {
+        v: Boolean(theirs.v || mine.v),
+        vAt: [theirs.vAt, mine.vAt]
+          .filter((at): at is string => Boolean(at))
+          .sort((a, b) => a.localeCompare(b))[0],
+        s: Boolean(theirs.s || mine.s),
+        note: [...new Set(notes)].join("\n\n"),
+      });
+      if (!sameMark(merged, theirs)) edits.push([id, merged]);
+    }
+    return edits;
   }
 
-  private recordFirstSync() {
-    if (this.syncedBefore) return;
-    this.syncedBefore = true;
-    write(SYNCED_STORAGE, true);
+  private recordOwner(user: string) {
+    if (this.owner === user) return;
+    this.owner = user;
+    write(OWNER_STORAGE, user);
   }
 }
