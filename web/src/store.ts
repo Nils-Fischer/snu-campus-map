@@ -9,7 +9,8 @@ type Mutation = Pick<PendingMutation, "key" | "type" | "modified">;
 export type MarkRow = Mark & { id: string };
 type MarkEdit = [id: string, mark: Mark];
 export type SyncState = "local" | "connecting" | "synced" | "saving" | "offline";
-export type Account = { id: string; email: string; name: string };
+/** `image` is the Google profile photo URL, if the account has one. */
+export type Account = { id: string; email: string; name: string; image?: string | null };
 
 /** The signed-in account, kept so the page can show it before the session check returns. */
 const ACCOUNT_STORAGE = "gp-account";
@@ -140,7 +141,10 @@ export class MarkStore {
   }
 
   private setAccount(account: Account | null) {
-    if (this.account?.id === account?.id && this.account?.email === account?.email) return;
+    const same = (["id", "email", "name", "image"] as const).every(
+      (key) => (this.account?.[key] ?? null) === (account?.[key] ?? null),
+    );
+    if (same) return;
     this.account = account;
     write(ACCOUNT_STORAGE, account);
     if (!account) {
@@ -205,7 +209,9 @@ export class MarkStore {
       this.owner = user.id;
       write(OWNER_STORAGE, user.id);
     }
-    this.setAccount(user ? { id: user.id, email: user.email, name: user.name } : null);
+    this.setAccount(
+      user ? { id: user.id, email: user.email, name: user.name, image: user.image ?? null } : null,
+    );
   }
 
   private startExecutor() {

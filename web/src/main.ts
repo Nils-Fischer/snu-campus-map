@@ -14,11 +14,11 @@ import {
 } from "./data";
 import { DAY_LABEL, currentRow, openStatus, splitRanges, type DayKey } from "./hours";
 import { checkSvg, glyphSvg } from "./icons";
-import { bindKeys, openModal } from "./keys";
+import { bindKeys, holdKeys } from "./keys";
 import type { CampusMap } from "./map";
 import { PhotoStore, photoUrl } from "./photos";
 import { Sheet, type Detent } from "./sheet";
-import { MarkStore, type Mark, type SyncState } from "./store";
+import { MarkStore, type Account, type Mark, type SyncState } from "./store";
 import { readUrl, viewHref } from "./url";
 
 type Sort = "number" | "near";
@@ -72,7 +72,6 @@ const { visible, progress, visited, setView } = checklistQueries(store.marks, {
 });
 
 const search = $<HTMLInputElement>("#q");
-const dialog = $<HTMLDialogElement>("#account");
 if (initial.query) search.value = initial.query;
 
 const saveUi = () => {
@@ -108,17 +107,31 @@ function initGroups() {
       <span class="gn"><b></b>/<span></span></span></button>`;
   }).join("");
   // The passport ring: one arc per group, filled as you visit its places.
-  const SEG = 100;
-  const GAP = 9;
-  $("#ring").innerHTML =
-    GROUPS.map(
-      (g, i) =>
-        `<circle class="r-track" cx="24" cy="24" r="20" pathLength="${SEG * GROUPS.length}" style="--gc:${g.color}" stroke-dasharray="${SEG - GAP} ${SEG * GROUPS.length}" stroke-dashoffset="${-(i * SEG + GAP / 2)}"/>` +
-        `<circle class="r-fill" data-g="${g.key}" cx="24" cy="24" r="20" pathLength="${SEG * GROUPS.length}" style="--gc:${g.color}" stroke-dasharray="0 ${SEG * GROUPS.length}" stroke-dashoffset="${-(i * SEG + GAP / 2)}"/>`,
-    ).join("") + '<text x="24" y="24" class="r-pct"></text>';
+  // A thin one rings the profile button; a larger one heads the account popover.
+  $("#pring").innerHTML = passportRing(22);
+  $("#ring").innerHTML = passportRing(20) + '<text x="24" y="24" class="r-pct"></text>';
+  $("#acc-groups").innerHTML = GROUPS.map(
+    (g) =>
+      `<li style="--gc:${g.color}" data-g="${g.key}"><span class="ag-dot"></span><span class="ag-l">${g.label}</span><span class="ag-n"></span></li>`,
+  ).join("");
   renderProgress();
 }
 
+const SEG = 100;
+const GAP = 9;
+function passportRing(r: number) {
+  const total = SEG * GROUPS.length;
+  return GROUPS.map((g, i) => {
+    const attrs = `cx="24" cy="24" r="${r}" pathLength="${total}" style="--gc:${g.color}" stroke-dashoffset="${-(i * SEG + GAP / 2)}"`;
+    return (
+      `<circle class="r-track" ${attrs} stroke-dasharray="${SEG - GAP} ${total}"/>` +
+      `<circle class="r-fill" data-g="${g.key}" ${attrs} stroke-dasharray="0 ${total}"/>`
+    );
+  }).join("");
+}
+
+/** Overall progress, for the profile button's name. */
+let progressText = "";
 function renderProgress() {
   let done = 0;
   let stars = 0;
@@ -130,14 +143,17 @@ function renderProgress() {
     setText(button.querySelector(".gn span")!, String(total));
     button.style.setProperty("--p", `${(visited / total) * 100}%`);
     button.setAttribute("aria-label", `${GROUP_BY_KEY[key].label}, ${visited} of ${total} visited`);
-    const arc = $("#ring").querySelector(`.r-fill[data-g="${key}"]`)!;
-    const length = total ? ((100 - 9) * visited) / total : 0;
-    arc.setAttribute("stroke-dasharray", `${length.toFixed(2)} ${100 * GROUPS.length}`);
+    const length = total ? ((SEG - GAP) * visited) / total : 0;
+    for (const arc of document.querySelectorAll(`.r-fill[data-g="${key}"]`))
+      arc.setAttribute("stroke-dasharray", `${length.toFixed(2)} ${SEG * GROUPS.length}`);
+    setText($(`#acc-groups [data-g="${key}"] .ag-n`), `${visited}/${total}`);
   }
   const percent = Math.round((done / PLACES.length) * 100);
   setText($("#ring .r-pct"), `${percent}%`);
   const text = `${done} of ${PLACES.length} visited${stars ? `, ${stars} <span class="tstar" aria-label="favourites">★</span>` : ""}`;
   if ($("#total").innerHTML !== text) $("#total").innerHTML = text;
+  progressText = `${done} of ${PLACES.length} visited${stars ? `, ${stars} ${stars === 1 ? "favourite" : "favourites"}` : ""}`;
+  renderProfileLabel();
 }
 
 function setGroup(next: GroupKey) {
@@ -184,35 +200,60 @@ const SYNC_TEXT: Record<SyncState, string> = {
   saving: "Saving…",
   offline: "Offline. Changes sync later.",
 };
-/** Short labels for the status pill. The full text is its accessible name and tooltip. */
-const SYNC_SHORT: Record<SyncState, string> = {
-  local: "On this device",
-  connecting: "Connecting…",
-  synced: "Synced",
-  saving: "Saving…",
-  offline: "Offline",
-};
+const PERSON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2"/><path d="M3.8 20.2c.9-4 4.1-6.4 8.2-6.4s7.3 2.4 8.2 6.4c.1.5-.3.8-.8.8H4.6c-.5 0-.9-.3-.8-.8z"/></svg>';
+
+/** The Google photo, or the first letter of the name when there is none or it fails. */
+function avatarHtml(account: Account | null) {
+  if (!account) return PERSON;
+  const [first] = new Intl.Segmenter().segment((account.name || account.email).trim());
+  const initial = esc(first?.segment.toUpperCase() ?? "?");
+  const image = account.image
+    ? `<img src="${esc(account.image)}" alt="" referrerpolicy="no-referrer" decoding="async">`
+    : "";
+  return `${image}<span class="initial">${initial}</span>`;
+}
+
 let photosFor: string | null = null;
+let avatarFor: string | undefined;
 function renderSync() {
-  const el = $("#sync");
   const account = store.account;
-  if (!account) {
-    setText(el, "Sign in with Google");
-    el.title = "Visits are saved on this device. Sign in to sync them.";
-    el.setAttribute("aria-label", "Sign in with Google to sync your visits");
-    el.dataset.state = "signin";
-  } else {
-    setText(el, SYNC_SHORT[store.state]);
-    el.title = `${SYNC_TEXT[store.state]}. ${account.email}`;
-    el.setAttribute("aria-label", `${SYNC_TEXT[store.state]}. Account ${account.email}`);
-    el.dataset.state = store.state;
+  const key = account ? `${account.id}|${account.image ?? ""}|${account.name}` : "";
+  if (key !== avatarFor) {
+    avatarFor = key;
+    for (const el of [$("#avatar"), $("#acc-avatar")]) {
+      el.innerHTML = avatarHtml(account);
+      el.dataset.kind = account ? (account.image ? "photo" : "initial") : "person";
+    }
+    setText($("#acc-name"), account?.name || account?.email || "");
+    setText($("#acc-email"), account?.name ? account.email : "");
   }
+  $("#acc-user").hidden = !account;
+  $("#acc-signin").hidden = Boolean(account);
+  $("#signout").hidden = !account;
+  // Sync shows only when it fails. When it works, nothing tells you so.
+  const failing = Boolean(account) && store.state === "offline";
+  $("#sync-dot").hidden = !failing;
+  $("#acc-sync").hidden = !failing;
+  setText($("#acc-sync"), failing ? SYNC_TEXT.offline : "");
+  renderProfileLabel();
   if (account && photosFor !== account.id && store.state === "synced") {
     photosFor = account.id;
     void photos.load();
   }
-  if (account && dialog.open) setText($("#account-sync"), SYNC_TEXT[store.state]);
   renderPhotos();
+}
+
+function renderProfileLabel() {
+  const account = store.account;
+  const who = account ? `Account ${account.name || account.email}` : "Not signed in";
+  const offline = account && store.state === "offline" ? ". Offline, changes sync later" : "";
+  const label = `Passport, ${progressText}. ${who}${offline}`;
+  const button = $("#profile");
+  if (button.getAttribute("aria-label") !== label) {
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
 }
 
 function setText(node: Node, text: string) {
@@ -828,18 +869,49 @@ function locationFound(lat: number, lon: number) {
 }
 
 // ---------- account ----------
-$("#sync").addEventListener("click", () => {
-  const account = store.account;
-  if (account) {
-    setText($("#account-email"), account.email);
-    setText($("#account-sync"), SYNC_TEXT[store.state]);
-    openModal(dialog);
+// The profile button opens a popover. The browser closes it on Escape or a click outside.
+const profile = $<HTMLButtonElement>("#profile");
+const account = $("#account");
+let releaseKeys: (() => void) | undefined;
+account.addEventListener("toggle", (e) => {
+  const open = (e as ToggleEvent).newState === "open";
+  profile.setAttribute("aria-expanded", String(open));
+  if (open) {
+    // The app's shortcuts wait, so Escape closes only the popover.
+    releaseKeys ??= holdKeys("account");
     return;
   }
+  releaseKeys?.();
+  releaseKeys = undefined;
+  $("#acc-err").hidden = true;
+  const active = document.activeElement;
+  if (!active || active === document.body || account.contains(active))
+    profile.focus({ preventScroll: true });
+});
+// A Google photo that fails to load gives way to the initial.
+for (const el of [$("#avatar"), $("#acc-avatar")])
+  el.addEventListener(
+    "error",
+    (e) => {
+      if (!(e.target instanceof HTMLImageElement)) return;
+      e.target.remove();
+      el.dataset.kind = "initial";
+    },
+    true,
+  );
+
+function accountError(text: string) {
+  setText($("#acc-err"), text);
+  $("#acc-err").hidden = false;
+}
+$("#signin").addEventListener("click", (e) => {
+  const button = e.currentTarget as HTMLButtonElement;
+  button.disabled = true;
+  $("#acc-err").hidden = true;
   flushNote();
   store.signIn().catch(() => {
-    setText($("#sync"), "Sign-in failed");
-    setTimeout(renderSync, 3000);
+    button.disabled = false;
+    accountError("Could not start sign-in. Check your connection and try again.");
   });
 });
 $("#signout").addEventListener("click", async (e) => {
@@ -852,7 +924,7 @@ $("#signout").addEventListener("click", async (e) => {
     await store.signOut();
     location.reload();
   } catch {
-    setText($("#account-sync"), "Could not sign out. Check your connection.");
+    accountError("Could not sign out. Check your connection.");
     button.disabled = false;
   }
 });

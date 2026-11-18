@@ -121,6 +121,11 @@ export function openModal(dialog: HTMLDialogElement) {
   dialog.showModal();
 }
 
+/** Turn off the app's shortcuts while a popover is open. Call the result to turn them on. */
+export function holdKeys(scope: string): () => void {
+  return getHotkeyManager().activateScope(scope, { exclusive: true });
+}
+
 export function bindKeys(
   actions: KeyActions,
   search: HTMLInputElement,

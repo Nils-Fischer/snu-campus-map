@@ -156,8 +156,9 @@ svg {
 #map .mapboxgl-ctrl-group button + button {
   border-top: 0.5px solid var(--sep);
 }
+/* The profile button sits above the zoom buttons, so the controls start one button lower. */
 #map .mapboxgl-ctrl-top-right {
-  top: env(safe-area-inset-top);
+  top: calc(env(safe-area-inset-top) + 52px);
   right: env(safe-area-inset-right);
 }
 #map .mapboxgl-ctrl-top-right .mapboxgl-ctrl {
@@ -281,114 +282,6 @@ kbd {
   box-shadow: inset 0 -1px 0 var(--sep);
   color: var(--ink2);
   font: 600 12.5px/1 var(--font);
-}
-
-/* The passport: overall progress, one ring arc per group. */
-.summary {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-}
-.ring {
-  width: 44px;
-  height: 44px;
-  flex: none;
-  transform: rotate(-90deg);
-  overflow: visible;
-}
-.ring circle {
-  fill: none;
-  stroke: var(--gc);
-  stroke-width: 5;
-}
-.r-track {
-  opacity: 0.2;
-}
-@media (prefers-color-scheme: dark) {
-  .r-track {
-    opacity: 0.32;
-  }
-}
-.r-fill {
-  transition: stroke-dasharray 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.r-pct {
-  transform: rotate(90deg);
-  transform-origin: 24px 24px;
-  font: 700 11.5px/1 var(--font);
-  letter-spacing: -0.03em;
-  text-anchor: middle;
-  dominant-baseline: central;
-  fill: var(--ink);
-}
-.sum-text {
-  flex: 1;
-  min-width: 0;
-}
-.sum-text h1 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.022em;
-  line-height: 1.2;
-}
-.sum-text p {
-  margin: 1px 0 0;
-  font-size: 13.5px;
-  color: var(--ink2);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.tstar {
-  color: var(--star);
-}
-.sync {
-  flex: none;
-  max-width: 46%;
-  min-height: 32px;
-  font-size: 12.5px;
-  font-weight: 550;
-  color: var(--ink2);
-  background: var(--fill2);
-  border-radius: 999px;
-  padding: 0 11px 0 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.sync::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--ink3);
-}
-.sync:hover {
-  color: var(--ink);
-}
-.sync[data-state="synced"]::before {
-  background: var(--ok);
-}
-.sync[data-state="saving"]::before,
-.sync[data-state="connecting"]::before {
-  background: var(--star);
-}
-.sync[data-state="offline"]::before {
-  background: var(--bad);
-}
-.sync[data-state="signin"] {
-  color: var(--accent);
-  padding-inline: 12px;
-}
-.sync[data-state="signin"]::before {
-  display: none;
 }
 
 /* ---------- groups: one pill per group, filled as you visit ---------- */
@@ -1192,6 +1085,357 @@ kbd {
   text-decoration: underline;
 }
 
+/* ---------- profile button and account popover ---------- */
+/* A glass disc like the map controls, ringed with the passport: one arc per group. */
+.profile {
+  position: fixed;
+  z-index: 4;
+  top: calc(env(safe-area-inset-top) + 12px);
+  right: calc(env(safe-area-inset-right) + 12px);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--material);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow:
+    var(--shadow),
+    inset 0 0 0 0.5px var(--rim);
+  transition:
+    opacity 0.2s,
+    visibility 0.2s,
+    transform 0.12s;
+}
+.profile:active {
+  transform: scale(0.94);
+}
+.profile .ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.profile .ring circle {
+  stroke-width: 3;
+}
+.avatar {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--fill);
+  color: var(--ink2);
+}
+.avatar > * {
+  grid-area: 1 / 1;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.avatar svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+.avatar .initial {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+.avatar[data-kind="initial"] {
+  background: var(--accent);
+  color: #fff;
+}
+.avatar[data-kind="photo"] .initial {
+  visibility: hidden;
+}
+/* Sync trouble only: a small red dot. Nothing shows while sync works. */
+.sync-dot {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bad);
+  box-shadow: 0 0 0 2px var(--solid);
+}
+/* At the large detent the sheet covers the top of the map, so the button steps aside. */
+.app:has(.sheet.is-large) .profile {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.account {
+  position: fixed;
+  inset: auto;
+  top: calc(env(safe-area-inset-top) + 60px);
+  right: calc(env(safe-area-inset-right) + 12px);
+  margin: 0;
+  width: min(320px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  max-height: calc(100dvh - env(safe-area-inset-top) - 72px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--material);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  backdrop-filter: blur(30px) saturate(1.8);
+  color: var(--ink);
+  box-shadow:
+    var(--shadow),
+    inset 0 0 0 0.5px var(--rim);
+  /* It grows out of the button above it, and goes back the same way. */
+  transform-origin: calc(100% - 20px) -8px;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.16s,
+    transform 0.24s cubic-bezier(0.2, 0.9, 0.25, 1),
+    overlay 0.24s allow-discrete,
+    display 0.24s allow-discrete;
+}
+.account:popover-open {
+  display: grid;
+  gap: 14px;
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .account:popover-open {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+.account p {
+  margin: 0;
+}
+.acc-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 0.5px solid var(--sep);
+}
+.acc-user .avatar {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+.acc-user .avatar .initial {
+  font-size: 19px;
+}
+.acc-id {
+  min-width: 0;
+}
+.acc-name {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.016em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.acc-email {
+  font-size: 13.5px;
+  color: var(--ink2);
+  overflow-wrap: anywhere;
+}
+.acc-email:empty {
+  display: none;
+}
+
+/* The passport: overall progress, one ring arc per group. */
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ring {
+  flex: none;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.summary .ring {
+  width: 48px;
+  height: 48px;
+}
+.ring circle {
+  fill: none;
+  stroke: var(--gc);
+  stroke-width: 5;
+}
+.r-track {
+  opacity: 0.2;
+}
+@media (prefers-color-scheme: dark) {
+  .r-track {
+    opacity: 0.32;
+  }
+}
+.r-fill {
+  transition: stroke-dasharray 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.r-pct {
+  transform: rotate(90deg);
+  transform-origin: 24px 24px;
+  font: 700 11.5px/1 var(--font);
+  letter-spacing: -0.03em;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--ink);
+}
+.sum-text {
+  flex: 1;
+  min-width: 0;
+}
+.sum-text h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+}
+.sum-text p {
+  margin: 1px 0 0;
+  font-size: 13.5px;
+  color: var(--ink2);
+  font-variant-numeric: tabular-nums;
+}
+.tstar {
+  color: var(--star);
+}
+/* Each group's count, coloured like its arc in the ring. */
+.acc-groups {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+  font-size: 13px;
+}
+.acc-groups li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 22px;
+}
+.ag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gc);
+  flex: none;
+}
+.ag-l {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ag-n {
+  color: var(--ink2);
+  font-variant-numeric: tabular-nums;
+}
+.acc-sync,
+.acc-err {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink2);
+}
+.acc-sync::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--bad);
+}
+.acc-err {
+  color: var(--bad);
+}
+.acc-signin {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 0.5px solid var(--sep);
+}
+.acc-signin p {
+  font-size: 13.5px;
+  color: var(--ink2);
+}
+.acc-out {
+  width: 100%;
+  min-height: 44px;
+  color: var(--bad);
+}
+
+/* Sign in with Google, after Google's branding guidelines: neutral style, pill shape. */
+.gsi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #747775;
+  color: #1f1f1f;
+  font:
+    500 14px/20px Roboto,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  letter-spacing: 0.25px;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+.gsi-logo {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.gsi:hover {
+  background: color-mix(in srgb, #1f1f1f 8%, #fff);
+}
+.gsi:active {
+  background: color-mix(in srgb, #1f1f1f 12%, #fff);
+}
+.gsi:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+@media (prefers-color-scheme: dark) {
+  .gsi {
+    background: #131314;
+    box-shadow: inset 0 0 0 1px #8e918f;
+    color: #e3e3e3;
+  }
+  .gsi:hover {
+    background: color-mix(in srgb, #e3e3e3 8%, #131314);
+  }
+  .gsi:active {
+    background: color-mix(in srgb, #e3e3e3 12%, #131314);
+  }
+}
+
 /* ---------- dialogs ---------- */
 dialog {
   border: 0;
@@ -1228,20 +1472,6 @@ dialog input {
   color: var(--ink);
   font: inherit;
   font-size: 17px;
-}
-#account-email {
-  color: var(--ink);
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.dlg-acts {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 16px;
-}
-.dlg-acts .btn {
-  min-height: 44px;
 }
 
 /* ---------- keyboard shortcuts dialog ---------- */
@@ -1335,7 +1565,7 @@ dialog.keys {
     border-radius: 22px 22px 0 0;
     will-change: transform;
     /* Before the first layout, show only the collapsed header. */
-    transform: translate3d(0, calc(100% - 172px), 0);
+    transform: translate3d(0, calc(100% - 78px), 0);
   }
   .grab {
     display: grid;
@@ -1394,10 +1624,16 @@ dialog.keys {
   .chk > span {
     transition: none;
   }
+  .account,
+  .account:popover-open {
+    transform: none;
+  }
 }
 @media (prefers-reduced-transparency: reduce) {
   .sheet,
   dialog,
+  .profile,
+  .account,
   #map .mapboxgl-ctrl-group {
     background: var(--solid);
     -webkit-backdrop-filter: none;
@@ -1406,6 +1642,8 @@ dialog.keys {
 }
 @media (prefers-contrast: more) {
   .sheet,
+  .profile,
+  .account,
   #map .mapboxgl-ctrl-group {
     background: var(--solid);
     box-shadow: 0 0 0 1px var(--ink2);
