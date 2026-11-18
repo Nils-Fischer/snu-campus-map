@@ -14,9 +14,12 @@ import type { Filter } from "./checklist";
 
 type KeyActions = {
   focusSearch: (text?: string) => void;
+  focusListSearch: () => void;
   escape: () => void;
   step: (delta: 1 | -1) => void;
   jump: (edge: "start" | "end") => void;
+  stepCafe: (delta: 1 | -1) => void;
+  openParentBuilding: () => void;
   open: () => void;
   closePlace: () => void;
   undo: () => void;
@@ -52,7 +55,8 @@ function table(
     [
       "Search",
       [
-        { keys: ["I", "/", "Mod+K"], name: "Search", run: () => a.focusSearch() },
+        { keys: ["/", "Mod+K"], name: "Search", run: () => a.focusSearch() },
+        { keys: ["I"], name: "Focus search from the list", run: a.focusListSearch },
         {
           // In the search field or a note, ⌘F opens the browser's own find.
           keys: ["Mod+F"],
@@ -76,6 +80,9 @@ function table(
         { keys: [["G", "G"]], name: "First place", run: () => a.jump("start") },
         { keys: ["Shift+G"], name: "Last place", run: () => a.jump("end") },
         { keys: ["Enter", "O"], name: "Open place", run: a.open },
+        { keys: ["W"], name: "Next café in building", run: () => a.stepCafe(1) },
+        { keys: ["B"], name: "Previous café in building", run: () => a.stepCafe(-1) },
+        { keys: ["P"], name: "Open parent building", run: a.openParentBuilding },
         { keys: ["ArrowLeft", "Backspace"], name: "Back to the list", run: a.closePlace },
         { keys: ["U"], name: "Undo view change", run: a.undo },
         { keys: ["Escape"], name: "Close, or clear the search", run: a.escape },

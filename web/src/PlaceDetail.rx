@@ -1,5 +1,5 @@
-import { BUILDING_BY_NUMBER, GROUP_BY_KEY, PLACES, STATUS_LABEL } from "./data"
-import pure { kindLabel } from "./data"
+import { GROUP_BY_KEY, STATUS_LABEL } from "./data"
+import pure { kindLabel, parentBuilding, spotsInBuilding } from "./data"
 import pure { whereLabel } from "./checklist"
 import { DAY_LABEL } from "./hours"
 import pure { currentRow, openStatus, splitRanges } from "./hours"
@@ -120,9 +120,9 @@ export component PlaceDetail(props: { place; ui }) {
   location = where.startsWith("Building") ? "building" + where.slice(8) : where
   kind = place.kind === "building" ? `${kindLabel(place)} ${place.n}`
     : `${kindLabel(place)}${location ? ` in ${location}` : ""}`
-  building = place.kind === "spot" && place.n ? BUILDING_BY_NUMBER.get(place.n) : undefined
+  building = parentBuilding(place)
   borrowed = !place.photo && building?.photo ? building : undefined
-  related = place.kind === "building" ? PLACES.filter(p => p.kind === "spot" && p.n === place.n)
+  related = place.kind === "building" ? spotsInBuilding(place.n)
     : building ? [building] : []
   hours = days.some(day => place[day])
   vacation = days.some(day => place.vac?.[day])

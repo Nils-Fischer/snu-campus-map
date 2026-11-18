@@ -21,7 +21,14 @@ import {
   type Filter,
   type Position,
 } from "./checklist";
-import { GROUPS, GROUP_BY_KEY, PLACE_BY_ID, type GroupKey } from "./data";
+import {
+  GROUPS,
+  GROUP_BY_KEY,
+  PLACE_BY_ID,
+  parentBuilding,
+  spotsInBuilding,
+  type GroupKey,
+} from "./data";
 import { bindKeys, holdKeys, type ShortcutHelp } from "./keys";
 import type { CampusMap } from "./map";
 import { PhotoStore } from "./photos";
@@ -629,6 +636,11 @@ export function CampusApp(props: {
           search.focus();
           if (text === undefined) search.select();
         },
+        focusListSearch() {
+          if (selected()) return;
+          search.focus();
+          search.select();
+        },
         escape() {
           const active = document.activeElement as HTMLElement | null;
           if (active?.id === "dnote") active.blur();
@@ -654,6 +666,21 @@ export function CampusApp(props: {
           if (!target) return;
           if (selected()) openPlace(target.id, { fly: true, scroll: true });
           else focusRow(target.id, edge);
+        },
+        stepCafe(delta) {
+          const active = place();
+          if (!active || (active.kind !== "building" && active.group !== "cafe")) return;
+          const cafes = spotsInBuilding(active.n).filter((spot) => spot.group === "cafe");
+          const target =
+            active.kind === "building"
+              ? cafes.at(delta === 1 ? 0 : -1)
+              : cafes[cafes.indexOf(active) + delta];
+          if (target) openPlace(target.id, { fly: true, scroll: true });
+        },
+        openParentBuilding() {
+          const active = place();
+          const building = active && parentBuilding(active);
+          if (building) openPlace(building.id, { fly: true, scroll: true });
         },
         open() {
           const id = cursor();

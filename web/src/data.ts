@@ -239,9 +239,17 @@ function compareByNumber(a: Place, b: Place): number {
 PLACES.sort(compareByNumber);
 
 export const PLACE_BY_ID = new Map(PLACES.map((p) => [p.id, p]));
-export const BUILDING_BY_NUMBER = new Map(
+const BUILDING_BY_NUMBER = new Map(
   PLACES.filter((p) => p.kind === "building").map((p) => [p.n, p]),
 );
+
+export function parentBuilding(place: Place) {
+  return place.kind === "spot" && place.n ? BUILDING_BY_NUMBER.get(place.n) : undefined;
+}
+
+export function spotsInBuilding(number: Place["n"]) {
+  return number ? PLACES.filter((p) => p.kind === "spot" && p.n === number) : [];
+}
 
 export function distanceMetres(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const dy = (lat2 - lat1) * METRES_PER_DEG_LAT;
