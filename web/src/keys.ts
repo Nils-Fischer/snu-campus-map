@@ -1,0 +1,163 @@
+/* Keyboard shortcuts. One table registers the hotkeys and also fills the "?" help dialog.
+   TanStack Hotkeys skips single keys while you type in a field, and matches by key position
+   when the layout types other letters, so J also works with a Korean layout (ㅓ). */
+import {
+  formatForDisplay,
+  getHotkeyManager,
+  type Hotkey,
+  type HotkeyCallback,
+  type HotkeyOptions,
+  type RegisterableHotkey,
+} from "@tanstack/hotkeys";
+import type { Filter } from "./checklist";
+
+export type KeyActions = {
+  focusSearch: (text?: string) => void;
+  escape: () => void;
+  step: (delta: 1 | -1) => void;
+  open: () => void;
+  back: () => void;
+  toggleVisit: () => void;
+  toggleStar: () => void;
+  focusNote: () => void;
+  stepGroup: (delta: 1 | -1) => void;
+  goGroup: (index: number) => void;
+  setFilter: (filter: Filter) => void;
+  toggleNear: () => void;
+  toggleMapFocus: () => void;
+  center: () => void;
+  locate: () => void;
+};
+
+type Shortcut = {
+  keys: RegisterableHotkey[];
+  /** Text for the help dialog, when the keys are too many to list. */
+  label?: string;
+  name: string;
+  run: HotkeyCallback;
+  options?: HotkeyOptions;
+};
+
+const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
+
+function table(
+  a: KeyActions,
+  help: HTMLDialogElement,
+  groups: readonly string[],
+): [string, Shortcut[]][] {
+  return [
+    [
+      "Search",
+      [
+        { keys: ["/", "Mod+K"], name: "Search", run: () => a.focusSearch() },
+        {
+          // In the search field or a note, ⌘F opens the browser's own find.
+          keys: ["Mod+F"],
+          name: "Search (again for the browser's find)",
+          run: () => a.focusSearch(),
+          options: { ignoreInputs: true },
+        },
+        {
+          keys: [...DIGITS],
+          label: "0 – 9",
+          name: "Find a building by number",
+          run: (e) => a.focusSearch(e.key),
+        },
+      ],
+    ],
+    [
+      "Places",
+      [
+        { keys: ["J", "ArrowDown"], name: "Next place", run: () => a.step(1) },
+        { keys: ["K", "ArrowUp"], name: "Previous place", run: () => a.step(-1) },
+        { keys: ["Enter", "O", "L"], name: "Open place", run: a.open },
+        { keys: ["H", "ArrowLeft", "Backspace"], name: "Back to the list", run: a.back },
+        { keys: ["Escape"], name: "Close, or clear the search", run: a.escape },
+        { keys: ["V"], name: "Mark visited", run: a.toggleVisit },
+        { keys: ["S"], name: "Favourite", run: a.toggleStar },
+        { keys: ["N"], name: "Write a note", run: a.focusNote },
+      ],
+    ],
+    [
+      "Groups",
+      [
+        { keys: ["]"], name: "Next group", run: () => a.stepGroup(1) },
+        { keys: ["["], name: "Previous group", run: () => a.stepGroup(-1) },
+        // Shift and a digit, because the digits alone search by building number.
+        ...groups.slice(0, 9).map((name, i): Shortcut => ({
+          keys: [`Shift+${i + 1}` as Hotkey],
+          name,
+          run: () => a.goGroup(i),
+        })),
+      ],
+    ],
+    [
+      "Filter",
+      [
+        { keys: [["G", "A"]], name: "Show all", run: () => a.setFilter("all") },
+        { keys: [["G", "T"]], name: "Show to visit", run: () => a.setFilter("todo") },
+        { keys: [["G", "V"]], name: "Show visited", run: () => a.setFilter("done") },
+        { keys: [["G", "F"]], name: "Show favourites", run: () => a.setFilter("fav") },
+        { keys: [["G", "N"]], name: "Nearest first", run: a.toggleNear },
+      ],
+    ],
+    [
+      "Map",
+      [
+        { keys: ["M"], name: "Move focus to the map and back", run: a.toggleMapFocus },
+        { keys: ["C"], name: "Center on the place", run: a.center },
+        { keys: ["Shift+C"], name: "Show my location", run: a.locate },
+      ],
+    ],
+    ["Help", [{ keys: ["?"], name: "Keyboard shortcuts", run: () => openModal(help) }]],
+  ];
+}
+
+/** Open a modal dialog. While it is open, only its own keys work. */
+export function openModal(dialog: HTMLDialogElement) {
+  if (dialog.open) return;
+  const release = getHotkeyManager().activateScope(`dialog:${dialog.id}`, { exclusive: true });
+  dialog.addEventListener("close", release, { once: true });
+  dialog.showModal();
+}
+
+export function bindKeys(
+  actions: KeyActions,
+  search: HTMLInputElement,
+  help: HTMLDialogElement,
+  groups: readonly string[],
+) {
+  const manager = getHotkeyManager();
+  const sections = table(actions, help, groups);
+  for (const [group, shortcuts] of sections)
+    for (const { keys, name, run, options } of shortcuts)
+      for (const key of keys) manager.register(key, run, { ...options, meta: { name, group } });
+
+  // In the search field, Escape clears the text first, then leaves the field.
+  manager.register(
+    "Escape",
+    () => {
+      if (search.value) {
+        search.value = "";
+        search.dispatchEvent(new Event("input", { bubbles: true }));
+      } else search.blur();
+    },
+    { target: search },
+  );
+
+  const kbd = (key: RegisterableHotkey) =>
+    (Array.isArray(key) ? key : [key])
+      .map((step) => `<kbd>${formatForDisplay(step)}</kbd>`)
+      .join(" ");
+  help.querySelector(".keys-body")!.innerHTML = sections
+    .map(
+      ([group, shortcuts]) =>
+        `<section><h3>${group}</h3><dl>${shortcuts
+          .map(
+            ({ keys, label, name }) =>
+              `<div><dt>${name}</dt><dd>${label ? `<kbd>${label}</kbd>` : keys.map(kbd).join('<span class="or">or</span>')}</dd></div>`,
+          )
+          .join("")}</dl></section>`,
+    )
+    .join("");
+}

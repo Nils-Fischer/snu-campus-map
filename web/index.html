@@ -33,7 +33,9 @@
                 placeholder="Search name, 한글, or number"
                 autocomplete="off"
                 aria-label="Search places"
+                aria-keyshortcuts="/"
               />
+              <kbd class="key-hint" aria-hidden="true">/</kbd>
             </label>
             <div class="summary">
               <svg class="ring" id="ring" viewBox="0 0 48 48" aria-hidden="true"></svg>
@@ -84,6 +86,17 @@
           <button type="button" class="btn" id="keycancel">Cancel</button>
           <button type="submit" class="btn primary">Save key</button>
         </div>
+      </form>
+    </dialog>
+    <dialog id="keys" class="keys" aria-labelledby="keys-title">
+      <form method="dialog">
+        <header class="keys-head">
+          <h2 id="keys-title">Keyboard shortcuts</h2>
+          <button class="x" type="submit" aria-label="Close">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>
+          </button>
+        </header>
+        <div class="keys-body"></div>
       </form>
     </dialog>
     <script type="module" src="/src/main.ts"></script>

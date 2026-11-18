@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@tanstack/db": "^1.0.0-rc.1",
+    "@tanstack/hotkeys": "^0.32.0",
     "@tanstack/offline-transactions": "^1.2.1",
     "@tanstack/query-core": "^5.107.1",
     "@tanstack/query-db-collection": "^1.5.2",

@@ -215,6 +215,10 @@ export type CampusMap = {
   ): void;
   /** Centre a place in the part of the map that `padding` leaves uncovered. */
   flyTo(id: string, padding?: Padding): void;
+  /** Pan a short way so the place is in view. Do nothing if it is in view already. */
+  reveal(id: string, padding: Padding): void;
+  /** Give the map keyboard focus, so the arrow keys pan it. */
+  focus(): void;
   onPick(fn: (id: string) => void): void;
   onLocate(fn: (lat: number, lon: number) => void): void;
   onLocateError(fn: () => void): void;
@@ -560,6 +564,27 @@ export function createMap(
         zoom: Math.max(map.getZoom(), 17),
         duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 700,
       });
+    },
+    reveal(id, padding) {
+      const place = PLACE_BY_ID.get(id);
+      if (!place) return;
+      const { x, y } = map.project([place.mapLon, place.mapLat]);
+      const { width, height } = map.getContainer().getBoundingClientRect();
+      const margin = 48;
+      const inside =
+        x >= padding.left + margin &&
+        x <= width - padding.right - margin &&
+        y >= padding.top + margin &&
+        y <= height - padding.bottom - margin;
+      if (inside) return;
+      map.easeTo({
+        center: [place.mapLon, place.mapLat],
+        padding,
+        duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300,
+      });
+    },
+    focus() {
+      map.getCanvas().focus();
     },
     onPick(fn) {
       pick = fn;

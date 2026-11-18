@@ -14,9 +14,11 @@ import {
 } from "./data";
 import { DAY_LABEL, currentRow, openStatus, splitRanges, type DayKey } from "./hours";
 import { checkSvg, glyphSvg } from "./icons";
+import { bindKeys, openModal } from "./keys";
 import type { CampusMap } from "./map";
 import { Sheet, type Detent } from "./sheet";
 import { MarkStore, type Mark, type SyncState } from "./store";
+import { readUrl, viewHref } from "./url";
 
 type Sort = "number" | "near";
 
@@ -47,11 +49,17 @@ const ui = (() => {
     return {};
   }
 })();
-let group: GroupKey = ui.group && GROUP_BY_KEY[ui.group] ? ui.group : "b";
-let filter: Filter = ui.filter ?? "all";
+// A link wins over the saved view. Only a change the user makes is saved.
+const initial = readUrl(new URL(location.href));
+let group: GroupKey = initial.place
+  ? PLACE_BY_ID.get(initial.place)!.group
+  : (initial.group ?? (ui.group && GROUP_BY_KEY[ui.group] ? ui.group : "b"));
+let filter: Filter = initial.filter ?? ui.filter ?? "all";
 let sort: Sort = "number";
-let query = "";
+let query = initial.query?.toLowerCase() ?? "";
 let selected: string | null = null;
+/** The row the keyboard is on. The map shows its pin while no place is open. */
+let cursor: string | null = null;
 let here: { lat: number; lon: number } | null = null;
 let locationBlocked = false;
 const { visible, progress, visited, setView } = checklistQueries(store.marks, {
@@ -60,6 +68,9 @@ const { visible, progress, visited, setView } = checklistQueries(store.marks, {
   query,
   here,
 });
+
+const search = $<HTMLInputElement>("#q");
+if (initial.query) search.value = initial.query;
 
 const saveUi = () => {
   try {
@@ -133,6 +144,7 @@ function setGroup(next: GroupKey) {
   $(`.grp[data-g="${group}"]`).setAttribute("aria-pressed", "true");
   saveUi();
   revealGroup();
+  commitUrl("replace");
   return true;
 }
 
@@ -244,7 +256,7 @@ function queueMapUpdate(ids: readonly string[] = []) {
   if (mapFrame) return;
   mapFrame = requestAnimationFrame(() => {
     mapFrame = 0;
-    campus?.update(group, shown, selected, [...changedMapIds]);
+    campus?.update(group, shown, selected ?? cursor, [...changedMapIds]);
     changedMapIds.clear();
   });
 }
@@ -557,24 +569,48 @@ function showPlace(open: boolean, previous: string | null) {
 }
 
 // ---------- render ----------
-function select(id: string | null, opts: { fly?: boolean; scroll?: boolean } = {}) {
+function select(
+  id: string | null,
+  opts: { fly?: boolean; scroll?: boolean; history?: boolean } = {},
+) {
   if (selected !== id) {
     const previous = selected;
     flushNote();
     if (selected) rows.get(selected)?.classList.remove("sel");
     selected = id;
-    if (id) rows.get(id)?.classList.add("sel");
+    if (id) {
+      rows.get(id)?.classList.add("sel");
+      cursor = id;
+    }
     renderDetail();
     showPlace(Boolean(id), previous);
     if (id) $("#dtitle").focus({ preventScroll: true });
+    document.title = id ? `${PLACE_BY_ID.get(id)!.name} · Gwanak Passport` : "Gwanak Passport";
+    if (opts.history !== false) {
+      // Opening a place from the list adds a history entry, so Back closes it.
+      if (!previous) commitUrl("push");
+      else if (!id && history.state?.detail) history.back();
+      else commitUrl("replace");
+    }
   }
   if (id && opts.fly) {
     if (campus) campus.flyTo(id, mapPadding());
     else pendingFlight = id;
   } else pendingFlight = null;
   if (listGroup !== group) renderList();
-  else campus?.update(group, shown, selected);
+  else campus?.update(group, shown, selected ?? cursor);
   if (id && opts.scroll) rows.get(id)?.scrollIntoView({ block: "nearest" });
+}
+
+/** True while the app follows Back or Forward, so it does not write the address itself. */
+let restoring = false;
+/** Write the view to the address bar. */
+function commitUrl(mode: "push" | "replace") {
+  if (restoring) return;
+  const href = viewHref({ place: selected, group, filter, query: search.value.trim() });
+  if (href === location.pathname + location.search) return;
+  if (mode === "push") history.pushState({ detail: true }, "", href);
+  else history.replaceState(history.state, "", href);
 }
 
 const toggleVisit = (id: string) => {
@@ -602,14 +638,18 @@ $("#groups").addEventListener("click", (e) => {
   if (!b) return;
   if (setGroup(b.dataset.g as GroupKey)) renderList();
 });
-$("#chips").addEventListener("click", (e) => {
-  const b = (e.target as HTMLElement).closest<HTMLElement>(".chip");
-  if (!b || b.dataset.f === filter) return;
+function setFilter(next: Filter) {
+  if (next === filter) return;
   $(`.chip[data-f="${filter}"]`)?.setAttribute("aria-pressed", "false");
-  filter = b.dataset.f as Filter;
-  b.setAttribute("aria-pressed", "true");
+  filter = next;
+  $(`.chip[data-f="${filter}"]`)?.setAttribute("aria-pressed", "true");
   saveUi();
   renderList();
+  commitUrl("replace");
+}
+$("#chips").addEventListener("click", (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLElement>(".chip");
+  if (b) setFilter(b.dataset.f as Filter);
 });
 $("#near").addEventListener("click", () => {
   sort = sort === "near" ? "number" : "near";
@@ -629,7 +669,6 @@ $("#near").addEventListener("click", () => {
   renderList();
 });
 let searchFrame = 0;
-const search = $<HTMLInputElement>("#q");
 search.addEventListener("focus", () => {
   if (sheet.isMobile && sheet.detent !== "large") sheet.snap("large");
 });
@@ -645,6 +684,7 @@ $<HTMLInputElement>("#q").addEventListener("input", (e) => {
   searchFrame = requestAnimationFrame(() => {
     searchFrame = 0;
     renderList();
+    if (!selected) commitUrl("replace");
   });
 });
 list.addEventListener("click", (e) => {
@@ -687,9 +727,17 @@ detail.addEventListener("click", (e) => {
     select(p.id, { fly: true, scroll: true });
   }
 });
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && selected && !dialog.open && document.activeElement?.id !== "dnote")
-    select(null);
+window.addEventListener("popstate", () => {
+  const { place } = readUrl(new URL(location.href));
+  restoring = true;
+  try {
+    if (place) setGroup(PLACE_BY_ID.get(place)!.group);
+    select(place, { fly: Boolean(place), scroll: true });
+  } finally {
+    restoring = false;
+  }
+  // The list keeps its current group, filter and search.
+  commitUrl("replace");
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) flushNote();
@@ -717,7 +765,7 @@ $("#sync").addEventListener("click", () => {
   $("#keyhelp").textContent = store.hasKey
     ? "This device is syncing. Enter a new key to replace it."
     : "Enter your sync key to save visits to your account and see them on every device.";
-  dialog.showModal();
+  openModal(dialog);
 });
 $("#keyform").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -726,6 +774,133 @@ $("#keyform").addEventListener("submit", (e) => {
   if (value.trim()) void store.setKey(value);
 });
 $("#keycancel").addEventListener("click", () => dialog.close());
+
+// ---------- keyboard ----------
+function rowIds() {
+  return [...list.querySelectorAll<HTMLElement>(".row")].map((row) => row.dataset.id!);
+}
+
+function moveCursor(id: string | null) {
+  if (cursor === id) return;
+  cursor = id;
+  queueMapUpdate();
+  if (id && !selected && campus) campus.reveal(id, mapPadding());
+}
+
+/** Put the keyboard on a row: focus it, scroll it into view, and show it on the map. */
+function focusRow(id: string) {
+  const row = rows.get(id);
+  if (!row) return;
+  if (sheet.isMobile && sheet.detent === "collapsed") sheet.snap("medium");
+  row.querySelector<HTMLElement>(".main")!.focus({ preventScroll: true });
+  row.scrollIntoView({ block: "nearest" });
+}
+
+// Tab and clicks move the cursor too, so the keyboard continues from the row in focus.
+list.addEventListener("focusin", (e) => {
+  const row = (e.target as HTMLElement).closest<HTMLElement>(".row");
+  if (row) moveCursor(row.dataset.id!);
+});
+
+// The map pans with the arrow keys and zooms with + and -, so keep those keys there.
+$("#map").addEventListener("keydown", (e) => {
+  if (/^(Arrow|[-+=]$)/.test(e.key)) e.stopPropagation();
+});
+
+const current = () => selected ?? cursor;
+
+bindKeys(
+  {
+    focusSearch(text) {
+      if (text !== undefined) {
+        if (selected) select(null);
+        search.value = text;
+        search.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      search.focus();
+      if (text === undefined) search.select();
+    },
+    escape() {
+      const active = document.activeElement as HTMLElement | null;
+      if (active?.id === "dnote") active.blur();
+      else if (selected) select(null);
+      else if (cursor) {
+        active?.blur();
+        moveCursor(null);
+      }
+    },
+    step(delta) {
+      const ids = rowIds();
+      if (!ids.length) return;
+      const from = current();
+      const index = from ? ids.indexOf(from) : -1;
+      const next =
+        index < 0
+          ? ids[delta > 0 ? 0 : ids.length - 1]
+          : ids[Math.min(Math.max(index + delta, 0), ids.length - 1)];
+      if (selected) select(next, { fly: true, scroll: true });
+      else focusRow(next);
+    },
+    open() {
+      if (!selected && cursor && rows.get(cursor)?.isConnected)
+        select(cursor, { fly: true, scroll: true });
+    },
+    back() {
+      if (selected) select(null);
+    },
+    toggleVisit() {
+      const id = current();
+      if (id) toggleVisit(id);
+    },
+    toggleStar() {
+      const id = current();
+      if (id) store.update(id, { s: !store.get(id).s });
+    },
+    focusNote() {
+      $<HTMLTextAreaElement>("#dnote")?.focus();
+    },
+    stepGroup(delta) {
+      const index = GROUPS.findIndex((g) => g.key === group);
+      const next = GROUPS[(index + delta + GROUPS.length) % GROUPS.length];
+      if (selected) select(null);
+      if (setGroup(next.key)) renderList();
+    },
+    goGroup(index) {
+      const next = GROUPS[index];
+      if (!next) return;
+      if (selected) select(null);
+      if (setGroup(next.key)) renderList();
+    },
+    setFilter(next) {
+      if (selected) select(null);
+      setFilter(next);
+    },
+    toggleNear() {
+      $("#near").click();
+    },
+    toggleMapFocus() {
+      if (!campus) return;
+      if ($("#map").contains(document.activeElement)) {
+        if (selected) $("#dtitle").focus();
+        else if (cursor && rows.get(cursor)?.isConnected) focusRow(cursor);
+        else search.focus();
+      } else campus.focus();
+    },
+    center() {
+      const id = current();
+      if (id) {
+        if (campus) campus.flyTo(id, mapPadding());
+        else pendingFlight = id;
+      }
+    },
+    locate() {
+      campus?.locateMe();
+    },
+  },
+  search,
+  $<HTMLDialogElement>("#keys"),
+  GROUPS.map((g) => g.label),
+);
 
 initGroups();
 initChips();
@@ -743,6 +918,10 @@ progress.subscribeChanges(
 
 visible.subscribeChanges(
   (changes) => {
+    // A changed place can leave the list and come back. Keep the keyboard focus on it.
+    const focused = list.contains(document.activeElement) ? document.activeElement : null;
+    const focusedRow = focused?.closest<HTMLElement>(".row")?.dataset.id;
+    const focusedAt = focusedRow ? rowIds().indexOf(focusedRow) : -1;
     const membership: string[] = [];
     let reorder = false;
     const added: Place[] = [];
@@ -785,6 +964,14 @@ visible.subscribeChanges(
       }
     }
     renderCount(visible.size);
+    if (focused instanceof HTMLElement && document.activeElement !== focused) {
+      if (focused.isConnected) focused.focus({ preventScroll: true });
+      else if (focusedAt >= 0) {
+        // The place left the list, so the next one takes its place under the keyboard.
+        const ids = rowIds();
+        if (ids.length) focusRow(ids[Math.min(focusedAt, ids.length - 1)]);
+      }
+    }
     if (membership.length) queueMapUpdate(membership);
   },
   { includeInitialState: true },
@@ -811,6 +998,8 @@ store.marks.subscribeChanges((changes) => {
   }
 });
 renderList();
+if (initial.place) select(initial.place, { fly: true, scroll: true, history: false });
+commitUrl("replace");
 sheet.layout();
 setInterval(refreshOpenStatus, 60_000);
 void document.fonts?.ready.then(() => sheet.layout());
@@ -836,7 +1025,7 @@ if (mapModule && token) {
       });
       campus.onLocateError(locationError);
       campus.onLocate(locationFound);
-      campus.update(group, shown, selected);
+      campus.update(group, shown, selected ?? cursor);
       if (pendingFlight) campus.flyTo(pendingFlight, mapPadding());
     })
     .catch(() => mapError("The map could not load."));

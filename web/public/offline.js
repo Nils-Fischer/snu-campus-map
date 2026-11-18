@@ -34,7 +34,8 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || request.method !== "GET") return;
-  if (request.mode === "navigate" && url.pathname === "/") {
+  // Every page is the same app shell: "/", "/b/63", "/p/<id>".
+  if (request.mode === "navigate" && !url.pathname.startsWith("/api/")) {
     event.respondWith(
       fetch(request).catch(async () => {
         const cache = await caches.open(cacheName);

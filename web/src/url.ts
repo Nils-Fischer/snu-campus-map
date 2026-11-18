@@ -1,0 +1,55 @@
+/* The address bar holds the view, so a link or a reload opens the same place.
+   - /b/63            building 63
+   - /p/venue:510e…   any other place, by id
+   - /?g=food&f=todo&q=cafe   the list: group, filter and search
+   Default values are left out, so the plain list stays at "/". */
+import type { Filter } from "./checklist";
+import { GROUP_BY_KEY, PLACE_BY_ID, type GroupKey } from "./data";
+
+export type View = { place: string | null; group: GroupKey; filter: Filter; query: string };
+
+const BUILDING = "gwanak:";
+const DEFAULT_GROUP: GroupKey = "b";
+const FILTERS = new Set<string>(["all", "todo", "done", "fav"] satisfies Filter[]);
+
+export function readUrl(url: URL): {
+  place: string | null;
+  group?: GroupKey;
+  filter?: Filter;
+  query?: string;
+} {
+  let place: string | null = null;
+  const match = /^\/([bp])\/([^/]+)\/?$/.exec(url.pathname);
+  if (match) {
+    try {
+      const raw = decodeURIComponent(match[2]);
+      const id = match[1] === "b" ? BUILDING + raw : raw;
+      if (PLACE_BY_ID.has(id)) place = id;
+    } catch {
+      // A broken link opens the list.
+    }
+  }
+  const g = url.searchParams.get("g");
+  const f = url.searchParams.get("f");
+  const q = url.searchParams.get("q")?.trim();
+  return {
+    place,
+    group: g && Object.hasOwn(GROUP_BY_KEY, g) ? (g as GroupKey) : undefined,
+    filter: f && FILTERS.has(f) ? (f as Filter) : undefined,
+    query: q || undefined,
+  };
+}
+
+/** The path and query for a view. A place link carries no list state. */
+export function viewHref({ place, group, filter, query }: View): string {
+  if (place) {
+    const path = place.startsWith(BUILDING) ? `/b/${place.slice(BUILDING.length)}` : `/p/${place}`;
+    return encodeURI(path);
+  }
+  const params = new URLSearchParams();
+  if (group !== DEFAULT_GROUP) params.set("g", group);
+  if (filter !== "all") params.set("f", filter);
+  if (query) params.set("q", query);
+  const search = params.toString();
+  return search ? `/?${search}` : "/";
+}
