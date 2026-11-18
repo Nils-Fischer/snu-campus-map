@@ -1,99 +1,61 @@
-import {
-  count,
-  createCollection,
-  createLiveQueryCollection,
-  eq,
-  localOnlyCollectionOptions,
-} from "@tanstack/db";
-import { distanceMetres, kindLabel, PLACES, type GroupKey } from "./data";
-import type { MarkStore } from "./store";
+import { GROUPS, PLACES, distanceMetres, kindLabel, type GroupKey, type Place } from "./data";
+import type { Mark } from "./store";
 
-export type Filter = "all" | "todo" | "done" | "fav";
-type View = {
-  group: GroupKey;
-  filter: Filter;
-  query: string;
-  here: { lat: number; lon: number } | null;
-};
+export const FILTERS = [
+  ["all", "All"],
+  ["todo", "To visit"],
+  ["done", "Visited"],
+  ["fav", "Favourites"],
+] as const;
 
-const places = createCollection(
-  localOnlyCollectionOptions({
-    getKey: (p) => p.id,
-    initialData: PLACES.map((p, order) => ({
-      ...p,
-      order,
-      view: "checklist",
-      search: [p.name, p.ko, p.en, p.n, p.n && `${p.n}동`, kindLabel(p)]
-        .filter(Boolean)
-        .join("\n")
-        .toLowerCase(),
-    })),
-  }),
+export type Filter = (typeof FILTERS)[number][0];
+export type Position = { lat: number; lon: number };
+export type Marks = Readonly<Record<string, Mark | undefined>>;
+
+const placesByGroup = new Map(
+  GROUPS.map(({ key }) => [key, PLACES.filter((p) => p.group === key)]),
+);
+const searchById = new Map(
+  PLACES.map((p) => [
+    p.id,
+    [p.name, p.ko, p.en, p.n, p.n && `${p.n}동`, kindLabel(p)]
+      .filter(Boolean)
+      .join("\n")
+      .toLowerCase(),
+  ]),
 );
 
-export function checklistQueries(marks: MarkStore["marks"], initial: View) {
-  const view = createCollection(
-    localOnlyCollectionOptions({
-      getKey: (row) => row.id,
-      initialData: [{ id: "checklist", ...initial }],
-    }),
-  );
-
-  const visible = createLiveQueryCollection((q) =>
-    q
-      .from({ place: places })
-      .innerJoin({ view }, ({ place, view }) => eq(place.view, view.id))
-      .leftJoin({ mark: marks }, ({ place, mark }) => eq(place.id, mark.id))
-      .fn.where(
-        ({ place, view, mark }) =>
-          place.group === view.group &&
-          (view.filter !== "todo" || !mark?.v) &&
-          (view.filter !== "done" || Boolean(mark?.v)) &&
-          (view.filter !== "fav" || Boolean(mark?.s)) &&
-          (!view.query ||
-            place.search.includes(view.query) ||
-            Boolean(mark?.note?.toLowerCase().includes(view.query))),
-      )
-      .fn.select(({ place, view, mark }) => ({
-        id: place.id,
-        order: place.order,
-        metres: view.here ? distanceMetres(view.here.lat, view.here.lon, place.lat, place.lon) : 0,
-        near: Boolean(view.here),
-        v: mark?.v,
-        s: mark?.s,
-      }))
-      .orderBy(({ $selected }) => $selected.metres)
-      .orderBy(({ $selected }) => $selected.order),
-  );
-
-  const progress = createLiveQueryCollection((q) =>
-    q
-      .from({ place: places })
-      .leftJoin({ mark: marks }, ({ place, mark }) => eq(place.id, mark.id))
-      .groupBy(({ place }) => place.group)
-      .select(({ place, mark }) => ({
-        group: place.group,
-        total: count(place.id),
-        visited: count(mark.v),
-        stars: count(mark.s),
-      })),
-  );
-
-  const visited = createLiveQueryCollection((q) =>
-    q
-      .from({ mark: marks })
-      .where(({ mark }) => eq(mark.v, true))
-      .select(({ mark }) => ({ id: mark.id })),
-  );
-
-  return {
-    visible,
-    progress,
-    visited,
-    setView: (next: View) => {
-      view.update("checklist", (draft) => {
-        Object.assign(draft, next);
-      });
-    },
-  };
+export function groupProgress(group: GroupKey, marks: Marks) {
+  const places = placesByGroup.get(group)!;
+  let visited = 0;
+  let stars = 0;
+  for (const { id } of places) {
+    if (marks[id]?.v) visited++;
+    if (marks[id]?.s) stars++;
+  }
+  return { total: places.length, visited, stars };
 }
+
+export function visiblePlaces(group: GroupKey, filter: Filter, query: string, marks: Marks) {
+  return placesByGroup.get(group)!.filter(({ id }) => {
+    if (filter === "todo" && marks[id]?.v) return false;
+    if (filter === "done" && !marks[id]?.v) return false;
+    if (filter === "fav" && !marks[id]?.s) return false;
+    return (
+      !query ||
+      searchById.get(id)!.includes(query) ||
+      marks[id]?.note?.toLowerCase().includes(query)
+    );
+  });
+}
+
+export const metresFrom = (here: Position, place: Place) =>
+  distanceMetres(here.lat, here.lon, place.lat, place.lon);
+
+export const distanceLabel = (d: number) =>
+  d < 1000 ? `${Math.round(d / 10) * 10} m` : `${(d / 1000).toFixed(1)} km`;
+
+export const whereLabel = (p: Place) =>
+  [p.n && `Building ${p.n}`, p.f && (/^B/i.test(p.f) ? p.f.toUpperCase() : `${p.f}F`)]
+    .filter(Boolean)
+    .join(", ");

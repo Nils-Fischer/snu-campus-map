@@ -1,0 +1,26 @@
+import { hydrate, render } from "@solidjs/web";
+import { hydrateStart, StartClient } from "@tanstack/solid-start/client";
+import { CampusApp } from "./campus";
+import { getRouter } from "./router";
+import { placeTitle, readHref } from "./url";
+
+if (document.documentElement.hasAttribute("data-offline-shell")) {
+  const root = document.getElementById("campus-shell")!;
+  const router = getRouter();
+  const initial = { view: readHref(router.history.location.href), now: Date.now() };
+  document.title = placeTitle(initial.view.place);
+  root.replaceChildren();
+  render(() => <CampusApp initial={initial} history={router.history} />, root);
+} else {
+  void hydrateStart().then((router) => {
+    hydrate(() => <StartClient router={router} />, document);
+  });
+}
+
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  const worker = new URL("/offline.js", location.href);
+  worker.searchParams.set("entry", new URL(import.meta.url).pathname);
+  void navigator.serviceWorker.register(worker).catch(() => {
+    // The site still works online when service workers are unavailable.
+  });
+}

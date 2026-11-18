@@ -39,6 +39,7 @@ export class PhotoStore {
 
   onChange(fn: (place: string | null) => void) {
     this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
   }
 
   private emit(place: string | null) {

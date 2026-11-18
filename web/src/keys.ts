@@ -7,6 +7,7 @@ import {
   type Hotkey,
   type HotkeyCallback,
   type HotkeyOptions,
+  type HotkeyRegistrationHandle,
   type RegisterableHotkey,
 } from "@tanstack/hotkeys";
 import type { Filter } from "./checklist";
@@ -134,20 +135,24 @@ export function bindKeys(
 ) {
   const manager = getHotkeyManager();
   const sections = table(actions, help, groups);
+  const handles: HotkeyRegistrationHandle[] = [];
   for (const [group, shortcuts] of sections)
     for (const { keys, name, run, options } of shortcuts)
-      for (const key of keys) manager.register(key, run, { ...options, meta: { name, group } });
+      for (const key of keys)
+        handles.push(manager.register(key, run, { ...options, meta: { name, group } }));
 
   // In the search field, Escape clears the text first, then leaves the field.
-  manager.register(
-    "Escape",
-    () => {
-      if (search.value) {
-        search.value = "";
-        search.dispatchEvent(new Event("input", { bubbles: true }));
-      } else search.blur();
-    },
-    { target: search },
+  handles.push(
+    manager.register(
+      "Escape",
+      () => {
+        if (search.value) {
+          search.value = "";
+          search.dispatchEvent(new Event("input", { bubbles: true }));
+        } else search.blur();
+      },
+      { target: search },
+    ),
   );
 
   const kbd = (key: RegisterableHotkey) =>
@@ -165,4 +170,8 @@ export function bindKeys(
           .join("")}</dl></section>`,
     )
     .join("");
+  return () => {
+    if (help.open) help.close();
+    for (const handle of handles) handle.unregister();
+  };
 }

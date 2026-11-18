@@ -19,15 +19,6 @@ const OWNER_STORAGE = "gp-owner";
 const MARKS_STORAGE = "gp-db-marks";
 const QUERY_KEY = ["marks"] as const;
 
-// Storage from the shared sync key, before accounts.
-for (const old of ["gp-key", "gp-db-synced"]) {
-  try {
-    localStorage.removeItem(old);
-  } catch {
-    // Not important.
-  }
-}
-
 function read<T>(key: string, fallback: T): T {
   try {
     return (JSON.parse(localStorage.getItem(key) ?? "null") as T) ?? fallback;
@@ -65,6 +56,7 @@ export class MarkStore {
   private owner = read<string | null>(OWNER_STORAGE, null);
   private sessionChecked = false;
   private verified = false;
+  private events = new AbortController();
   private stateListeners = new Set<() => void>();
   private pulling?: Promise<void>;
   private writing?: Promise<void>;
@@ -101,21 +93,47 @@ export class MarkStore {
   private ready = Promise.all([this.marks.preload(), this.executor.waitForInit()]);
 
   constructor() {
+    const { signal } = this.events;
+    // Storage from the shared sync key, before accounts.
+    try {
+      localStorage.removeItem("gp-key");
+      localStorage.removeItem("gp-db-synced");
+    } catch {
+      // The marks are still available from the collection.
+    }
     // Another tab signed in, out or as someone else: reload, so this tab does not
     // send the old account's edits with the new account's cookie.
-    addEventListener("storage", (e) => {
-      if (e.key !== ACCOUNT_STORAGE) return;
-      const next = e.newValue ? (JSON.parse(e.newValue) as Account | null) : null;
-      if ((next?.id ?? null) !== (this.account?.id ?? null)) location.reload();
-    });
-    addEventListener("online", () => void this.sync());
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && this.state === "offline" && this.signedIn) void this.sync();
-    });
-    addEventListener("offline", () => {
-      this.verified = false;
-      if (this.signedIn) this.setState("offline");
-    });
+    addEventListener(
+      "storage",
+      (e) => {
+        if (e.key !== ACCOUNT_STORAGE) return;
+        const next = e.newValue ? (JSON.parse(e.newValue) as Account | null) : null;
+        if ((next?.id ?? null) !== (this.account?.id ?? null)) location.reload();
+      },
+      { signal },
+    );
+    addEventListener("online", () => void this.sync(), { signal });
+    document.addEventListener(
+      "visibilitychange",
+      () => {
+        if (!document.hidden && this.state === "offline" && this.signedIn) void this.sync();
+      },
+      { signal },
+    );
+    addEventListener(
+      "offline",
+      () => {
+        this.verified = false;
+        if (this.signedIn) this.setState("offline");
+      },
+      { signal },
+    );
+  }
+
+  dispose() {
+    this.events.abort();
+    this.executor.dispose();
+    this.queryClient.clear();
   }
 
   get signedIn() {
@@ -128,6 +146,7 @@ export class MarkStore {
 
   onStatus(fn: () => void) {
     this.stateListeners.add(fn);
+    return () => this.stateListeners.delete(fn);
   }
 
   private setState(state: SyncState) {

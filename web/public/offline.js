@@ -1,17 +1,30 @@
-const assets = new URL(self.location.href).searchParams.getAll("asset");
-const cacheName = `gwanak-shell:${assets.join(",")}`;
+const entry = new URL(self.location.href).searchParams.get("entry");
+const cacheName = `gwanak-shell:${entry}`;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
-      const response = await fetch("/", { cache: "reload" });
-      // A deployment can replace the HTML while an older page registers this worker.
-      if (!response.ok || !(await response.clone().text()).includes(assets[0])) {
+      const [page, manifest] = await Promise.all([
+        fetch("/", { cache: "reload" }),
+        fetch("/offline-assets.json", { cache: "reload" }),
+      ]);
+      if (!page.ok || !manifest.ok) throw new Error("The app shell could not be loaded.");
+
+      const html = await page.text();
+      const assets = await manifest.json();
+      // A deployment may happen between page load and service worker installation.
+      if (!entry || !html.includes(entry) || !assets.includes(entry)) {
         throw new Error("The app shell changed during install.");
       }
+
       const cache = await caches.open(cacheName);
       await cache.addAll(assets);
-      await cache.put("/", response);
+      await cache.put(
+        "/",
+        new Response(html.replace("<html ", "<html data-offline-shell "), {
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      );
     })(),
   );
 });
@@ -34,7 +47,6 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || request.method !== "GET") return;
-  // Every page is the same app shell: "/", "/b/63", "/p/<id>".
   if (request.mode === "navigate" && !url.pathname.startsWith("/api/")) {
     event.respondWith(
       fetch(request).catch(async () => {
@@ -42,11 +54,11 @@ self.addEventListener("fetch", (event) => {
         return (await cache.match("/")) ?? Response.error();
       }),
     );
-  } else if (assets.includes(url.pathname)) {
+  } else if (url.pathname.startsWith("/assets/")) {
     event.respondWith(
       (async () => {
         const cache = await caches.open(cacheName);
-        return (await cache.match(url.pathname)) ?? fetch(request);
+        return (await cache.match(request, { ignoreVary: true })) ?? fetch(request);
       })(),
     );
   }

@@ -1,7 +1,6 @@
 import { betterAuth } from "better-auth";
 
 export interface Env {
-  ASSETS: Fetcher;
   DB: D1Database;
   PHOTOS: R2Bucket;
   BETTER_AUTH_SECRET: string;

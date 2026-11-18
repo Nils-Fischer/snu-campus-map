@@ -35,14 +35,14 @@ Keep personal visits in a separate application database. The generated `visits` 
 
 ## Website
 
-`web/` is a Vite+ app with Mapbox GL (Standard style) and a Cloudflare Worker. The Worker serves the site, signs users in with Google ([Better Auth](https://www.better-auth.com) at `/api/auth/*`), stores each user's visits, favourites, notes and photo records in the D1 database `gwanak-passport`, and keeps the photos in the R2 bucket `gwanak-passport-photos`.
+`web/` uses TanStack Start, Solid 2, and Vite+. The place list is written in ReactiveScript. A Cloudflare Worker renders the site and serves `/api/*`. The site uses Mapbox GL, Better Auth for Google sign-in, prepared SQL against the D1 database `gwanak-passport`, and the R2 bucket `gwanak-passport-photos`.
 
 ```sh
 cd web
 vp install
 vp run data       # export places from the dataset to src/data/places.json
-vp run dev:api    # local Worker and D1 on port 8787
-vp dev            # site, with /api proxied to the Worker
+vp run db:migrate:local
+vp dev            # site and API in the local Worker
 vp run deploy     # build and deploy to Cloudflare
 ```
 
@@ -59,9 +59,9 @@ Signed-out visitors keep their visits in the browser. On sign-in, the app merges
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | The Google OAuth client |
 | `OWNER_EMAIL` | The Google account that gets the visits from before accounts existed |
 
-Google OAuth: in Google Cloud Console, open APIs & Services > Credentials and create an OAuth client ID of type "Web application". Add the authorized redirect URIs `http://localhost:5173/api/auth/callback/google` and `https://<production origin>/api/auth/callback/google`, and the matching JavaScript origins. Locally, Vite proxies `/api` to the Worker, so the callback goes through port 5173.
+In Google Cloud Console, open APIs & Services > Credentials and create a "Web application" OAuth client ID. Add `http://localhost:5173/api/auth/callback/google` and `https://<production origin>/api/auth/callback/google` as redirect URIs, with the matching JavaScript origins.
 
-Apply the migrations to the local D1 with `vp exec wrangler d1 migrations apply gwanak-passport --local`. First deployment with accounts:
+For a first deployment with accounts, run the following commands.
 
 ```sh
 cd web

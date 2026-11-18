@@ -17,8 +17,6 @@ type Options = {
   onDetent?: (detent: Detent) => void;
 };
 
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-
 /** Where a flick would come to rest, with iOS scroll deceleration. */
 function project(velocity: number, rate = 0.995) {
   return ((velocity / 1000) * rate) / (1 - rate);
@@ -48,6 +46,8 @@ export class Sheet {
   private drag: { start: number; from: number; id: number | null } | null = null;
   private opts: Options;
   private safeBottom: HTMLElement;
+  private events = new AbortController();
+  private reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   private mql = matchMedia("(max-width: 760px)");
   /** Re-measure when the header that sets the collapsed height changes size (fonts, text). */
   private resize = new ResizeObserver(() => this.layout());
@@ -61,12 +61,13 @@ export class Sheet {
       "position:fixed;visibility:hidden;pointer-events:none;height:env(safe-area-inset-bottom)";
     document.body.append(this.safeBottom);
 
-    el.addEventListener("pointerdown", this.onPointerDown);
-    el.addEventListener("touchstart", this.onTouchStart, { passive: true });
-    el.addEventListener("touchmove", this.onTouchMove, { passive: false });
-    el.addEventListener("touchend", this.onTouchEnd);
-    el.addEventListener("touchcancel", this.onTouchEnd);
-    el.addEventListener("wheel", this.onWheel, { passive: true });
+    const { signal } = this.events;
+    el.addEventListener("pointerdown", this.onPointerDown, { signal });
+    el.addEventListener("touchstart", this.onTouchStart, { signal, passive: true });
+    el.addEventListener("touchmove", this.onTouchMove, { signal, passive: false });
+    el.addEventListener("touchend", this.onTouchEnd, { signal });
+    el.addEventListener("touchcancel", this.onTouchEnd, { signal });
+    el.addEventListener("wheel", this.onWheel, { signal, passive: true });
     // A drag that started on a button must not also press it.
     el.addEventListener(
       "click",
@@ -77,11 +78,18 @@ export class Sheet {
           this.suppressClick = false;
         }
       },
-      true,
+      { capture: true, signal },
     );
-    this.mql.addEventListener("change", () => this.layout());
-    addEventListener("resize", () => this.layout());
+    this.mql.addEventListener("change", () => this.layout(), { signal });
+    addEventListener("resize", () => this.layout(), { signal });
     this.layout();
+  }
+
+  destroy() {
+    this.events.abort();
+    cancelAnimationFrame(this.frame);
+    this.resize.disconnect();
+    this.safeBottom.remove();
   }
 
   get isMobile() {
@@ -163,7 +171,7 @@ export class Sheet {
     this.target = target;
     this.v = velocity;
     this.damping = damping;
-    if (reducedMotion.matches) {
+    if (this.reducedMotion.matches) {
       cancelAnimationFrame(this.frame);
       this.frame = 0;
       this.set(target);
@@ -260,9 +268,10 @@ export class Sheet {
       // The touch caught the sheet; it should not also press what is under it.
       this.suppressClick = true;
     }
-    addEventListener("pointermove", this.onPointerMove);
-    addEventListener("pointerup", this.onPointerUp);
-    addEventListener("pointercancel", this.onPointerUp);
+    const { signal } = this.events;
+    addEventListener("pointermove", this.onPointerMove, { signal });
+    addEventListener("pointerup", this.onPointerUp, { signal });
+    addEventListener("pointercancel", this.onPointerUp, { signal });
   };
 
   private onPointerMove = (e: PointerEvent) => {

@@ -20,10 +20,5 @@ export type GlyphKey = keyof typeof GLYPHS;
 
 /** A tick in the same 15 × 15 box, drawn as a stroke. */
 export const CHECK_PATH = "M3.4 7.9 6.2 10.6 11.6 4.6";
-
-/** Inline SVG of a glyph, coloured by `currentColor`. */
-export const glyphSvg = (key: GlyphKey) =>
-  `<svg viewBox="0 0 15 15" aria-hidden="true"><path fill="currentColor" d="${GLYPHS[key]}"/></svg>`;
-
-export const checkSvg = () =>
-  `<svg viewBox="0 0 15 15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="${CHECK_PATH}"/></svg>`;
+export const STAR_PATH =
+  "M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z";

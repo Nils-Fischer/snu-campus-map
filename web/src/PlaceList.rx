@@ -1,0 +1,57 @@
+import pure { distanceLabel, metresFrom, whereLabel } from "./checklist"
+import { BUILDING_TYPE, GROUP_BY_KEY, STATUS_LABEL } from "./data"
+import pure { openStatus } from "./hours"
+import { CHECK_PATH, GLYPHS, STAR_PATH } from "./icons"
+import pure { usePlaceListProps } from "./place-list-context"
+
+export default component PlaceList() {
+  checklist = usePlaceListProps()
+  rows key id = checklist.places
+  color = GROUP_BY_KEY[checklist.group].color
+
+  <ul class="list" id="list" style={{ "--gc": color }}>
+    {for place in rows {
+      mark = checklist.marks[place.id]
+      visited = !!mark?.v
+      favourite = !!mark?.s
+      tag = place.kind === "building" ? BUILDING_TYPE[place.t ?? ""] : whereLabel(place)
+      status = place.st ? STATUS_LABEL[place.st] ?? place.st : ""
+      open = !place.st && place.kind === "spot" ? openStatus(place, checklist.now) : null
+      distance = checklist.here ? distanceLabel(metresFrom(checklist.here, place)) : ""
+
+      <li class={["row", { done: visited, sel: place.id === checklist.selected }]}
+        data-id={place.id} onFocusIn={() => { checklist.onFocusPlace(place.id) }}>
+        <button class="chk" type="button" aria-pressed={visited ? "true" : "false"} aria-label={`Visited: ${place.name}`}
+          title={visited ? "Visited. Click to undo." : "Mark visited"}
+          onClick={() => { checklist.onVisit(place.id) }}>
+          <span class={[place.kind === "building" ? "plate" : "poi", { done: visited }]}>
+            {if visited {
+              <svg viewBox="0 0 15 15" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" d={CHECK_PATH} />
+              </svg>
+            } else if place.kind !== "building" {
+              <svg viewBox="0 0 15 15" aria-hidden="true"><path fill="currentColor" d={GLYPHS[place.glyph]} /></svg>
+            }}
+            {if place.kind === "building" { {place.n} }}
+          </span>
+        </button>
+        <button class="main" type="button" onClick={() => { checklist.onOpen(place.id) }}>
+          <span class="nm">{place.name}</span>
+          <span class="sub">
+            {if open { <span class="ost" data-tone={open.tone}>{open.short}</span> }}
+            {if place.en && place.ko { <span class="ko">{place.ko}</span> }}
+            {if tag { <span class="tag">{tag}</span> }}
+            {if status { <span class="tag warn">{status}</span> }}
+          </span>
+        </button>
+        {if distance { <span class="dist">{distance}</span> }}
+        <button class="star" type="button" aria-pressed={favourite ? "true" : "false"} aria-label={`Favourite: ${place.name}`}
+          onClick={() => { checklist.onFavourite(place.id) }}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d={STAR_PATH} /></svg>
+        </button>
+      </li>
+    }}
+    {if !checklist.places.length { <li class="empty">{checklist.emptyMessage}</li> }}
+  </ul>
+}
