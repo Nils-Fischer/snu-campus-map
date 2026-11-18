@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161b26" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Gwanak Passport</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="side">
+        <header class="head">
+          <div class="brand">
+            <h1>Gwanak Passport</h1>
+            <button class="sync" id="sync" type="button">Saved on this device</button>
+          </div>
+          <div class="groups" id="groups" role="group" aria-label="Place groups"></div>
+          <div class="tools">
+            <label class="search">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="5.5" />
+                <path d="m13 13 4 4" />
+              </svg>
+              <input
+                id="q"
+                type="search"
+                placeholder="Search name, 한글, or building number"
+                autocomplete="off"
+                aria-label="Search places"
+              />
+            </label>
+            <div class="filterbar">
+              <div class="seg" id="chips" role="group" aria-label="Show"></div>
+              <button
+                class="near"
+                id="near"
+                type="button"
+                aria-pressed="false"
+                title="Nearest first"
+              >
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M17 3 3 9.2l6.1 1.7L10.8 17z" />
+                </svg>
+                <span>Nearest first</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <p class="count" id="count" aria-live="polite"></p>
+        <ul class="list" id="list"></ul>
+      </aside>
+      <main class="mapwrap">
+        <div id="map" class="map"></div>
+        <section class="detail" id="detail" hidden aria-label="Place details"></section>
+      </main>
+    </div>
+
+    <dialog id="keydialog">
+      <form id="keyform" method="dialog">
+        <input type="text" autocomplete="username" value="gwanak-passport" hidden />
+        <h2>Sync your visits</h2>
+        <p id="keyhelp"></p>
+        <input
+          id="keyinput"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Sync key"
+        />
+        <div class="dlg-acts">
+          <button type="button" class="btn" id="keycancel">Cancel</button>
+          <button type="submit" class="btn primary">Save key</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
