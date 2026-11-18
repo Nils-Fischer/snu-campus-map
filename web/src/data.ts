@@ -35,10 +35,19 @@ export type Place = {
   photo?: string;
   phone?: string;
   ac?: number;
+  /** Hours on weekdays, Saturday and Sunday/holidays. Normalized English, or raw Korean text. */
   wd?: string;
   sa?: string;
   su?: string;
+  /** Hours during university vacations, if they differ. */
+  vac?: { wd?: string; sa?: string; su?: string };
+  /** Hours notes in English. */
+  note?: string;
+  /** Raw Korean hours notes, when no English translation exists yet. */
   hn?: string;
+  /** Photo author (Google Places photos only), with a link to their profile. */
+  pa?: string;
+  pu?: string;
   seats?: number;
   st?: string;
   web?: string;

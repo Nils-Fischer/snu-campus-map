@@ -12,8 +12,10 @@ import {
   type GroupKey,
   type Place,
 } from "./data";
+import { DAY_LABEL, currentRow, openStatus, splitRanges, type DayKey } from "./hours";
 import { checkSvg, glyphSvg } from "./icons";
 import type { CampusMap } from "./map";
+import { Sheet, type Detent } from "./sheet";
 import { MarkStore, type Mark, type SyncState } from "./store";
 
 type Sort = "number" | "near";
@@ -72,8 +74,9 @@ const distanceLabel = (d: number) => {
   return d < 1000 ? `${Math.round(d / 10) * 10} m` : `${(d / 1000).toFixed(1)} km`;
 };
 
-/** Where a spot is, in campus shorthand: "63동 1F". */
-const whereLabel = (p: Place) => [p.n && `${p.n}동`, floorLabel(p.f)].filter(Boolean).join(" ");
+/** Where a spot is: "Building 63, 1F". */
+const whereLabel = (p: Place) =>
+  [p.n && `Building ${p.n}`, floorLabel(p.f)].filter(Boolean).join(", ");
 
 /** The marker a place has on the map, so the list and the map share one look. */
 function badge(p: Place, visited: boolean): string {
@@ -84,16 +87,21 @@ function badge(p: Place, visited: boolean): string {
 
 // ---------- header ----------
 function initGroups() {
-  const tiles = GROUPS.map((g) => {
+  $("#groups").innerHTML = GROUPS.map((g) => {
     return `<button class="grp" type="button" style="--gc:${g.color}" data-g="${g.key}" aria-pressed="${g.key === group}">
       <span class="poi">${glyphSvg(g.glyph)}</span>
-      <span class="gn"><b></b>/<span></span></span>
       <span class="gl">${g.label}</span>
-      <span class="bar"><i></i></span></button>`;
+      <span class="gn"><b></b>/<span></span></span></button>`;
   }).join("");
-  $("#groups").innerHTML =
-    '<div class="total"><b><span></span><small>%</small></b><span></span><span></span></div>' +
-    tiles;
+  // The passport ring: one arc per group, filled as you visit its places.
+  const SEG = 100;
+  const GAP = 9;
+  $("#ring").innerHTML =
+    GROUPS.map(
+      (g, i) =>
+        `<circle class="r-track" cx="24" cy="24" r="20" pathLength="${SEG * GROUPS.length}" style="--gc:${g.color}" stroke-dasharray="${SEG - GAP} ${SEG * GROUPS.length}" stroke-dashoffset="${-(i * SEG + GAP / 2)}"/>` +
+        `<circle class="r-fill" data-g="${g.key}" cx="24" cy="24" r="20" pathLength="${SEG * GROUPS.length}" style="--gc:${g.color}" stroke-dasharray="0 ${SEG * GROUPS.length}" stroke-dashoffset="${-(i * SEG + GAP / 2)}"/>`,
+    ).join("") + '<text x="24" y="24" class="r-pct"></text>';
   renderProgress();
 }
 
@@ -106,17 +114,16 @@ function renderProgress() {
     const button = $(`.grp[data-g="${key}"]`);
     setText(button.querySelector(".gn b")!, String(visited));
     setText(button.querySelector(".gn span")!, String(total));
-    button.querySelector<HTMLElement>(".bar i")!.style.width = `${(visited / total) * 100}%`;
+    button.style.setProperty("--p", `${(visited / total) * 100}%`);
+    button.setAttribute("aria-label", `${GROUP_BY_KEY[key].label}, ${visited} of ${total} visited`);
+    const arc = $("#ring").querySelector(`.r-fill[data-g="${key}"]`)!;
+    const length = total ? ((100 - 9) * visited) / total : 0;
+    arc.setAttribute("stroke-dasharray", `${length.toFixed(2)} ${100 * GROUPS.length}`);
   }
-  const percent = (done / PLACES.length) * 100;
-  $(".total").style.setProperty("--pct", `${percent}%`);
-  setText($(".total b span"), String(Math.round(percent)));
-  setText($(".total > span:nth-child(2)"), `${done} of ${PLACES.length}`);
-  const summary = $(".total > span:last-child");
-  const text = stars
-    ? `visited, ${stars} <span class="tstar" aria-label="favourites">★</span>`
-    : "visited";
-  if (summary.innerHTML !== text) summary.innerHTML = text;
+  const percent = Math.round((done / PLACES.length) * 100);
+  setText($("#ring .r-pct"), `${percent}%`);
+  const text = `${done} of ${PLACES.length} visited${stars ? `, ${stars} <span class="tstar" aria-label="favourites">★</span>` : ""}`;
+  if ($("#total").innerHTML !== text) $("#total").innerHTML = text;
 }
 
 function setGroup(next: GroupKey) {
@@ -125,7 +132,21 @@ function setGroup(next: GroupKey) {
   group = next;
   $(`.grp[data-g="${group}"]`).setAttribute("aria-pressed", "true");
   saveUi();
+  revealGroup();
   return true;
+}
+
+/** Scroll the group row sideways so the selected pill is in view. */
+function revealGroup(smooth = true) {
+  const row = $("#groups");
+  const pill = $(`.grp[data-g="${group}"]`);
+  const pad = 16;
+  const left = pill.offsetLeft - pad;
+  const right = pill.offsetLeft + pill.offsetWidth + pad - row.clientWidth;
+  const target = Math.min(Math.max(row.scrollLeft, right), left);
+  if (target === row.scrollLeft) return;
+  const motion = smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  row.scrollTo({ left: target, behavior: motion ? "smooth" : "auto" });
 }
 
 const FILTERS: [Filter, string][] = [
@@ -149,9 +170,20 @@ const SYNC_TEXT: Record<SyncState, string> = {
   offline: "Offline. Changes sync later.",
   "bad-key": "Sync key was rejected",
 };
+/** Short labels for the status pill. The full text is its accessible name and tooltip. */
+const SYNC_SHORT: Record<SyncState, string> = {
+  local: "On this device",
+  connecting: "Connecting…",
+  synced: "Synced",
+  saving: "Saving…",
+  offline: "Offline",
+  "bad-key": "Key rejected",
+};
 function renderSync() {
   const el = $("#sync");
-  setText(el, SYNC_TEXT[store.state]);
+  setText(el, SYNC_SHORT[store.state]);
+  el.title = `${SYNC_TEXT[store.state]}. Change sync key.`;
+  el.setAttribute("aria-label", `${SYNC_TEXT[store.state]}. Change sync key`);
   el.dataset.state = store.state;
 }
 
@@ -171,7 +203,30 @@ function rowSub(p: Place): string {
     if (where) parts.push(`<span class="tag">${esc(where)}</span>`);
   }
   if (p.st) parts.push(`<span class="tag warn">${esc(STATUS_LABEL[p.st] ?? p.st)}</span>`);
+  else if (p.kind === "spot") {
+    const open = openStatus(p);
+    if (open) parts.unshift(`<span class="ost" data-tone="${open.tone}">${open.short}</span>`);
+  }
   return parts.join("");
+}
+
+/** Keep "Open" and "Closed" current while the page stays open. */
+function refreshOpenStatus() {
+  for (const [id, row] of rows) {
+    const label = row.querySelector<HTMLElement>(".ost");
+    if (!label) continue;
+    const open = openStatus(PLACE_BY_ID.get(id)!);
+    if (!open) continue;
+    label.dataset.tone = open.tone;
+    setText(label, open.short);
+  }
+  const p = selected ? PLACE_BY_ID.get(selected) : undefined;
+  const line = detail.querySelector<HTMLElement>(".d-open");
+  const open = p && openStatus(p);
+  if (line && open) {
+    line.dataset.tone = open.tone;
+    setText(line, open.text);
+  }
 }
 
 const list = $<HTMLUListElement>("#list");
@@ -290,6 +345,15 @@ function linkButtons(p: Place): string {
   </div>`;
 }
 
+/** Google Places photos must name their author. SNU map photos need no credit. */
+function photoCredit(p: Place): string {
+  if (!p.pa) return "";
+  const author = p.pu
+    ? `<a href="${esc(p.pu)}" target="_blank" rel="noopener">${esc(p.pa)}</a>`
+    : esc(p.pa);
+  return `<span class="photo-credit">Photo: ${author} · Google</span>`;
+}
+
 function renderDetail() {
   const p = selected ? PLACE_BY_ID.get(selected) : undefined;
   if (!p) {
@@ -304,26 +368,44 @@ function renderDetail() {
   const kind =
     p.kind === "building"
       ? `${kindLabel(p)} ${p.n}`
-      : `${kindLabel(p)}${where ? ` in ${where}` : ""}`;
+      : `${kindLabel(p)}${where ? ` in ${where.replace(/^Building/, "building")}` : ""}`;
 
   let body = "";
   if (p.st) body += `<p class="warn">${esc(STATUS_LABEL[p.st] ?? p.st)}. Check before you go.</p>`;
   if (p.t === "storage_building" || p.t === "utility_building")
     body += `<p class="warn">Storage or utility building. Students may not be allowed inside.</p>`;
-  if (p.wd || p.sa || p.su || p.seats || p.hn) {
-    body += `<section class="d-sec"><h3>Listed hours</h3><dl class="hours">
-      ${p.wd ? `<dt>Weekdays</dt><dd>${esc(p.wd)}</dd>` : ""}
-      ${p.sa ? `<dt>Saturday</dt><dd>${esc(p.sa)}</dd>` : ""}
-      ${p.su ? `<dt>Sun, holiday</dt><dd>${esc(p.su)}</dd>` : ""}
-      ${p.hn ? `<dt>Notes</dt><dd>${esc(p.hn)}</dd>` : ""}
-      ${p.seats ? `<dt>Seats</dt><dd>${p.seats}</dd>` : ""}</dl></section>`;
+  const note = p.note ?? p.hn;
+  const open = openStatus(p);
+  const now = currentRow(p);
+  const days = (hours: Partial<Record<DayKey, string>> | undefined, vacation: boolean): string =>
+    (["wd", "sa", "su"] as DayKey[])
+      .filter((key) => hours?.[key])
+      .map((key) => {
+        const today = key === now.key && vacation === now.vacation;
+        return `<div class="h-row${today ? " today" : ""}"><dt>${DAY_LABEL[key]}${today ? '<span class="vh">, today</span>' : ""}</dt><dd>${splitRanges(
+          hours![key]!,
+        )
+          .map((range) => `<span>${esc(range)}</span>`)
+          .join("")}</dd></div>`;
+      })
+      .join("");
+  const regular = days(p, false);
+  const vacation = days(p.vac, true);
+  if (regular || vacation || note || p.seats) {
+    body += `<section class="d-sec"><h3>Listed hours</h3><div class="hours-card">
+      ${open ? `<p class="h-status" data-tone="${open.tone}">${esc(open.text)}</p>` : ""}
+      ${regular ? `<dl class="hours">${regular}</dl>` : ""}
+      ${vacation ? `<p class="h-sub">During vacations</p><dl class="hours">${vacation}</dl>` : ""}
+      ${note ? `<p class="h-note">${esc(note)}</p>` : ""}
+      ${p.seats ? `<dl class="hours h-seats"><div class="h-row"><dt>Seats</dt><dd>${p.seats}</dd></div></dl>` : ""}
+    </div></section>`;
   }
   const chip = (s: Place, text: string) =>
     `<button type="button" data-go="${esc(s.id)}" style="--gc:${GROUP_BY_KEY[s.group].color}">${badge(s, Boolean(store.get(s.id).v))}<span>${esc(text)}</span></button>`;
   if (p.kind === "building") {
     const inside = PLACES.filter((s) => s.kind === "spot" && s.n === p.n);
     if (inside.length)
-      body += `<section class="d-sec"><h3>Inside ${esc(p.n)}동</h3><div class="inside">${inside
+      body += `<section class="d-sec"><h3>Inside building ${esc(p.n)}</h3><div class="inside">${inside
         .map((s) => chip(s, s.name))
         .join("")}</div></section>`;
   } else {
@@ -331,30 +413,40 @@ function renderDetail() {
     if (b)
       body += `<section class="d-sec"><h3>Building</h3><div class="inside">${chip(b, b.name)}</div></section>`;
   }
-  const photo = p.photo ? `/photos/${encodeURIComponent(p.photo)}` : "";
-  detail.innerHTML = `${
-    photo
-      ? `<div class="photo">
-    <img src="${photo}-480.webp" srcset="${photo}-480.webp 480w, ${photo}-768.webp 768w" sizes="(max-width: 760px) 100vw, 372px" width="480" height="270" alt="" loading="lazy" decoding="async">
-    <span class="photo-fallback" hidden>Photo unavailable</span>
-  </div>`
-      : ""
-  }
-    <button class="x" id="dclose" type="button" aria-label="Close">${CLOSE}</button>
-    <div class="d-body">
+  // A spot without its own photo borrows its building's photo, labelled as such.
+  const building = p.kind === "spot" && p.n ? BUILDING_BY_NUMBER.get(p.n) : undefined;
+  const borrowed = !p.photo && building?.photo ? building : undefined;
+  const photoFile = p.photo ?? borrowed?.photo;
+  const photo = photoFile ? `/photos/${encodeURIComponent(photoFile)}` : "";
+  detail.innerHTML = `<header class="d-head" data-sheet-handle data-sheet-peek>
       <div class="d-top">
+        <h2 id="dtitle" tabindex="-1">${esc(p.name)}</h2>
+        ${p.en && p.ko ? `<p class="ko" lang="ko">${esc(p.ko)}</p>` : ""}
         <p class="kind">${esc(kind)}</p>
-        <h2>${esc(p.name)}</h2>
-        ${p.en && p.ko ? `<p class="ko">${esc(p.ko)}</p>` : ""}
+        ${open ? `<p class="d-open" data-tone="${open.tone}">${esc(open.text)}</p>` : ""}
       </div>
+      <button class="x" id="dclose" type="button" aria-label="Close">${CLOSE}</button>
+    </header>
+    <div class="scroll" data-sheet-scroll>
+    <div class="d-body">
       <div class="acts">
         <button class="btn visit" id="dvisit" type="button">${checkSvg()}<span></span></button>
-        <button class="btn fav" id="dfav" type="button" aria-label="Favourite">${STAR}</button>
+        <button class="btn fav" id="dfav" type="button" aria-label="Favourite">${STAR}<span>Favourite</span></button>
       </div>
+      ${
+        photo
+          ? `<div class="photo">
+    <img src="${photo}-480.webp" srcset="${photo}-480.webp 480w, ${photo}-768.webp 768w" sizes="(max-width: 760px) calc(100vw - 32px), 352px" width="480" height="270" alt="" loading="lazy" decoding="async">
+    <span class="photo-fallback" hidden>Photo unavailable</span>
+    ${borrowed ? `<span class="photo-label">Building ${esc(borrowed.n)}</span>` : photoCredit(p)}
+  </div>`
+          : ""
+      }
       ${body}
       <section class="d-sec"><h3><label for="dnote">Your notes</label></h3>
       <textarea class="note" id="dnote" rows="3" maxlength="4000" placeholder="Quiet tables on 3F, good outlets, best iced latte…"></textarea></section>
       ${linkButtons(p)}
+    </div>
     </div>`;
   patchDetail(store.get(p.id));
   detail.hidden = false;
@@ -390,17 +482,94 @@ function flushNote() {
   if ((store.get(id).note ?? "") !== value) store.update(id, { note: value });
 }
 
+// ---------- sheet ----------
+// Phones: a bottom sheet over the map. Wider screens: the same element is a floating card.
+const browse = $("#browse");
+const browseScroll = $("#browse-scroll");
+const grabber = $("#grabber");
+let listScroll = 0;
+let detentBeforeDetail: Detent | null = null;
+const GRABBER_LABEL: Record<Detent, string> = {
+  collapsed: "Expand panel",
+  medium: "Expand panel to full height",
+  large: "Collapse panel",
+};
+const sheet = new Sheet($("#sheet"), {
+  onMove: (visible) =>
+    document.documentElement.style.setProperty("--sheet-visible", `${Math.round(visible)}px`),
+  onDetent: (detent) => grabber.setAttribute("aria-label", GRABBER_LABEL[detent]),
+});
+grabber.setAttribute("aria-label", GRABBER_LABEL[sheet.detent]);
+grabber.addEventListener("click", () =>
+  sheet.detent === "large" ? sheet.snap("collapsed") : sheet.nudge(1),
+);
+grabber.addEventListener("keydown", (e) => {
+  if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+  e.preventDefault();
+  sheet.nudge(e.key === "ArrowUp" ? 1 : -1);
+});
+
+$("#sheet").addEventListener(
+  "scroll",
+  (e) => {
+    const scroller = e.target as HTMLElement;
+    if (!scroller.matches?.("[data-sheet-scroll]")) return;
+    scroller.closest(".view")?.classList.toggle("scrolled", scroller.scrollTop > 0);
+  },
+  { capture: true, passive: true },
+);
+
+/** The part of the map that the panel does not cover, so a place we fly to stays in view. */
+function mapPadding() {
+  if (sheet.isMobile)
+    return {
+      top: 0,
+      right: 0,
+      left: 0,
+      bottom: Math.min(sheet.visibleAt(), sheet.visibleAt("medium")),
+    };
+  return { top: 0, right: 0, bottom: 0, left: $("#sheet").getBoundingClientRect().right };
+}
+
+/** Swap between the list and a place. The list keeps its scroll position. */
+function showPlace(open: boolean, previous: string | null) {
+  if (open === browse.hidden) {
+    sheet.layout();
+    return;
+  }
+  if (open) {
+    listScroll = browseScroll.scrollTop;
+    browse.hidden = true;
+    sheet.layout();
+    detentBeforeDetail = sheet.detent;
+    if (sheet.detent === "collapsed") sheet.snap("medium");
+  } else {
+    const hadFocus =
+      detail.contains(document.activeElement) || document.activeElement === document.body;
+    browse.hidden = false;
+    browseScroll.scrollTop = listScroll;
+    sheet.layout();
+    if (detentBeforeDetail) sheet.snap(detentBeforeDetail);
+    detentBeforeDetail = null;
+    if (hadFocus && previous)
+      rows.get(previous)?.querySelector<HTMLElement>(".main")?.focus({ preventScroll: true });
+  }
+}
+
 // ---------- render ----------
 function select(id: string | null, opts: { fly?: boolean; scroll?: boolean } = {}) {
   if (selected !== id) {
+    const previous = selected;
     flushNote();
     if (selected) rows.get(selected)?.classList.remove("sel");
     selected = id;
     if (id) rows.get(id)?.classList.add("sel");
     renderDetail();
+    showPlace(Boolean(id), previous);
+    if (id) $("#dtitle").focus({ preventScroll: true });
   }
   if (id && opts.fly) {
-    if (campus) campus.flyTo(id);
+    if (campus) campus.flyTo(id, mapPadding());
     else pendingFlight = id;
   } else pendingFlight = null;
   if (listGroup !== group) renderList();
@@ -414,6 +583,20 @@ const toggleVisit = (id: string) => {
 };
 
 // ---------- events ----------
+// A mouse wheel scrolls the group row sideways while it can still move.
+$("#groups").addEventListener(
+  "wheel",
+  (e) => {
+    const row = e.currentTarget as HTMLElement;
+    if (e.deltaX || !e.deltaY || e.ctrlKey) return;
+    const max = row.scrollWidth - row.clientWidth;
+    if ((e.deltaY > 0 && row.scrollLeft < max - 1) || (e.deltaY < 0 && row.scrollLeft > 0)) {
+      e.preventDefault();
+      row.scrollLeft += e.deltaY;
+    }
+  },
+  { passive: false },
+);
 $("#groups").addEventListener("click", (e) => {
   const b = (e.target as HTMLElement).closest<HTMLElement>(".grp");
   if (!b) return;
@@ -446,6 +629,14 @@ $("#near").addEventListener("click", () => {
   renderList();
 });
 let searchFrame = 0;
+const search = $<HTMLInputElement>("#q");
+search.addEventListener("focus", () => {
+  if (sheet.isMobile && sheet.detent !== "large") sheet.snap("large");
+});
+search.addEventListener("keydown", (e) => {
+  // The keyboard's search key closes the keyboard, so the results are in view.
+  if (e.key === "Enter") search.blur();
+});
 $<HTMLInputElement>("#q").addEventListener("input", (e) => {
   const next = (e.target as HTMLInputElement).value.trim().toLowerCase();
   if (query === next) return;
@@ -538,6 +729,7 @@ $("#keycancel").addEventListener("click", () => dialog.close());
 
 initGroups();
 initChips();
+revealGroup(false);
 store.onStatus(renderSync);
 renderSync();
 
@@ -619,6 +811,9 @@ store.marks.subscribeChanges((changes) => {
   }
 });
 renderList();
+sheet.layout();
+setInterval(refreshOpenStatus, 60_000);
+void document.fonts?.ready.then(() => sheet.layout());
 void store.sync();
 
 function mapError(message: string) {
@@ -632,7 +827,7 @@ function mapError(message: string) {
 if (mapModule && token) {
   void mapModule
     .then(({ createMap }) => {
-      campus = createMap($("#map"), token, store);
+      campus = createMap($("#map"), token, store, mapPadding());
       campus.onPick((id) => {
         const place = PLACE_BY_ID.get(id);
         if (!place) return;
@@ -642,7 +837,7 @@ if (mapModule && token) {
       campus.onLocateError(locationError);
       campus.onLocate(locationFound);
       campus.update(group, shown, selected);
-      if (pendingFlight) campus.flyTo(pendingFlight);
+      if (pendingFlight) campus.flyTo(pendingFlight, mapPadding());
     })
     .catch(() => mapError("The map could not load."));
 } else mapError("The map needs a Mapbox token (VITE_MAPBOX_TOKEN).");

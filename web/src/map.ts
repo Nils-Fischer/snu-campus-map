@@ -26,6 +26,24 @@ function shade(hex: string, amount: number): string {
   return `rgb(${ch(n >> 16)},${ch((n >> 8) & 255)},${ch(n & 255)})`;
 }
 
+/** Lighter tint of a hex colour, for map label text on the night basemap. */
+function tint(hex: string, amount: number): string {
+  const n = Number.parseInt(hex.slice(1), 16);
+  const ch = (v: number) => Math.round(v + (255 - v) * amount);
+  return `rgb(${ch(n >> 16)},${ch((n >> 8) & 255)},${ch(n & 255)})`;
+}
+
+/** Label colours for the day (light mode) and night (dark mode) basemap. */
+function palette(night: boolean) {
+  return {
+    label: byGroup((_, color) => (night ? tint(color, 0.5) : shade(color, 0.18))),
+    name: night ? tint(GROUP_BY_KEY.b.color, 0.55) : shade(GROUP_BY_KEY.b.color, 0.25),
+    muted: night ? "#9ca3af" : "#6b7280",
+    halo: night ? "rgba(16,18,24,0.92)" : "rgba(255,255,255,0.95)",
+    haloStrong: night ? "#101218" : "#ffffff",
+  };
+}
+
 const byGroup = (pick: (key: GroupKey, color: string) => string): ExpressionSpecification =>
   [
     "match",
@@ -195,7 +213,8 @@ export type CampusMap = {
     selected: string | null,
     changedIds?: readonly string[],
   ): void;
-  flyTo(id: string): void;
+  /** Centre a place in the part of the map that `padding` leaves uncovered. */
+  flyTo(id: string, padding?: Padding): void;
   onPick(fn: (id: string) => void): void;
   onLocate(fn: (lat: number, lon: number) => void): void;
   onLocateError(fn: () => void): void;
@@ -203,15 +222,32 @@ export type CampusMap = {
   destroy(): void;
 };
 
+type Padding = { top: number; right: number; bottom: number; left: number };
+
+const dark = matchMedia("(prefers-color-scheme: dark)");
+
 const INTERACTIVE = ["gp-plates", "gp-spots", "gp-names", "gp-dots"];
 
-export function createMap(container: HTMLElement, token: string, store: MarkStore): CampusMap {
+export function createMap(
+  container: HTMLElement,
+  token: string,
+  store: MarkStore,
+  inset: Padding = { top: 0, right: 0, bottom: 0, left: 0 },
+): CampusMap {
   const map = new mapboxgl.Map({
     container,
     accessToken: token,
     style: "mapbox://styles/mapbox/standard",
+    config: { basemap: { lightPreset: dark.matches ? "night" : "day" } },
     bounds: CAMPUS_BOUNDS,
-    fitBoundsOptions: { padding: 24 },
+    fitBoundsOptions: {
+      padding: {
+        top: 24 + inset.top,
+        right: 24 + inset.right,
+        bottom: 24 + inset.bottom,
+        left: 24 + inset.left,
+      },
+    },
     pitch: 30,
     hash: false,
   });
@@ -298,9 +334,10 @@ export function createMap(container: HTMLElement, token: string, store: MarkStor
     const visited: ExpressionSpecification = ["==", ["get", "v"], 1];
     const notSelected: ExpressionSpecification = ["==", ["get", "sel"], 0];
     const isBuilding: ExpressionSpecification = ["==", ["get", "kind"], "building"];
-    const labelColor = byGroup((_, color) => shade(color, 0.18));
+    const colors = palette(dark.matches);
+    const labelColor = colors.label;
     const halo = {
-      "text-halo-color": "rgba(255,255,255,0.95)",
+      "text-halo-color": colors.halo,
       "text-halo-width": 1.3,
       "text-halo-blur": 0.2,
       "text-emissive-strength": 1,
@@ -358,7 +395,7 @@ export function createMap(container: HTMLElement, token: string, store: MarkStor
         "text-padding": 3,
         "symbol-sort-key": ["get", "v"],
       },
-      paint: { "text-color": shade(GROUP_BY_KEY.b.color, 0.25), ...halo },
+      paint: { "text-color": colors.name, ...halo },
     });
 
     // 3. Spots of the active group: Standard-style POI marker plus label.
@@ -389,7 +426,7 @@ export function createMap(container: HTMLElement, token: string, store: MarkStor
         "symbol-sort-key": ["get", "v"],
       },
       paint: {
-        "text-color": ["case", visited, "#6b7280", labelColor],
+        "text-color": ["case", visited, colors.muted, labelColor],
         ...halo,
         "icon-emissive-strength": 1,
       },
@@ -441,12 +478,32 @@ export function createMap(container: HTMLElement, token: string, store: MarkStor
       },
       paint: {
         "text-color": labelColor,
-        "text-halo-color": "#ffffff",
+        "text-halo-color": colors.haloStrong,
         "text-halo-width": 2,
         "text-emissive-strength": 1,
       },
     });
   });
+
+  // Follow the system appearance: the night basemap and light label text in dark mode.
+  const applyTheme = () => {
+    const night = dark.matches;
+    const colors = palette(night);
+    map.setConfigProperty("basemap", "lightPreset", night ? "night" : "day");
+    if (!map.getLayer("gp-names")) return;
+    map.setPaintProperty("gp-names", "text-color", colors.name);
+    map.setPaintProperty("gp-spots", "text-color", [
+      "case",
+      ["==", ["get", "v"], 1],
+      colors.muted,
+      colors.label,
+    ]);
+    map.setPaintProperty("gp-selected", "text-color", colors.label);
+    map.setPaintProperty("gp-selected", "text-halo-color", colors.haloStrong);
+    for (const id of ["gp-names", "gp-spots"])
+      map.setPaintProperty(id, "text-halo-color", colors.halo);
+  };
+  dark.addEventListener("change", applyTheme);
 
   function isVisible(hit: mapboxgl.MapboxGeoJSONFeature) {
     return hit.layer?.id !== "gp-dots" || hit.properties?.a === 1 || map.getZoom() > 16.4;
@@ -494,11 +551,12 @@ export function createMap(container: HTMLElement, token: string, store: MarkStor
       }
       if (selectionChanged) movePin();
     },
-    flyTo(id) {
+    flyTo(id, padding) {
       const place = PLACE_BY_ID.get(id);
       if (!place) return;
       map.easeTo({
         center: [place.mapLon, place.mapLat],
+        ...(padding ? { padding } : {}),
         zoom: Math.max(map.getZoom(), 17),
         duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 700,
       });
@@ -516,6 +574,7 @@ export function createMap(container: HTMLElement, token: string, store: MarkStor
       return geolocate.trigger();
     },
     destroy() {
+      dark.removeEventListener("change", applyTheme);
       pin?.remove();
       map.remove();
     },
