@@ -46,4 +46,6 @@ vp dev            # site, with /api proxied to the Worker
 vp run deploy     # build and deploy to Cloudflare
 ```
 
+`vp run data` applies `data/web_translations.json` (English names, name corrections and normalized opening hours). It adds new untranslated entries as `null`; check them with `uv run python scripts/export_web_data.py --check`. Google photos for places inside buildings come from `GOOGLE_MAPS_API_KEY=... uv run python scripts/collect_google_photos.py`, which caches its matches in `data/google_places.json`. To exclude a bad photo, set `"status": "rejected"` on its entry.
+
 `web/.env` holds `VITE_MAPBOX_TOKEN`. `web/.dev.vars` holds `SYNC_KEY`, which is also a Worker secret. To sync a device, open the site once with `#key=<SYNC_KEY>`, or tap the sync status and enter the key. Without the key, visits stay in that browser.

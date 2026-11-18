@@ -39,7 +39,7 @@
     {
       "id": "gwanak:4",
       "n": "4",
-      "en": "Shinyang Hall II ",
+      "en": "Shinyang Hall II",
       "ko": "신양인문학술정보관",
       "lat": 37.46089,
       "lon": 126.95326,
@@ -285,7 +285,7 @@
     {
       "id": "gwanak:21-1",
       "n": "21-1",
-      "en": "Reagent Storage",
+      "en": "Pharmacy Reagent Storage",
       "ko": "약대시약창고",
       "lat": 37.45741,
       "lon": 126.95174,
@@ -344,7 +344,7 @@
     {
       "id": "gwanak:25-1",
       "n": "25-1",
-      "en": "College of Natural Sciences",
+      "en": "College of Natural Sciences Lecture and Lab Building",
       "ko": "자연대강의및실험연구동",
       "lat": 37.45897,
       "lon": 126.94941,
@@ -415,7 +415,7 @@
     {
       "id": "gwanak:30-1",
       "n": "30-1",
-      "en": "Hazardous Materials Storage",
+      "en": "Hazardous Materials Indoor Storage",
       "ko": "위험물옥내저장소",
       "lat": 37.45659,
       "lon": 126.95068,
@@ -426,7 +426,7 @@
     {
       "id": "gwanak:30-2",
       "n": "30-2",
-      "en": "College of Enginerring Cafeteria",
+      "en": "College of Engineering Cafeteria",
       "ko": "공대간이식당",
       "lat": 37.45727,
       "lon": 126.95079,
@@ -611,7 +611,7 @@
     {
       "id": "gwanak:43",
       "n": "43",
-      "en": "Engineering Lecture Building",
+      "en": "Data Science Graduate School Lecture Building 1",
       "ko": "데이터사이언스대학원 및 공과대학 강의동 1",
       "lat": 37.45722,
       "lon": 126.95173,
@@ -634,7 +634,7 @@
     {
       "id": "gwanak:43-2",
       "n": "43-2",
-      "en": "DataScienceGraduate",
+      "en": "Data Science Graduate School Lecture Building 2",
       "ko": "관악 43-2동[데이터사이언스대학원 및 공과대학 강의동 2]",
       "lat": 37.45701,
       "lon": 126.95126,
@@ -667,7 +667,7 @@
     {
       "id": "gwanak:45",
       "n": "45",
-      "en": "Optical Astronomical Observatory(new)",
+      "en": "Optical Astronomical Observatory (New)",
       "ko": "천문대(신)",
       "lat": 37.45395,
       "lon": 126.95276,
@@ -689,7 +689,7 @@
     {
       "id": "gwanak:47",
       "n": "47",
-      "en": "Atmosphere Observatory",
+      "en": "Meteorological Observatory",
       "ko": "기상관측소",
       "lat": 37.45285,
       "lon": 126.95018,
@@ -722,7 +722,7 @@
     {
       "id": "gwanak:49",
       "n": "49",
-      "en": "Design Center AND Concert Hall",
+      "en": "Arts Research Building",
       "ko": "예술관연구동",
       "lat": 37.46344,
       "lon": 126.95425,
@@ -769,7 +769,7 @@
     {
       "id": "gwanak:52-1",
       "n": "52-1",
-      "en": "Art Studio",
+      "en": "Fine Arts Practice Building",
       "ko": "미대교양실습동",
       "lat": 37.46394,
       "lon": 126.9534,
@@ -875,7 +875,7 @@
     {
       "id": "gwanak:59",
       "n": "59",
-      "en": "Graduate School of Business",
+      "en": "LG Management Building",
       "ko": "LG경영관(경영연구관및산학협동관)",
       "lat": 37.46496,
       "lon": 126.95295,
@@ -887,6 +887,7 @@
     {
       "id": "gwanak:59-1",
       "n": "59-1",
+      "en": "Building 59-1 Management Center",
       "ko": "관악 59-1동[매니지먼트센터]",
       "lat": 37.464916,
       "lon": 126.952318,
@@ -910,7 +911,7 @@
     {
       "id": "gwanak:61",
       "n": "61",
-      "en": "Center for Teaching and Learning / Faculty of Liberal Education",
+      "en": "Faculty of Liberal Education",
       "ko": "기초교육원",
       "lat": 37.45985,
       "lon": 126.95376,
@@ -921,7 +922,7 @@
     {
       "id": "gwanak:62",
       "n": "62",
-      "en": "University Library ",
+      "en": "University Library",
       "ko": "중앙도서관 본관",
       "lat": 37.4594,
       "lon": 126.95199,
@@ -1036,7 +1037,7 @@
     {
       "id": "gwanak:69",
       "n": "69",
-      "en": "Institute of Laboratorial Animal Resources",
+      "en": "Institute of Laboratory Animal Resources",
       "ko": "실험동물자원관리원",
       "lat": 37.45728,
       "lon": 126.95278,
@@ -1106,7 +1107,7 @@
     {
       "id": "gwanak:74",
       "n": "74",
-      "en": "Arts Research Center ",
+      "en": "Arts Research Center",
       "ko": "예술복합연구동",
       "lat": 37.46193,
       "lon": 126.95312,
@@ -1118,7 +1119,7 @@
     {
       "id": "gwanak:75",
       "n": "75",
-      "en": "University Newspaper",
+      "en": "Welfare Hall",
       "ko": "복지관",
       "lat": 37.45609,
       "lon": 126.94909,
@@ -1140,7 +1141,7 @@
     {
       "id": "gwanak:76",
       "n": "76",
-      "en": "4th Cafeteria",
+      "en": "4th Cafeteria (Seodanggol)",
       "ko": "제4식당(서당골)",
       "lat": 37.46073,
       "lon": 126.9557,
@@ -1174,7 +1175,7 @@
     {
       "id": "gwanak:80-1",
       "n": "80-1",
-      "en": "Bioengineering Research Building",
+      "en": "Bioengineering Research Institute",
       "ko": "생물공학연구소",
       "lat": 37.46813,
       "lon": 126.95348,
@@ -1245,7 +1246,7 @@
     {
       "id": "gwanak:85-1",
       "n": "85-1",
-      "en": "Reagent Storage",
+      "en": "Veterinary Reagent Storage",
       "ko": "수의대시약보관창고",
       "lat": 37.46799,
       "lon": 126.95371,
@@ -1257,7 +1258,7 @@
     {
       "id": "gwanak:86",
       "n": "86",
-      "en": "SNU Dental Hospital in Gwanak",
+      "en": "Dental School Advanced Education Complex",
       "ko": "치의학대학원 첨단교육연구복합단지",
       "lat": 37.46899,
       "lon": 126.95304,
@@ -1360,7 +1361,7 @@
     {
       "id": "gwanak:104-1",
       "n": "104-1",
-      "en": "Inter-University Semiconductor Research Center",
+      "en": "Semiconductor Education Building",
       "ko": "반도체교육관",
       "lat": 37.45509,
       "lon": 126.95345,
@@ -1371,7 +1372,7 @@
     {
       "id": "gwanak:104-2",
       "n": "104-2",
-      "en": "Chemical Storage",
+      "en": "Semiconductor Chemical Storage",
       "ko": "반도체연구소화공약품창고",
       "lat": 37.45537,
       "lon": 126.95329,
@@ -1382,7 +1383,7 @@
     {
       "id": "gwanak:104-3",
       "n": "104-3",
-      "en": "Hydrogen Storage",
+      "en": "Semiconductor Hydrogen Storage",
       "ko": "반도체연구소수소창고",
       "lat": 37.45543,
       "lon": 126.95329,
@@ -1416,7 +1417,7 @@
     {
       "id": "gwanak:105-2",
       "n": "105-2",
-      "en": "Institute of Molecular Biology and Genetics",
+      "en": "Institute of Molecular Biology and Genetics (New Building)",
       "ko": "유전공학연구소 신관",
       "lat": 37.45404,
       "lon": 126.953362,
@@ -1659,7 +1660,7 @@
     {
       "id": "gwanak:126",
       "n": "126",
-      "en": "Guest House east",
+      "en": "Hoam East Building",
       "ko": "호암동관",
       "lat": 37.46763,
       "lon": 126.95945,
@@ -1670,7 +1671,7 @@
     {
       "id": "gwanak:127",
       "n": "127",
-      "en": "Guest House west",
+      "en": "Hoam West Building",
       "ko": "호암서관",
       "lat": 37.46735,
       "lon": 126.95891,
@@ -1703,7 +1704,7 @@
     {
       "id": "gwanak:129",
       "n": "129",
-      "en": "Sangsan Mathematical Science Building",
+      "en": "Mathematical Sciences Research Building",
       "ko": "수리과학연구동",
       "lat": 37.4578,
       "lon": 126.94948,
@@ -1714,7 +1715,7 @@
     {
       "id": "gwanak:130",
       "n": "130",
-      "en": "Electrical Engineering AND Science Research Institute ",
+      "en": "Electrical Engineering and Science Research Institute",
       "ko": "기초전력연구소",
       "lat": 37.45429,
       "lon": 126.95079,
@@ -1760,7 +1761,7 @@
     {
       "id": "gwanak:135",
       "n": "135",
-      "en": "Research Institute of Energy and Resources",
+      "en": "Energy Technology Research Building",
       "ko": "에너지신기술연구동",
       "lat": 37.45439,
       "lon": 126.95227,
@@ -1771,7 +1772,7 @@
     {
       "id": "gwanak:137",
       "n": "137",
-      "en": "Language Education Institute ",
+      "en": "Language Education Institute",
       "ko": "언어교육원",
       "lat": 37.46677,
       "lon": 126.95326,
@@ -1930,7 +1931,7 @@
     {
       "id": "gwanak:150",
       "n": "150",
-      "en": "Office of Admissions",
+      "en": "Emeritus Professor Research Building",
       "ko": "명예교수연구동",
       "lat": 37.46704,
       "lon": 126.95031,
@@ -1976,7 +1977,7 @@
     {
       "id": "gwanak:153",
       "n": "153",
-      "en": "Woojeongwon Institute for Global Social Responsibility ",
+      "en": "Woojeongwon Institute for Global Social Responsibility",
       "ko": "우정원 글로벌사회공헌센터",
       "lat": 37.46642,
       "lon": 126.95217,
@@ -1999,7 +2000,7 @@
     {
       "id": "gwanak:201",
       "n": "201",
-      "en": "College of Agricultural and Life Sciences",
+      "en": "College of Agricultural and Life Sciences Environment Building",
       "ko": "농업생명과학대학환경관",
       "lat": 37.45687,
       "lon": 126.94852,
@@ -2057,7 +2058,7 @@
     {
       "id": "gwanak:223",
       "n": "223",
-      "en": "Gwanak 223[Woosuk Economics]",
+      "en": "Woosuk Economics Building",
       "ko": "관악 223동[우석경제관]",
       "lat": 37.465509,
       "lon": 126.955673,
@@ -2068,7 +2069,7 @@
     {
       "id": "gwanak:300",
       "n": "300",
-      "en": "Gwanak 300[Ryu Hoi Jin Library]",
+      "en": "Ryu Hoi Jin Library",
       "ko": "관악 300동[유회진 학술정보관]",
       "lat": 37.45095,
       "lon": 126.9527,
@@ -2103,7 +2104,7 @@
     {
       "id": "gwanak:302-1",
       "n": "302-1",
-      "en": "Hazardous Materials Storage",
+      "en": "Engineering Hazardous Materials Storage",
       "ko": "공대위험물저장창고",
       "lat": 37.44899,
       "lon": 126.95289,
@@ -2138,7 +2139,7 @@
     {
       "id": "gwanak:312",
       "n": "312",
-      "en": "Institute of Advanced Machinery and Design",
+      "en": "Advanced Machinery Lab Building",
       "ko": "정밀기계연구소실험연구동",
       "lat": 37.45091,
       "lon": 126.95188,
@@ -2195,7 +2196,7 @@
     {
       "id": "gwanak:331",
       "n": "331",
-      "en": "Garage",
+      "en": "Vehicle Maintenance Shop",
       "ko": "차량정비고",
       "lat": 37.44937,
       "lon": 126.95014,
@@ -2206,7 +2207,7 @@
     {
       "id": "gwanak:332",
       "n": "332",
-      "en": "Multiple-use Garage",
+      "en": "Multi-Purpose Vehicle Storage",
       "ko": "다목적차량보관소",
       "lat": 37.44964,
       "lon": 126.95006,
@@ -2217,7 +2218,7 @@
     {
       "id": "gwanak:506",
       "n": "506",
-      "en": "Reagent Storage",
+      "en": "Natural Sciences Reagent Storage",
       "ko": "자연대 생명과학부 시약보관창고",
       "lat": 37.46009,
       "lon": 126.94822,
@@ -2300,6 +2301,7 @@
     {
       "id": "gwanak:915",
       "n": "915",
+      "en": "Building 915 International Student Dormitory",
       "ko": "관악 915동[외국인학생기숙사]",
       "lat": 37.465012,
       "lon": 126.957503,
@@ -2310,6 +2312,7 @@
     {
       "id": "gwanak:916",
       "n": "916",
+      "en": "Building 916 International Student Dormitory",
       "ko": "관악 916동[외국인학생기숙사]",
       "lat": 37.4654,
       "lon": 126.957139,
@@ -2320,6 +2323,7 @@
     {
       "id": "gwanak:917",
       "n": "917",
+      "en": "Building 917 International Student Dormitory",
       "ko": "관악 917동[외국인학생기숙사]",
       "lat": 37.465821,
       "lon": 126.957455,
@@ -2426,7 +2430,7 @@
     {
       "id": "gwanak:931",
       "n": "931",
-      "en": "Family Housing",
+      "en": "Family Housing 1",
       "ko": "가족생활관1",
       "lat": 37.46711,
       "lon": 126.95866,
@@ -2438,7 +2442,7 @@
     {
       "id": "gwanak:932",
       "n": "932",
-      "en": "Family Housing",
+      "en": "Family Housing 2",
       "ko": "가족생활관2",
       "lat": 37.46684,
       "lon": 126.95862,
@@ -2450,7 +2454,7 @@
     {
       "id": "gwanak:933",
       "n": "933",
-      "en": "Family Housing",
+      "en": "Family Housing 3",
       "ko": "가족생활관3",
       "lat": 37.46679,
       "lon": 126.95911,
@@ -2462,7 +2466,7 @@
     {
       "id": "gwanak:934",
       "n": "934",
-      "en": "Family Housing",
+      "en": "Family Housing 4",
       "ko": "가족생활관4",
       "lat": 37.46676,
       "lon": 126.95942,
@@ -2474,7 +2478,7 @@
     {
       "id": "gwanak:935",
       "n": "935",
-      "en": "Family Housing",
+      "en": "Family Housing 5",
       "ko": "가족생활관5",
       "lat": 37.46735,
       "lon": 126.95966,
@@ -2497,7 +2501,7 @@
     {
       "id": "gwanak:940",
       "n": "940",
-      "en": "Research Center ",
+      "en": "Research Park Support Facility",
       "ko": "연구공원지원시설",
       "lat": 37.46588,
       "lon": 126.95952,
@@ -2508,7 +2512,7 @@
     {
       "id": "gwanak:941",
       "n": "941",
-      "en": " Center for Child Educare Service AND Research",
+      "en": "Baekhak Child Care Center",
       "ko": "백학어린이집",
       "lat": 37.46626,
       "lon": 126.95826,
@@ -2519,7 +2523,7 @@
     {
       "id": "gwanak:941-1",
       "n": "941-1",
-      "en": "Center for Child Educare Service AND Research",
+      "en": "Neutinamu Child Care Center",
       "ko": "느티나무어린이집",
       "lat": 37.46589,
       "lon": 126.95876,
@@ -2530,7 +2534,7 @@
     {
       "id": "gwanak:942",
       "n": "942",
-      "en": "LG R AND D Center",
+      "en": "LG R&D Center",
       "ko": "LG연구동",
       "lat": 37.46587,
       "lon": 126.96088,
@@ -2541,7 +2545,7 @@
     {
       "id": "gwanak:943",
       "n": "943",
-      "en": "SK Telecom R AND D Center",
+      "en": "SK Telecom R&D Center",
       "ko": "SK텔레콤",
       "lat": 37.46637,
       "lon": 126.96059,
@@ -2552,7 +2556,7 @@
     {
       "id": "gwanak:945",
       "n": "945",
-      "en": "Coway R AND D Center",
+      "en": "Woongjin R&D Center",
       "ko": "웅진R&D센터",
       "lat": 37.46527,
       "lon": 126.96065,
@@ -2583,12 +2587,18 @@
       "lat": 37.4594,
       "lon": 126.95199,
       "phone": "02-880-8001",
-      "hn": "* 단행본,연속간행물,중앙대출실 등 - 월~금요일 : 09:00-21:00 - 토. 공휴일 : 09:00~17:00 - 일요일 : 13:00~17:00 * 고문헌, 신문자료 등 기타자료실 - 월~금요일 : 09:00-21:00 * 일반열람실 - 06:00~23:00 (3A열람실은 24시간 개실)",
-      "web": "http://library.snu.ac.kr/"
+      "wd": "09:00–21:00",
+      "sa": "09:00–17:00",
+      "su": "13:00–17:00",
+      "note": "Public holidays 09:00–17:00. Reading rooms open 06:00–23:00; the 3A reading room is open 24 hours.",
+      "web": "http://library.snu.ac.kr/",
+      "photo": "g-3aad0b62922cd17a",
+      "pa": "Heej C",
+      "pu": "https://maps.google.com/maps/contrib/113279072435243412378"
     },
     {
       "id": "snu_amenity:2",
-      "en": "University Library Kwanjeong",
+      "en": "Kwanjeong Library",
       "ko": "중앙도서관 관정관",
       "c": "library",
       "n": "62-1",
@@ -2596,7 +2606,8 @@
       "lat": 37.45903,
       "lon": 126.95247,
       "phone": "02-880-5325",
-      "hn": "* 멀티미디어 플라자 - 월~금요일 : 09:00~21:00 * 정보검색실 - 월~일/공휴일 : 09:00~21:00 * 그룹스터디룸 - 월~일/공휴일 : 09:00~23:00 * 열람실,캐럴,스터디가든 - 월~일/공유일 : 07:00~23:00 기타시설 - 월~금요일 : 09:00~21:00 ※ 설(구정), 추석 연휴 관정관 전체 휴관",
+      "wd": "09:00–21:00",
+      "note": "Reading rooms and carrels open 07:00–23:00 daily. Group study rooms open 09:00–23:00 daily. Information retrieval room open 09:00–21:00 daily. Other facilities open 09:00–21:00 on weekdays. Closed during Lunar New Year and Chuseok holidays.",
       "web": "http://library.snu.ac.kr/"
     },
     {
@@ -2609,7 +2620,8 @@
       "lat": 37.46353,
       "lon": 126.95092,
       "phone": "02-880-8248",
-      "hn": "* 단행본,연속간행물,중앙대출실 등 - 월~금요일 : 09:00-21:00 * 일반열람실 - 06:00~23:00 - 설(구정), 추석 연휴 휴관",
+      "wd": "09:00–21:00",
+      "note": "Reading rooms open 06:00–23:00. Closed during Lunar New Year and Chuseok holidays.",
       "web": "http://lib.snu.ac.kr/libraries/social-science-library"
     },
     {
@@ -2622,7 +2634,8 @@
       "lat": 37.46568,
       "lon": 126.95203,
       "phone": "02-880-6915",
-      "hn": "열람실(1층)/정보지원실(2층) - 월~일/공휴일 : 06:00-23:00 자료실, 대출반납대(2층) - 월~금요일 : 09:00-20:00 그룹스터디룸(2층) - 월~일요일/공휴일 : 09:00-23:00",
+      "wd": "09:00–20:00",
+      "note": "Reading room (1F) and information room (2F) open 06:00–23:00 daily. Group study room (2F) open 09:00–23:00 daily.",
       "web": "http://library.snu.ac.kr/libraries/business-library"
     },
     {
@@ -2635,7 +2648,9 @@
       "lat": 37.46182,
       "lon": 126.95189,
       "phone": "02-880-5330",
-      "hn": "* 단행본자료실 - 월~화, 목~금요일 : 09:00-18:00 - 수요일 : 09:00-21:00 - 토요일 : 09:00-13:00 * 연속간행물자료실 - 월~금요일 : 09:00-18:00 * 일반열람실 - 06:00~24:00",
+      "wd": "09:00–18:00",
+      "sa": "09:00–13:00",
+      "note": "Wednesdays 09:00–21:00. Reading rooms open 06:00–24:00.",
       "web": "http://lib.snu.ac.kr/libraries/law-library"
     },
     {
@@ -2648,7 +2663,12 @@
       "lat": 37.46406,
       "lon": 126.9546,
       "phone": "02-880-8502",
-      "hn": "* 단행본,영상자료실, 대출실 - 월~금요일 : 09:00-20:00 (방학중 09:00-18:00) - 주말, 공휴일 : 휴관 * 연속간행물실 - 월~금요일 : 09:00-20:00 - 주말, 공휴일 : 휴관",
+      "wd": "09:00–20:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "vac": {
+        "wd": "09:00–18:00"
+      },
       "web": "http://lib.snu.ac.kr/libraries/international-library"
     },
     {
@@ -2661,12 +2681,18 @@
       "lat": 37.46698,
       "lon": 126.95425,
       "phone": "02-880-1224",
-      "hn": "* 정보자료실, 공동학습실 - 학기중: 월~금 09:00~20:00 - 방학중: 월~금 09:00~18:00 - 주말, 공휴일 : 휴관 * 일반열람실 - 09:00~23:00 - 설(구정), 추석 연휴 휴관",
+      "wd": "09:00–20:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "vac": {
+        "wd": "09:00–18:00"
+      },
+      "note": "Reading rooms open 09:00–23:00. Closed during Lunar New Year and Chuseok holidays.",
       "web": "http://library.snu.ac.kr/libraries/veterinary-library"
     },
     {
       "id": "snu_amenity:9",
-      "en": "Shinyang Hall I Search Room",
+      "en": "Shinyang Hall II Search Room",
       "ko": "신양인문학술정보관 정보검색실",
       "c": "computer_room",
       "n": "4",
@@ -2743,7 +2769,7 @@
     },
     {
       "id": "snu_amenity:16",
-      "en": "Radio Astronomical Observatory Search Room",
+      "en": "Arts Research Building Search Room",
       "ko": "예술관연구동 정보검색실",
       "c": "computer_room",
       "n": "49",
@@ -2808,7 +2834,7 @@
     },
     {
       "id": "snu_amenity:24",
-      "en": "Faculty Research Center Search Room",
+      "en": "Emeritus Professor Research Room",
       "ko": "명예교수연구실",
       "c": "computer_room",
       "n": "150",
@@ -2818,7 +2844,7 @@
     },
     {
       "id": "snu_amenity:25",
-      "en": "College of Agricultural and Life SciencesSearch Room",
+      "en": "College of Agricultural and Life Sciences Search Room",
       "ko": "농업생명과학대학 정보검색실",
       "c": "computer_room",
       "n": "200",
@@ -2840,7 +2866,7 @@
     },
     {
       "id": "snu_amenity:27",
-      "en": "College of Liberal Arts Search Room",
+      "en": "College of Liberal Studies Search Room",
       "ko": "종합교육연구동 정보검색실",
       "c": "computer_room",
       "n": "220",
@@ -2916,7 +2942,7 @@
     },
     {
       "id": "snu_amenity:34",
-      "en": "Parking integrated control center",
+      "en": "Graduate Housing Search Room",
       "ko": "관악사 대학원 생활관 정보검색실",
       "c": "computer_room",
       "n": "906",
@@ -2927,7 +2953,7 @@
     },
     {
       "id": "snu_amenity:42",
-      "en": "Student Center Cafeteria(1F)",
+      "en": "Student Center Cafeteria",
       "ko": "학생회관식당",
       "c": "restaurant",
       "n": "63",
@@ -2935,14 +2961,15 @@
       "lat": 37.45932,
       "lon": 126.95058,
       "phone": "02-880-5543",
-      "wd": "08:00-10:00 11:00-14:30 17:00-19:00",
-      "sa": "11:30-14:00 17:00-19:00",
-      "su": "휴관",
-      "seats": 380
+      "wd": "08:00–10:00, 11:00–14:30, 17:00–19:00",
+      "sa": "11:30–14:00, 17:00–19:00",
+      "su": "Closed",
+      "seats": 380,
+      "photo": "5d7ec58f-c634-4f12-8616-fb1ba7475799"
     },
     {
       "id": "snu_amenity:43",
-      "en": "Cafeteria No.3(3F)",
+      "en": "3rd Cafeteria",
       "ko": "3식당",
       "c": "restaurant",
       "n": "75-1",
@@ -2950,10 +2977,11 @@
       "lat": 37.45647,
       "lon": 126.94851,
       "phone": "02-880-5545",
-      "wd": "11:00-14:00",
-      "sa": "휴관",
-      "su": "휴관",
-      "seats": 478
+      "wd": "11:00–14:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "seats": 478,
+      "photo": "7398e573-ad76-458d-8267-9b923ca8f872"
     },
     {
       "id": "snu_amenity:44",
@@ -2965,14 +2993,14 @@
       "lat": 37.46306,
       "lon": 126.95872,
       "phone": "02-881-9072",
-      "wd": "11:30~13:30; 17:30~19:00",
-      "sa": "휴점",
-      "su": "11:30~13:30; 17:30~19:00",
-      "hn": "Operator table has no breakfast interval. No per-row effective date."
+      "wd": "11:30–13:30, 17:30–19:00",
+      "sa": "Closed",
+      "su": "11:30–13:30, 17:30–19:00",
+      "photo": "86080b38-4e66-4f24-8132-57c8f978e905"
     },
     {
       "id": "snu_amenity:45",
-      "en": "Jahayeon Cafeteria(2F)",
+      "en": "Jahayeon Cafeteria",
       "ko": "자하연식당",
       "c": "restaurant",
       "n": "109",
@@ -2980,14 +3008,15 @@
       "lat": 37.46098,
       "lon": 126.95252,
       "phone": "02-880-7888",
-      "wd": "11:30-14:00 17:00-18:30",
-      "sa": "휴관",
-      "su": "휴관",
-      "seats": 268
+      "wd": "11:30–14:00, 17:00–18:30",
+      "sa": "Closed",
+      "su": "Closed",
+      "seats": 268,
+      "photo": "d8d3009e-52ef-42f2-a993-577a8df546d5"
     },
     {
       "id": "snu_amenity:46",
-      "en": "Engineering AND Research Center 2 Cafeteria",
+      "en": "Engineering Building #302 Cafeteria",
       "ko": "302동식당",
       "c": "restaurant",
       "n": "302",
@@ -2995,10 +3024,11 @@
       "lat": 37.44887,
       "lon": 126.95265,
       "phone": "02-880-1939",
-      "wd": "11:30-13:30 17:00-18:30",
-      "sa": "휴관",
-      "su": "휴관",
-      "seats": 300
+      "wd": "11:30–13:30, 17:00–18:30",
+      "sa": "Closed",
+      "su": "Closed",
+      "seats": 300,
+      "photo": "db3d550a-ee7d-4e9f-9884-2317d5d53041"
     },
     {
       "id": "snu_amenity:48",
@@ -3010,11 +3040,12 @@
       "lat": 37.46504,
       "lon": 126.95175,
       "phone": "02-880-8697",
-      "wd": "11:00-14:00",
-      "sa": "휴관",
-      "su": "휴관",
+      "wd": "11:00–14:00",
+      "sa": "Closed",
+      "su": "Closed",
       "seats": 280,
-      "st": "reopening_announced"
+      "st": "reopening_announced",
+      "photo": "055ac4c9-37cd-46cd-9d82-e029b2af907c"
     },
     {
       "id": "snu_amenity:50",
@@ -3026,14 +3057,15 @@
       "lat": 37.45647,
       "lon": 126.94851,
       "phone": "02-880-9358",
-      "wd": "11:00-14:00 17:00-19:00",
-      "sa": "휴관",
-      "su": "휴관",
-      "seats": 479
+      "wd": "11:00–14:00, 17:00–19:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "seats": 479,
+      "photo": "58f72a77-942e-4fbc-8748-385a1c47f300"
     },
     {
       "id": "snu_amenity:52",
-      "en": "Areumdri",
+      "en": "Areumdri Arts Cafeteria",
       "ko": "예술계식당",
       "c": "restaurant",
       "n": "74",
@@ -3041,10 +3073,11 @@
       "lat": 37.46193,
       "lon": 126.95312,
       "phone": "02-876-1006",
-      "wd": "11:30-14:00 17:00-18:30",
-      "sa": "휴관",
-      "su": "휴관",
-      "seats": 250
+      "wd": "11:30–14:00, 17:00–18:30",
+      "sa": "Closed",
+      "su": "Closed",
+      "seats": 250,
+      "photo": "cd9d7c22-3a1b-48a7-bffc-cd3790b20c74"
     },
     {
       "id": "snu_amenity:54",
@@ -3056,11 +3089,12 @@
       "lat": 37.46504,
       "lon": 126.95175,
       "phone": "02-878-8992",
-      "wd": "11:00-16:00",
-      "sa": "11:00-15:00",
-      "su": "휴관",
-      "hn": "- 평일 : 라스트 오더 18:50 - 토요일 : 라스트 오더 14:20 - 일요일 : 정기휴무 - 인스타: https://www.instagram.com/sarsha_snu/",
-      "web": "www.sarsha.co.kr"
+      "wd": "11:00–16:00",
+      "sa": "11:00–15:00",
+      "su": "Closed",
+      "note": "Last order: 18:50 on weekdays and 14:20 on Saturdays. Sundays are a regular closure day.",
+      "web": "www.sarsha.co.kr",
+      "photo": "27f3f8b2-4051-43ae-972a-3f285d20e45c"
     },
     {
       "id": "snu_amenity:56",
@@ -3072,9 +3106,10 @@
       "lat": 37.46504,
       "lon": 126.95175,
       "phone": "02-882-7005",
-      "wd": "매일 11:00-21:00",
-      "sa": "매일 11:00-21:00",
-      "su": "매일 11:00-21:00"
+      "wd": "11:00–21:00",
+      "sa": "11:00–21:00",
+      "su": "11:00–21:00",
+      "photo": "b90c1793-69ee-4329-a413-e93e0d5f05f2"
     },
     {
       "id": "snu_amenity:57",
@@ -3086,10 +3121,12 @@
       "lat": 37.46792,
       "lon": 126.95896,
       "phone": "02-880-0300",
-      "wd": "평일 07:00-09:30; 평일 11:30-14:00; 평일 17:30-21:00",
-      "sa": "주말 ?--; 주말 11:30-14:00; 주말 17:30-20:00",
-      "su": "주말 ?--; 주말 11:30-14:00; 주말 17:30-20:00",
-      "web": "https://www.snuco.com/html/restaurant/restaurant_etc.asp"
+      "wd": "07:00–09:30, 11:30–14:00, 17:30–21:00",
+      "sa": "11:30–14:00, 17:30–20:00",
+      "su": "11:30–14:00, 17:30–20:00",
+      "note": "Weekend breakfast hours are not stated.",
+      "web": "https://www.snuco.com/html/restaurant/restaurant_etc.asp",
+      "photo": "6525282c-d76d-478a-a5d1-1bde1aefd45a"
     },
     {
       "id": "snu_amenity:58",
@@ -3101,12 +3138,13 @@
       "lat": 37.46792,
       "lon": 126.95896,
       "phone": "02-880-0300",
-      "wd": "평일 11:30-14:00",
-      "web": "http://www.snuco.com/html/restaurant/restaurant_etc.asp"
+      "wd": "11:30–14:00",
+      "web": "http://www.snuco.com/html/restaurant/restaurant_etc.asp",
+      "photo": "2c0f118c-aac7-45a0-b1bf-ec7c2742d43a"
     },
     {
       "id": "snu_amenity:59",
-      "en": "E.LOUNGE(1F)",
+      "en": "E.LOUNGE",
       "ko": "이라운지 서울대점(1층)",
       "c": "restaurant",
       "n": "310",
@@ -3114,11 +3152,12 @@
       "lat": 37.44862,
       "lon": 126.95102,
       "phone": "02-875-0192",
-      "wd": "평일 11:30-20:00"
+      "wd": "11:30–20:00",
+      "photo": "665b089f-6259-48f9-b9ed-b374bc6288f7"
     },
     {
       "id": "snu_amenity:60",
-      "en": "Hue Gimbab",
+      "en": "J Gimbap",
       "ko": "제이김밥",
       "c": "restaurant",
       "n": "62-1",
@@ -3126,24 +3165,28 @@
       "lat": 37.45903,
       "lon": 126.95247,
       "phone": "02-882-3928",
-      "wd": "10:00-20:00 (15:00-17:00 브레이크타임)",
-      "sa": "10:30-15:00",
-      "su": "10:30-15:00"
+      "wd": "10:00–15:00, 17:00–20:00",
+      "sa": "10:30–15:00",
+      "su": "10:30–15:00",
+      "photo": "g-1a8753cd54957e03",
+      "pa": "전명진",
+      "pu": "https://maps.google.com/maps/contrib/117788576137174370812"
     },
     {
       "id": "snu_amenity:62",
-      "en": "Ourhome cafeteria",
+      "en": "Ourhome Cafeteria",
       "ko": "아워홈 식당",
       "c": "restaurant",
       "n": "901",
       "f": "1",
       "lat": 37.46204,
       "lon": 126.95782,
-      "wd": "08:00-09:30 11:30-13:30 17:30-19:30",
-      "sa": "08:00-09:30 11:30-13:30 17:30-19:30",
-      "su": "08:00-09:30 11:30-13:30 17:30-19:30",
-      "hn": "조식 08:00~09:30; 중식 11:30~13:30; 석식 17:30~19:30; see original table for merged weekend cells.",
-      "web": "http://dorm.snu.ac.kr/dk_board/dk_dormitory/dorm_content.php?ht_id=snu2_1_1"
+      "wd": "08:00–09:30, 11:30–13:30, 17:30–19:30",
+      "sa": "08:00–09:30, 11:30–13:30, 17:30–19:30",
+      "su": "08:00–09:30, 11:30–13:30, 17:30–19:30",
+      "note": "Serves breakfast, lunch and dinner on all days.",
+      "web": "http://dorm.snu.ac.kr/dk_board/dk_dormitory/dorm_content.php?ht_id=snu2_1_1",
+      "photo": "7f33372b-3762-4d92-affb-013f78120937"
     },
     {
       "id": "snu_amenity:63",
@@ -3155,12 +3198,13 @@
       "lat": 37.46588,
       "lon": 126.95952,
       "phone": "02-875-0240",
-      "wd": "평일 08:00-19:00",
-      "web": "https://www.snuco.com/html/restaurant/restaurant_info2_08.asp"
+      "wd": "08:00–19:00",
+      "web": "https://www.snuco.com/html/restaurant/restaurant_info2_08.asp",
+      "photo": "3f8005d2-d2f7-409c-a232-aa61928a64e1"
     },
     {
       "id": "snu_amenity:64",
-      "en": "MONTRER CHEF",
+      "en": "Montrer Chef",
       "ko": "몽뜨레셰프",
       "c": "restaurant",
       "n": "137-2",
@@ -3168,9 +3212,10 @@
       "lat": 37.46647,
       "lon": 126.95385,
       "phone": "02-877-6956",
-      "wd": "11:00-20:00",
-      "sa": "11:00-20:00",
-      "su": "휴관"
+      "wd": "11:00–20:00",
+      "sa": "11:00–20:00",
+      "su": "Closed",
+      "photo": "af325899-7f64-4468-8a60-e7e2552cafd0"
     },
     {
       "id": "snu_amenity:65",
@@ -3182,9 +3227,10 @@
       "lat": 37.46647,
       "lon": 126.95385,
       "phone": "02-878-5060",
-      "wd": "10:00-21:00",
-      "sa": "10:00-21:00",
-      "su": "10:00-21:00"
+      "wd": "10:00–21:00",
+      "sa": "10:00–21:00",
+      "su": "10:00–21:00",
+      "photo": "aba41a85-dc59-49a1-8a9a-98ddfc929b53"
     },
     {
       "id": "snu_amenity:66",
@@ -3196,11 +3242,12 @@
       "lat": 37.46451,
       "lon": 126.95424,
       "phone": "02-875-0240",
-      "wd": "평일 11:00-14:00; 평일 17:00-19:00"
+      "wd": "11:00–14:00, 17:00–19:00",
+      "photo": "d916fdd2-f01a-427a-aa81-707c26125dbb"
     },
     {
       "id": "snu_amenity:67",
-      "en": "Gong-Gan",
+      "en": "Gonggan",
       "ko": "공간",
       "c": "restaurant",
       "n": "30-2",
@@ -3208,14 +3255,15 @@
       "lat": 37.45727,
       "lon": 126.95079,
       "phone": "02-889-8956",
-      "wd": "11:00-18:30 (break-time 14:30-15:30)",
-      "sa": "휴관",
-      "su": "휴관",
-      "hn": "- 휴관일 : 토요일, 공휴일 휴관 - 좌석수 : 120석"
+      "wd": "11:00–14:30, 15:30–18:30",
+      "sa": "Closed",
+      "su": "Closed",
+      "note": "Seating for 120.",
+      "photo": "7407646a-e07a-474d-9129-6ba8c02c23db"
     },
     {
       "id": "snu_amenity:68",
-      "en": "Rakkujeong",
+      "en": "Rakgujeong",
       "ko": "락구정",
       "c": "restaurant",
       "n": "38",
@@ -3223,13 +3271,14 @@
       "lat": 37.4549,
       "lon": 126.95062,
       "phone": "02-875-8840",
-      "wd": "11:30-20:00",
-      "sa": "11:30-15:00",
-      "su": "휴관"
+      "wd": "11:30–20:00",
+      "sa": "11:30–15:00",
+      "su": "Closed",
+      "photo": "F_BUILD_0000278"
     },
     {
       "id": "snu_amenity:69",
-      "en": "SNU Faculty Club Korean Restaurant(1F)",
+      "en": "SNU Faculty Club Korean Restaurant",
       "ko": "교수회관식당(한식, 1층)",
       "c": "restaurant",
       "n": "65",
@@ -3237,11 +3286,12 @@
       "lat": 37.45781,
       "lon": 126.95387,
       "phone": "02-880-5241",
-      "wd": "평일 09:00-21:00"
+      "wd": "09:00–21:00",
+      "photo": "67b5f118-1769-411c-aca8-f8e408f4bcd3"
     },
     {
       "id": "snu_amenity:70",
-      "en": "SNU Faculty Club Western Restaurant(2F)",
+      "en": "SNU Faculty Club Western Restaurant",
       "ko": "교수회관식당(양식, 2층)",
       "c": "restaurant",
       "n": "65",
@@ -3249,11 +3299,12 @@
       "lat": 37.45781,
       "lon": 126.95387,
       "phone": "02-880-5239",
-      "wd": "평일 09:00-20:00"
+      "wd": "09:00–20:00",
+      "photo": "586a0f4f-6821-4cf2-a138-f3d4893f0a4f"
     },
     {
       "id": "snu_amenity:72",
-      "en": "Neutinamu Bldg. 137",
+      "en": "Cafe 137 by SNUCO",
       "ko": "카페137 by 스누코스",
       "c": "cafe",
       "n": "137-1",
@@ -3261,12 +3312,13 @@
       "lat": 37.4664,
       "lon": 126.95328,
       "phone": "02-880-5552",
-      "wd": "08:00-18:30",
-      "sa": "휴점 중",
-      "su": "휴관",
-      "hn": "대학원 연구실 세미나, 각종 모임 등이 있을 때 미리 예약하시면 coffee와 케익, 쿠키 등을 약속된 시간까지 정성껏 준비해 드립니다.",
+      "wd": "08:00–18:30",
+      "sa": "Closed",
+      "su": "Closed",
+      "note": "Seminar and meeting reservations accepted; coffee, cake and cookies are prepared for the agreed time.",
       "seats": 45,
-      "web": "https://www.snuco.com/html/restaurant/restaurant_cafe_01.asp"
+      "web": "https://www.snuco.com/html/restaurant/restaurant_cafe_01.asp",
+      "photo": "4d0758b5-79c2-4c06-a580-045122874f61"
     },
     {
       "id": "snu_amenity:73",
@@ -3278,9 +3330,9 @@
       "lat": 37.46394,
       "lon": 126.95905,
       "phone": "02-881-9084",
-      "wd": "매일 15:00-02:00",
-      "sa": "매일 15:00-02:00",
-      "su": "매일 15:00-02:00",
+      "wd": "15:00–02:00",
+      "sa": "15:00–02:00",
+      "su": "15:00–02:00",
       "web": "http://dorm.snu.ac.kr/dk_board/dk_dormitory/dorm_content.php?ht_id=snu2_1_1"
     },
     {
@@ -3293,7 +3345,7 @@
       "lat": 37.46353,
       "lon": 126.94973,
       "phone": "02-880-6244",
-      "wd": "평일 10:30-19:30",
+      "wd": "10:30–19:30",
       "web": "http://www.snuco.com/Comuser/store/dahyangmandang/cafe_info.asp"
     },
     {
@@ -3306,12 +3358,12 @@
       "lat": 37.459219,
       "lon": 126.94812,
       "phone": "02-884-2385",
-      "wd": "08:00-22:00",
-      "sa": "08:00-22:00",
-      "su": "08:00-22:00",
-      "hn": "08:00~22:00",
+      "wd": "08:00–22:00",
+      "sa": "08:00–22:00",
+      "su": "08:00–22:00",
       "seats": 105,
-      "web": "www.twosome.co.kr"
+      "web": "www.twosome.co.kr",
+      "photo": "2638dac2-5055-428e-9f59-5118f5e98ee7"
     },
     {
       "id": "snu_amenity:76",
@@ -3323,15 +3375,16 @@
       "lat": 37.45922,
       "lon": 126.95518,
       "phone": "02-882-8497",
-      "wd": "08:00-22:00",
-      "sa": "08:00-22:00",
-      "su": "08:00-22:00",
+      "wd": "08:00–22:00",
+      "sa": "08:00–22:00",
+      "su": "08:00–22:00",
       "seats": 135,
-      "web": "http://www.caffe-pascucci.co.kr/"
+      "web": "http://www.caffe-pascucci.co.kr/",
+      "photo": "F_BUILD_0000286"
     },
     {
       "id": "snu_amenity:77",
-      "en": "Neutinamu Dongwon Dining Hall",
+      "en": "Cafe 113 by SNUCO",
       "ko": "카페113 by 스누코스",
       "c": "cafe",
       "n": "113",
@@ -3339,11 +3392,11 @@
       "lat": 37.46504,
       "lon": 126.95175,
       "phone": "02-880-8694",
-      "wd": "08:15~17:45",
-      "sa": "휴무",
-      "su": "휴관",
-      "hn": "토요일·공휴일 휴무; Sunday is not separately specified by the image.",
-      "st": "reopening_announced"
+      "wd": "08:15–17:45",
+      "sa": "Closed",
+      "su": "Closed",
+      "st": "reopening_announced",
+      "photo": "F_BUILD_0000287"
     },
     {
       "id": "snu_amenity:78",
@@ -3355,14 +3408,15 @@
       "lat": 37.46193,
       "lon": 126.95312,
       "phone": "02-877-7186",
-      "wd": "매일 08:00-22:00",
-      "sa": "매일 08:00-22:00",
-      "su": "매일 08:00-22:00",
-      "web": "http://www.hollys.co.kr/"
+      "wd": "08:00–22:00",
+      "sa": "08:00–22:00",
+      "su": "08:00–22:00",
+      "web": "http://www.hollys.co.kr/",
+      "photo": "F_BUILD_0000288"
     },
     {
       "id": "snu_amenity:79",
-      "en": "Neutinamu Jahayeon",
+      "en": "Cafe 109 by SNUCO",
       "ko": "카페109 by 스누코스",
       "c": "cafe",
       "n": "109",
@@ -3370,10 +3424,11 @@
       "lat": 37.46098,
       "lon": 126.95252,
       "phone": "02-880-7889",
-      "wd": "08:30-18:30",
-      "sa": "휴관",
-      "su": "휴관",
-      "web": "https://www.snuco.com/html/restaurant/restaurant_cafe_10.asp"
+      "wd": "08:30–18:30",
+      "sa": "Closed",
+      "su": "Closed",
+      "web": "https://www.snuco.com/html/restaurant/restaurant_cafe_10.asp",
+      "photo": "F_BUILD_0000289"
     },
     {
       "id": "snu_amenity:80",
@@ -3385,16 +3440,18 @@
       "lat": 37.4626,
       "lon": 126.95335,
       "phone": "02-880-1613",
-      "wd": "음대(54동)리모델링 공사로 휴점(2023.9.1.~)",
-      "sa": "휴관",
-      "su": "휴관",
+      "wd": "Closed",
+      "sa": "Closed",
+      "su": "Closed",
+      "note": "Closed for renovation of Building 54 (music building) since 1 September 2023.",
       "seats": 40,
       "st": "closure_claim",
-      "web": "https://www.snuco.com/html/restaurant/restaurant_cafe_11.asp"
+      "web": "https://www.snuco.com/html/restaurant/restaurant_cafe_11.asp",
+      "photo": "F_BUILD_0000290"
     },
     {
       "id": "snu_amenity:81",
-      "en": "The Mug",
+      "en": "The Mug (Humanities)",
       "ko": "머그(인문대점)",
       "c": "cafe",
       "n": "4",
@@ -3402,8 +3459,10 @@
       "lat": 37.46089,
       "lon": 126.95326,
       "phone": "02-877-8568",
-      "wd": "평일 08:00-19:00",
-      "hn": "주말, 공휴일에는 영업하지 않습니다."
+      "wd": "08:00–19:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "photo": "d3f4889d-be6c-4cae-aa44-8afaa9f9d065"
     },
     {
       "id": "snu_amenity:82",
@@ -3415,10 +3474,11 @@
       "lat": 37.45932,
       "lon": 126.95058,
       "phone": "02-883-1791",
-      "wd": "평일 08:00-19:30",
-      "sa": "토요일 09:00-14:30",
-      "su": "일요일 09:00-14:30",
-      "web": "https://www.facebook.com/fluidcoffee/?fref=nf"
+      "wd": "08:00–19:30",
+      "sa": "09:00–14:30",
+      "su": "09:00–14:30",
+      "web": "https://www.facebook.com/fluidcoffee/?fref=nf",
+      "photo": "F_BUILD_0000292"
     },
     {
       "id": "snu_amenity:83",
@@ -3430,8 +3490,9 @@
       "lat": 37.4594,
       "lon": 126.95199,
       "phone": "02-880-5546",
-      "wd": "평일 08:00-19:00",
-      "st": "closure_announced"
+      "wd": "08:00–19:00",
+      "st": "closure_announced",
+      "photo": "F_BUILD_0000293"
     },
     {
       "id": "snu_amenity:85",
@@ -3443,8 +3504,9 @@
       "lat": 37.45962,
       "lon": 126.95479,
       "phone": "02-878-8880",
-      "wd": "평일 08:00-21:00",
-      "sa": "토요일 09:00-18:00"
+      "wd": "08:00–21:00",
+      "sa": "09:00–18:00",
+      "photo": "F_BUILD_0000295"
     },
     {
       "id": "snu_amenity:86",
@@ -3456,7 +3518,8 @@
       "lat": 37.46073,
       "lon": 126.9557,
       "phone": "02-889-6946",
-      "wd": "평일 08:30-19:00"
+      "wd": "08:30–19:00",
+      "photo": "F_BUILD_0000296"
     },
     {
       "id": "snu_amenity:87",
@@ -3468,9 +3531,10 @@
       "lat": 37.46182,
       "lon": 126.95189,
       "phone": "02-887-2060",
-      "wd": "평일 08:00-20:00",
-      "sa": "토요일 10:00-18:00",
-      "web": "http://blog.naver.com/snu_eyagi"
+      "wd": "08:00–20:00",
+      "sa": "10:00–18:00",
+      "web": "http://blog.naver.com/snu_eyagi",
+      "photo": "F_BUILD_0000297"
     },
     {
       "id": "snu_amenity:89",
@@ -3482,10 +3546,11 @@
       "lat": 37.46204,
       "lon": 126.95782,
       "phone": "02-881-9204",
-      "wd": "매일 07:30-21:00",
-      "sa": "매일 07:30-21:00",
-      "su": "매일 07:30-21:00",
-      "web": "http://dorm.snu.ac.kr/dk_board/dk_dormitory/dorm_content.php?ht_id=snu2_1_1"
+      "wd": "07:30–21:00",
+      "sa": "07:30–21:00",
+      "su": "07:30–21:00",
+      "web": "http://dorm.snu.ac.kr/dk_board/dk_dormitory/dorm_content.php?ht_id=snu2_1_1",
+      "photo": "F_BUILD_0000299"
     },
     {
       "id": "snu_amenity:90",
@@ -3496,9 +3561,10 @@
       "f": "B1",
       "lat": 37.46588,
       "lon": 126.95952,
-      "wd": "09:00-18:00",
-      "sa": "09:00-18:00",
-      "su": "09:00-18:00"
+      "wd": "09:00–18:00",
+      "sa": "09:00–18:00",
+      "su": "09:00–18:00",
+      "photo": "c837c5a2-767e-4a97-b53b-49701448265f"
     },
     {
       "id": "snu_amenity:91",
@@ -3510,11 +3576,13 @@
       "lat": 37.4665,
       "lon": 126.94969,
       "phone": "02-877-8892",
-      "hn": "- 휴관일 : 토요일, 공휴일 휴관 - 좌석수 : 없음(포장 전용)"
+      "sa": "Closed",
+      "note": "Closed on public holidays. Takeout only, no seating.",
+      "photo": "53d3f96b-f554-4105-876b-e6d99b1cd494"
     },
     {
       "id": "snu_amenity:92",
-      "en": "Wellstory cafe",
+      "en": "Wellstory Cafe",
       "ko": "웰스토리 카페",
       "c": "cafe",
       "n": "220",
@@ -3522,7 +3590,8 @@
       "lat": 37.46451,
       "lon": 126.95424,
       "phone": "02-875-0240",
-      "wd": "평일 10:00-18:00"
+      "wd": "10:00–18:00",
+      "photo": "F_BUILD_0000302"
     },
     {
       "id": "snu_amenity:93",
@@ -3534,13 +3603,14 @@
       "lat": 37.46427,
       "lon": 126.95487,
       "phone": "02-875-6674",
-      "wd": "평일 08:30-21:00",
-      "sa": "토요일 10:00-19:00",
-      "web": "http://cnn-cafe.com/index.asp"
+      "wd": "08:30–21:00",
+      "sa": "10:00–19:00",
+      "web": "http://cnn-cafe.com/index.asp",
+      "photo": "F_BUILD_0000303"
     },
     {
       "id": "snu_amenity:94",
-      "en": "Coffee&Tea",
+      "en": "Coffee & Tea",
       "ko": "커피앤티",
       "c": "cafe",
       "n": "16-1",
@@ -3548,9 +3618,10 @@
       "lat": 37.46271,
       "lon": 126.951,
       "phone": "02-871-5282",
-      "wd": "평일 08:00-21:00",
-      "sa": "주말 10:00-18:00",
-      "su": "주말 10:00-18:00"
+      "wd": "08:00–21:00",
+      "sa": "10:00–18:00",
+      "su": "10:00–18:00",
+      "photo": "d6eecb1b-078b-4c33-a5dd-04a6ac9700b8"
     },
     {
       "id": "snu_amenity:95",
@@ -3562,12 +3633,13 @@
       "lat": 37.45619,
       "lon": 126.94976,
       "phone": "02-888-8840",
-      "wd": "평일 08:00-21:00",
-      "sa": "토요일 09:00-18:00"
+      "wd": "08:00–21:00",
+      "sa": "09:00–18:00",
+      "photo": "F_BUILD_0000305"
     },
     {
       "id": "snu_amenity:96",
-      "en": "The Mug",
+      "en": "The Mug (Engineering)",
       "ko": "머그(공대점)",
       "c": "cafe",
       "n": "44-1",
@@ -3575,8 +3647,10 @@
       "lat": 37.4552,
       "lon": 126.95206,
       "phone": "02-883-2558",
-      "wd": "평일 08:00-19:00",
-      "hn": "주말, 공휴일에는 영업하지 않습니다."
+      "wd": "08:00–19:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "photo": "F_BUILD_0000306"
     },
     {
       "id": "snu_amenity:97",
@@ -3588,12 +3662,13 @@
       "lat": 37.45769,
       "lon": 126.94868,
       "phone": "02-882-4578",
-      "wd": "평일 08:00-20:00",
-      "sa": "토요일 09:00-18:00"
+      "wd": "08:00–20:00",
+      "sa": "09:00–18:00",
+      "photo": "F_BUILD_0000307"
     },
     {
       "id": "snu_amenity:99",
-      "en": "Rouge Snack",
+      "en": "Lounge Snack",
       "ko": "라운지스낵",
       "c": "cafe",
       "n": "63",
@@ -3601,9 +3676,10 @@
       "lat": 37.45932,
       "lon": 126.95058,
       "phone": "02-880-6787",
-      "wd": "07:30-19:00",
-      "sa": "휴점",
-      "su": "휴점"
+      "wd": "07:30–19:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "photo": "F_BUILD_0000309"
     },
     {
       "id": "snu_amenity:100",
@@ -3615,10 +3691,11 @@
       "lat": 37.45903,
       "lon": 126.95247,
       "phone": "02-875-8292",
-      "wd": "07:00-21:00",
-      "sa": "07:30-20:00",
-      "su": "07:30-20:00",
-      "web": "http://www.paris.co.kr/main/"
+      "wd": "07:00–21:00",
+      "sa": "07:30–20:00",
+      "su": "07:30–20:00",
+      "web": "http://www.paris.co.kr/main/",
+      "photo": "F_BUILD_0000310"
     },
     {
       "id": "snu_amenity:101",
@@ -3630,14 +3707,15 @@
       "lat": 37.46149,
       "lon": 126.9581,
       "phone": "02-881-9211",
-      "wd": "평일 07:00-23:00",
-      "sa": "주말 08:00-22:00",
-      "su": "주말 08:00-22:00",
-      "web": "http://www.shillabakery.com/shop/main/index.php"
+      "wd": "07:00–23:00",
+      "sa": "08:00–22:00",
+      "su": "08:00–22:00",
+      "web": "http://www.shillabakery.com/shop/main/index.php",
+      "photo": "F_BUILD_0000311"
     },
     {
       "id": "snu_amenity:107",
-      "en": "SNUCO(Student Center)",
+      "en": "SNUCO (Student Center)",
       "ko": "학생회관 편의점",
       "c": "convenience_store",
       "n": "63",
@@ -3645,10 +3723,12 @@
       "lat": 37.45932,
       "lon": 126.95058,
       "phone": "02-880-5531",
-      "wd": "24시간 유인 08:00~19:00",
-      "sa": "24시간 유인 09:00~18:00(학기) 09:00~14:00(방학)",
-      "su": "24시간",
-      "web": "https://www.snuco.com/html/store/store_eat.asp"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "note": "Staffed 08:00–19:00 on weekdays. Staffed 09:00–18:00 on Saturdays during the semester and 09:00–14:00 during vacations. Self-service at other times.",
+      "web": "https://www.snuco.com/html/store/store_eat.asp",
+      "photo": "42e6675b-23cb-4041-bae0-90f05b4d8ff4"
     },
     {
       "id": "snu_amenity:108",
@@ -3660,10 +3740,11 @@
       "lat": 37.46744,
       "lon": 126.95365,
       "phone": "02-880-1222",
-      "wd": "09:00~18:00",
-      "sa": "휴무",
-      "su": "휴무",
-      "web": "https://www.snuco.com/html/store/store_eat.asp"
+      "wd": "09:00–18:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "web": "https://www.snuco.com/html/store/store_eat.asp",
+      "photo": "F_BUILD_0000318"
     },
     {
       "id": "snu_amenity:109",
@@ -3675,10 +3756,16 @@
       "lat": 37.45903,
       "lon": 126.95247,
       "phone": "02-873-4517",
-      "wd": "07:00-22:00 (방학 08:00-21:00)",
-      "sa": "07:00-22:00 (방학 08:00-21:00)",
-      "su": "07:00-22:00 (방학 08:00-21:00)",
-      "web": "http://cu.bgfretail.com/index.do"
+      "wd": "07:00–22:00",
+      "sa": "07:00–22:00",
+      "su": "07:00–22:00",
+      "vac": {
+        "wd": "08:00–21:00",
+        "sa": "08:00–21:00",
+        "su": "08:00–21:00"
+      },
+      "web": "http://cu.bgfretail.com/index.do",
+      "photo": "F_BUILD_0000319"
     },
     {
       "id": "snu_amenity:111",
@@ -3690,10 +3777,11 @@
       "lat": 37.45016,
       "lon": 126.95259,
       "phone": "02-880-1931",
-      "wd": "평일 08:00-22:00",
-      "sa": "주말 09:00-18:00",
-      "su": "주말 09:00-18:00",
-      "web": "http://cu.bgfretail.com/index.do"
+      "wd": "08:00–22:00",
+      "sa": "09:00–18:00",
+      "su": "09:00–18:00",
+      "web": "http://cu.bgfretail.com/index.do",
+      "photo": "F_BUILD_0000321"
     },
     {
       "id": "snu_amenity:112",
@@ -3705,14 +3793,15 @@
       "lat": 37.46149,
       "lon": 126.9581,
       "phone": "02-881-9215",
-      "wd": "24시간",
-      "sa": "24 시간",
-      "su": "24 시간",
-      "web": "http://dorm.snu.ac.kr/dk_board/dk_dormitory/dorm_content.php?ht_id=snu2_1_1"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "web": "http://dorm.snu.ac.kr/dk_board/dk_dormitory/dorm_content.php?ht_id=snu2_1_1",
+      "photo": "F_BUILD_0000322"
     },
     {
       "id": "snu_amenity:113",
-      "en": "SNUCO(Dormitory)",
+      "en": "SNUCO (Dormitory)",
       "ko": "기숙사 편의점",
       "c": "convenience_store",
       "n": "919A",
@@ -3720,15 +3809,16 @@
       "lat": 37.46306,
       "lon": 126.95872,
       "phone": "02-881-9068",
-      "wd": "24시간 유인 08:00~24:00",
-      "sa": "24시간 유인 08:00~01:00",
-      "su": "24시간 유인 08:00~01:00",
-      "hn": "24시간; 08:00~24:00 유인 운영",
-      "web": "http://dorm.snu.ac.kr/dk_board/dk_dormitory/dorm_content.php?ht_id=snu2_1_1"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "note": "Staffed 08:00–24:00 on weekdays and 08:00–01:00 on weekends. Self-service at other times.",
+      "web": "http://dorm.snu.ac.kr/dk_board/dk_dormitory/dorm_content.php?ht_id=snu2_1_1",
+      "photo": "F_BUILD_0000323"
     },
     {
       "id": "snu_amenity:114",
-      "en": "SNUCO(Family Dormitory)",
+      "en": "SNUCO (Family Dormitory)",
       "ko": "스누코(가족생활동)",
       "c": "convenience_store",
       "n": "933",
@@ -3736,10 +3826,11 @@
       "lat": 37.46679,
       "lon": 126.95911,
       "phone": "02-876-1741",
-      "wd": "평일 09:00-22:00",
-      "sa": "주말 09:00-21:00",
-      "su": "주말 09:00-21:00",
-      "web": "https://www.snuco.com/html/store/store_eat.asp"
+      "wd": "09:00–22:00",
+      "sa": "09:00–21:00",
+      "su": "09:00–21:00",
+      "web": "https://www.snuco.com/html/store/store_eat.asp",
+      "photo": "F_BUILD_0000324"
     },
     {
       "id": "snu_amenity:115",
@@ -3751,7 +3842,8 @@
       "lat": 37.46588,
       "lon": 126.95952,
       "phone": "02-871-8977",
-      "web": "https://www.7-eleven.co.kr/"
+      "web": "https://www.7-eleven.co.kr/",
+      "photo": "F_BUILD_0000325"
     },
     {
       "id": "snu_amenity:117",
@@ -3763,10 +3855,11 @@
       "lat": 37.46271,
       "lon": 126.951,
       "phone": "070-4143-2558",
-      "wd": "24시간",
-      "sa": "24 시간",
-      "su": "24 시간",
-      "web": "http://cu.bgfretail.com/index.do"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "web": "http://cu.bgfretail.com/index.do",
+      "photo": "F_BUILD_0000327"
     },
     {
       "id": "snu_amenity:118",
@@ -3778,12 +3871,13 @@
       "lat": 37.46328,
       "lon": 126.95015,
       "phone": "02-880-5557",
-      "wd": "평일 09:00-19:00",
-      "web": "https://www.snuco.com/html/store/store_eat.asp"
+      "wd": "09:00–19:00",
+      "web": "https://www.snuco.com/html/store/store_eat.asp",
+      "photo": "4f11ac30-6969-41ce-864e-e59170a46e49"
     },
     {
       "id": "snu_amenity:119",
-      "en": "SNUCO(Dongwon)",
+      "en": "SNUCO (Dongwon)",
       "ko": "동원관 편의점",
       "c": "convenience_store",
       "n": "113",
@@ -3791,9 +3885,9 @@
       "lat": 37.46504,
       "lon": 126.95175,
       "phone": "02-880-8696",
-      "wd": "09:00~18:00",
-      "sa": "휴무",
-      "su": "휴무",
+      "wd": "09:00–18:00",
+      "sa": "Closed",
+      "su": "Closed",
       "web": "https://www.snuco.com/html/store/store_eat.asp"
     },
     {
@@ -3806,14 +3900,15 @@
       "lat": 37.45619,
       "lon": 126.94976,
       "phone": "070-4249-9993",
-      "wd": "08:00-23:00",
-      "sa": "08:00-23:00",
-      "su": "08:00-23:00",
-      "web": "http://cu.bgfretail.com/index.do"
+      "wd": "08:00–23:00",
+      "sa": "08:00–23:00",
+      "su": "08:00–23:00",
+      "web": "http://cu.bgfretail.com/index.do",
+      "photo": "F_BUILD_0000328"
     },
     {
       "id": "snu_amenity:121",
-      "en": "SNUCO(No.3 Cafeteria)",
+      "en": "SNUCO (No. 3 Cafeteria)",
       "ko": "3식당 편의점",
       "c": "convenience_store",
       "n": "75-1",
@@ -3821,14 +3916,16 @@
       "lat": 37.45647,
       "lon": 126.94851,
       "phone": "02-880-5549",
-      "wd": "24시간 유인 10:00~19:00",
-      "sa": "24시간",
-      "su": "24시간",
-      "web": "https://www.snuco.com/html/store/store_eat.asp"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "note": "Staffed 10:00–19:00 on weekdays. Self-service at other times.",
+      "web": "https://www.snuco.com/html/store/store_eat.asp",
+      "photo": "F_BUILD_0000329"
     },
     {
       "id": "snu_amenity:202",
-      "en": "College of Science Fitness Center",
+      "en": "POSCO Fitness Center",
       "ko": "포스코 체력단련실",
       "c": "sports",
       "n": "501",
@@ -3836,12 +3933,15 @@
       "lat": 37.46015,
       "lon": 126.9485,
       "phone": "02-880-1342",
-      "hn": "07:30~22:30",
-      "web": "http://spolex.snu.ac.kr/web/board/bbs/board.php?bo_table=introduce&wr_id=2&menu_loc=1661"
+      "wd": "07:30–22:30",
+      "sa": "07:30–22:30",
+      "su": "07:30–22:30",
+      "web": "http://spolex.snu.ac.kr/web/board/bbs/board.php?bo_table=introduce&wr_id=2&menu_loc=1661",
+      "photo": "F_BUILD_0000237"
     },
     {
       "id": "snu_amenity:207",
-      "en": "Student Center Commemorative",
+      "en": "flex63 (Gifts, Stationery)",
       "ko": "flex63 (기념품, 문구)",
       "c": "gift_shop",
       "n": "63",
@@ -3849,14 +3949,15 @@
       "lat": 37.45932,
       "lon": 126.95058,
       "phone": "02-880-5533",
-      "wd": "08:30~18:30",
-      "sa": "10:00~17:00",
-      "su": "휴무",
-      "web": "https://www.snuco.com/html/store/store_goods.asp"
+      "wd": "08:30–18:30",
+      "sa": "10:00–17:00",
+      "su": "Closed",
+      "web": "https://www.snuco.com/html/store/store_goods.asp",
+      "photo": "58cb01c9-31a4-448b-ae00-b61f54b64ad9"
     },
     {
       "id": "snu_amenity:208",
-      "en": "Student Center Stationary Shop",
+      "en": "Student Center Stationery Shop",
       "ko": "학생회관 문구점",
       "c": "stationery",
       "n": "63",
@@ -3864,13 +3965,14 @@
       "lat": 37.45932,
       "lon": 126.95058,
       "phone": "02-880-5538",
-      "wd": "평일 09:00-18:30",
-      "sa": "토요일 10:00-17:00",
-      "web": "https://www.snuco.com/html/store/store_goods_01.asp"
+      "wd": "09:00–18:30",
+      "sa": "10:00–17:00",
+      "web": "https://www.snuco.com/html/store/store_goods_01.asp",
+      "photo": "ee84b2dc-acbe-48ce-9042-a56ed17c259a"
     },
     {
       "id": "snu_amenity:209",
-      "en": "SNUPlex",
+      "en": "SNUPlex (Souvenirs & Stationery)",
       "ko": "스누플렉스(기념품/문구)",
       "c": "stationery",
       "n": "101",
@@ -3878,12 +3980,13 @@
       "lat": 37.46328,
       "lon": 126.95015,
       "phone": "02-880-5557",
-      "wd": "평일 09:00-18:30",
-      "web": "https://www.snuco.com/html/store/store_goods_01.asp"
+      "wd": "09:00–18:30",
+      "web": "https://www.snuco.com/html/store/store_goods_01.asp",
+      "photo": "F_BUILD_0000243"
     },
     {
       "id": "snu_amenity:210",
-      "en": "Student Center Book store",
+      "en": "Student Center Bookstore",
       "ko": "학생회관서점",
       "c": "bookstore",
       "n": "63",
@@ -3891,11 +3994,11 @@
       "lat": 37.45932,
       "lon": 126.95058,
       "phone": "02-880-8581",
-      "wd": "09:00~18:00",
-      "sa": "휴점",
-      "su": "휴점",
-      "hn": "월~금 08:30 ~ 19:00 토 10:00 ~ 17:00 일요일 휴무",
-      "web": "http://www.kyobobook.co.kr/storen/MainStore.laf?SITE=72&Kc=GNHHNOoffstore&orderClick=rvd"
+      "wd": "08:30–19:00",
+      "sa": "10:00–17:00",
+      "su": "Closed",
+      "web": "http://www.kyobobook.co.kr/storen/MainStore.laf?SITE=72&Kc=GNHHNOoffstore&orderClick=rvd",
+      "photo": "2634d764-433e-4bf4-be7a-d1165a1e049b"
     },
     {
       "id": "snu_amenity:211",
@@ -3907,12 +4010,13 @@
       "lat": 37.45903,
       "lon": 126.95247,
       "phone": "02-872-5535",
-      "wd": "평일 09:00-20:00",
-      "sa": "토요일 10:00-15:00"
+      "wd": "09:00–20:00",
+      "sa": "10:00–15:00",
+      "photo": "a5fd3a32-f34c-4eeb-b612-2b27d0667aa9"
     },
     {
       "id": "snu_amenity:542",
-      "en": "Cafeteria No.3(4F)",
+      "en": "3rd Cafeteria Observation Deck",
       "ko": "전망대 3식당(4층)",
       "c": "restaurant",
       "n": "75-1",
@@ -3920,13 +4024,14 @@
       "lat": 37.45647,
       "lon": 126.94851,
       "phone": "02-880-5545",
-      "wd": "매일 11:30-13:30; 매일 17:00-19:00",
-      "sa": "매일 11:30-13:30; 매일 17:00-19:00",
-      "su": "매일 11:30-13:30; 매일 17:00-19:00"
+      "wd": "11:30–13:30, 17:00–19:00",
+      "sa": "11:30–13:30, 17:00–19:00",
+      "su": "11:30–13:30, 17:00–19:00",
+      "photo": "37ebe6f9-0df8-4ea1-ae98-7bfd8dd2e9b6"
     },
     {
       "id": "snu_amenity:546",
-      "en": "SNUCO(University Library)",
+      "en": "GS25 University Library",
       "ko": "GS25 중앙도서관점",
       "c": "convenience_store",
       "n": "62",
@@ -3934,14 +4039,14 @@
       "lat": 37.4594,
       "lon": 126.95199,
       "phone": "02-880-5548",
-      "wd": "24시간 운영, 연중무휴",
-      "sa": "24시간 운영, 연중무휴",
-      "su": "24시간 운영, 연중무휴",
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
       "st": "reopening_announced"
     },
     {
       "id": "snu_amenity:547",
-      "en": "SNUCO(Building No. 500)",
+      "en": "SNUCO (Building No. 500)",
       "ko": "500동 편의점",
       "c": "convenience_store",
       "n": "500A",
@@ -3949,13 +4054,15 @@
       "lat": 37.459219,
       "lon": 126.94812,
       "phone": "02-880-5556",
-      "wd": "24시간 유인 08:30~18:30",
-      "sa": "24시간",
-      "su": "24시간"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "note": "Staffed 08:30–18:30 on weekdays. Self-service at other times.",
+      "photo": "d85bd0d5-3226-42d5-ae22-ab834a19ece2"
     },
     {
       "id": "snu_amenity:548",
-      "en": "SNUCO(Building No. 220)",
+      "en": "SNUCO (Building No. 220)",
       "ko": "220동 편의점",
       "c": "convenience_store",
       "n": "220",
@@ -3963,9 +4070,12 @@
       "lat": 37.46451,
       "lon": 126.95424,
       "phone": "02-880-5253",
-      "wd": "08:30~19:00(학기) 09:30~18:30(방학)",
-      "sa": "휴무",
-      "su": "휴무"
+      "wd": "08:30–19:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "vac": {
+        "wd": "09:30–18:30"
+      }
     },
     {
       "id": "snu_amenity:585",
@@ -3977,11 +4087,11 @@
       "lat": 37.46073,
       "lon": 126.9557,
       "phone": "02-889-6946",
-      "wd": "평일 11:00-14:00; 평일 17:00-19:00"
+      "wd": "11:00–14:00, 17:00–19:00"
     },
     {
       "id": "snu_amenity:588",
-      "en": "StudentCenter Cafeteria(BF1)",
+      "en": "Student Center Cafeteria",
       "ko": "학생회관식당",
       "c": "restaurant",
       "n": "63",
@@ -3989,15 +4099,16 @@
       "lat": 37.45932,
       "lon": 126.95058,
       "phone": "02-880-5543",
-      "wd": "24시간 운영 (간편식 제공)",
-      "sa": "24시간 운영 (간편식 제공)",
-      "su": "24시간 운영 (간편식 제공)",
-      "hn": "- 좌석수 : 68석",
-      "seats": 68
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "note": "Ready-made simple meals available. Seating for 68.",
+      "seats": 68,
+      "photo": "26edd853-b0af-4be1-aa67-f96825480fff"
     },
     {
       "id": "snu_amenity:589",
-      "en": "Jahayeon Cafeteria(3F)",
+      "en": "Jahayeon Cafeteria",
       "ko": "자하연식당",
       "c": "restaurant",
       "n": "109",
@@ -4005,14 +4116,16 @@
       "lat": 37.46098,
       "lon": 126.95252,
       "phone": "02-880-7888",
-      "wd": "11:30-14:00 저녁은 단체예약 운영 (예약문의 880-7889)",
-      "sa": "휴관",
-      "su": "휴관",
-      "seats": 148
+      "wd": "11:30–14:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "note": "Dinner is for group reservations only. Reservation enquiries: 880-7889.",
+      "seats": 148,
+      "photo": "6d177987-2813-4bf8-9ea9-239e1684251a"
     },
     {
       "id": "snu_amenity:637",
-      "en": "Agriculture Life Sciences Li",
+      "en": "Agriculture and Life Sciences Library",
       "ko": "농학도서관",
       "c": "library",
       "n": "75-1",
@@ -4020,7 +4133,10 @@
       "lat": 37.45647,
       "lon": 126.94851,
       "phone": "02-880-4774",
-      "hn": "자료실 - 월~금요일 : 09:00-18:00 - 주말, 공휴일 : 휴관 일반열람실 - 06:00~23:00 - 설(구정), 추석 연휴 휴관 공동학습실 2실 - 월~금요일 : 09:00-18:00",
+      "wd": "09:00–18:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "note": "Reading rooms open 06:00–23:00. Closed during Lunar New Year and Chuseok holidays.",
       "web": "http://library.snu.ac.kr/libraries/agriculture-library"
     },
     {
@@ -4033,14 +4149,15 @@
       "lat": 37.45016,
       "lon": 126.95259,
       "phone": "02-871-9329",
-      "wd": "평일 07:00-22:00",
-      "sa": "주말 08:00-22:00",
-      "su": "주말 08:00-22:00",
-      "web": "http://www.quiznos.co.kr/"
+      "wd": "07:00–22:00",
+      "sa": "08:00–22:00",
+      "su": "08:00–22:00",
+      "web": "http://www.quiznos.co.kr/",
+      "photo": "9005bafa-cfd8-4f28-9f35-29492324f001"
     },
     {
       "id": "snu_amenity:666",
-      "en": "BBQ Cafe Premium",
+      "en": "BBQ Premium",
       "ko": "BBQ 프리미엄",
       "c": "restaurant",
       "n": "38",
@@ -4048,10 +4165,11 @@
       "lat": 37.4549,
       "lon": 126.95062,
       "phone": "02-878-6690",
-      "wd": "11:00-21:00",
-      "sa": "11:00-20:00",
-      "su": "11:00-20:00",
-      "web": "https://www.bbq.co.kr/"
+      "wd": "11:00–21:00",
+      "sa": "11:00–20:00",
+      "su": "11:00–20:00",
+      "web": "https://www.bbq.co.kr/",
+      "photo": "19a55347-7f0e-4b48-8b92-8d380a182eaf"
     },
     {
       "id": "snu_amenity:668",
@@ -4063,10 +4181,11 @@
       "lat": 37.45903,
       "lon": 126.95247,
       "phone": "02-877-8444",
-      "wd": "매일 08:00-22:00",
-      "sa": "매일 08:00-22:00",
-      "su": "매일 08:00-22:00",
-      "web": "https://www.lotteria.com/"
+      "wd": "08:00–22:00",
+      "sa": "08:00–22:00",
+      "su": "08:00–22:00",
+      "web": "https://www.lotteria.com/",
+      "photo": "1bab83b3-624d-4dd2-a1d9-8203090af52d"
     },
     {
       "id": "snu_amenity:671",
@@ -4078,11 +4197,11 @@
       "lat": 37.45932,
       "lon": 126.95058,
       "phone": "02-880-5537",
-      "wd": "평일 09:00-17:30"
+      "wd": "09:00–17:30"
     },
     {
       "id": "snu_amenity:748",
-      "en": "파란코끼리",
+      "en": "Blue Elephant",
       "ko": "파란코끼리",
       "c": "restaurant",
       "n": "16-1",
@@ -4090,11 +4209,15 @@
       "lat": 37.46271,
       "lon": 126.951,
       "phone": "02-878-8020",
-      "hn": "휴무: 방학기간 토,일"
+      "vac": {
+        "sa": "Closed",
+        "su": "Closed"
+      },
+      "photo": "8ef5eca0-8392-423d-92d0-bd7cd429970f"
     },
     {
       "id": "snu_amenity:756",
-      "en": "Faculty Research Center Search Room",
+      "en": "Emeritus Professor Research Room",
       "ko": "명예교수연구실",
       "c": "computer_room",
       "n": "150",
@@ -4104,7 +4227,7 @@
     },
     {
       "id": "snu_amenity:813",
-      "en": "7Eleven",
+      "en": "7-Eleven",
       "ko": "세븐일레븐 서울대공학관점",
       "c": "convenience_store",
       "n": "44-1",
@@ -4114,20 +4237,21 @@
     },
     {
       "id": "snu_amenity:816",
-      "en": "Poke all day",
+      "en": "Poke All Day",
       "ko": "포케올데이 서울대공대점",
       "c": "restaurant",
       "n": "44-1",
       "f": "1",
       "lat": 37.4552,
       "lon": 126.95206,
-      "wd": "09:00~20:00 (14:00~16:00 브레이크타임)",
-      "sa": "휴무",
-      "su": "휴무"
+      "wd": "09:00–14:00, 16:00–20:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "photo": "928ef37c-3a0d-46fa-849a-7b9f061870c2"
     },
     {
       "id": "snu_amenity:817",
-      "en": "10inch Sandwich&Coffee",
+      "en": "10inch Sandwich & Coffee",
       "ko": "10인치 샌드위치",
       "c": "cafe",
       "n": "900",
@@ -4135,7 +4259,8 @@
       "lat": 37.46149,
       "lon": 126.9581,
       "phone": "02-881-9211",
-      "hn": "메뉴 : 샌드위치, 커피, 빵, 음료 등"
+      "note": "Menu: sandwiches, coffee, bread and drinks.",
+      "photo": "976fa571-3958-4ae9-9b2a-2ea28cb74044"
     },
     {
       "id": "snu_amenity:818",
@@ -4146,11 +4271,14 @@
       "f": "1",
       "lat": 37.4666,
       "lon": 126.95255,
-      "hn": "- 휴관일 : 토요일, 일요일, 공휴일 - 메뉴 : 수제샐러드, 커피, 생과일 착즙주스, 에이드, 프라페, 베이커리 디져트 등 - 시그니쳐 : 생과일 착즙주스(오렌지, 자몽, 수박주스 등)"
+      "sa": "Closed",
+      "su": "Closed",
+      "note": "Signature drinks: fresh-squeezed fruit juices, such as orange, grapefruit and watermelon. Menu also includes handmade salads, coffee, ades, frappés and bakery desserts.",
+      "photo": "08185bf0-b0f0-4a89-9874-382754a1ea47"
     },
     {
       "id": "snu_amenity:819",
-      "en": "Shinyang Hall II(College of Humanities)",
+      "en": "Shinyang Hall II (College of Humanities)",
       "ko": "인문대학 신양학술정보관",
       "c": "study_space",
       "n": "4",
@@ -4160,18 +4288,18 @@
     },
     {
       "id": "snu_amenity:820",
-      "en": "Shinyang Hall II(College of Humanities)",
+      "en": "Shinyang Hall II (College of Humanities)",
       "ko": "인문대학 신양학술정보관",
       "c": "study_space",
       "n": "4",
       "f": "2",
       "lat": 37.46089,
       "lon": 126.95326,
-      "hn": "음식물 취식 불가"
+      "note": "Eating food is not allowed."
     },
     {
       "id": "snu_amenity:821",
-      "en": "Shinyang Hall III(College of Social Sciences)",
+      "en": "Shinyang Hall III (College of Social Sciences)",
       "ko": "사회대학 신양학술정보관",
       "c": "study_space",
       "n": "16-1",
@@ -4181,7 +4309,7 @@
     },
     {
       "id": "snu_amenity:822",
-      "en": "Shinyang Hall III(College of Social Sciences)",
+      "en": "Shinyang Hall III (College of Social Sciences)",
       "ko": "사회대학 신양학술정보관",
       "c": "study_space",
       "n": "16-1",
@@ -4191,40 +4319,41 @@
     },
     {
       "id": "snu_amenity:823",
-      "en": "Shinyang Hall I(College of Engineering)",
+      "en": "Shinyang Hall I (College of Engineering)",
       "ko": "공과대학 신양학술정보관",
       "c": "study_space",
       "n": "44-1",
       "f": "1",
       "lat": 37.4552,
       "lon": 126.95206,
-      "hn": "학기중 : 3~6월, 9~12월 (매일 24시간 운영) 방학중 : 1~2월, 7~8월 (8시부터 운영)"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "note": "24 hours during the semester (March–June, September–December). During vacations (January–February, July–August), open from 08:00."
     },
     {
       "id": "snu_amenity:824",
-      "en": "Shinyang Hall I(College of Engineering)",
+      "en": "Shinyang Hall I (College of Engineering)",
       "ko": "공과대학 신양학술정보관",
       "c": "study_space",
       "n": "44-1",
       "f": "2",
       "lat": 37.4552,
-      "lon": 126.95206,
-      "hn": "전산실"
+      "lon": 126.95206
     },
     {
       "id": "snu_amenity:825",
-      "en": "Shinyang Hall I(College of Engineering)",
+      "en": "Shinyang Hall I (College of Engineering)",
       "ko": "공과대학 신양학술정보관",
       "c": "study_space",
       "n": "44-1",
       "f": "3",
       "lat": 37.4552,
-      "lon": 126.95206,
-      "hn": "열람실"
+      "lon": 126.95206
     },
     {
       "id": "snu_amenity:826",
-      "en": "Shinyang Hall I(College of Engineering)",
+      "en": "Shinyang Hall I (College of Engineering)",
       "ko": "공과대학 신양학술정보관",
       "c": "study_space",
       "n": "44-1",
@@ -4234,18 +4363,21 @@
     },
     {
       "id": "snu_amenity:827",
-      "en": "QUIZNOS",
+      "en": "Quiznos",
       "ko": "퀴즈노스",
       "c": "vegetarian_restaurant",
       "n": "915",
       "f": "1",
       "lat": 37.465012,
       "lon": 126.957503,
-      "hn": "채식단계: 폴로, 페스코, 락토오보채식메뉴: 4~5개, 치킨&터키 메뉴, 리코타 베지&아보카도, 샐러드, ,자세한 내용은 서울대학교 총학생회 [채식 식당 모음집] 참고"
+      "note": "Pollo-, pesco- and lacto-ovo-vegetarian options. Four to five vegetarian menu items, including chicken and turkey dishes, ricotta with veggies and avocado, and salads. See the SNU Student Council vegetarian restaurant guide.",
+      "photo": "g-a2bf57fecbfd2cc4",
+      "pa": "­김화니 / 학생 / 서양사학과",
+      "pu": "https://maps.google.com/maps/contrib/106989469459982387331"
     },
     {
       "id": "snu_amenity:829",
-      "en": "QUIZNOS",
+      "en": "Quiznos",
       "ko": "퀴즈노스",
       "c": "restaurant",
       "n": "301",
@@ -4253,46 +4385,55 @@
       "lat": 37.45016,
       "lon": 126.95259,
       "phone": "02-871-9329",
-      "wd": "07:30-19:30",
-      "sa": "휴관",
-      "su": "휴관",
-      "hn": "채식단계: 폴로, 페스코, 락토오보채식메뉴: 4~5개, 치킨&터키 메뉴, 리코타 베지&아보카도, 샐러드, ,자세한 내용은 서울대학교 총학생회 [채식 식당 모음집] 참고"
+      "wd": "07:30–19:30",
+      "sa": "Closed",
+      "su": "Closed",
+      "note": "Pollo-, pesco- and lacto-ovo-vegetarian options. Four to five vegetarian menu items, including chicken and turkey dishes, ricotta with veggies and avocado, and salads. See the SNU Student Council vegetarian restaurant guide.",
+      "photo": "g-eadb31ce8c04f09e",
+      "pa": "Yunho Yang",
+      "pu": "https://maps.google.com/maps/contrib/106760638598872714315"
     },
     {
       "id": "snu_amenity:830",
-      "en": "phophoin",
+      "en": "Pho Pho In",
       "ko": "포포인",
       "c": "vegetarian_restaurant",
       "n": "137-2",
       "f": "B1",
       "lat": 37.46647,
       "lon": 126.95385,
-      "hn": "채식단계: 폴로, 페스코 채식메뉴: 5개, 해산물 메뉴 多, 고기 빼고 주문 가능,자세한 내용은 서울대학교 총학생회 [채식 식당 모음집] 참고"
+      "note": "Pollo- and pesco-vegetarian options. Five vegetarian menu items; many seafood dishes; meat can be left out when ordering. See the SNU Student Council vegetarian restaurant guide.",
+      "photo": "g-2081617563e20d8d",
+      "pa": "하와이원더풀",
+      "pu": "https://maps.google.com/maps/contrib/117637984537627472118"
     },
     {
       "id": "snu_amenity:831",
-      "en": "1847 Coffee & Salad",
+      "en": "1847 My Salad",
       "ko": "1847 마이샐러드",
       "c": "cafe",
       "n": "71-1",
       "f": "1",
       "lat": 37.4666,
       "lon": 126.95255,
-      "wd": "08:00-18:00",
-      "sa": "휴관",
-      "su": "휴관",
-      "hn": "채식단계: 비건채식메뉴: 4~10개, ,자세한 내용은 서울대학교 총학생회 [채식 식당 모음집] 참고"
+      "wd": "08:00–18:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "note": "Vegan menu: four to ten vegetarian menu items. See the SNU Student Council vegetarian restaurant guide."
     },
     {
       "id": "snu_amenity:833",
-      "en": "Lak-gu-jeong",
+      "en": "Rakgujeong",
       "ko": "락구정",
       "c": "vegetarian_restaurant",
       "n": "38",
       "f": "B1",
       "lat": 37.4549,
       "lon": 126.95062,
-      "hn": "채식단계: 폴로, 페스코, 락토오보채식메뉴: 9개, 해산물 메뉴 多,자세한 내용은 서울대학교 총학생회 [채식 식당 모음집] 참고"
+      "note": "Pollo-, pesco- and lacto-ovo-vegetarian options. Nine vegetarian menu items; many seafood dishes. See the SNU Student Council vegetarian restaurant guide.",
+      "photo": "g-fbda369918799423",
+      "pa": "Tom “TJ” Yoo",
+      "pu": "https://maps.google.com/maps/contrib/101053443210124205697"
     },
     {
       "id": "snu_amenity:835",
@@ -4303,7 +4444,9 @@
       "f": "1",
       "lat": 37.45509,
       "lon": 126.95345,
-      "hn": "- 휴관일 : 일요일 - 메뉴 : 수제샐러드, 커피, 티 블렌딩, 에이드, 프라페, 베이커리 디져트 등 - 샐러드 상시 할인행사 : 5,000~5,500원"
+      "su": "Closed",
+      "note": "Menu: handmade salads, coffee, tea blends, ades, frappés and bakery desserts. Salads on an ongoing discount at 5,000–5,500 won.",
+      "photo": "bd376a80-52f6-4b01-b243-153446646078"
     },
     {
       "id": "snu_amenity:837",
@@ -4323,21 +4466,27 @@
       "n": "500",
       "f": "B1",
       "lat": 37.459219,
-      "lon": 126.94812
+      "lon": 126.94812,
+      "photo": "g-edb10792d8b4b406",
+      "pa": "Sunny",
+      "pu": "https://maps.google.com/maps/contrib/107433573961323355901"
     },
     {
       "id": "snu_amenity:839",
-      "en": "Quiznos",
+      "en": "Quiznos (Global Housing)",
       "ko": "퀴즈노스(글로벌생활관)",
       "c": "restaurant",
       "n": "915",
       "f": "1",
       "lat": 37.464916,
-      "lon": 126.957457
+      "lon": 126.957457,
+      "photo": "g-5a338c95b0b09876",
+      "pa": "­김화니 / 학생 / 서양사학과",
+      "pu": "https://maps.google.com/maps/contrib/106989469459982387331"
     },
     {
       "id": "snu_amenity:840",
-      "en": "Food Court(75-1)",
+      "en": "Food Court (75-1)",
       "ko": "75-1동 푸드코트",
       "c": "restaurant",
       "n": "75-1",
@@ -4347,6 +4496,7 @@
     },
     {
       "id": "venue:510e2df218a07e59",
+      "en": "Global Residence Hall Convenience Store (1F)",
       "ko": "글로벌생활관 편의점",
       "c": "convenience_store",
       "n": "916",
@@ -4354,26 +4504,28 @@
       "lat": 37.4654,
       "lon": 126.957139,
       "phone": "02-881-9241",
-      "wd": "24시간 유인 08:00~24:00",
-      "sa": "24시간 유인 08:00~24:00",
-      "su": "24시간 유인 08:00~24:00",
-      "hn": "24시간; 08:00~24:00 유인 운영"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "note": "Staffed 08:00–24:00 every day. Self-service at other times."
     },
     {
       "id": "venue:e988f2bf24926e5b",
+      "en": "Mega Coffee (Haedong Student Center)",
       "ko": "메가커피 해동학술문화관점",
       "c": "cafe",
       "n": "32-1",
       "f": "1",
       "lat": 37.45619,
       "lon": 126.94976,
-      "wd": "07:30~20:00",
-      "sa": "09:00~18:00",
-      "su": "09:00~18:00",
+      "wd": "07:30–20:00",
+      "sa": "09:00–18:00",
+      "su": "09:00–18:00",
       "st": "opening_announced"
     },
     {
       "id": "venue:7d42c6640550ef0d",
+      "en": "Prepers",
       "ko": "프레퍼스",
       "c": "restaurant",
       "n": "113",
@@ -4381,15 +4533,18 @@
       "lat": 37.46504,
       "lon": 126.95175,
       "phone": "070-8820-2161",
-      "wd": "08:00~20:00",
-      "sa": "11:00~19:00",
-      "su": "11 :00-19:00",
-      "hn": "토요일·공휴일 11:00~19:00; Sunday is not explicitly stated.",
+      "wd": "08:00–20:00",
+      "sa": "11:00–19:00",
+      "su": "11:00–19:00",
       "seats": 108,
-      "st": "opening_announced"
+      "st": "opening_announced",
+      "photo": "g-259bc8ad4abf8b08",
+      "pa": "류하연",
+      "pu": "https://maps.google.com/maps/contrib/111638297607248174030"
     },
     {
       "id": "venue:5ca9235a11238e3a",
+      "en": "Global Residence Hall Lounge (Building 917)",
       "ko": "글로벌생활관 917동 휴게실",
       "c": "lounge",
       "n": "917",
@@ -4399,6 +4554,7 @@
     },
     {
       "id": "venue:c17795c22952f63a",
+      "en": "Global Residence Hall Lounge (Building 917)",
       "ko": "글로벌생활관 917동 휴게실",
       "c": "lounge",
       "n": "917",
@@ -4408,6 +4564,7 @@
     },
     {
       "id": "venue:97ae340d822b6592",
+      "en": "Global Residence Hall Seminar Room (Building 917)",
       "ko": "글로벌생활관 917동 세미나실",
       "c": "study_space",
       "n": "917",
@@ -4417,6 +4574,7 @@
     },
     {
       "id": "venue:6d330e645b09416d",
+      "en": "Global Residence Hall Seminar Room (Building 917)",
       "ko": "글로벌생활관 917동 세미나실",
       "c": "study_space",
       "n": "917",
@@ -4426,6 +4584,7 @@
     },
     {
       "id": "venue:ed5cd8b6dffdf3c8",
+      "en": "Global Residence Hall Lounge (Building 917)",
       "ko": "글로벌생활관 917동 휴게실",
       "c": "lounge",
       "n": "917",
@@ -4435,6 +4594,7 @@
     },
     {
       "id": "venue:51ba41386cc792e5",
+      "en": "Global Residence Hall Lounge (Building 917)",
       "ko": "글로벌생활관 917동 휴게실",
       "c": "lounge",
       "n": "917",
@@ -4444,16 +4604,21 @@
     },
     {
       "id": "venue:f21468b1eb4dcdc2",
+      "en": "Building 501 7-Eleven",
       "ko": "세븐일레븐(편의점)",
       "c": "convenience_store",
       "n": "501",
       "f": "1",
       "lat": 37.459219,
       "lon": 126.94812,
-      "hn": "유인판매 09:00~19:00 무인판매 24시간"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "note": "Staffed 09:00–19:00; self-service at other times."
     },
     {
       "id": "venue:b96efc86e33808f4",
+      "en": "Global Residence Hall Seminar Room (Building 917)",
       "ko": "글로벌생활관 917동 세미나실",
       "c": "study_space",
       "n": "917",
@@ -4463,6 +4628,7 @@
     },
     {
       "id": "venue:b4eeae335e67ce9e",
+      "en": "Global Residence Hall Seminar Room (Building 917)",
       "ko": "글로벌생활관 917동 세미나실",
       "c": "study_space",
       "n": "917",
@@ -4472,6 +4638,7 @@
     },
     {
       "id": "venue:87b3f781fbb5f826",
+      "en": "Global Residence Hall Lounge (Building 917)",
       "ko": "글로벌생활관 917동 휴게실",
       "c": "lounge",
       "n": "917",
@@ -4481,6 +4648,7 @@
     },
     {
       "id": "venue:7eb01dae6be4eec9",
+      "en": "Global Residence Hall Lounge (Building 917)",
       "ko": "글로벌생활관 917동 휴게실",
       "c": "lounge",
       "n": "917",
@@ -4490,6 +4658,7 @@
     },
     {
       "id": "venue:9b859affaea55428",
+      "en": "Global Residence Hall Seminar Room (Building 917)",
       "ko": "글로벌생활관 917동 세미나실",
       "c": "study_space",
       "n": "917",
@@ -4499,104 +4668,141 @@
     },
     {
       "id": "venue:e1bff652b88802e1",
+      "en": "Weight Training Room (No Reservations)",
       "ko": "웨이트트레이닝장(예약불가)",
       "c": "sports",
       "n": "71",
       "lat": 37.4676,
       "lon": 126.95238,
-      "hn": "09:00시 ~ 22:00시"
+      "wd": "09:00–22:00",
+      "sa": "09:00–22:00",
+      "su": "09:00–22:00"
     },
     {
       "id": "venue:4cf7f79c9607687b",
+      "en": "Multipurpose Gym (Room 101)",
       "ko": "다목적 체육관(101호)",
       "c": "sports",
       "n": "71-1",
       "lat": 37.4666,
       "lon": 126.95255,
-      "hn": "09:00시 ~ 22:00시"
+      "wd": "09:00–22:00",
+      "sa": "09:00–22:00",
+      "su": "09:00–22:00"
     },
     {
       "id": "venue:7a1fbadd717448c9",
+      "en": "Taekwondo Hall (No Reservations)",
       "ko": "태권도장(예약불가)",
       "c": "sports",
       "n": "71",
       "lat": 37.4676,
       "lon": 126.95238,
-      "hn": "09:00시 ~ 22:00시"
+      "wd": "09:00–22:00",
+      "sa": "09:00–22:00",
+      "su": "09:00–22:00"
     },
     {
       "id": "venue:1da8d027f7d751b4",
+      "en": "Multipurpose Gym (Room 301)",
       "ko": "다목적 체육관(301호)",
       "c": "sports",
       "n": "71-1",
       "lat": 37.4666,
       "lon": 126.95255,
-      "hn": "09:00시 ~ 22:00시"
+      "wd": "09:00–22:00",
+      "sa": "09:00–22:00",
+      "su": "09:00–22:00"
     },
     {
       "id": "venue:7026c3fc4565a17f",
+      "en": "Dance Studio (Room B101)",
       "ko": "무용실(B101호)",
       "c": "sports",
       "n": "71-1",
       "lat": 37.4666,
       "lon": 126.95255,
-      "hn": "07:00시 ~ 22:00시"
+      "wd": "07:00–22:00",
+      "sa": "07:00–22:00",
+      "su": "07:00–22:00"
     },
     {
       "id": "venue:7a374f6a34be5635",
+      "en": "Table Tennis Room",
       "ko": "탁구장",
       "c": "sports",
       "n": "71",
       "lat": 37.4676,
       "lon": 126.95238,
-      "hn": "09:00시 ~ 22:00시"
+      "wd": "09:00–22:00",
+      "sa": "09:00–22:00",
+      "su": "09:00–22:00"
     },
     {
       "id": "venue:659e4cd073fe08dc",
+      "en": "Korean Dance Studio",
       "ko": "한국무용실",
       "c": "sports",
       "n": "71",
       "lat": 37.4676,
       "lon": 126.95238,
-      "hn": "09:00시 ~ 22:00시"
+      "wd": "09:00–22:00",
+      "sa": "09:00–22:00",
+      "su": "09:00–22:00"
     },
     {
       "id": "venue:e5bc3694eb83177e",
+      "en": "GX Room 107",
       "ko": "GX룸(107호)",
       "c": "sports",
       "n": "71-1",
       "lat": 37.4666,
       "lon": 126.95255,
-      "hn": "09:00시 ~ 22:00시"
+      "wd": "09:00–22:00",
+      "sa": "09:00–22:00",
+      "su": "09:00–22:00"
     },
     {
       "id": "venue:f0063de26f2b9f56",
+      "en": "Sports Complex",
       "ko": "종합운동장",
       "c": "sports",
       "lat": 37.464779,
       "lon": 126.950092,
-      "hn": "07:00시 ~ 23:00시"
+      "wd": "07:00–23:00",
+      "sa": "07:00–23:00",
+      "su": "07:00–23:00",
+      "photo": "g-2039e5802b227aed",
+      "pa": "SeaRainX",
+      "pu": "https://maps.google.com/maps/contrib/107135532536253431946"
     },
     {
       "id": "venue:601cde80bec76cd0",
+      "en": "Boxing Room (No Reservations)",
       "ko": "복싱장(예약불가)",
       "c": "sports",
       "n": "71",
       "lat": 37.4676,
       "lon": 126.95238,
-      "hn": "09:00시 ~ 22:00시"
+      "wd": "09:00–22:00",
+      "sa": "09:00–22:00",
+      "su": "09:00–22:00"
     },
     {
       "id": "venue:78f14c7a2170b334",
+      "en": "Modern Dance Studio (No Reservations)",
       "ko": "현대무용실(예약불가)",
       "c": "sports",
       "n": "71",
       "lat": 37.4676,
       "lon": 126.95238,
-      "hn": "09:00시 ~ 22:00시"
+      "wd": "09:00–22:00",
+      "sa": "09:00–22:00",
+      "su": "09:00–22:00"
     },
     {
       "id": "venue:6f26315f29e111ad",
+      "en": "Dormitory Cafeteria",
       "ko": "기숙사식당",
       "c": "restaurant",
       "n": "919",
@@ -4604,13 +4810,14 @@
       "lat": 37.46306,
       "lon": 126.95872,
       "phone": "02-881-9072",
-      "wd": "11:30-13:30 17:30-19:00",
-      "sa": "휴관",
-      "su": "11:30-13:30 17:30-19:00",
+      "wd": "11:30–13:30, 17:30–19:00",
+      "sa": "Closed",
+      "su": "11:30–13:30, 17:30–19:00",
       "seats": 232
     },
     {
       "id": "venue:4e21c129e9b1a5fa",
+      "en": "SNUCOS Gift Shop",
       "ko": "스누코스 (기념품, 문구, 다과)",
       "c": "gift_shop",
       "n": "101",
@@ -4618,63 +4825,74 @@
       "lat": 37.46328,
       "lon": 126.95015,
       "phone": "02-880-5557",
-      "wd": "09:00~18:00",
-      "sa": "휴무",
-      "su": "휴무"
+      "wd": "09:00–18:00",
+      "sa": "Closed",
+      "su": "Closed"
     },
     {
       "id": "venue:3e390118e2405cea",
+      "en": "Singsing Juice",
       "ko": "싱싱주스",
       "c": "cafe",
       "n": "72",
       "f": "1",
       "lat": 37.46182,
       "lon": 126.95189,
-      "wd": "08:30-19:00",
-      "sa": "9:00-17:00",
-      "su": "휴관",
+      "wd": "08:30–19:00",
+      "sa": "09:00–17:00",
+      "su": "Closed",
       "seats": 33
     },
     {
       "id": "venue:dc5d543e70db3fb5",
+      "en": "Quiznos",
       "ko": "퀴즈노스",
       "c": "cafe",
       "n": "301",
       "lat": 37.45016,
       "lon": 126.95259,
       "phone": "02-871-9329",
-      "wd": "07:30-19:30",
-      "sa": "휴관",
-      "su": "휴관",
-      "seats": 36
+      "wd": "07:30–19:30",
+      "sa": "Closed",
+      "su": "Closed",
+      "seats": 36,
+      "photo": "g-3a6ffed8e57b425f",
+      "pa": "Yunho Yang",
+      "pu": "https://maps.google.com/maps/contrib/106760638598872714315"
     },
     {
       "id": "venue:2c2ce8bd9d77c005",
+      "en": "The Venti",
       "ko": "더벤티",
       "c": "cafe",
       "n": "200",
       "f": "2",
       "lat": 37.45769,
       "lon": 126.94868,
-      "wd": "07:00-22:00",
-      "sa": "08:00-21:00",
-      "su": "08:00-21:00"
+      "wd": "07:00–22:00",
+      "sa": "08:00–21:00",
+      "su": "08:00–21:00",
+      "photo": "g-ec5a9d2bd27ffd3e",
+      "pa": "James Yeon",
+      "pu": "https://maps.google.com/maps/contrib/101544839453823329067"
     },
     {
       "id": "venue:e2cf8dbe86d0fba3",
+      "en": "Building 75-1 Food Court (4F)",
       "ko": "75-1동 4층 푸드코트",
       "c": "restaurant",
       "n": "75-1",
       "f": "4",
       "lat": 37.45647,
       "lon": 126.94851,
-      "wd": "11:00-14:00 17:00-19:30",
-      "sa": "휴관",
-      "su": "휴관",
+      "wd": "11:00–14:00, 17:00–19:30",
+      "sa": "Closed",
+      "su": "Closed",
       "seats": 450
     },
     {
       "id": "venue:b68ad5cdf5dafa5b",
+      "en": "Building 220 Cafeteria",
       "ko": "220동식당",
       "c": "restaurant",
       "n": "220",
@@ -4682,13 +4900,17 @@
       "lat": 37.46451,
       "lon": 126.95424,
       "phone": "02-887-1123",
-      "wd": "09:30-19:00",
-      "sa": "09:30-15:00",
-      "su": "휴관",
-      "seats": 220
+      "wd": "09:30–19:00",
+      "sa": "09:30–15:00",
+      "su": "Closed",
+      "seats": 220,
+      "photo": "g-e1f491610c7687a8",
+      "pa": "Eleanore Eden Zoe",
+      "pu": "https://maps.google.com/maps/contrib/108662873297160821928"
     },
     {
       "id": "venue:b6b49261c32dde2c",
+      "en": "Building 301 Cafeteria",
       "ko": "301동식당",
       "c": "restaurant",
       "n": "301",
@@ -4696,13 +4918,14 @@
       "lat": 37.45016,
       "lon": 126.95259,
       "phone": "02-889-8955",
-      "wd": "11:30-14:00",
-      "sa": "휴관",
-      "su": "휴관",
+      "wd": "11:30–14:00",
+      "sa": "Closed",
+      "su": "Closed",
       "seats": 100
     },
     {
       "id": "venue:245538bd3ffd4b66",
+      "en": "Burgeoun Burger",
       "ko": "버거운버거",
       "c": "restaurant",
       "n": "101",
@@ -4710,28 +4933,32 @@
       "lat": 37.46328,
       "lon": 126.95015,
       "phone": "02-878-9288",
-      "wd": "09 :00-20:00",
-      "sa": "09 :00-20:00",
-      "su": "09 :00-20:00",
-      "hn": "토요일·공휴일 10:00~20:00; source opening schedule is historical and does not supersede the later 2026 guide.",
+      "wd": "09:00–20:00",
+      "sa": "10:00–20:00",
+      "note": "Public holidays 10:00–20:00.",
       "seats": 72,
-      "st": "historical_opening_announcement"
+      "st": "historical_opening_announcement",
+      "photo": "g-713c3f65378e9652",
+      "pa": "듀만",
+      "pu": "https://maps.google.com/maps/contrib/115437051961387067996"
     },
     {
       "id": "venue:97d8f0b1c3693d2c",
+      "en": "Veterinary Medicine Snack Bar",
       "ko": "수의대스낵",
       "c": "cafe",
       "n": "85",
       "lat": 37.46744,
       "lon": 126.95365,
       "phone": "02-880-1222",
-      "wd": "09:00-19:00",
-      "sa": "휴관",
-      "su": "휴관",
+      "wd": "09:00–19:00",
+      "sa": "Closed",
+      "su": "Closed",
       "seats": 80
     },
     {
       "id": "venue:0820e4c42c9925e3",
+      "en": "Engineering Quick-Meal Cafeteria",
       "ko": "공대간이식당",
       "c": "restaurant",
       "n": "30-2",
@@ -4739,13 +4966,14 @@
       "lat": 37.45727,
       "lon": 126.95079,
       "phone": "02-889-8956",
-      "wd": "11:00-18:30 (break-time 14:30-15:30)",
-      "sa": "휴관",
-      "su": "휴관",
+      "wd": "11:00–14:30, 15:30–18:30",
+      "sa": "Closed",
+      "su": "Closed",
       "seats": 120
     },
     {
       "id": "venue:dc5664b308f05fd5",
+      "en": "Gong Cha",
       "ko": "공차",
       "c": "cafe",
       "n": "63",
@@ -4753,13 +4981,17 @@
       "lat": 37.45932,
       "lon": 126.95058,
       "phone": "02-874-3370",
-      "wd": "08:00-21:00",
-      "sa": "09:00-20:00",
-      "su": "09:00-20:00",
-      "seats": 65
+      "wd": "08:00–21:00",
+      "sa": "09:00–20:00",
+      "su": "09:00–20:00",
+      "seats": 65,
+      "photo": "g-fa952d0b02a62abb",
+      "pa": "Karen Wang",
+      "pu": "https://maps.google.com/maps/contrib/104615040335646114342"
     },
     {
       "id": "venue:da21a83d5525b5c1",
+      "en": "Cafe 1847 (Building 104-1)",
       "ko": "카페1847",
       "c": "cafe",
       "n": "104-1",
@@ -4767,13 +4999,14 @@
       "lat": 37.45509,
       "lon": 126.95345,
       "phone": "02-880-5465",
-      "wd": "08:30-18:30",
-      "sa": "휴관",
-      "su": "휴관",
+      "wd": "08:30–18:30",
+      "sa": "Closed",
+      "su": "Closed",
       "seats": 28
     },
     {
       "id": "venue:03d464bc83d8f74a",
+      "en": "Building 200 Convenience Store",
       "ko": "200동 편의점",
       "c": "convenience_store",
       "n": "200",
@@ -4781,12 +5014,14 @@
       "lat": 37.45769,
       "lon": 126.94868,
       "phone": "02-880-5550",
-      "wd": "24시간 유인 08:30~18:30",
-      "sa": "24시간",
-      "su": "24시간"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "note": "Staffed 08:30–18:30 on weekdays. Self-service at other times."
     },
     {
       "id": "venue:b0af2ce88c6b44b1",
+      "en": "Building 301 Convenience Store",
       "ko": "301동 편의점",
       "c": "convenience_store",
       "n": "301",
@@ -4794,12 +5029,14 @@
       "lat": 37.45016,
       "lon": 126.95259,
       "phone": "02-880-1933",
-      "wd": "24시간 유인 08:00~22:00",
-      "sa": "24시간 유인 09:00~14:00",
-      "su": "24시간 유인 09:00~14:00"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "note": "Staffed 08:00–22:00 on weekdays and 09:00–14:00 on Saturdays and Sundays. Self-service at other times."
     },
     {
       "id": "venue:54c1267d759f8e98",
+      "en": "Vending Machine (Building 920)",
       "ko": "자판기",
       "c": "convenience_store",
       "n": "920",
@@ -4807,12 +5044,13 @@
       "lat": 37.46394,
       "lon": 126.95905,
       "phone": "02-880-5553",
-      "wd": "09:00~18:00",
-      "sa": "휴무",
-      "su": "휴무"
+      "wd": "09:00–18:00",
+      "sa": "Closed",
+      "su": "Closed"
     },
     {
       "id": "venue:657d00b859e3a7ae",
+      "en": "Building 301 Cafeteria",
       "ko": "301동식당",
       "c": "restaurant",
       "n": "301",
@@ -4820,13 +5058,14 @@
       "lat": 37.45016,
       "lon": 126.95259,
       "phone": "02-889-8955",
-      "wd": "11:30-13:10",
-      "sa": "휴관",
-      "su": "휴관",
+      "wd": "11:30–13:10",
+      "sa": "Closed",
+      "su": "Closed",
       "seats": 200
     },
     {
       "id": "venue:04c4a987dd1fb2b8",
+      "en": "Building 75-1 Food Court (4F)",
       "ko": "75-1동 4층 푸드코트",
       "c": "sports",
       "n": "75-1",
@@ -4836,6 +5075,7 @@
     },
     {
       "id": "venue:50c87cc545792695",
+      "en": "Cafe Neutinamu Library Branch",
       "ko": "카페 느티나무 도서관점",
       "c": "cafe",
       "n": "62",
@@ -4846,6 +5086,7 @@
     },
     {
       "id": "venue:5718380fe6444778",
+      "en": "Arts Areumdeuri Cafeteria",
       "ko": "예술계 아름드리 식당",
       "c": "restaurant",
       "n": "74",
@@ -4856,6 +5097,7 @@
     },
     {
       "id": "venue:9516da795bd7370a",
+      "en": "Building 220 Convenience Store",
       "ko": "220동 편의점",
       "c": "convenience_store",
       "n": "220",
@@ -4866,6 +5108,7 @@
     },
     {
       "id": "venue:00f884bc5905a9fa",
+      "en": "Cafe 109 by SNUCOS",
       "ko": "카페 109 by SNUCOS",
       "c": "cafe",
       "n": "109",
@@ -4875,6 +5118,7 @@
     },
     {
       "id": "venue:88218c889a0f15f0",
+      "en": "Hoam Faculty House",
       "ko": "호암교수회관",
       "c": "restaurant",
       "n": "125",
@@ -4882,12 +5126,14 @@
       "lat": 37.46792,
       "lon": 126.95896,
       "phone": "02-1688-7745",
-      "wd": "07:30~09:30 11:30~14:00 17:30~21:00",
-      "sa": "08:00~09:00 *조식만 운영",
-      "su": "08:00~09:00 * 조식만운영"
+      "wd": "07:30–09:30, 11:30–14:00, 17:30–21:00",
+      "sa": "08:00–09:00",
+      "su": "08:00–09:00",
+      "note": "Breakfast only on weekends."
     },
     {
       "id": "venue:bce293a9860fc9ba",
+      "en": "Building 500 Convenience Store (2F)",
       "ko": "500동 편의점",
       "c": "convenience_store",
       "n": "500",
@@ -4898,6 +5144,7 @@
     },
     {
       "id": "venue:55d17c3903d865f3",
+      "en": "Residence Hall Cafeteria",
       "ko": "생활관식당",
       "c": "restaurant",
       "n": "900",
@@ -4908,6 +5155,7 @@
     },
     {
       "id": "venue:c7d1334e9c155731",
+      "en": "SNUCOS",
       "ko": "스누코스",
       "c": "cafe",
       "n": "101",
@@ -4915,12 +5163,13 @@
       "lat": 37.46328,
       "lon": 126.95015,
       "phone": "02-880-5557",
-      "wd": "09:00-18:00",
-      "sa": "휴무",
-      "su": "휴무"
+      "wd": "09:00–18:00",
+      "sa": "Closed",
+      "su": "Closed"
     },
     {
       "id": "venue:1d0a749d8d0ea85b",
+      "en": "e-Lounge",
       "ko": "e-라운지",
       "c": "cafe",
       "n": "310",
@@ -4930,64 +5179,76 @@
     },
     {
       "id": "venue:80b1721bbebb0bdc",
+      "en": "The Lab 24/7",
       "ko": "더랩 24/7",
       "c": "cafe",
       "n": "12",
       "f": "1",
       "lat": 37.45962,
       "lon": 126.95479,
-      "wd": "08:00-20:00",
-      "sa": "09:00-17:00",
-      "su": "휴관"
+      "wd": "08:00–20:00",
+      "sa": "09:00–17:00",
+      "su": "Closed",
+      "photo": "g-12656fa223112e51",
+      "pa": "Hyoungjun Bae",
+      "pu": "https://maps.google.com/maps/contrib/107941533782152998485"
     },
     {
       "id": "venue:0d3f2f7157935c8c",
+      "en": "Dongwon Residence Hall 7-Eleven",
       "ko": "동원생활관 편의점 (세븐일레븐)",
       "c": "convenience_store",
       "n": "113",
       "f": "1",
       "lat": 37.46504,
       "lon": 126.95175,
-      "wd": "09:00-18:00",
-      "sa": "휴무",
-      "su": "휴무"
+      "wd": "09:00–18:00",
+      "sa": "Closed",
+      "su": "Closed"
     },
     {
       "id": "venue:979afef482c863c9",
+      "en": "Cafe Dream",
       "ko": "카페드림",
       "c": "cafe",
       "n": "300",
       "lat": 37.45095,
       "lon": 126.9527,
-      "wd": "08:30-18:00",
-      "sa": "휴관",
-      "su": "휴관"
+      "wd": "08:30–18:00",
+      "sa": "Closed",
+      "su": "Closed"
     },
     {
       "id": "venue:be69eeb5e2866826",
+      "en": "Neutinamu Library Branch",
       "ko": "느티나무도서관점",
       "c": "cafe",
       "n": "62",
       "lat": 37.4594,
       "lon": 126.95199,
       "phone": "02-880-5546",
-      "wd": "08:00-18:30 (방학중 08:30-18:00)",
-      "sa": "휴관",
-      "su": "휴관"
+      "wd": "08:00–18:30",
+      "sa": "Closed",
+      "su": "Closed",
+      "vac": {
+        "wd": "08:30–18:00"
+      }
     },
     {
       "id": "venue:9ffe238b91307fa0",
+      "en": "Compose Coffee",
       "ko": "컴포즈커피",
       "c": "cafe",
       "n": "16-1",
       "lat": 37.46271,
       "lon": 126.951,
-      "wd": "08:00-21:00",
-      "sa": "09:00-20:00",
-      "su": "09:00-20:00"
+      "wd": "08:00–21:00",
+      "sa": "09:00–20:00",
+      "su": "09:00–20:00"
     },
     {
       "id": "venue:f56b9ef22408c695",
+      "en": "Engineering Fitness Center",
       "ko": "공과대 체력단련장",
       "c": "sports",
       "n": "39",
@@ -4995,55 +5256,68 @@
       "lat": 37.45465,
       "lon": 126.95157,
       "phone": "02-880-4325",
-      "hn": "평일 07:30-22:30 토요일 12:00-18:00 일요일, 공휴일 휴무"
+      "wd": "07:30–22:30",
+      "sa": "12:00–18:00",
+      "su": "Closed"
     },
     {
       "id": "venue:4c62b9d4383be96a",
+      "en": "Double S Fitness Center",
       "ko": "더블에스 피트니스 센터",
       "c": "sports",
       "n": "900",
       "f": "B2",
       "lat": 37.46149,
       "lon": 126.9581,
-      "hn": "평일 06:00-23:00 토요일 07:00-22:00 일요일 15:00~22:00 공휴일 휴무"
+      "wd": "06:00–23:00",
+      "sa": "07:00–22:00",
+      "su": "15:00–22:00",
+      "note": "Closed on public holidays.",
+      "photo": "g-dd6b35d0edd3f50e",
+      "pa": "Anthony",
+      "pu": "https://maps.google.com/maps/contrib/117053512479613939044"
     },
     {
       "id": "venue:523a9bffd8761a36",
+      "en": "GS25",
       "ko": "GS25",
       "c": "convenience_store",
       "n": "940",
       "f": "B1",
       "lat": 37.46588,
       "lon": 126.95952,
-      "wd": "평일 08:00-19:00",
-      "sa": "휴무",
-      "su": "휴무"
+      "wd": "08:00–19:00",
+      "sa": "Closed",
+      "su": "Closed"
     },
     {
       "id": "venue:020b93a9151fcac4",
+      "en": "Gusia Food Market",
       "ko": "구시아 푸드마켓",
       "c": "restaurant",
       "n": "300",
       "f": "2",
       "lat": 37.45095,
       "lon": 126.9527,
-      "wd": "09:30-20:00",
-      "sa": "09:30-18:0 0",
-      "su": "휴관"
+      "wd": "09:30–20:00",
+      "sa": "09:30–18:00",
+      "su": "Closed"
     },
     {
       "id": "venue:1e51bdf454612477",
+      "en": "Cafe ING (Building 28)",
       "ko": "카페 아이엔지",
       "c": "cafe",
       "n": "28",
       "lat": 37.45762,
       "lon": 126.95039,
-      "wd": "08:00-17:00",
-      "sa": "휴관",
-      "su": "휴관"
+      "wd": "08:00–17:00",
+      "sa": "Closed",
+      "su": "Closed"
     },
     {
       "id": "venue:4046055a00e831cd",
+      "en": "Gang Yeosa Home Cooking",
       "ko": "강여사 집밥",
       "c": "restaurant",
       "n": "86",
@@ -5051,99 +5325,123 @@
       "lat": 37.46899,
       "lon": 126.95304,
       "phone": "02-877-5954",
-      "wd": "08:00~21:00",
-      "sa": "08:00~21:00",
-      "su": "08:00~21:00"
+      "wd": "08:00–21:00",
+      "sa": "08:00–21:00",
+      "su": "08:00–21:00"
     },
     {
       "id": "venue:c85242a8d8d2ec4f",
+      "en": "POSCO Sports Center",
       "ko": "포스코스포츠센터",
       "c": "sports",
       "n": "71-2",
       "lat": 37.46828,
       "lon": 126.95165,
       "phone": "02-880-6980",
-      "hn": "평일 06:00-22:00 토요일 10:00-17:00"
+      "wd": "06:00–22:00",
+      "sa": "10:00–17:00",
+      "photo": "g-77a5d79e08579e6b",
+      "pa": "이준호",
+      "pu": "https://maps.google.com/maps/contrib/113349323438864978516"
     },
     {
       "id": "venue:e631f90efebeaef3",
+      "en": "Seoga & Cook, Tokkijeong, Sumswineun Sundubu, 205 Donkatsu & Udon",
       "ko": "서가앤쿡, 토끼정, 숨쉬는 순두부, 이공오 돈까스와 우동",
       "c": "restaurant",
       "n": "75-1",
       "f": "4",
       "lat": 37.45647,
       "lon": 126.94851,
-      "wd": "11:00-14:00 17:00-19:30",
-      "sa": "휴무",
-      "su": "휴무"
+      "wd": "11:00–14:00, 17:00–19:30",
+      "sa": "Closed",
+      "su": "Closed"
     },
     {
       "id": "venue:23f98b35c0a18db1",
+      "en": "Global Residence Hall CU (B1)",
       "ko": "글로벌생활관 편의점 (CU)",
       "c": "convenience_store",
       "n": "916",
       "f": "B1",
       "lat": 37.4654,
       "lon": 126.957139,
-      "wd": "24시간(유무인)",
-      "sa": "24 시간유무인( )",
-      "su": "24 시간유무인( )"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "note": "Mixed staffed and self-service operation; staffed hours are not stated."
     },
     {
       "id": "venue:4cc3692104be0414",
+      "en": "The Roaster 59",
       "ko": "더 로스터 59",
       "c": "cafe",
       "n": "59-1",
       "lat": 37.464916,
       "lon": 126.952318,
-      "wd": "08:00-20:00",
-      "sa": "09:00-17:00",
-      "su": "휴관"
+      "wd": "08:00–20:00",
+      "sa": "09:00–17:00",
+      "su": "Closed"
     },
     {
       "id": "venue:eaf66b87d5abf17c",
+      "en": "Cafe ING (Building 19)",
       "ko": "카페ING 서울대첨단융합학부점",
       "c": "cafe",
       "n": "19",
       "f": "1",
       "lat": 37.45618,
       "lon": 126.95277,
-      "wd": "08:00 ~ 19:00 (방학 08:00 ~ 17:00)",
-      "sa": "휴관",
-      "su": "휴관"
+      "wd": "08:00–19:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "vac": {
+        "wd": "08:00–17:00"
+      }
     },
     {
       "id": "venue:b256e3c6bc7a7d75",
+      "en": "Blue Port",
       "ko": "블루포트",
       "c": "cafe",
       "n": "916",
       "lat": 37.4654,
       "lon": 126.957139,
-      "wd": "08:00~18:00",
-      "sa": "10:00~17:00",
-      "su": "휴관"
+      "wd": "08:00–18:00",
+      "sa": "10:00–17:00",
+      "su": "Closed",
+      "photo": "g-60197af2f42935a1",
+      "pa": "Sung-gil LEE",
+      "pu": "https://maps.google.com/maps/contrib/104882946946808975286"
     },
     {
       "id": "venue:4d77a3d5524cce4f",
+      "en": "Gwanak Student Residence Sports Field",
       "ko": "관악학생생활관운동장",
       "c": "sports",
       "n": "906",
       "lat": 37.46248,
       "lon": 126.95835,
-      "hn": "평일09:00-20:00 주말 , 공휴일 10:00-20:00"
+      "wd": "09:00–20:00",
+      "sa": "10:00–20:00",
+      "su": "10:00–20:00"
     },
     {
       "id": "venue:c4e29ad054c0e3ad",
+      "en": "Gwanak Student Residence Gymnasium",
       "ko": "관악학생생활관체육관",
       "c": "sports",
       "n": "900",
       "f": "B2",
       "lat": 37.46149,
       "lon": 126.9581,
-      "hn": "평일09:00-18:00 주말09:00-18:00"
+      "wd": "09:00–18:00",
+      "sa": "09:00–18:00",
+      "su": "09:00–18:00"
     },
     {
       "id": "venue:50ad89eecbb1251f",
+      "en": "Gongnyang Lounge Shop",
       "ko": "공량휴게매점",
       "c": "restaurant",
       "n": "85",
@@ -5151,34 +5449,43 @@
       "lat": 37.46744,
       "lon": 126.95365,
       "phone": "02-880-1222",
-      "wd": "07:00~19:00",
-      "sa": "휴무",
-      "su": "휴무"
+      "wd": "07:00–19:00",
+      "sa": "Closed",
+      "su": "Closed"
     },
     {
       "id": "venue:593545915f634a6b",
+      "en": "Nine Ounce Burger",
       "ko": "나인온스버거",
       "c": "restaurant",
       "n": "500",
       "f": "1",
       "lat": 37.459219,
       "lon": 126.94812,
-      "wd": "10:00-20:00",
-      "sa": "10:00-20:00",
-      "su": "10:00-20:00"
+      "wd": "10:00–20:00",
+      "sa": "10:00–20:00",
+      "su": "10:00–20:00",
+      "photo": "g-adb3e36ae759a27d",
+      "pa": "Sunny",
+      "pu": "https://maps.google.com/maps/contrib/107433573961323355901"
     },
     {
       "id": "venue:53f8951f9cfcc97c",
+      "en": "Gym Box Fitness (SNU Dormitory Branch)",
       "ko": "짐박스 피트니스 서울대 기숙사점",
       "c": "sports",
       "n": "919",
       "f": "B1",
       "lat": 37.46306,
       "lon": 126.95872,
-      "hn": "평일 06:00-24:00 토요일 09:00-17:00 일요일 15:00-22:00 법정공휴일 및 네 번째 일요일 휴무"
+      "wd": "06:00–24:00",
+      "sa": "09:00–17:00",
+      "su": "15:00–22:00",
+      "note": "Closed on public holidays and the fourth Sunday of each month."
     },
     {
       "id": "venue:cab19ee7c662f2cd",
+      "en": "Building 300 Fitness Center",
       "ko": "300동 체력단련장",
       "c": "sports",
       "n": "300",
@@ -5186,33 +5493,39 @@
       "lat": 37.45095,
       "lon": 126.9527,
       "phone": "02-880-1340",
-      "hn": "평일 07:30-22:30 토요일 12:00-18:00 일요일, 공휴일 휴무"
+      "wd": "07:30–22:30",
+      "sa": "12:00–18:00",
+      "su": "Closed"
     },
     {
       "id": "venue:4fb5cc2803c5ddb5",
+      "en": "24H Unmanned Cafe",
       "ko": "24H 무인카페",
       "c": "cafe",
       "n": "906",
       "lat": 37.46248,
       "lon": 126.95835,
-      "wd": "24시간",
-      "sa": "24 시간",
-      "su": "24 시간"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours"
     },
     {
       "id": "venue:0a232c9e6de22feb",
+      "en": "CU (Building 200)",
       "ko": "농업생명과학대학 편의점 (CU)",
       "c": "convenience_store",
       "n": "200",
       "f": "1",
       "lat": 37.45769,
       "lon": 126.94868,
-      "wd": "24시간(유무인)",
-      "sa": "24 시간유무인( )",
-      "su": "24 시간유무인( )"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "note": "Mixed staffed and self-service operation; staffed hours are not stated."
     },
     {
       "id": "venue:64391e1247505045",
+      "en": "Lotteria",
       "ko": "롯데리아",
       "c": "restaurant",
       "n": "62-1",
@@ -5220,127 +5533,155 @@
       "lat": 37.45903,
       "lon": 126.95247,
       "phone": "02-877-8444",
-      "wd": "08:00-22:00",
-      "sa": "08:00-22:00",
-      "su": "08:00-22:00"
+      "wd": "08:00–22:00",
+      "sa": "08:00–22:00",
+      "su": "08:00–22:00",
+      "photo": "g-765874434d235384",
+      "pa": "이준호",
+      "pu": "https://maps.google.com/maps/contrib/113349323438864978516"
     },
     {
       "id": "venue:89b5354516490625",
+      "en": "Cafe 1847 (Building 220)",
       "ko": "카페 1847",
       "c": "cafe",
       "n": "220",
       "f": "B1",
       "lat": 37.46451,
       "lon": 126.95424,
-      "wd": "08:30~18:30",
-      "sa": "휴관",
-      "su": "휴관"
+      "wd": "08:30–18:30",
+      "sa": "Closed",
+      "su": "Closed"
     },
     {
       "id": "venue:ac6da4458de72114",
+      "en": "mug Cafe (Humanities)",
       "ko": "mug(머그) 인문대",
       "c": "cafe",
       "n": "4",
       "lat": 37.46089,
       "lon": 126.95326,
-      "wd": "08:00-18:00 (방학 08:00-17:00)",
-      "sa": "휴관",
-      "su": "휴관"
+      "wd": "08:00–18:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "vac": {
+        "wd": "08:00–17:00"
+      }
     },
     {
       "id": "venue:d5ca0e58d0024ed0",
+      "en": "Cafe Dream",
       "ko": "카페드림",
       "c": "cafe",
       "n": "140",
       "f": "2",
       "lat": 37.46427,
       "lon": 126.95487,
-      "wd": "07:30~20:00",
-      "sa": "09:00~17:00",
-      "su": "휴관"
+      "wd": "07:30–20:00",
+      "sa": "09:00–17:00",
+      "su": "Closed"
     },
     {
       "id": "venue:0beb7e1e0da838d4",
+      "en": "Mega Coffee (Lawn Square)",
       "ko": "메가커피 서울대 잔디광장점",
       "c": "cafe",
       "n": "60-1",
       "lat": 37.46064,
       "lon": 126.950643,
-      "wd": "08:00-21:00",
-      "sa": "08:00-21:00",
-      "su": "08:00-21:00"
+      "wd": "08:00–21:00",
+      "sa": "08:00–21:00",
+      "su": "08:00–21:00",
+      "photo": "g-82ba36551b294974",
+      "pa": "미레쨩mirechan",
+      "pu": "https://maps.google.com/maps/contrib/114580907026452624365"
     },
     {
       "id": "venue:f6db05964494320c",
+      "en": "CU (Building 34)",
       "ko": "CU",
       "c": "convenience_store",
       "n": "34",
       "lat": 37.45609,
       "lon": 126.95149,
-      "wd": "24시간(유무인)",
-      "sa": "24 시간유무인( )",
-      "su": "24 시간유무인( )"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "note": "Mixed staffed and self-service operation; staffed hours are not stated."
     },
     {
       "id": "venue:b36100c407e20db4",
+      "en": "mug Cafe (Engineering)",
       "ko": "mug(머그) 공대",
       "c": "cafe",
       "n": "44-1",
       "lat": 37.4552,
       "lon": 126.95206,
-      "wd": "08:00-19:00 (방학 08:00-18:00)",
-      "sa": "휴관",
-      "su": "휴관"
+      "wd": "08:00–19:00",
+      "sa": "Closed",
+      "su": "Closed",
+      "vac": {
+        "wd": "08:00–18:00"
+      }
     },
     {
       "id": "venue:05f3329d51d1a992",
+      "en": "Residence Hall 7-Eleven",
       "ko": "생활관 편의점 (세븐일레븐)",
       "c": "convenience_store",
       "n": "919",
       "f": "1",
       "lat": 37.46306,
       "lon": 126.95872,
-      "wd": "24시간(유무인)",
-      "sa": "24 시간유무인( )",
-      "su": "24 시간유무인( )"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "note": "Mixed staffed and self-service operation; staffed hours are not stated."
     },
     {
       "id": "venue:c0aa22eb714f8494",
+      "en": "CAFE GRAN",
       "ko": "CAFE GRAN",
       "c": "cafe",
       "n": "901",
       "lat": 37.46204,
       "lon": 126.95782,
-      "wd": "08:00~20:00",
-      "sa": "08:00~19:00",
-      "su": "휴관"
+      "wd": "08:00–20:00",
+      "sa": "08:00–19:00",
+      "su": "Closed"
     },
     {
       "id": "venue:90a100e318b3d5f0",
+      "en": "Pascucci (Gwanjeong Library Branch)",
       "ko": "파스쿠치 관정도서관점",
       "c": "cafe",
       "n": "62-1",
       "f": "1",
       "lat": 37.45903,
       "lon": 126.95247,
-      "wd": "07:00-22:00",
-      "sa": "09:00-18:00",
-      "su": "09:00-18:00"
+      "wd": "07:00–22:00",
+      "sa": "09:00–18:00",
+      "su": "09:00–18:00",
+      "photo": "g-2afd6612ef4a9e03",
+      "pa": "HYUNG WOO KIM",
+      "pu": "https://maps.google.com/maps/contrib/109340634751027039644"
     },
     {
       "id": "venue:5044f4eb3dcdf4eb",
+      "en": "Nine Ounce Burger",
       "ko": "나인온스버거",
       "c": "restaurant",
       "n": "300",
       "f": "1",
       "lat": 37.45095,
       "lon": 126.9527,
-      "wd": "10:00-15:30 16:30-21:00",
-      "sa": "10:00-15:30 16:30-21:00",
-      "su": "10:00-15:30 16:30-21:00"
+      "wd": "10:00–15:30, 16:30–21:00",
+      "sa": "10:00–15:30, 16:30–21:00",
+      "su": "10:00–15:30, 16:30–21:00"
     },
     {
       "id": "venue:3cf4f70dc9035da9",
+      "en": "Research Park Cafeteria",
       "ko": "연구공원 구내식당",
       "c": "restaurant",
       "n": "940",
@@ -5348,33 +5689,36 @@
       "lat": 37.46588,
       "lon": 126.95952,
       "phone": "02-870-0465",
-      "wd": "11:20-13:20",
-      "sa": "휴관",
-      "su": "휴관"
+      "wd": "11:20–13:20",
+      "sa": "Closed",
+      "su": "Closed"
     },
     {
       "id": "venue:a3d54b9f8a5c4e22",
+      "en": "Building 500 7-Eleven",
       "ko": "500동 편의점 (세븐일레븐)",
       "c": "convenience_store",
       "n": "500",
       "f": "1",
       "lat": 37.459219,
       "lon": 126.94812,
-      "wd": "24시간(유무인)",
-      "sa": "24 시간유무인( )",
-      "su": "24 시간유무인( )"
+      "wd": "24 hours",
+      "sa": "24 hours",
+      "su": "24 hours",
+      "note": "Mixed staffed and self-service operation; staffed hours are not stated."
     },
     {
       "id": "venue:0b5d78a69f014635",
+      "en": "The Bake",
       "ko": "더베이크",
       "c": "cafe",
       "n": "303",
       "f": "2",
       "lat": 37.450144,
       "lon": 126.951665,
-      "wd": "09:00~18:00",
-      "sa": "09:00~17:00",
-      "su": "휴관"
+      "wd": "09:00–18:00",
+      "sa": "09:00–17:00",
+      "su": "Closed"
     }
   ]
 }
