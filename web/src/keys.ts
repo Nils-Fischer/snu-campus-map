@@ -21,7 +21,7 @@ type KeyActions = {
   closePlace: () => void;
   undo: () => void;
   toggleVisit: () => void;
-  toggleStar: () => void;
+  toggleFavourite: () => void;
   focusNote: () => void;
   stepGroup: (delta: 1 | -1) => void;
   goGroup: (index: number) => void;
@@ -79,8 +79,8 @@ function table(
         { keys: ["ArrowLeft", "Backspace"], name: "Back to the list", run: a.closePlace },
         { keys: ["U"], name: "Undo view change", run: a.undo },
         { keys: ["Escape"], name: "Close, or clear the search", run: a.escape },
-        { keys: ["V"], name: "Mark visited", run: a.toggleVisit },
-        { keys: ["S"], name: "Favourite", run: a.toggleStar },
+        { keys: ["Mod+Enter"], name: "Mark visited", run: a.toggleVisit },
+        { keys: ["F"], name: "Favourite", run: a.toggleFavourite },
         { keys: ["N"], name: "Write a note", run: a.focusNote },
       ],
     ],

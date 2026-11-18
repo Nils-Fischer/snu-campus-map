@@ -665,7 +665,7 @@ export function CampusApp(props: {
           const id = current();
           if (id) visit(id);
         },
-        toggleStar() {
+        toggleFavourite() {
           const id = current();
           if (id) favourite(id);
         },
