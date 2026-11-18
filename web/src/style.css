@@ -205,17 +205,21 @@ svg {
 .grab {
   display: none;
 }
-/* Scroll edge: a hairline under the header only while content scrolls beneath it. */
-.head,
+/* Scroll edge: a hairline between the fixed controls and the scroll area. */
+.browse-head,
 .d-head {
   transition: box-shadow 0.2s;
 }
-.view.scrolled .head,
+.view.scrolled .browse-head,
 .view.scrolled .d-head {
   box-shadow: 0 0.5px 0 var(--sep);
 }
 
 /* ---------- browse header ---------- */
+.browse-head {
+  flex: none;
+  padding-bottom: 8px;
+}
 .head {
   padding: 0 var(--pad) 12px;
   display: grid;
@@ -422,7 +426,7 @@ kbd {
 }
 .count {
   margin: 0;
-  padding: 14px var(--pad) 4px;
+  padding: 6px var(--pad) 4px;
   font-size: 13px;
   color: var(--ink2);
 }

@@ -16,6 +16,7 @@ type KeyActions = {
   focusSearch: (text?: string) => void;
   escape: () => void;
   step: (delta: 1 | -1) => void;
+  jump: (edge: "start" | "end") => void;
   open: () => void;
   closePlace: () => void;
   undo: () => void;
@@ -72,6 +73,8 @@ function table(
       [
         { keys: ["J", "ArrowDown"], name: "Next place", run: () => a.step(1) },
         { keys: ["K", "ArrowUp"], name: "Previous place", run: () => a.step(-1) },
+        { keys: [["G", "G"]], name: "First place", run: () => a.jump("start") },
+        { keys: ["Shift+G"], name: "Last place", run: () => a.jump("end") },
         { keys: ["Enter", "O"], name: "Open place", run: a.open },
         { keys: ["ArrowLeft", "Backspace"], name: "Back to the list", run: a.closePlace },
         { keys: ["U"], name: "Undo view change", run: a.undo },

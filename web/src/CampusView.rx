@@ -22,22 +22,22 @@ export default component CampusView() {
         </button>
       </div>
       <div class="view" id="browse" hidden={!!ui.selected}>
-        <header class="head" data-sheet-handle data-sheet-peek>
-          <h1 class="vh">Gwanak Passport</h1>
-          <label class="search">
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" />
-            </svg>
-            <input id="q" type="search" enterkeyhint="search" placeholder="Search name, 한글, or number"
-              autocomplete="off" aria-label="Search places" aria-keyshortcuts="/" value={ui.query}
-              onInput={(event) => { ui.onQuery(event.currentTarget.value) }}
-              onFocus={() => { ui.onFocusSearch() }}
-              onBlur={() => { ui.onFinishSearch() }}
-              onKeyDown={(event) => { if (event.key === "Enter") event.currentTarget.blur() }} />
-            <kbd class="key-hint" aria-hidden="true">/</kbd>
-          </label>
-        </header>
-        <div class="scroll" id="browse-scroll" data-sheet-scroll>
+        <header class="browse-head">
+          <div class="head" data-sheet-handle data-sheet-peek>
+            <h1 class="vh">Gwanak Passport</h1>
+            <label class="search">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" />
+              </svg>
+              <input id="q" type="search" enterkeyhint="search" placeholder="Search name, 한글, or number"
+                autocomplete="off" aria-label="Search places" aria-keyshortcuts="/" value={ui.query}
+                onInput={(event) => { ui.onQuery(event.currentTarget.value) }}
+                onFocus={() => { ui.onFocusSearch() }}
+                onBlur={() => { ui.onFinishSearch() }}
+                onKeyDown={(event) => { if (event.key === "Enter") event.currentTarget.blur() }} />
+              <kbd class="key-hint" aria-hidden="true">/</kbd>
+            </label>
+          </div>
           <div class="groups" id="groups" role="group" aria-label="Place groups">
             {for group in GROUPS {
               stats = ui.progress[group.key]
@@ -65,6 +65,8 @@ export default component CampusView() {
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 3 3 9.2l6.1 1.7L10.8 17z" /></svg>
             </button>
           </div>
+        </header>
+        <div class="scroll" id="browse-scroll" data-sheet-scroll>
           <p class="count" aria-live="polite">{ui.count}</p>
           <PlaceList checklist={ui} />
         </div>

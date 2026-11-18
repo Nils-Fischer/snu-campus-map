@@ -383,12 +383,16 @@ export function CampusApp(props: {
     if (id && !selected()) campus?.reveal(id, mapPadding());
   }
 
-  function focusRow(id: string) {
+  function focusRow(id: string, edge?: "start" | "end") {
     const row = getRow(id);
     if (!row) return;
-    if (sheet?.isMobile && sheet.detent === "collapsed") sheet.snap("medium");
+    if (sheet?.isMobile) {
+      if (edge && sheet.detent !== "large") sheet.snap("large");
+      else if (sheet.detent === "collapsed") sheet.snap("medium");
+    }
     row.querySelector<HTMLElement>(".main")?.focus({ preventScroll: true });
-    row.scrollIntoView({ block: "nearest" });
+    if (edge) browseScroll.scrollTop = edge === "start" ? 0 : browseScroll.scrollHeight;
+    else row.scrollIntoView({ block: "nearest" });
   }
 
   function setLocation(lat: number, lon: number) {
@@ -644,6 +648,12 @@ export function CampusApp(props: {
               : list[Math.min(Math.max(index + delta, 0), list.length - 1)];
           if (selected()) openPlace(next.id, { fly: true, scroll: true });
           else focusRow(next.id);
+        },
+        jump(edge) {
+          const target = places().at(edge === "start" ? 0 : -1);
+          if (!target) return;
+          if (selected()) openPlace(target.id, { fly: true, scroll: true });
+          else focusRow(target.id, edge);
         },
         open() {
           const id = cursor();
