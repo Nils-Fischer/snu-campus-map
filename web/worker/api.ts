@@ -1,4 +1,5 @@
 import { auth, userId, type Env } from "./auth";
+import { seoulDate, validMenuDate } from "./menus";
 
 type MarkRow = { id: string; visited_at: string | null; favorite: number; note: string | null };
 type Mark = { v?: true; vAt?: string; s?: true; note?: string };
@@ -21,6 +22,32 @@ const json = (body: unknown, status = 200) =>
   });
 
 const validPlaceId = (id: string | null): id is string => Boolean(id && id.length <= 200);
+
+type MenuRow = {
+  place_id: string;
+  meal: string;
+  data_json: string;
+  fetched_at: string;
+  changed_at: string;
+};
+
+async function listMenus(env: Env, date: string): Promise<Response> {
+  if (!validMenuDate(date)) return json({ error: "Date must be a valid YYYY-MM-DD date." }, 400);
+  const { results } = await env.DB.prepare(
+    "SELECT place_id, meal, data_json, fetched_at, changed_at FROM menus WHERE date = ?",
+  ).bind(date).all<MenuRow>();
+  // Every place has all three meals. A meal is null when the page has nothing for it.
+  const menus: Record<string, Record<string, unknown>> = {};
+  for (const row of results) {
+    const meal = JSON.parse(row.data_json);
+    (menus[row.place_id] ??= { breakfast: null, lunch: null, dinner: null })[row.meal] = meal && {
+      ...meal,
+      fetchedAt: row.fetched_at,
+      changedAt: row.changed_at,
+    };
+  }
+  return json({ date, menus });
+}
 
 function toMark(row: MarkRow): Mark {
   const mark: Mark = {};
@@ -211,6 +238,8 @@ function decodedPath(part: string): string | null {
 }
 
 export async function api(request: Request, env: Env, url: URL): Promise<Response> {
+  if (url.pathname === "/api/menus" && request.method === "GET")
+    return listMenus(env, url.searchParams.get("date") ?? seoulDate());
   if (url.pathname.startsWith("/api/auth/")) return auth(env).handler(request);
 
   const user = await userId(request, env);

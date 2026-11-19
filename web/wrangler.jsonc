@@ -6,6 +6,7 @@
   // Better Auth uses AsyncLocalStorage from node:async_hooks.
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
+  "triggers": { "crons": ["0 21-23,0-11 * * *"] },
   "assets": {
     "run_worker_first": ["/api/*"],
   },
