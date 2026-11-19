@@ -44,6 +44,8 @@ const GRABBER_LABEL: Record<Detent, string> = {
 };
 const EMPTY_PHOTOS: PlacePhotos = { list: [], busy: 0, error: "" };
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN;
+// The parts (`data-vt`) a list row shares with the place view.
+const ROW_PARTS = new Set(["title", "ko", "kind", "open"]);
 const MAP_LOAD_ERROR = "The map could not load.";
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector);
@@ -158,6 +160,160 @@ export function CampusApp(props: {
   const changedMapIds = new Set<string>();
   let previousShown = new Set<string>();
   const getRow = (id: string) => $(`#list .row[data-id="${CSS.escape(id)}"]`);
+  // Set by the browser's own animation of a back or forward swipe (Safari).
+  let swiped = false;
+  let named: HTMLElement[] = [];
+  // The browser runs the update of a view transition one frame later. Until then the state is
+  // old, so each action first runs a waiting update (settle). Then fast keys (j j j) each step
+  // from the place before, and the URL stays in step.
+  let waiting: (() => void) | null = null;
+
+  function settle() {
+    const run = waiting;
+    waiting = null;
+    run?.();
+  }
+
+  /** The actions, each after `settle`. */
+  function settled<T extends object>(actions: T): T {
+    return Object.fromEntries(
+      Object.entries(actions).map(([key, action]) => [
+        key,
+        (...args: unknown[]) => {
+          settle();
+          return (action as (...args: unknown[]) => unknown)(...args);
+        },
+      ]),
+    ) as T;
+  }
+
+  /** Give an element a view transition name until the transition ends. */
+  function nameFor(list: HTMLElement[], element: HTMLElement | null, name: string, group?: string) {
+    if (!element) return;
+    element.style.viewTransitionName = name;
+    if (group) element.style.setProperty("view-transition-class", group);
+    list.push(element);
+  }
+
+  /** True if all of the element shows on screen, not cut by a scroll edge or by the bottom of
+      the window (the phone sheet goes below it). A named element draws outside its scroll
+      area during the transition. */
+  function inView(element: Element) {
+    const box = element.getBoundingClientRect();
+    if (!box.width || !box.height) return false;
+    const clip = (element.closest("[data-sheet-scroll]") ?? sheetElement).getBoundingClientRect();
+    return (
+      box.top >= Math.max(clip.top, 0) - 1 &&
+      box.bottom <= Math.min(clip.bottom, innerHeight) + 1 &&
+      box.left >= clip.left - 1 &&
+      box.right <= clip.right + 1
+    );
+  }
+
+  /** Name the parts (`data-vt`) of a list row or the place view, so each part moves to the
+      part with the same key. Returns the keys it named. */
+  function nameParts(list: HTMLElement[], scope: Element | null, keys?: Set<string>) {
+    const found = new Set<string>();
+    for (const element of scope?.querySelectorAll<HTMLElement>("[data-vt]") ?? []) {
+      const key = element.dataset.vt!;
+      if ((keys && !keys.has(key)) || found.has(key) || !inView(element)) continue;
+      nameFor(list, element, `vt-${key}`, "vt-part");
+      found.add(key);
+    }
+    return found;
+  }
+
+  /** Run a change of view as a view transition. The types pick the CSS in style.css:
+      "open" and "close" go between the list and a place, "place" goes from place to place,
+      "browse" moves the filter fill and cross-fades the list. With `parts`, the parts of the
+      old view move to the same parts of the new view: all of them from place to place, else
+      only the parts that the list row also shows. With `nextGroup`, the fill of the group pill
+      slides to the new pill ("slide") if both pills are fully in view; else the pill row
+      scrolls in the update, and a fill drawn outside the row would show over the sheet.
+      The promise resolves when the transition ends, or at once without one. */
+  function transition(
+    type: "open" | "close" | "place" | "browse",
+    update: () => void,
+    parts?: { from: () => Element | null; to: () => Element | null },
+    nextGroup?: GroupKey,
+  ): Promise<void> {
+    settle();
+    if (
+      swiped ||
+      !document.startViewTransition ||
+      document.hidden ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !CSS.supports("selector(:active-view-transition-type(a))")
+    ) {
+      update();
+      return Promise.resolve();
+    }
+    const clear = (list: HTMLElement[]) => {
+      for (const element of list) {
+        element.style.viewTransitionName = "";
+        element.style.removeProperty("view-transition-class");
+      }
+    };
+    clear(named);
+    const mine: HTMLElement[] = [];
+    named = mine;
+    const rowParts = type === "place" ? undefined : ROW_PARTS;
+    const before = parts ? nameParts(mine, parts.from(), rowParts) : new Set<string>();
+    const old = [...mine];
+    const slide =
+      type === "browse" &&
+      nextGroup !== undefined &&
+      nextGroup !== group() &&
+      pillInView(group()) &&
+      pillInView(nextGroup);
+    // Name the labels a fill can pass under, so they draw above it (style.css).
+    if (type === "browse")
+      for (const chip of document.querySelectorAll<HTMLElement>(".chip"))
+        nameFor(
+          mine,
+          chip.querySelector(".chip-t"),
+          chip.style.getPropertyValue("--vtn"),
+          "vt-label",
+        );
+    if (slide)
+      for (const pill of groups.querySelectorAll<HTMLElement>(".grp"))
+        if (pillInView(pill.dataset.g as GroupKey))
+          nameFor(
+            mine,
+            pill.querySelector(".grp-in"),
+            pill.style.getPropertyValue("--vtn"),
+            "vt-label",
+          );
+    const done = () => {
+      if (named !== mine) return;
+      clear(mine);
+      named = [];
+    };
+    const run = () => {
+      update();
+      if (!parts) return;
+      clear(old);
+      // Between the list and a place, the other parts of the place come and go with it.
+      nameParts(mine, parts.to(), type === "place" ? undefined : before);
+    };
+    waiting = run;
+    const finished = document.startViewTransition({
+      types: slide ? [type, "slide"] : [type],
+      update() {
+        // Not if an action ran it already.
+        if (waiting !== run) return;
+        waiting = null;
+        run();
+      },
+    }).finished;
+    void finished.then(done, done);
+    return finished.catch(() => {});
+  }
+
+  /** The parts of a list row and of the place view, from the row of place `from` to the place view. */
+  const rowToPlace = (from: string) => ({ from: () => getRow(from), to: () => detail });
+  const placeToRow = (to: string) => ({ from: () => detail, to: () => getRow(to) });
+  const placeToPlace = { from: () => detail, to: () => detail };
 
   function queueMapUpdate() {
     if (frame) return;
@@ -193,9 +349,18 @@ export function CampusApp(props: {
     else pendingFlight = id;
   }
 
+  function pillInView(key: GroupKey) {
+    const pill = groups.querySelector(`.grp[data-g="${key}"]`);
+    if (!pill) return false;
+    const box = pill.getBoundingClientRect();
+    const strip = groups.getBoundingClientRect();
+    // The row fades out at its edges; revealGroup keeps a pill 16px from them.
+    return box.width > 0 && box.left >= strip.left + 15 && box.right <= strip.right - 15;
+  }
+
   function revealGroup(smooth = true) {
     const pill = groups.querySelector<HTMLElement>(`.grp[data-g="${group()}"]`);
-    if (!pill) return;
+    if (!pill || pillInView(group())) return;
     const left = pill.offsetLeft - 16;
     const right = pill.offsetLeft + pill.offsetWidth + 16 - groups.clientWidth;
     const target = Math.min(Math.max(groups.scrollLeft, right), left);
@@ -257,21 +422,30 @@ export function CampusApp(props: {
     }
   }
 
-  function browse(next: { group?: GroupKey; filter?: Filter; query?: string } = {}) {
+  function browse(
+    next: { group?: GroupKey; filter?: Filter; query?: string } = {},
+    animate = true,
+  ) {
+    settle();
     const nextGroup = next.group ?? group();
     const nextFilter = next.filter ?? filter();
     const nextQuery = next.query ?? query();
-    if (!selected() && nextGroup === group() && nextFilter === filter() && nextQuery === query())
-      return;
-    finishSearch();
-    updateGroup(nextGroup);
-    setFilter(nextFilter);
-    setQuery(nextQuery);
-    select(null);
-    flush();
-    savePreferences();
-    revealGroup();
-    writeUrl("push");
+    const from = selected();
+    if (!from && nextGroup === group() && nextFilter === filter() && nextQuery === query()) return;
+    const update = () => {
+      finishSearch();
+      updateGroup(nextGroup);
+      setFilter(nextFilter);
+      setQuery(nextQuery);
+      select(null);
+      flush();
+      savePreferences();
+      revealGroup();
+      writeUrl("push");
+    };
+    if (!animate) update();
+    else if (from) void transition("close", update, placeToRow(from));
+    else void transition("browse", update, undefined, nextGroup);
   }
 
   function commitSearch() {
@@ -349,31 +523,46 @@ export function CampusApp(props: {
   }
 
   function openPlace(id: string, options: { fly?: boolean; scroll?: boolean }) {
+    settle();
     if (id === selected()) {
       select(id, options);
       return;
     }
     const target = PLACE_BY_ID.get(id);
     if (!target) return;
-    finishSearch();
-    updateGroup(target.group);
-    select(id, options);
-    savePreferences();
-    revealGroup();
-    writeUrl("push");
+    void transition(
+      selected() ? "place" : "open",
+      () => {
+        finishSearch();
+        updateGroup(target.group);
+        select(id, options);
+        savePreferences();
+        revealGroup(false);
+        writeUrl("push");
+      },
+      selected() ? placeToPlace : rowToPlace(id),
+    );
   }
 
   function closePlace() {
-    if (!selected()) return;
+    settle();
+    const from = selected();
+    if (!from) return;
     const depth = props.history.location.state.gwanakDetailDepth;
     if (depth) props.history.go(-depth);
-    else {
-      select(null);
-      writeUrl("replace");
-    }
+    else
+      void transition(
+        "close",
+        () => {
+          select(null);
+          writeUrl("replace");
+        },
+        placeToRow(from),
+      );
   }
 
   function undo() {
+    settle();
     finishSearch();
     const history = props.history;
     if (history.location.state.gwanakUndo && history.canGoBack()) history.back();
@@ -600,19 +789,38 @@ export function CampusApp(props: {
       { capture: true, passive: true, signal },
     );
 
+    // Capture runs before the history's own popstate listener, which updates the view.
+    window.addEventListener(
+      "popstate",
+      (event) => {
+        swiped = "hasUAVisualTransition" in event && event.hasUAVisualTransition === true;
+      },
+      { capture: true, signal },
+    );
     const stopHistory = props.history.subscribe(({ action, location }) => {
       if (action.type === "PUSH" || action.type === "REPLACE") return;
+      settle();
       cancelAnimationFrame(searchFrame);
       searchFrame = 0;
       searchHasHistory = false;
       const view = readHref(location.href);
-      updateGroup(view.group ?? PLACE_BY_ID.get(view.place ?? "")?.group ?? "b");
-      setFilter(view.filter ?? "all");
-      setQuery(view.query ?? "");
-      select(view.place, { fly: Boolean(view.place), scroll: true });
-      flush();
-      savePreferences();
-      revealGroup(false);
+      const from = selected();
+      const to = view.place ?? null;
+      const nextGroup = view.group ?? PLACE_BY_ID.get(view.place ?? "")?.group ?? "b";
+      const update = () => {
+        updateGroup(nextGroup);
+        setFilter(view.filter ?? "all");
+        setQuery(view.query ?? "");
+        select(view.place, { fly: Boolean(view.place), scroll: true });
+        flush();
+        savePreferences();
+        revealGroup(false);
+      };
+      if (to === from) void transition("browse", update, undefined, nextGroup);
+      else if (from && to) void transition("place", update, placeToPlace);
+      else if (from) void transition("close", update, placeToRow(from));
+      else void transition("open", update, rowToPlace(to!));
+      swiped = false;
     });
     document.addEventListener(
       "visibilitychange",
@@ -634,9 +842,10 @@ export function CampusApp(props: {
     );
 
     const keys = bindKeys(
-      {
+      settled({
         focusSearch(text) {
-          if (selected()) browse({ query: text });
+          // No transition: the search field must be on screen to take focus now.
+          if (selected()) browse({ query: text }, false);
           else if (text !== undefined) changeQuery(text);
           search.focus();
           if (text === undefined) search.select();
@@ -730,7 +939,7 @@ export function CampusApp(props: {
         locate() {
           campus?.locateMe();
         },
-      },
+      }),
       search,
       help,
       GROUPS.map((g) => g.label),

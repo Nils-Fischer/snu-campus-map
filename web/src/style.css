@@ -151,10 +151,10 @@ svg {
   stroke-linejoin: round;
 }
 .gp-callout-bubble svg path {
-  fill: #fff;
+  fill: var(--ink);
 }
 .gp-callout-bubble text {
-  fill: #fff;
+  fill: var(--ink);
   font-weight: 700;
   text-anchor: middle;
   dominant-baseline: central;
@@ -345,11 +345,12 @@ kbd {
   mask-image: var(--fade);
 }
 .grp {
+  position: relative;
+  isolation: isolate;
   flex: none;
   scroll-snap-align: start;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
   height: 38px;
   padding: 0 12px 0 5px;
   border-radius: 999px;
@@ -378,11 +379,28 @@ kbd {
   font-weight: 650;
   color: var(--ink);
 }
-.grp[aria-pressed="true"] {
+.grp-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+/* The fill of the selected pill is its own element, so it can slide to the next pill. */
+.grp-on {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
   background:
     linear-gradient(to right, rgb(255 255 255 / 0.2) var(--p, 0%), transparent var(--p, 0%)),
     var(--gc);
+}
+.grp[aria-pressed="true"] {
+  background: transparent;
   color: #fff;
+}
+.grp[aria-pressed="true"] .grp-on {
+  display: block;
 }
 .grp[aria-pressed="true"] .gn,
 .grp[aria-pressed="true"] .gn b {
@@ -416,6 +434,8 @@ kbd {
   min-width: 0;
 }
 .chip {
+  position: relative;
+  isolation: isolate;
   flex: 1 1 auto;
   min-height: 30px;
   padding: 0 4px;
@@ -426,12 +446,22 @@ kbd {
   white-space: nowrap;
 }
 .chip[aria-pressed="true"] {
-  background: var(--raised);
   font-weight: 650;
+}
+.chip-on {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--raised);
   box-shadow:
     0 3px 8px rgb(0 0 0 / 0.12),
     0 1px 1px rgb(0 0 0 / 0.04),
     0 0 0 0.5px rgb(0 0 0 / 0.04);
+}
+.chip[aria-pressed="true"] .chip-on {
+  display: block;
 }
 .near {
   flex: none;
@@ -1656,6 +1686,137 @@ dialog.keys {
   #map .mapboxgl-ctrl-bottom-right {
     transform: translate3d(0, calc(-1 * min(var(--sheet-visible), 50dvh)), 0);
   }
+}
+
+/* ---------- view transitions (started in campus.ts) ---------- */
+/* Only named parts of the sheet animate. The rest of the page, with the map, stays live
+   and takes clicks. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+:root {
+  --vt-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Place: the parts of a place (data-vt) move to the same parts of the next place, and their
+   content cross-fades. From the list, the parts of the row move into the place header; the
+   rest of the place rises in under them. Parts that show only on one side fade. */
+:root:active-view-transition-type(open) .sheet .view:not([hidden]),
+:root:active-view-transition-type(close) .sheet .view:not([hidden]),
+:root:active-view-transition-type(place) .sheet .view:not([hidden]) {
+  view-transition-name: sheet-page;
+}
+::view-transition-group(*.vt-part) {
+  animation-duration: 0.42s;
+  animation-timing-function: var(--vt-ease);
+}
+/* Text keeps its size and stays sharp; the box moves and changes size around it. */
+::view-transition-old(*.vt-part),
+::view-transition-new(*.vt-part) {
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+::view-transition-old(*.vt-part) {
+  animation-duration: 0.2s;
+}
+::view-transition-new(*.vt-part) {
+  animation-duration: 0.32s;
+}
+::view-transition-group(sheet-page) {
+  animation-duration: 0.42s;
+  animation-timing-function: var(--vt-ease);
+}
+::view-transition-old(sheet-page) {
+  animation-duration: 0.18s;
+}
+::view-transition-new(sheet-page) {
+  animation-duration: 0.3s;
+}
+:root:active-view-transition-type(open)::view-transition-new(sheet-page) {
+  animation: vt-rise 0.42s var(--vt-ease) both;
+}
+:root:active-view-transition-type(close)::view-transition-old(sheet-page) {
+  animation: vt-sink 0.2s ease-in both;
+}
+@keyframes vt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes vt-sink {
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Browse: the fill of the selected filter slides and the list cross-fades. With "slide", the
+   fill of the selected group slides too (only when the old and new pill are in view). */
+:root:active-view-transition-type(browse) #browse-scroll {
+  view-transition-name: browse-list;
+}
+:root:active-view-transition-type(slide) .grp[aria-pressed="true"] .grp-on {
+  view-transition-name: grp-on;
+}
+:root:active-view-transition-type(browse) .chip[aria-pressed="true"] .chip-on {
+  view-transition-name: chip-on;
+}
+/* The labels draw above the fill. campus.ts also names the labels of the other pills and chips. */
+:root:active-view-transition-type(slide) .grp[aria-pressed="true"] .grp-in,
+:root:active-view-transition-type(browse) .chip[aria-pressed="true"] .chip-t {
+  view-transition-name: var(--vtn);
+  view-transition-class: vt-label;
+}
+::view-transition-group(*.vt-label) {
+  z-index: 1;
+}
+/* The old list leaves before the new one comes, so the two lists do not overlap. */
+::view-transition-old(browse-list) {
+  animation-duration: 0.12s;
+}
+::view-transition-new(browse-list) {
+  animation-duration: 0.2s;
+  animation-delay: 0.08s;
+}
+/* A fill changes width as it slides. Its image fills the box in both directions; with round
+   ends it would stretch, so it is captured square and the box rounds and shades it. */
+:root:active-view-transition-type(slide) .grp[aria-pressed="true"] .grp-on,
+:root:active-view-transition-type(browse) .chip[aria-pressed="true"] .chip-on {
+  border-radius: 0;
+  box-shadow: none;
+}
+::view-transition-old(grp-on),
+::view-transition-new(grp-on),
+::view-transition-old(chip-on),
+::view-transition-new(chip-on) {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+::view-transition-group(grp-on) {
+  border-radius: 19px;
+  overflow: clip;
+}
+::view-transition-group(chip-on) {
+  border-radius: 8px;
+  overflow: clip;
+  box-shadow:
+    0 3px 8px rgb(0 0 0 / 0.12),
+    0 1px 1px rgb(0 0 0 / 0.04),
+    0 0 0 0.5px rgb(0 0 0 / 0.04);
+}
+::view-transition-group(grp-on),
+::view-transition-group(chip-on) {
+  animation-duration: 0.38s;
+  animation-timing-function: var(--vt-ease);
 }
 
 @media (prefers-reduced-motion: reduce) {

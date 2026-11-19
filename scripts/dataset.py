@@ -23,7 +23,9 @@ PHOTOS = ROOT / "web" / "public" / "photos"
 LAT = (37.440, 37.475)
 LON = (126.938, 126.966)
 
-BUILDING_KEYS = ["id", "aka", "n", "parts", "ko", "en", "t", "lat", "lon", "phone", "photo"]
+BUILDING_KEYS = [
+    "id", "aka", "n", "parts", "ko", "en", "t", "lat", "lon", "phone", "photo",
+]
 SPOT_KEYS = [
     "id", "aka", "n", "ko", "en", "c", "f", "lat", "lon", "phone", "web",
     "wd", "sa", "su", "vac", "note", "seats", "st", "photo", "pa", "pu", "mb",
@@ -63,11 +65,18 @@ DISTINCT = {
     ]
 }
 
-HOURS = re.compile(r"Closed|24 hours|\d\d:\d\d–\d\d:\d\d(, \d\d:\d\d–\d\d:\d\d)*")
+TIME = r"([01]\d|2[0-3]):[0-5]\d"
+SPAN = rf"{TIME}–({TIME}|24:00)"
+HOURS = re.compile(rf"Closed|24 hours|{SPAN}(, {SPAN})*")
 FLOOR = re.compile(r"B?\d+(, B?\d+)*")
 PHONE = re.compile(r"0\d{1,2}-\d{3,4}-\d{4}(,\d{4}(/\d)?)*")
 MAPBOX_LINK_M = 150
 SPOT_TO_BUILDING_M = 400
+
+
+def located(*places: dict) -> bool:
+    """True if each place has numeric coordinates. The bounds check reports the others."""
+    return all(isinstance(p.get(k), (int, float)) for p in places for k in ("lat", "lon"))
 
 
 def metres(a: dict, b: dict) -> float:
@@ -137,15 +146,15 @@ def check(data: dict) -> list[str]:
             add(f"{where}: category {s.get('c')!r}")
         if s.get("n") and s["n"] not in numbers:
             add(f"{where}: building {s['n']} is not in buildings (add it, or add it to a building's parts)")
-        elif s.get("n") and metres(s, numbers[s["n"]]) > SPOT_TO_BUILDING_M:
+        elif s.get("n") and located(s, numbers[s["n"]]) and metres(s, numbers[s["n"]]) > SPOT_TO_BUILDING_M:
             add(f"{where}: {metres(s, numbers[s['n']]):.0f} m from building {s['n']}")
-        if s.get("f") and not FLOOR.fullmatch(s["f"]):
+        if s.get("f") and not (isinstance(s["f"], str) and FLOOR.fullmatch(s["f"])):
             add(f"{where}: floor {s['f']!r}")
         for key in ("wd", "sa", "su"):
-            if key in s and not HOURS.fullmatch(s[key]):
+            if key in s and not (isinstance(s[key], str) and HOURS.fullmatch(s[key])):
                 add(f"{where}: {key} hours {s[key]!r}")
         for key, value in (s.get("vac") or {}).items():
-            if key not in ("wd", "sa", "su") or not HOURS.fullmatch(value):
+            if key not in ("wd", "sa", "su") or not (isinstance(value, str) and HOURS.fullmatch(value)):
                 add(f"{where}: vacation hours {key}={value!r}")
         if s.get("st") and s["st"] not in STATUSES:
             add(f"{where}: status {s['st']!r}")
@@ -161,7 +170,7 @@ def check(data: dict) -> list[str]:
             add(f"{where}: latitude {lat} is outside the campus")
         if not (isinstance(lon, float) and LON[0] < lon < LON[1]):
             add(f"{where}: longitude {lon} is outside the campus")
-        if place.get("phone") and not PHONE.fullmatch(place["phone"]):
+        if place.get("phone") and not (isinstance(place["phone"], str) and PHONE.fullmatch(place["phone"])):
             add(f"{where}: phone {place['phone']!r}")
         if place.get("photo"):
             for width in (480, 768):
@@ -201,7 +210,7 @@ def check(data: dict) -> list[str]:
         linked[mb] = s["id"]
         if mb not in pois:
             add(f"{s['id']}: Mapbox point {mb} is not in mapbox_pois.json")
-        elif metres(s, pois[mb]) > MAPBOX_LINK_M:
+        elif located(s) and metres(s, pois[mb]) > MAPBOX_LINK_M:
             add(f"{s['id']}: {metres(s, pois[mb]):.0f} m from its Mapbox point {mb}")
     for pid, poi in pois.items():
         if poi["maki"] in MAPBOX_KINDS and pid not in linked and pid not in unlinked:

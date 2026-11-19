@@ -59,7 +59,7 @@ component ListedPhoto(props: { place; borrowed }) {
   borrowed = props.borrowed
   photo = `/photos/${encodeUrlPart(place.photo ?? borrowed?.photo)}`
 
-  <div class="photo">
+  <div class="photo" data-vt="photo">
     <img src={`${photo}-480.webp`} srcset={`${photo}-480.webp 480w, ${photo}-768.webp 768w`}
       sizes="(max-width: 760px) calc(100vw - 32px), 352px" width="480" height="270"
       alt="" loading="lazy" decoding="async" hidden={failed} onError={() => { failed := true }} />
@@ -83,7 +83,7 @@ component PersonalPhotos(props: { ui }) {
   ui = props.ui
   photos = ui.photos
 
-  <section class="shots" id="dphotos" aria-label="Your photos">
+  <section class="shots" id="dphotos" aria-label="Your photos" data-vt="shots">
     <div class="shot-row">
       {for photo in photos.list {
         href = photoUrl(photo)
@@ -134,16 +134,16 @@ export component PlaceDetail(props: { place; ui }) {
 
   <header class="d-head" data-sheet-handle data-sheet-peek>
     <div class="d-top">
-      <h2 id="dtitle" tabindex={-1}>{place.name}</h2>
-      {if place.en && place.ko { <p class="ko" lang="ko">{place.ko}</p> }}
-      <p class="kind">{kind}</p>
-      {if open { <p class="d-open" data-tone={open.tone}>{open.text}</p> }}
+      <h2 id="dtitle" tabindex={-1} data-vt="title">{place.name}</h2>
+      {if place.en && place.ko { <p class="ko" lang="ko" data-vt="ko">{place.ko}</p> }}
+      <p class="kind" data-vt="kind">{kind}</p>
+      {if open { <p class="d-open" data-tone={open.tone} data-vt="open">{open.text}</p> }}
     </div>
-    <button class="x" id="dclose" type="button" aria-label="Close" onClick={() => { ui.onClosePlace() }}><Close /></button>
+    <button class="x" id="dclose" type="button" data-vt="close" aria-label="Close" onClick={() => { ui.onClosePlace() }}><Close /></button>
   </header>
   <div class="scroll" data-sheet-scroll>
     <div class="d-body">
-      <div class="acts">
+      <div class="acts" data-vt="acts">
         <button class="btn visit" id="dvisit" type="button" aria-pressed={mark?.v ? "true" : "false"}
           onClick={() => { ui.onVisit(place.id) }}>
           <Check /><span>{visitLabel(mark)}</span>
@@ -156,12 +156,12 @@ export component PlaceDetail(props: { place; ui }) {
       </div>
       {if photoSection { <PersonalPhotos ui={ui} /> }}
       {if place.photo || borrowed { <ListedPhoto place={place} borrowed={borrowed} /> }}
-      {if place.st { <p class="warn">{STATUS_LABEL[place.st] ?? place.st}. Check before you go.</p> }}
+      {if place.st { <p class="warn" data-vt="status">{STATUS_LABEL[place.st] ?? place.st}. Check before you go.</p> }}
       {if place.t === "storage_building" || place.t === "utility_building" {
-        <p class="warn">Storage or utility building. Students may not be allowed inside.</p>
+        <p class="warn" data-vt="access">Storage or utility building. Students may not be allowed inside.</p>
       }}
       {if hours || vacation || hoursNote || place.seats {
-        <section class="d-sec">
+        <section class="d-sec" data-vt="hours">
           <h3>Listed hours</h3>
           <div class="hours-card">
             {if open { <p class="h-status" data-tone={open.tone}>{open.text}</p> }}
@@ -178,7 +178,7 @@ export component PlaceDetail(props: { place; ui }) {
         </section>
       }}
       {if related.length {
-        <section class="d-sec">
+        <section class="d-sec" data-vt="related">
           <h3>{place.kind === "building" ? `Inside building ${place.n}` : "Building"}</h3>
           <div class="inside">
             {for item in related {
@@ -190,7 +190,7 @@ export component PlaceDetail(props: { place; ui }) {
           </div>
         </section>
       }}
-      <section class="d-sec">
+      <section class="d-sec" data-vt="notes">
         <h3><label for="dnote">Your notes</label></h3>
         <textarea class="note" id="dnote" rows="3" maxlength={4000}
           placeholder="Quiet tables on 3F, good outlets, best iced latte…" value={ui.note}

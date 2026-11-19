@@ -2,6 +2,7 @@ import { createCollection, type PendingMutation } from "@tanstack/db";
 import { startOfflineExecutor, WebOnlineDetector } from "@tanstack/offline-transactions";
 import { QueryClient } from "@tanstack/query-core";
 import { queryCollectionOptions } from "@tanstack/query-db-collection";
+import { placeId } from "./data";
 
 export type Mark = { v?: true; vAt?: string; s?: true; note?: string };
 type MarkPatch = { v?: boolean; vAt?: string; s?: boolean; note?: string };
@@ -51,6 +52,17 @@ const sameMark = (a: Mark, b: Mark) =>
 
 const markRow = (id: string, { v, vAt, s, note }: Mark): MarkRow => ({ id, v, vAt, s, note });
 
+/** The current ID of a place: marks saved before two places merged use the old ID. */
+const currentId = (id: string) => placeId(id) ?? id;
+
+/** Move marks from merged place IDs to the kept ID. A mark on the kept ID wins. */
+function currentMarks(marks: Record<string, Mark>) {
+  const result: Record<string, Mark> = {};
+  for (const [id, mark] of Object.entries(marks)) if (currentId(id) === id) result[id] = mark;
+  for (const [id, mark] of Object.entries(marks)) result[currentId(id)] ??= mark;
+  return result;
+}
+
 export class MarkStore {
   account = read<Account | null>(ACCOUNT_STORAGE, null);
   private owner = read<string | null>(OWNER_STORAGE, null);
@@ -62,7 +74,7 @@ export class MarkStore {
   private writing?: Promise<void>;
   private queryClient = new QueryClient();
   private received: Record<string, Mark> = {};
-  private cached = read<Record<string, Mark>>(MARKS_STORAGE, {});
+  private cached = currentMarks(read<Record<string, Mark>>(MARKS_STORAGE, {}));
   state: SyncState = "local";
 
   readonly marks = createCollection(
@@ -283,7 +295,8 @@ export class MarkStore {
     this.setState("saving");
     try {
       for (const mutation of mutations) {
-        const id = String(mutation.key);
+        // A write queued offline before a merge still has the old ID.
+        const id = currentId(String(mutation.key));
         const { id: _key, ...mark } = mutation.modified as MarkRow;
         const response = await this.request(`/api/marks/${encodeURIComponent(id)}`, {
           method: "PUT",

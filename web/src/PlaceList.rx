@@ -26,11 +26,11 @@ export component PlaceList(props: { checklist }) {
           <Badge place={place} visited={visited} />
         </button>
         <button class="main" type="button" onClick={() => { checklist.onOpen(place.id) }}>
-          <span class="nm">{place.name}</span>
+          <span class="nm" data-vt="title">{place.name}</span>
           <span class="sub">
-            {if open { <span class="ost" data-tone={open.tone}>{open.short}</span> }}
-            {if place.en && place.ko { <span class="ko">{place.ko}</span> }}
-            {if tag { <span class="tag">{tag}</span> }}
+            {if open { <span class="ost" data-tone={open.tone} data-vt="open">{open.short}</span> }}
+            {if place.en && place.ko { <span class="ko" data-vt="ko">{place.ko}</span> }}
+            {if tag { <span class="tag" data-vt="kind">{tag}</span> }}
             {if status { <span class="tag warn">{status}</span> }}
           </span>
         </button>

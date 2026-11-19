@@ -11,11 +11,13 @@ export interface Env {
   OWNER_EMAIL?: string;
 }
 
-/** Give the marks that have no user to the owner, when the owner signs in. */
+/** Give the marks that have no user to the owner, when the owner signs in. A row whose place
+    the owner has marked already stays unclaimed: UNIQUE (user_id, id) does not stop two
+    NULL rows with the same place, for example after a merge of places. */
 async function claimOwnerRows(env: Env, userId: string) {
   if (!env.OWNER_EMAIL) return;
   await env.DB.prepare(
-    `UPDATE marks SET user_id = ?1
+    `UPDATE OR IGNORE marks SET user_id = ?1
      WHERE user_id IS NULL
        AND EXISTS (SELECT 1 FROM "user"
                    WHERE id = ?1 AND emailVerified = 1 AND lower(email) = lower(?2))`,

@@ -7,6 +7,8 @@ import { GLYPHS, type GlyphKey } from "./icons";
 export type CalloutLook = {
   lngLat: [number, number];
   color: string;
+  /** Glyph and number colour: white on day colours, dark on the pale night colours. */
+  ink: string;
   /** A glyph for spots, or a building number. */
   glyph?: GlyphKey;
   number?: string;
@@ -41,10 +43,16 @@ const BUBBLE = "M22 48Q19.6 43 14.88 39.62A19 19 0 1 1 29.12 39.62Q24.4 43 22 48
 const START_SCALE = 0.45;
 const START = `translateY(${(TIP.y - (22 - VIEW.y)) * START_SCALE + GAP}px) scale(${START_SCALE})`;
 
-function element({ color, glyph, number }: CalloutLook) {
+function paint(root: HTMLElement, { color, ink }: Pick<CalloutLook, "color" | "ink">) {
+  root.style.setProperty("--c", color);
+  root.style.setProperty("--ink", ink);
+}
+
+function element(look: CalloutLook) {
+  const { glyph, number } = look;
   const root = document.createElement("div");
   root.className = "gp-callout";
-  root.style.setProperty("--c", color);
+  paint(root, look);
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("class", "gp-callout-bubble");
@@ -86,7 +94,12 @@ function element({ color, glyph, number }: CalloutLook) {
 }
 
 export function createCallout(map: mapboxgl.Map) {
-  let current: { marker: mapboxgl.Marker; svg: SVGElement; dot: HTMLElement } | null = null;
+  let current: {
+    marker: mapboxgl.Marker;
+    root: HTMLElement;
+    svg: SVGElement;
+    dot: HTMLElement;
+  } | null = null;
 
   function hide() {
     if (!current) return;
@@ -130,8 +143,13 @@ export function createCallout(map: mapboxgl.Map) {
         fill: "backwards",
       });
     }
-    current = { marker, svg, dot };
+    current = { marker, root, svg, dot };
   }
 
-  return { show, hide };
+  /** New colours for the current callout, without the animation (a theme change). */
+  function recolor(look: Pick<CalloutLook, "color" | "ink">) {
+    if (current) paint(current.root, look);
+  }
+
+  return { show, hide, recolor };
 }

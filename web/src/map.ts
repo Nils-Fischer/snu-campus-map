@@ -357,12 +357,19 @@ export function createMap(
   }
 
   const callout = createCallout(map);
+  const selectedPlace = () => (selected ? PLACE_BY_ID.get(selected) : undefined);
+  // The same colours as the place's map icon (spotIcon).
+  const calloutColors = (place: Place) => ({
+    color: poiColor(place.group, dark.matches),
+    ink: dark.matches ? "#0d0d0d" : "#ffffff",
+  });
+
   function showSelected() {
-    const place = selected ? PLACE_BY_ID.get(selected) : undefined;
+    const place = selectedPlace();
     if (!place) return callout.hide();
     callout.show({
       lngLat: [place.mapLon, place.mapLat],
-      color: poiColor(place.group, dark.matches),
+      ...calloutColors(place),
       ...(place.kind === "building" ? { number: place.n } : { glyph: place.glyph }),
     });
   }
@@ -552,6 +559,8 @@ export function createMap(
     const night = dark.matches;
     const colors = palette(night);
     map.setConfigProperty("basemap", "lightPreset", night ? "night" : "day");
+    const place = selectedPlace();
+    if (place) callout.recolor(calloutColors(place));
     if (!map.getLayer("gp-names")) return;
     map.setPaintProperty("gp-names", "text-color", colors.name);
     map.setLayoutProperty("gp-spots", "icon-image", spotIcon(night));
