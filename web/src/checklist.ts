@@ -55,7 +55,11 @@ export const metresFrom = (here: Position, place: Place) =>
 export const distanceLabel = (d: number) =>
   d < 1000 ? `${Math.round(d / 10) * 10} m` : `${(d / 1000).toFixed(1)} km`;
 
-export const whereLabel = (p: Place) =>
-  [p.n && `Building ${p.n}`, p.f && (/^B/i.test(p.f) ? p.f.toUpperCase() : `${p.f}F`)]
-    .filter(Boolean)
+const floorLabel = (f: string) =>
+  f
+    .split(", ")
+    .map((x) => (/^B/i.test(x) ? x.toUpperCase() : `${x}F`))
     .join(", ");
+
+export const whereLabel = (p: Place) =>
+  [p.n && `Building ${p.n}`, p.f && floorLabel(p.f)].filter(Boolean).join(", ");

@@ -1,8 +1,9 @@
-import raw from "./data/places.json";
+import unlinked from "../../data/mapbox_unlinked.json";
+import raw from "../../data/places.json";
 
 import type { GlyphKey } from "./icons";
 
-export type GroupKey = "b" | "cafe" | "food" | "eat" | "study" | "shop" | "sport";
+export type GroupKey = "b" | "cafe" | "food" | "eat" | "study" | "cvs" | "shop" | "sport";
 
 export type Group = {
   key: GroupKey;
@@ -17,6 +18,12 @@ export type Group = {
 
 export type Place = {
   id: string;
+  /** IDs of records merged into this one. Old links and marks may use them. */
+  aka?: string[];
+  /** Building numbers of wings that belong to this building. */
+  parts?: string[];
+  /** Mapbox Standard POI feature ID, if Mapbox shows this place too. */
+  mb?: number;
   kind: "building" | "spot";
   group: GroupKey;
   name: string;
@@ -34,7 +41,6 @@ export type Place = {
   f?: string;
   photo?: string;
   phone?: string;
-  ac?: number;
   /** Hours on weekdays, Saturday and Sunday/holidays. Normalized English, or raw Korean text. */
   wd?: string;
   sa?: string;
@@ -56,14 +62,21 @@ export type Place = {
 export const GROUPS: Group[] = [
   { key: "b", label: "Buildings", one: "Building", color: "#3d4db7", glyph: "college" },
   { key: "cafe", label: "Cafés", one: "Café", color: "#a35a26", glyph: "cafe", cats: ["cafe"] },
-  { key: "food", label: "Cafeterias", one: "Cafeteria", color: "#d4402c", glyph: "restaurant" },
+  {
+    key: "food",
+    label: "Cafeterias",
+    one: "Cafeteria",
+    color: "#d4402c",
+    glyph: "restaurant",
+    cats: ["cafeteria"],
+  },
   {
     key: "eat",
     label: "Restaurants",
     one: "Restaurant",
     color: "#e07800",
     glyph: "noodle",
-    cats: ["restaurant", "vegetarian_restaurant"],
+    cats: ["restaurant"],
   },
   {
     key: "study",
@@ -74,12 +87,20 @@ export const GROUPS: Group[] = [
     cats: ["study_space", "library", "lounge", "computer_room"],
   },
   {
+    key: "cvs",
+    label: "Convenience stores",
+    one: "Convenience store",
+    color: "#0d8a7e",
+    glyph: "convenience",
+    cats: ["convenience_store"],
+  },
+  {
     key: "shop",
     label: "Shops",
     one: "Shop",
     color: "#1c7fc4",
     glyph: "shop",
-    cats: ["convenience_store", "bookstore", "stationery", "gift_shop"],
+    cats: ["bookstore", "stationery", "gift_shop"],
   },
   {
     key: "sport",
@@ -91,40 +112,6 @@ export const GROUPS: Group[] = [
   },
 ];
 
-/**
- * University-run or contracted canteens (구내식당): co-op, dormitory and faculty
- * cafeterias with set menus. Every other `restaurant` or `vegetarian_restaurant`
- * spot is a commercial restaurant and goes to "Restaurants".
- */
-const CAFETERIA_IDS = new Set([
-  "snu_amenity:42", // 학생회관식당 1F
-  "snu_amenity:588", // 학생회관식당 B1
-  "snu_amenity:43", // 3식당
-  "snu_amenity:542", // 전망대 3식당 4F
-  "snu_amenity:44", // 기숙사식당 919A
-  "venue:6f26315f29e111ad", // 기숙사식당 919
-  "venue:55d17c3903d865f3", // 생활관식당 900
-  "snu_amenity:45", // 자하연식당 2F
-  "snu_amenity:589", // 자하연식당 3F
-  "snu_amenity:46", // 302동식당
-  "venue:b6b49261c32dde2c", // 301동식당 1F
-  "venue:657d00b859e3a7ae", // 301동식당 B1
-  "snu_amenity:48", // 동원관식당
-  "snu_amenity:50", // 두레미담 75-1 (co-op buffet)
-  "snu_amenity:585", // 두레미담 76 (co-op buffet)
-  "snu_amenity:52", // 예술계식당 (아름드리)
-  "venue:5718380fe6444778", // 예술계 아름드리 식당
-  "snu_amenity:67", // 공간 = 공대간이식당 30-2
-  "venue:0820e4c42c9925e3", // 공대간이식당 30-2
-  "snu_amenity:69", // 교수회관식당 (한식)
-  "snu_amenity:70", // 교수회관식당 (양식)
-  "snu_amenity:62", // 아워홈 식당 901
-  "snu_amenity:63", // 웰스토리 940
-  "venue:3cf4f70dc9035da9", // 연구공원 구내식당 940
-  "snu_amenity:66", // 웰스토리 220
-  "venue:b68ad5cdf5dafa5b", // 220동식당
-]);
-
 export const GROUP_BY_KEY = Object.fromEntries(GROUPS.map((g) => [g.key, g])) as Record<
   GroupKey,
   Group
@@ -132,8 +119,8 @@ export const GROUP_BY_KEY = Object.fromEntries(GROUPS.map((g) => [g.key, g])) as
 
 const CATEGORY_LABEL: Record<string, string> = {
   cafe: "Café",
+  cafeteria: "Cafeteria",
   restaurant: "Restaurant",
-  vegetarian_restaurant: "Vegetarian restaurant",
   study_space: "Study space",
   library: "Library",
   lounge: "Lounge",
@@ -162,19 +149,15 @@ export const STATUS_LABEL: Record<string, string> = {
 const groupOfCategory: Record<string, GroupKey> = {};
 for (const g of GROUPS) for (const c of g.cats ?? []) groupOfCategory[c] = g.key;
 
-const spotGroup = (id: string, category?: string): GroupKey =>
-  CAFETERIA_IDS.has(id) ? "food" : (groupOfCategory[category ?? ""] ?? "shop");
+const spotGroup = (category?: string): GroupKey => groupOfCategory[category ?? ""] ?? "shop";
 
-const spotGlyph = (group: GroupKey, category?: string): GlyphKey =>
-  category === "convenience_store" ? "convenience" : GROUP_BY_KEY[group].glyph;
+const spotGlyph = (group: GroupKey): GlyphKey => GROUP_BY_KEY[group].glyph;
 
 /** What kind of place this is, in a few words. */
 export const kindLabel = (p: Place): string =>
   p.kind === "building"
     ? (p.t && BUILDING_TYPE[p.t]) || "Building"
-    : p.group === "food"
-      ? "Cafeteria"
-      : (p.c && CATEGORY_LABEL[p.c]) || GROUP_BY_KEY[p.group].one;
+    : (p.c && CATEGORY_LABEL[p.c]) || GROUP_BY_KEY[p.group].one;
 
 type RawRecord = Omit<Place, "kind" | "group" | "name" | "glyph" | "mapLat" | "mapLon">;
 const source = raw as { buildings: RawRecord[]; spots: RawRecord[] };
@@ -190,12 +173,12 @@ export const PLACES: Place[] = [
     mapLon: b.lon,
   })),
   ...source.spots.map((s) => {
-    const group = spotGroup(s.id, s.c);
+    const group = spotGroup(s.c);
     return {
       ...s,
       kind: "spot" as const,
       group,
-      glyph: spotGlyph(group, s.c),
+      glyph: spotGlyph(group),
       name: s.en || s.ko || s.id,
       mapLat: s.lat,
       mapLon: s.lon,
@@ -239,8 +222,18 @@ function compareByNumber(a: Place, b: Place): number {
 PLACES.sort(compareByNumber);
 
 export const PLACE_BY_ID = new Map(PLACES.map((p) => [p.id, p]));
+const ALIASES = new Map(PLACES.flatMap((p) => (p.aka ?? []).map((old) => [old, p.id] as const)));
+/** The current ID of a place, also for the ID of a record merged into it. */
+export const placeId = (id: string) => (PLACE_BY_ID.has(id) ? id : ALIASES.get(id));
+export const PLACE_BY_MAPBOX_ID = new Map(
+  PLACES.flatMap((p) => (p.mb ? [[p.mb, p] as const] : [])),
+);
+/** Mapbox points that are wrong, such as a shop that moved. The map hides them. */
+export const HIDDEN_MAPBOX_IDS = unlinked.flatMap((u) => ("hide" in u && u.hide ? [u.id] : []));
 const BUILDING_BY_NUMBER = new Map(
-  PLACES.filter((p) => p.kind === "building").map((p) => [p.n, p]),
+  PLACES.filter((p) => p.kind === "building").flatMap((p) =>
+    [p.n, ...(p.parts ?? [])].map((n) => [n, p] as const),
+  ),
 );
 
 export function parentBuilding(place: Place) {
@@ -248,7 +241,9 @@ export function parentBuilding(place: Place) {
 }
 
 export function spotsInBuilding(number: Place["n"]) {
-  return number ? PLACES.filter((p) => p.kind === "spot" && p.n === number) : [];
+  const building = number ? BUILDING_BY_NUMBER.get(number) : undefined;
+  const numbers = new Set(building ? [building.n, ...(building.parts ?? [])] : [number]);
+  return number ? PLACES.filter((p) => p.kind === "spot" && numbers.has(p.n)) : [];
 }
 
 export function distanceMetres(lat1: number, lon1: number, lat2: number, lon2: number): number {

@@ -5,8 +5,18 @@ import mapboxgl, {
 } from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import type { Feature, FeatureCollection, Point } from "geojson";
-import { GROUP_BY_KEY, GROUPS, PLACE_BY_ID, PLACES, type GroupKey, type Place } from "./data";
-import { CHECK_PATH, GLYPHS, type GlyphKey } from "./icons";
+import {
+  GROUP_BY_KEY,
+  GROUPS,
+  PLACE_BY_ID,
+  HIDDEN_MAPBOX_IDS,
+  PLACE_BY_MAPBOX_ID,
+  PLACES,
+  type GroupKey,
+  type Place,
+} from "./data";
+import { createCallout } from "./callout";
+import { CHECK_PATH } from "./icons";
 import type { MarkStore } from "./store";
 
 // Frame every place on first load.
@@ -33,28 +43,93 @@ function tint(hex: string, amount: number): string {
   return `rgb(${ch(n >> 16)},${ch((n >> 8) & 255)},${ch(n & 255)})`;
 }
 
+// Mapbox Standard colours its POI icons and labels by class (style JSON, layer poi-label).
+// Our spots use the same icons and colours, so they look like Mapbox's own places.
+const POI_CLASS = {
+  food: { icon: "#ff9933", iconNight: "#fbcb6a", text: "#f57a00" },
+  store: { icon: "#63a6e9", iconNight: "#93bfec", text: "#2d87e1" },
+  sport: { icon: "#20bfdf", iconNight: "#85d1e0", text: "#1891aa" },
+  general: { icon: "#7594a3", iconNight: "#a3b3c2", text: "#56717e" },
+};
+type SpotGroup = Exclude<GroupKey, "b">;
+const POI_LOOK: Record<SpotGroup, { maki: string; cls: keyof typeof POI_CLASS }> = {
+  cafe: { maki: "cafe", cls: "food" },
+  food: { maki: "restaurant", cls: "food" },
+  eat: { maki: "restaurant-noodle", cls: "food" },
+  study: { maki: "library", cls: "general" },
+  cvs: { maki: "convenience", cls: "store" },
+  shop: { maki: "shop", cls: "store" },
+  sport: { maki: "fitness-centre", cls: "sport" },
+};
+const poiColor = (key: GroupKey, night: boolean) => {
+  if (key === "b") return GROUP_BY_KEY.b.color;
+  const c = POI_CLASS[POI_LOOK[key].cls];
+  return night ? c.iconNight : c.icon;
+};
+const poiText = (key: GroupKey, night: boolean) =>
+  key === "b"
+    ? night
+      ? tint(GROUP_BY_KEY.b.color, 0.5)
+      : shade(GROUP_BY_KEY.b.color, 0.18)
+    : night
+      ? POI_CLASS[POI_LOOK[key].cls].iconNight
+      : POI_CLASS[POI_LOOK[key].cls].text;
+
+/** A spot's icon from Mapbox's own icon set, coloured like Mapbox colours its POIs. */
+function spotIcon(night: boolean): ExpressionSpecification {
+  const maki = byGroup((key) => (key === "b" ? "marker" : POI_LOOK[key].maki));
+  const color = byGroup((key) => poiColor(key, night));
+  // At night Mapbox draws a dark glyph and rim on a light disc.
+  const ink = night ? "#0d0d0d" : "#ffffff";
+  // Mapbox clears "icon-stroke" for circle icons; without it, store icons draw a white fill.
+  const clear = "rgba(0,0,0,0)";
+  return [
+    "case",
+    ["==", ["get", "v"], 1],
+    // Visited: a white disc with a coloured glyph and rim.
+    [
+      "image",
+      maki,
+      {
+        params: {
+          background: "#ffffff",
+          icon: color,
+          "background-stroke": color,
+          "icon-stroke": clear,
+        },
+      },
+    ],
+    [
+      "image",
+      maki,
+      { params: { background: color, icon: ink, "background-stroke": ink, "icon-stroke": clear } },
+    ],
+  ] as unknown as ExpressionSpecification;
+}
+
 /** Label colours for the day (light mode) and night (dark mode) basemap. */
 function palette(night: boolean) {
   return {
-    label: byGroup((_, color) => (night ? tint(color, 0.5) : shade(color, 0.18))),
+    label: byGroup((key) => poiText(key, night)),
     name: night ? tint(GROUP_BY_KEY.b.color, 0.55) : shade(GROUP_BY_KEY.b.color, 0.25),
     muted: night ? "#9ca3af" : "#6b7280",
     halo: night ? "rgba(16,18,24,0.92)" : "rgba(255,255,255,0.95)",
     haloStrong: night ? "#101218" : "#ffffff",
+    selected: night ? "#f5f5f7" : "#1d1d1f",
   };
 }
 
-const byGroup = (pick: (key: GroupKey, color: string) => string): ExpressionSpecification =>
+const byGroup = (pick: (key: GroupKey) => string): ExpressionSpecification =>
   [
     "match",
     ["get", "group"],
-    ...GROUPS.flatMap((g) => [g.key, pick(g.key, g.color)]),
+    ...GROUPS.flatMap((g) => [g.key, pick(g.key)]),
     "#555",
   ] as ExpressionSpecification;
 
 // ---------- marker images ----------
-// Drawn once at 2× and registered with addImage. They copy the Standard style's POI
-// marker: a filled circle with a white Maki glyph and a thin white rim.
+// Spot icons come from Mapbox's own icon set (the style's sprite). These are the extras:
+// small dots and building number plates. Drawn once at 2×.
 const PR = 2;
 
 function draw(w: number, h: number, paint: (ctx: CanvasRenderingContext2D) => void) {
@@ -65,14 +140,6 @@ function draw(w: number, h: number, paint: (ctx: CanvasRenderingContext2D) => vo
   ctx.scale(PR, PR);
   paint(ctx);
   return ctx.getImageData(0, 0, canvas.width, canvas.height);
-}
-
-function glyph(ctx: CanvasRenderingContext2D, key: GlyphKey, cx: number, cy: number, size: number) {
-  ctx.save();
-  ctx.translate(cx - size / 2, cy - size / 2);
-  ctx.scale(size / 15, size / 15);
-  ctx.fill(new Path2D(GLYPHS[key]));
-  ctx.restore();
 }
 
 function tick(ctx: CanvasRenderingContext2D, cx: number, cy: number, size: number, width: number) {
@@ -94,54 +161,15 @@ function addImages(map: mapboxgl.Map) {
   ) => {
     if (!map.hasImage(id)) map.addImage(id, data, { pixelRatio: PR, ...options });
   };
-  const S = 22;
-  const c = S / 2;
-  const glyphsByGroup = new Map<GroupKey, Set<GlyphKey>>();
-  for (const p of PLACES) {
-    if (!glyphsByGroup.has(p.group)) glyphsByGroup.set(p.group, new Set());
-    glyphsByGroup.get(p.group)!.add(p.glyph);
-  }
   for (const g of GROUPS) {
-    // To visit: solid disc with the category glyph.
-    for (const key of glyphsByGroup.get(g.key) ?? []) {
-      add(
-        `gp-${g.key}-${key}`,
-        draw(S, S, (ctx) => {
-          ctx.beginPath();
-          ctx.arc(c, c, 9.4, 0, Math.PI * 2);
-          ctx.fillStyle = g.color;
-          ctx.fill();
-          ctx.lineWidth = 1.5;
-          ctx.strokeStyle = "#fff";
-          ctx.stroke();
-          ctx.fillStyle = "#fff";
-          glyph(ctx, key, c, c, 10.5);
-        }),
-      );
-    }
-    // Visited: white disc, coloured rim and tick, like a stamp.
-    add(
-      `gp-${g.key}-done`,
-      draw(S, S, (ctx) => {
-        ctx.beginPath();
-        ctx.arc(c, c, 9.6, 0, Math.PI * 2);
-        ctx.fillStyle = "#fff";
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(c, c, 8.4, 0, Math.PI * 2);
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = g.color;
-        ctx.stroke();
-        tick(ctx, c, c + 0.3, 12, 2.1);
-      }),
-    );
+    const color = poiColor(g.key, false);
     // Small dots for places outside the active group, and under every active marker.
     add(
       `gp-dot-${g.key}`,
       draw(10, 10, (ctx) => {
         ctx.beginPath();
         ctx.arc(5, 5, 3.4, 0, Math.PI * 2);
-        ctx.fillStyle = g.color;
+        ctx.fillStyle = color;
         ctx.fill();
         ctx.lineWidth = 1.3;
         ctx.strokeStyle = "#fff";
@@ -158,7 +186,7 @@ function addImages(map: mapboxgl.Map) {
         ctx.beginPath();
         ctx.arc(5, 5, 3, 0, Math.PI * 2);
         ctx.lineWidth = 1.4;
-        ctx.strokeStyle = g.color;
+        ctx.strokeStyle = color;
         ctx.stroke();
       }),
     );
@@ -232,18 +260,45 @@ const dark = matchMedia("(prefers-color-scheme: dark)");
 
 const INTERACTIVE = ["gp-plates", "gp-spots", "gp-names", "gp-dots"];
 
+// Mapbox's own points of interest. Many are our places too (`mb` in the dataset).
+const POI = { featuresetId: "poi", importId: "basemap" } as const;
+const LINKED: FilterSpecification = [
+  "in",
+  ["id"],
+  ["literal", [...PLACE_BY_MAPBOX_ID.keys()]],
+] as FilterSpecification;
+
 export function createMap(
   container: HTMLElement,
   token: string,
   store: MarkStore,
   inset: Padding,
   onLoadError: (failed: boolean) => void,
+  /** The Standard style JSON, if it was fetched ahead. */
+  standard: mapboxgl.StyleSpecification | null = null,
 ): CampusMap {
   const map = new mapboxgl.Map({
     container,
     accessToken: token,
-    style: "mapbox://styles/mapbox/standard",
-    config: { basemap: { lightPreset: dark.matches ? "night" : "day" } },
+    // Standard as an import, so that our own layers can use its icon set (the sprite). With
+    // the same sprite URL as the import, the icon set downloads once.
+    style: {
+      version: 8,
+      sprite:
+        (typeof standard?.sprite === "string" && standard.sprite) ||
+        "mapbox://sprites/mapbox/standard",
+      glyphs: "mapbox://fonts/mapbox/{fontstack}/{range}.pbf",
+      imports: [
+        {
+          id: "basemap",
+          url: "mapbox://styles/mapbox/standard",
+          ...(standard ? { data: standard } : {}),
+          config: { lightPreset: dark.matches ? "night" : "day" },
+        },
+      ],
+      sources: {},
+      layers: [],
+    },
     bounds: CAMPUS_BOUNDS,
     fitBoundsOptions: {
       padding: {
@@ -280,10 +335,6 @@ export function createMap(
   let shown: ReadonlySet<string> = new Set();
   let selected: string | null = null;
 
-  // The selected place gets Mapbox's own marker, so it reads as "you are looking here".
-  let pin: mapboxgl.Marker | null = null;
-  let pinColor = "";
-
   function feature(p: Place): Feature<Point> {
     return {
       type: "Feature",
@@ -296,6 +347,7 @@ export function createMap(
         glyph: p.glyph,
         n: p.n ?? "",
         name: p.name,
+        mb: p.mb ? 1 : 0,
         v: store.get(p.id).v ? 1 : 0,
         a: p.group === group ? 1 : 0,
         s: shown.has(p.id) ? 1 : 0,
@@ -304,21 +356,27 @@ export function createMap(
     };
   }
 
-  function movePin() {
+  const callout = createCallout(map);
+  function showSelected() {
     const place = selected ? PLACE_BY_ID.get(selected) : undefined;
-    if (place) {
-      const color = GROUP_BY_KEY[place.group].color;
-      if (color !== pinColor || !pin) {
-        pin?.remove();
-        pin = new mapboxgl.Marker({ color, anchor: "bottom" });
-        pin.getElement().classList.add("gp-pin");
-        pinColor = color;
-      }
-      pin.setLngLat([place.mapLon, place.mapLat]);
-      if (!pin.getElement().isConnected) pin.addTo(map);
-    } else {
-      pin?.remove();
-    }
+    if (!place) return callout.hide();
+    callout.show({
+      lngLat: [place.mapLon, place.mapLat],
+      color: poiColor(place.group, dark.matches),
+      ...(place.kind === "building" ? { number: place.n } : { glyph: place.glyph }),
+    });
+  }
+
+  // Where Mapbox shows one of our places, its icon stays while our marker is hidden (another
+  // group is active). When our marker shows, Mapbox's icon hides, so the place shows once.
+  const ownMarker = (p: Place) => (p.group === group && shown.has(p.id)) || p.id === selected;
+  function setPoiHidden(id: number, hide: boolean) {
+    // The typings ask for a whole TargetFeature, but Mapbox reads only `id` and `target`.
+    const poi = { id, target: POI } as unknown as Parameters<typeof map.setFeatureState>[0];
+    map.setFeatureState(poi, { hide });
+  }
+  function hidePoi(p: Place) {
+    if (p.mb) setPoiHidden(p.mb, ownMarker(p));
   }
 
   map.on("style.load", () => {
@@ -329,6 +387,8 @@ export function createMap(
       features: PLACES.map(feature),
     };
     map.addSource("places", { type: "geojson", data, dynamic: true });
+    for (const p of PLACE_BY_MAPBOX_ID.values()) hidePoi(p);
+    for (const id of HIDDEN_MAPBOX_IDS) setPoiHidden(id, true);
 
     const active: ExpressionSpecification = ["==", ["get", "a"], 1];
     const shownExp: ExpressionSpecification = ["==", ["get", "s"], 1];
@@ -353,8 +413,13 @@ export function createMap(
       slot: "top",
       filter: [
         "all",
-        // Buildings outside the active group are already drawn by the basemap.
-        ["any", ["all", ["!", active], ["!", isBuilding]], ["all", active, shownExp]],
+        // Buildings outside the active group are already drawn by the basemap, and so are
+        // the spots that Mapbox knows.
+        [
+          "any",
+          ["all", ["!", active], ["!", isBuilding], ["==", ["get", "mb"], 0]],
+          ["all", active, shownExp],
+        ],
         notSelected,
       ] as FilterSpecification,
       layout: {
@@ -407,20 +472,15 @@ export function createMap(
       slot: "top",
       filter: ["all", active, shownExp, ["!", isBuilding], notSelected] as FilterSpecification,
       layout: {
-        "icon-image": [
-          "case",
-          visited,
-          ["concat", "gp-", ["get", "group"], "-done"],
-          ["concat", "gp-", ["get", "group"], "-", ["get", "glyph"]],
-        ],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.72, 16, 0.88, 18, 1.05],
+        "icon-image": spotIcon(dark.matches),
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.8, 16, 1],
         "icon-padding": 1,
         "text-field": ["step", ["zoom"], "", 15.8, ["get", "name"]],
         "text-font": FONT_MEDIUM,
-        "text-size": 12,
+        "text-size": 13,
         "text-max-width": 8,
         "text-anchor": "top",
-        "text-offset": [0, 0.85],
+        "text-offset": [0, 0.8],
         "text-padding": 3,
         "text-optional": true,
         // Places still to visit win collisions.
@@ -474,11 +534,12 @@ export function createMap(
         "text-font": FONT_BOLD,
         "text-size": 13,
         "text-max-width": 10,
+        // Under the dot, like Apple Maps; to the side when another label is in the way.
         "text-variable-anchor": ["top", "left", "right"],
-        "text-radial-offset": 0.4,
+        "text-radial-offset": 0.75,
       },
       paint: {
-        "text-color": labelColor,
+        "text-color": colors.selected,
         "text-halo-color": colors.haloStrong,
         "text-halo-width": 2,
         "text-emissive-strength": 1,
@@ -493,13 +554,14 @@ export function createMap(
     map.setConfigProperty("basemap", "lightPreset", night ? "night" : "day");
     if (!map.getLayer("gp-names")) return;
     map.setPaintProperty("gp-names", "text-color", colors.name);
+    map.setLayoutProperty("gp-spots", "icon-image", spotIcon(night));
     map.setPaintProperty("gp-spots", "text-color", [
       "case",
       ["==", ["get", "v"], 1],
       colors.muted,
       colors.label,
     ]);
-    map.setPaintProperty("gp-selected", "text-color", colors.label);
+    map.setPaintProperty("gp-selected", "text-color", colors.selected);
     map.setPaintProperty("gp-selected", "text-halo-color", colors.haloStrong);
     for (const id of ["gp-names", "gp-spots"])
       map.setPaintProperty(id, "text-halo-color", colors.halo);
@@ -522,6 +584,29 @@ export function createMap(
     const hit = hits.sort((a, b) => score(a) - score(b))[0];
     const id = hit?.properties?.id as string | undefined;
     if (id) pick(id);
+  });
+  // A Mapbox icon of one of our places opens that place.
+  map.addInteraction("gp-poi-click", {
+    type: "click",
+    target: POI,
+    filter: LINKED,
+    handler(e) {
+      const place = PLACE_BY_MAPBOX_ID.get(Number(e.feature?.id));
+      if (!place) return false;
+      pick(place.id);
+      return true;
+    },
+  });
+  map.addInteraction("gp-poi-enter", {
+    type: "mouseenter",
+    target: POI,
+    filter: LINKED,
+    handler: () => void (map.getCanvas().style.cursor = "pointer"),
+  });
+  map.addInteraction("gp-poi-leave", {
+    type: "mouseleave",
+    target: POI,
+    handler: () => void (map.getCanvas().style.cursor = ""),
   });
   map.on("mousemove", INTERACTIVE, (e) => {
     map.getCanvas().style.cursor = e.features?.some(isVisible) ? "pointer" : "";
@@ -547,10 +632,11 @@ export function createMap(
       shown = ids;
       selected = sel;
       if (source && changes.size) {
-        const features = [...changes].map((id) => feature(PLACE_BY_ID.get(id)!));
-        source.updateData({ type: "FeatureCollection", features });
+        const places = [...changes].map((id) => PLACE_BY_ID.get(id)!);
+        source.updateData({ type: "FeatureCollection", features: places.map(feature) });
+        for (const p of places) hidePoi(p);
       }
-      if (selectionChanged) movePin();
+      if (selectionChanged) showSelected();
     },
     flyTo(id, padding) {
       const place = PLACE_BY_ID.get(id);
@@ -597,7 +683,6 @@ export function createMap(
     },
     destroy() {
       dark.removeEventListener("change", applyTheme);
-      pin?.remove();
       map.remove();
     },
   };

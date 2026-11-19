@@ -132,8 +132,44 @@ svg {
   text-align: center;
   pointer-events: none;
 }
-.gp-pin {
-  cursor: default;
+/* The selected place: a bubble on a short tail over a dot (callout.ts). */
+.gp-callout {
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.gp-callout-bubble {
+  position: absolute;
+  overflow: visible;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.28));
+  will-change: transform;
+}
+.gp-callout-bubble > path {
+  fill: var(--c);
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.gp-callout-bubble svg path {
+  fill: #fff;
+}
+.gp-callout-bubble text {
+  fill: #fff;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.gp-callout-dot {
+  position: absolute;
+  left: -4.5px;
+  top: -4.5px;
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--c);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
 }
 /* Map controls as small glass plates. */
 #map .mapboxgl-ctrl-group {

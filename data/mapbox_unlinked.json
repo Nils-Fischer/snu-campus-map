@@ -1,0 +1,8 @@
+[
+  {"id": 136177955480, "reason": "No name; a café icon at building 72, which has two cafés (이야기, 싱싱주스)."},
+  {"id": 136177955510, "reason": "No name; a café icon near building 12."},
+  {"id": 47499804810, "reason": "CU near 302; the CU moved from 302 to 301 (SNU Engineering), so this point is out of date. Hidden on the map.", "hide": true},
+  {"id": 85349235170, "reason": "CU near 302; the CU moved from 302 to 301 (SNU Engineering), so this point is out of date. Hidden on the map.", "hide": true},
+  {"id": 85349235190, "reason": "CU near 302; the CU moved from 302 to 301 (SNU Engineering), so this point is out of date. Hidden on the map.", "hide": true},
+  {"id": 110126302980, "reason": "세븐일레븐 서울대정문점, at 신림로 1 outside the main gate (Naver)."}
+]

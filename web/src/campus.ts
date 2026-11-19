@@ -31,6 +31,7 @@ import {
 } from "./data";
 import { bindKeys, holdKeys, type ShortcutHelp } from "./keys";
 import type { CampusMap } from "./map";
+import { standardStyle } from "./map-style";
 import { PhotoStore } from "./photos";
 import { Sheet, type Detent } from "./sheet";
 import { MarkStore, type Account, type Mark, type SyncState } from "./store";
@@ -50,7 +51,11 @@ const makeBrowserStores = createClientOnlyFn(() => ({
   marks: new MarkStore(),
   photos: new PhotoStore(),
 }));
-const loadMap = createClientOnlyFn(() => import("./map"));
+// Start the map code and the basemap style downloads before the app mounts.
+const loadMap = createClientOnlyFn(() =>
+  Promise.all([import("./map"), MAPBOX_TOKEN ? standardStyle(MAPBOX_TOKEN) : null]),
+);
+if (!import.meta.env.SSR && MAPBOX_TOKEN) void loadMap();
 const loadFont = createClientOnlyFn(
   () => import("pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"),
 );
@@ -740,10 +745,15 @@ export function CampusApp(props: {
     void markStore.sync();
     if (MAPBOX_TOKEN) {
       void loadMap()
-        .then(({ createMap }) => {
+        .then(([{ createMap }, standard]) => {
           if (signal.aborted) return;
-          campus = createMap(mapElement, MAPBOX_TOKEN, markStore, mapPadding(), (failed) =>
-            setMapError(failed ? MAP_LOAD_ERROR : ""),
+          campus = createMap(
+            mapElement,
+            MAPBOX_TOKEN,
+            markStore,
+            mapPadding(),
+            (failed) => setMapError(failed ? MAP_LOAD_ERROR : ""),
+            standard,
           );
           campus.onPick((id) => {
             openPlace(id, { scroll: true });

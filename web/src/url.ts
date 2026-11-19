@@ -4,7 +4,7 @@
    - /?g=food&f=todo&q=cafe   the list: group, filter and search
    Default values are left out, so the plain list stays at "/". */
 import type { Filter } from "./checklist";
-import { GROUP_BY_KEY, PLACE_BY_ID, type GroupKey } from "./data";
+import { GROUP_BY_KEY, PLACE_BY_ID, placeId, type GroupKey } from "./data";
 
 type View = { place: string | null; group: GroupKey; filter: Filter; query: string };
 
@@ -30,7 +30,7 @@ export function readHref(href: string): {
     try {
       const raw = decodeURIComponent(match[2]);
       const id = match[1] === "b" ? BUILDING + raw : raw;
-      if (PLACE_BY_ID.has(id)) place = id;
+      place = placeId(id) ?? null;
     } catch {
       // A broken link opens the list.
     }

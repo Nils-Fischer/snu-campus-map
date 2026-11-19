@@ -4,6 +4,8 @@ import { tanstackStart } from "@tanstack/solid-start/plugin/vite";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  // The campus dataset lives in ../data, outside the web app.
+  server: { fs: { allow: [".", "../data"] } },
   plugins: [
     cloudflare({ viteEnvironment: { name: "ssr" }, persistState: { path: "./.wrangler/state" } }),
     tanstackStart(),
