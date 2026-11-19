@@ -34,6 +34,14 @@ Spots: `id`, `n`, `ko`, `en`, `c` (category), `f` (floors), `lat`, `lon`, `phone
 
 `aka` lists the IDs of records merged into this one. Old links resolve to the kept record; `web/migrations/0004_merge_places.sql` moved stored marks and photos.
 
+## Naver Maps
+
+Open the Naver Maps place link and confirm the name and location match the campus record. Copy the ID from `/p/entry/place/<id>` into `naver` as a string. The app shows the exact listing link when this field is set.
+
+Other entries open a Naver Maps search. Use `naverSearch` to override the default term when another query returns a better match. Check the result name and coordinates against the campus record.
+
+The [Naver Local Search API](https://developers.naver.com/docs/serviceapi/search/local/local.md) returns names, coordinates, and a `link` field that can point to the business website. It has no place ID field.
+
 ## Mapbox
 
 `mb` links a spot to the Mapbox Standard POI at the same place. A linked spot uses Mapbox's coordinates. The map hides Mapbox's icon while our marker shows, and a click on Mapbox's icon opens our place. To refresh the snapshot:

@@ -24,11 +24,11 @@ LAT = (37.440, 37.475)
 LON = (126.938, 126.966)
 
 BUILDING_KEYS = [
-    "id", "aka", "n", "parts", "ko", "en", "t", "lat", "lon", "phone", "photo",
+    "id", "aka", "n", "parts", "ko", "en", "t", "lat", "lon", "phone", "photo", "naver", "naverSearch",
 ]
 SPOT_KEYS = [
     "id", "aka", "n", "ko", "en", "c", "f", "lat", "lon", "phone", "web",
-    "wd", "sa", "su", "vac", "note", "seats", "st", "photo", "pa", "pu", "mb",
+    "wd", "sa", "su", "vac", "note", "seats", "st", "photo", "pa", "pu", "mb", "naver", "naverSearch",
 ]
 BUILDING_TYPES = {"building", "complex", "residential_building", "storage_building", "utility_building"}
 CATEGORIES = {
@@ -172,6 +172,12 @@ def check(data: dict) -> list[str]:
             add(f"{where}: longitude {lon} is outside the campus")
         if place.get("phone") and not (isinstance(place["phone"], str) and PHONE.fullmatch(place["phone"])):
             add(f"{where}: phone {place['phone']!r}")
+        if "naver" in place and not (isinstance(place["naver"], str) and re.fullmatch(r"[1-9][0-9]*", place["naver"])):
+            add(f"{where}: invalid Naver Maps place ID {place['naver']!r}")
+        if "naverSearch" in place:
+            query = place["naverSearch"]
+            if not isinstance(query, str) or not query.strip() or query != query.strip():
+                add(f"{where}: invalid Naver Maps search term {query!r}")
         if place.get("photo"):
             for width in (480, 768):
                 if not (PHOTOS / f"{place['photo']}-{width}.webp").is_file():

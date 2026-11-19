@@ -33,12 +33,19 @@ component External() {
 component PlaceLinks(props: { place }) {
   place = props.place
   name = place.ko || place.name
-  naver = encodeUrlPart((place.n ? `서울대 ${place.n}동 ` : "서울대 ") + name)
+  naverQuery = place.kind === "building" ? `서울대학교 관악캠퍼스 ${place.n}동`
+    : name.includes("서울대") ? name : `${name} 서울대`
 
-  <div class="links">
+  <div class="links" data-vt="links">
     <a href={`https://map.kakao.com/link/map/${encodeUrlPart(name)},${place.lat},${place.lon}`}
       target="_blank" rel="noopener">Kakao Map<External /></a>
-    <a href={`https://map.naver.com/p/search/${naver}`} target="_blank" rel="noopener">Naver Map<External /></a>
+    {if place.naver {
+      <a href={`https://map.naver.com/p/entry/place/${place.naver}`}
+        target="_blank" rel="noopener">Naver Map<External /></a>
+    } else {
+      <a href={`https://map.naver.com/p/search/${encodeUrlPart(place.naverSearch ?? naverQuery)}`}
+        target="_blank" rel="noopener">Search Naver Map<External /></a>
+    }}
     {if place.web {
       <a href={place.web} target="_blank" rel="noopener">Website<External /></a>
     }}

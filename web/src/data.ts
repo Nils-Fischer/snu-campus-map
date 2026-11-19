@@ -24,6 +24,10 @@ export type Place = {
   parts?: string[];
   /** Mapbox Standard POI feature ID, if Mapbox shows this place too. */
   mb?: number;
+  /** Naver Maps place ID, if there is a matching listing. */
+  naver?: string;
+  /** Search term that works better than the default campus query. */
+  naverSearch?: string;
   kind: "building" | "spot";
   group: GroupKey;
   name: string;
