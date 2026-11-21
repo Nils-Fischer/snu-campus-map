@@ -33,11 +33,13 @@ component External() {
 component PlaceLinks(props: { place }) {
   place = props.place
   name = place.ko || place.name
+  // Kakao treats commas and slashes as URL separators after decoding the label.
+  kakaoName = name.replaceAll(",", "，").replaceAll("/", "／")
   naverQuery = place.kind === "building" ? `서울대학교 관악캠퍼스 ${place.n}동`
     : name.includes("서울대") ? name : `${name} 서울대`
 
   <div class="links" data-vt="links">
-    <a href={`https://map.kakao.com/link/map/${encodeUrlPart(name)},${place.lat},${place.lon}`}
+    <a href={`https://map.kakao.com/link/map/${encodeUrlPart(kakaoName)},${place.lat},${place.lon}`}
       target="_blank" rel="noopener">Kakao Map<External /></a>
     {if place.naver {
       <a href={`https://map.naver.com/p/entry/place/${place.naver}`}

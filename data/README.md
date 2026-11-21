@@ -44,7 +44,7 @@ The [Naver Local Search API](https://developers.naver.com/docs/serviceapi/search
 
 ## Mapbox
 
-`mb` links a spot to the Mapbox Standard POI at the same place. A linked spot uses Mapbox's coordinates. The map hides Mapbox's icon while our marker shows, and a click on Mapbox's icon opens our place. To refresh the snapshot:
+`mb` links a spot to the Mapbox Standard POI at the same place. A linked spot can use coordinates from a more precise source. The map hides Mapbox's icon while our marker shows, and a click on Mapbox's icon opens our place. To refresh the snapshot:
 
 ```sh
 uv run python scripts/mapbox_pois.py
