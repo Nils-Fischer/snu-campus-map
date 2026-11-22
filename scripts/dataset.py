@@ -24,7 +24,7 @@ LAT = (37.440, 37.475)
 LON = (126.938, 126.966)
 
 BUILDING_KEYS = [
-    "id", "aka", "n", "parts", "ko", "en", "t", "lat", "lon", "phone", "photo", "naver", "naverSearch",
+    "id", "aka", "n", "parts", "ko", "en", "t", "lat", "lon", "phone", "photo", "mb", "naver", "naverSearch",
 ]
 SPOT_KEYS = [
     "id", "aka", "n", "ko", "en", "c", "f", "lat", "lon", "phone", "web",
@@ -41,12 +41,16 @@ FAMILY = {
     "bookstore": "shop", "stationery": "shop", "gift_shop": "shop",
 }
 STATUSES = {"opening_announced", "reopening_announced", "historical_opening_announcement"}
-# Mapbox icons for the kinds of places this dataset covers. Each such Mapbox point must be
-# linked to a place (`mb`) or listed in mapbox_unlinked.json with a reason.
+# Mapbox icons and building marker classes for the kinds of places this dataset covers. Each such
+# Mapbox point must be linked to a place (`mb`) or listed in mapbox_unlinked.json with a reason.
 MAPBOX_KINDS = {
     "cafe", "restaurant", "restaurant-noodle", "restaurant-pizza", "restaurant-seafood",
     "fast-food", "bakery", "ice-cream", "bar", "beer", "convenience", "grocery", "shop",
-    "library", "fitness-centre",
+    "library", "fitness-centre", "college", "museum", "art-gallery", "stadium",
+    "dentist", "veterinary", "car-repair",
+}
+MAPBOX_MARKER_CLASSES = {
+    "education", "building", "place_like", "general", "sport_and_leisure", "commercial_services",
 }
 
 # Spots with similar names in one building that are separate places. Reviewed by hand.
@@ -71,6 +75,29 @@ FLOOR = re.compile(r"B?\d+(, B?\d+)*")
 PHONE = re.compile(r"0\d{1,2}-\d{3,4}-\d{4}(,\d{4}(/\d)?)*")
 MAPBOX_LINK_M = 150
 SPOT_TO_BUILDING_M = 400
+
+
+def mapbox_ids(place: dict) -> list[int] | None:
+    """Return the place's Mapbox IDs as a list, or None if the field is malformed."""
+    if "mb" not in place:
+        return []
+    mb = place["mb"]
+    if isinstance(mb, int) and not isinstance(mb, bool):
+        return [mb]
+    if (
+        isinstance(mb, list)
+        and len(mb) >= 2
+        and all(isinstance(x, int) and not isinstance(x, bool) for x in mb)
+        and len(set(mb)) == len(mb)
+    ):
+        return mb
+    return None
+
+
+def mapbox_covered(poi: dict) -> bool:
+    return poi.get("maki") in MAPBOX_KINDS or (
+        poi.get("maki") == "marker" and poi.get("class") in MAPBOX_MARKER_CLASSES
+    )
 
 
 def located(*places: dict) -> bool:
@@ -112,7 +139,16 @@ def check(data: dict) -> list[str]:
         add(f"top level must be buildings and spots, not {sorted(data)}")
     buildings, spots = data["buildings"], data["spots"]
     pois = {p["id"]: p for p in json.loads(MAPBOX.read_text())}
-    unlinked = {u["id"]: u for u in json.loads(MAPBOX_UNLINKED.read_text())}
+    unlinked: dict[int, dict] = {}
+    for entry in json.loads(MAPBOX_UNLINKED.read_text()):
+        pid = entry.get("id")
+        if not isinstance(pid, int) or isinstance(pid, bool):
+            add(f"mapbox_unlinked.json: invalid id {pid!r}")
+            continue
+        if pid in unlinked:
+            add(f"mapbox_unlinked.json: duplicate id {pid}")
+            continue
+        unlinked[pid] = entry
 
     ids: dict[str, str] = {}
     for place in buildings + spots:
@@ -206,20 +242,25 @@ def check(data: dict) -> list[str]:
 
     # Mapbox links.
     linked: dict[int, str] = {}
-    for s in spots:
-        mb = s.get("mb")
-        if mb is None:
+    for place in buildings + spots:
+        mbs = mapbox_ids(place)
+        if mbs is None:
+            add(f"{place['id']}: invalid mb field {place.get('mb')!r} (use an int or a list of 2+ unique ints)")
             continue
-        if mb in linked:
-            add(f"{s['id']}: Mapbox point {mb} is also linked to {linked[mb]}")
-        linked[mb] = s["id"]
-        if mb not in pois:
-            add(f"{s['id']}: Mapbox point {mb} is not in mapbox_pois.json")
-        elif located(s) and metres(s, pois[mb]) > MAPBOX_LINK_M:
-            add(f"{s['id']}: {metres(s, pois[mb]):.0f} m from its Mapbox point {mb}")
+        for mb in mbs:
+            if mb in linked:
+                add(f"{place['id']}: Mapbox point {mb} is also linked to {linked[mb]}")
+            linked[mb] = place["id"]
+            if mb not in pois:
+                add(f"{place['id']}: Mapbox point {mb} is not in mapbox_pois.json")
+            elif located(place) and metres(place, pois[mb]) > MAPBOX_LINK_M:
+                add(f"{place['id']}: {metres(place, pois[mb]):.0f} m from its Mapbox point {mb}")
     for pid, poi in pois.items():
-        if poi["maki"] in MAPBOX_KINDS and pid not in linked and pid not in unlinked:
-            add(f"Mapbox point {pid} ({poi['name']}, {poi['maki']}) is not linked and not in mapbox_unlinked.json")
+        if mapbox_covered(poi) and pid not in linked and pid not in unlinked:
+            add(
+                f"Mapbox point {pid} ({poi['name']}, {poi['maki']}/{poi['class']}) "
+                "is not linked and not in mapbox_unlinked.json"
+            )
     for pid, entry in unlinked.items():
         if pid in linked:
             add(f"Mapbox point {pid} is linked and also in mapbox_unlinked.json")
@@ -235,6 +276,10 @@ def check(data: dict) -> list[str]:
 def ordered(record: dict, keys: list[str]) -> dict:
     out = {k: record[k] for k in keys if k in record}
     out.update({k: v for k, v in record.items() if k not in out})
+    mb = out.get("mb")
+    if isinstance(mb, list) and mb and all(isinstance(x, int) and not isinstance(x, bool) for x in mb):
+        mbs = sorted(set(mb))
+        out["mb"] = mbs[0] if len(mbs) == 1 else mbs
     return out
 
 
@@ -272,7 +317,9 @@ def main() -> None:
     counts = f"{len(data['buildings'])} buildings, {len(data['spots'])} spots"
     if problems:
         sys.exit(f"{len(problems)} problems ({counts})")
-    print(f"OK: {counts}, {sum('mb' in s for s in data['spots'])} linked to Mapbox")
+    linked_buildings = sum("mb" in b for b in data["buildings"])
+    linked_spots = sum("mb" in s for s in data["spots"])
+    print(f"OK: {counts}, {linked_buildings} buildings and {linked_spots} spots linked to Mapbox")
 
 
 if __name__ == "__main__":

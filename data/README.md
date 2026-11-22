@@ -24,13 +24,13 @@ uv run python scripts/dataset.py check    # must print OK
 - Hours that are not `Closed`, `24 hours` or `HH:MM–HH:MM, …`. Floors that are not `1`, `B1`, `1, 2`, ….
 - Missing or unused photo files in `web/public/photos`.
 - Possible duplicates: two spots in one building with the same or a contained name (Korean or English), or the same phone in the same category. Separate places with similar names are listed in `DISTINCT` in the script.
-- Mapbox links (`mb`) that are used twice, unknown, or more than 150 m away. Each Mapbox café, restaurant, shop, library or gym point must be linked or listed in `mapbox_unlinked.json`. An unlinked point with `"hide": true` is wrong (for example, the place moved), and the map hides it.
+- Mapbox links (`mb`) that are used twice, unknown, or more than 150 m away. Each Mapbox café, restaurant, shop, library, gym, stadium, museum, college or campus building marker point must be linked or listed in `mapbox_unlinked.json`. An unlinked point with `"hide": true` is wrong (for example, the place moved or was mislabeled), and the map hides it.
 
 ## Fields
 
-Buildings: `id` (`gwanak:<n>`), `n` (building number, a string), `parts` (wing numbers), `ko`, `en`, `t` (building, complex, residential_building, storage_building, utility_building), `lat`, `lon`, `phone`, `photo`.
+Buildings: `id` (`gwanak:<n>`), `n` (building number, a string), `parts` (wing numbers), `ko`, `en`, `t` (building, complex, residential_building, storage_building, utility_building), `lat`, `lon`, `phone`, `photo`, `mb` (Mapbox feature ID, or list of IDs when a building has multiple Mapbox labels).
 
-Spots: `id`, `n`, `ko`, `en`, `c` (category), `f` (floors), `lat`, `lon`, `phone`, `web`, `wd`/`sa`/`su` (hours on weekdays, Saturday, Sunday and holidays), `vac` (vacation hours), `note`, `seats`, `st` (opening status), `photo`, `pa`/`pu` (photo author and link), `mb` (Mapbox feature ID).
+Spots: `id`, `n`, `ko`, `en`, `c` (category), `f` (floors), `lat`, `lon`, `phone`, `web`, `wd`/`sa`/`su` (hours on weekdays, Saturday, Sunday and holidays), `vac` (vacation hours), `note`, `seats`, `st` (opening status), `photo`, `pa`/`pu` (photo author and link), `mb` (Mapbox feature ID or list of IDs).
 
 `aka` lists the IDs of records merged into this one. Old links resolve to the kept record; `web/migrations/0004_merge_places.sql` moved stored marks and photos.
 
@@ -44,7 +44,7 @@ The [Naver Local Search API](https://developers.naver.com/docs/serviceapi/search
 
 ## Mapbox
 
-`mb` links a spot to the Mapbox Standard POI at the same place. A linked spot can use coordinates from a more precise source. The map hides Mapbox's icon while our marker shows, and a click on Mapbox's icon opens our place. To refresh the snapshot:
+`mb` links a building or spot to the Mapbox Standard POI(s) at the same place (a single ID, or an array when a building spans multiple Mapbox labels). A linked place can use coordinates from a more precise source. The map hides Mapbox's icon while our marker shows, and a click on Mapbox's icon opens our place. To refresh the snapshot:
 
 ```sh
 uv run python scripts/mapbox_pois.py

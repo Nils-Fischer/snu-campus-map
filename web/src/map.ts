@@ -12,6 +12,8 @@ import {
   HIDDEN_MAPBOX_IDS,
   PLACE_BY_MAPBOX_ID,
   PLACES,
+  mapboxIds,
+  matchMapboxPoi,
   type GroupKey,
   type Place,
 } from "./data";
@@ -262,11 +264,6 @@ const INTERACTIVE = ["gp-plates", "gp-spots", "gp-names", "gp-dots"];
 
 // Mapbox's own points of interest. Many are our places too (`mb` in the dataset).
 const POI = { featuresetId: "poi", importId: "basemap" } as const;
-const LINKED: FilterSpecification = [
-  "in",
-  ["id"],
-  ["literal", [...PLACE_BY_MAPBOX_ID.keys()]],
-] as FilterSpecification;
 
 export function createMap(
   container: HTMLElement,
@@ -347,7 +344,7 @@ export function createMap(
         glyph: p.glyph,
         n: p.n ?? "",
         name: p.name,
-        mb: p.mb ? 1 : 0,
+        mb: mapboxIds(p).length ? 1 : 0,
         v: store.get(p.id).v ? 1 : 0,
         a: p.group === group ? 1 : 0,
         s: shown.has(p.id) ? 1 : 0,
@@ -376,6 +373,8 @@ export function createMap(
 
   // Where Mapbox shows one of our places, its icon stays while our marker is hidden (another
   // group is active). When our marker shows, Mapbox's icon hides, so the place shows once.
+  // Also track fallback-matched Mapbox IDs so rotated IDs hide and restore identically.
+  const dynamicPoiIds = new Map<string, Set<number>>();
   const ownMarker = (p: Place) => (p.group === group && shown.has(p.id)) || p.id === selected;
   function setPoiHidden(id: number, hide: boolean) {
     // The typings ask for a whole TargetFeature, but Mapbox reads only `id` and `target`.
@@ -383,7 +382,9 @@ export function createMap(
     map.setFeatureState(poi, { hide });
   }
   function hidePoi(p: Place) {
-    if (p.mb) setPoiHidden(p.mb, ownMarker(p));
+    const hide = ownMarker(p);
+    for (const id of mapboxIds(p)) setPoiHidden(id, hide);
+    for (const id of dynamicPoiIds.get(p.id) ?? []) setPoiHidden(id, hide);
   }
 
   map.on("style.load", () => {
@@ -394,7 +395,11 @@ export function createMap(
       features: PLACES.map(feature),
     };
     map.addSource("places", { type: "geojson", data, dynamic: true });
-    for (const p of PLACE_BY_MAPBOX_ID.values()) hidePoi(p);
+    for (const [id, p] of PLACE_BY_MAPBOX_ID) setPoiHidden(id, ownMarker(p));
+    for (const [placeId, ids] of dynamicPoiIds) {
+      const p = PLACE_BY_ID.get(placeId);
+      if (p) for (const id of ids) setPoiHidden(id, ownMarker(p));
+    }
     for (const id of HIDDEN_MAPBOX_IDS) setPoiHidden(id, true);
 
     const active: ExpressionSpecification = ["==", ["get", "a"], 1];
@@ -581,46 +586,103 @@ export function createMap(
     return hit.layer?.id !== "gp-dots" || hit.properties?.a === 1 || map.getZoom() > 16.4;
   }
 
+  // Cache runtime fallback resolutions per Mapbox feature ID.
+  const poiFallbackCache = new Map<number, Place | null>();
+  function poiNumericId(feature: mapboxgl.TargetFeature | undefined): number | undefined {
+    const rawId = feature?.id;
+    if (rawId === undefined) return undefined;
+    const id = Number(rawId);
+    return Number.isFinite(id) ? id : undefined;
+  }
+  function resolvePoiFeature(
+    feature: mapboxgl.TargetFeature | undefined,
+    fallbackLngLat: mapboxgl.LngLat,
+  ): Place | undefined {
+    const validId = poiNumericId(feature);
+    if (validId !== undefined) {
+      const exact = PLACE_BY_MAPBOX_ID.get(validId);
+      if (exact) return exact;
+      if (poiFallbackCache.has(validId)) return poiFallbackCache.get(validId) ?? undefined;
+    }
+    const props = (feature?.properties ?? {}) as Record<string, unknown>;
+    const names = [props.name, props.name_en, props.name_ko].filter(
+      (v): v is string => typeof v === "string" && v.length > 0,
+    );
+    const geom = feature?.geometry;
+    const [lon, lat] =
+      geom?.type === "Point"
+        ? (geom.coordinates as [number, number])
+        : [fallbackLngLat.lng, fallbackLngLat.lat];
+    const matched = matchMapboxPoi({
+      id: validId,
+      names,
+      lat,
+      lon,
+      class: typeof props.class === "string" ? props.class : undefined,
+      maki: typeof props.maki === "string" ? props.maki : undefined,
+    });
+    if (validId !== undefined) poiFallbackCache.set(validId, matched ?? null);
+    return matched;
+  }
+  function rememberDynamicPoi(place: Place, feature: mapboxgl.TargetFeature) {
+    const validId = poiNumericId(feature);
+    if (validId === undefined || PLACE_BY_MAPBOX_ID.has(validId)) return;
+    let ids = dynamicPoiIds.get(place.id);
+    if (!ids) {
+      ids = new Set();
+      dynamicPoiIds.set(place.id, ids);
+    }
+    ids.add(validId);
+    if (ownMarker(place)) setPoiHidden(validId, true);
+  }
+  function ownHitAt(
+    geometry: mapboxgl.PointLike | [mapboxgl.PointLike, mapboxgl.PointLike],
+  ): string | undefined {
+    const hits = map.queryRenderedFeatures(geometry, { layers: INTERACTIVE }).filter(isVisible);
+    const score = (f: (typeof hits)[number]) =>
+      INTERACTIVE.indexOf(f.layer?.id ?? "") - (f.properties?.a === 1 ? 10 : 0);
+    return hits.sort((a, b) => score(a) - score(b))[0]?.properties?.id as string | undefined;
+  }
+  function poiHitAt(e: MapMouseEvent): { place: Place; feature: mapboxgl.TargetFeature } | undefined {
+    for (const feature of map.queryRenderedFeatures(e.point, { target: POI })) {
+      const place = resolvePoiFeature(feature, e.lngLat);
+      if (place) return { place, feature };
+    }
+    return undefined;
+  }
+
+  // Click and hover share the same point priority: exact own marker -> exact basemap POI ->
+  // (click only) 6 px tolerance around own markers when the exact pixel has no target.
   map.on("click", (e: MapMouseEvent) => {
     if (!map.getSource("places")) return;
+    const exactOwn = ownHitAt(e.point);
+    if (exactOwn) {
+      pick(exactOwn);
+      return;
+    }
+    const poi = poiHitAt(e);
+    if (poi) {
+      rememberDynamicPoi(poi.place, poi.feature);
+      pick(poi.place.id);
+      return;
+    }
     const box: [[number, number], [number, number]] = [
       [e.point.x - 6, e.point.y - 6],
       [e.point.x + 6, e.point.y + 6],
     ];
-    const hits = map.queryRenderedFeatures(box, { layers: INTERACTIVE }).filter(isVisible);
-    const score = (f: (typeof hits)[number]) =>
-      INTERACTIVE.indexOf(f.layer?.id ?? "") - (f.properties?.a === 1 ? 10 : 0);
-    const hit = hits.sort((a, b) => score(a) - score(b))[0];
-    const id = hit?.properties?.id as string | undefined;
-    if (id) pick(id);
+    const nearbyOwn = ownHitAt(box);
+    if (nearbyOwn) pick(nearbyOwn);
   });
-  // A Mapbox icon of one of our places opens that place.
-  map.addInteraction("gp-poi-click", {
-    type: "click",
-    target: POI,
-    filter: LINKED,
-    handler(e) {
-      const place = PLACE_BY_MAPBOX_ID.get(Number(e.feature?.id));
-      if (!place) return false;
-      pick(place.id);
-      return true;
-    },
+
+  // Derive hover cursor directly from rendered features at the pointer, avoiding stale leave state.
+  map.on("mousemove", (e: MapMouseEvent) => {
+    if (!map.getSource("places") || e.originalEvent.buttons) return;
+    map.getCanvas().style.cursor = ownHitAt(e.point) || poiHitAt(e) ? "pointer" : "";
   });
-  map.addInteraction("gp-poi-enter", {
-    type: "mouseenter",
-    target: POI,
-    filter: LINKED,
-    handler: () => void (map.getCanvas().style.cursor = "pointer"),
-  });
-  map.addInteraction("gp-poi-leave", {
-    type: "mouseleave",
-    target: POI,
-    handler: () => void (map.getCanvas().style.cursor = ""),
-  });
-  map.on("mousemove", INTERACTIVE, (e) => {
-    map.getCanvas().style.cursor = e.features?.some(isVisible) ? "pointer" : "";
-  });
-  map.on("mouseleave", INTERACTIVE, () => (map.getCanvas().style.cursor = ""));
+  const clearCursor = () => {
+    map.getCanvas().style.cursor = "";
+  };
+  map.getCanvas().addEventListener("mouseleave", clearCursor);
 
   return {
     update(g, ids, sel, changedIds = []) {
@@ -692,6 +754,7 @@ export function createMap(
     },
     destroy() {
       dark.removeEventListener("change", applyTheme);
+      map.getCanvas().removeEventListener("mouseleave", clearCursor);
       map.remove();
     },
   };
