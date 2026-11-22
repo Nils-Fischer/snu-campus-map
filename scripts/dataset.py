@@ -57,7 +57,6 @@ DISTINCT = {
         ("snu_amenity:45", "snu_amenity:589"),  # 자하연식당 2F and 3F
         ("venue:b6b49261c32dde2c", "venue:657d00b859e3a7ae"),  # 301동 교수식당 1F and 식당 B1
         ("venue:4cf7f79c9607687b", "venue:1da8d027f7d751b4"),  # 71-1 gym rooms 101 and 301
-        ("snu_amenity:43", "snu_amenity:542"),  # 3식당 and 전망대 3식당 (4F)
         ("snu_amenity:69", "snu_amenity:70"),  # 교수회관 Korean 1F and Western 2F
         ("snu_amenity:823", "snu_amenity:824"),  # 공대 신양학술정보관: 1F open 24 hours, 2–4F not
         ("snu_amenity:57", "snu_amenity:58"),  # 호암교수회관 restaurants; one booking phone
