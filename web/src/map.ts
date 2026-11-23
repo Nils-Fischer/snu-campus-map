@@ -11,7 +11,7 @@ import {
   PLACES,
   buildingMaki,
   isLandmark,
-  mapboxIds,
+  isUtilityBuilding,
   matchMapboxPoi,
 } from "./data";
 import type { GroupKey, Place, ViewKey } from "./data";
@@ -416,7 +416,7 @@ export function createMap(
         maki: p.kind === "building" ? buildingMaki(p) : POI_LOOK[p.group as SpotGroup].maki,
         n: p.n ?? "",
         name: p.name,
-        mb: mapboxIds(p).length ? 1 : 0,
+        util: isUtilityBuilding(p) ? 1 : 0,
         v: mark.v ? 1 : 0,
         fav,
         open,
@@ -455,22 +455,15 @@ export function createMap(
     });
   }
 
-  // Where Mapbox shows one of our places, its icon stays while our marker is hidden (another
-  // group is active). When our marker shows — or in Explore, where our ranked layer owns all
-  // campus places — Mapbox's icon hides, so the place shows once without basemap clutter.
-  // Also track fallback-matched Mapbox IDs so rotated IDs hide and restore identically.
-  const dynamicPoiIds = new Map<string, Set<number>>();
-  const ownMarker = (p: Place) =>
-    group === "all" || (p.group === group && shown.has(p.id)) || p.id === selected;
+  // Always hide Mapbox's own POIs for places in our dataset so our layers control visibility
+  // and visual hierarchy in both Explore and category views (without basemap clutter popping
+  // back at full size when filtering by category). Also remember fallback-matched Mapbox IDs
+  // so rotated IDs stay hidden across style reloads.
+  const dynamicPoiIds = new Set<number>();
   function setPoiHidden(id: number, hide: boolean) {
     // The typings ask for a whole TargetFeature, but Mapbox reads only `id` and `target`.
     const poi = { id, target: POI } as unknown as Parameters<typeof map.setFeatureState>[0];
     map.setFeatureState(poi, { hide });
-  }
-  function hidePoi(p: Place) {
-    const hide = ownMarker(p);
-    for (const id of mapboxIds(p)) setPoiHidden(id, hide);
-    for (const id of dynamicPoiIds.get(p.id) ?? []) setPoiHidden(id, hide);
   }
 
   map.on("style.load", () => {
@@ -481,11 +474,8 @@ export function createMap(
       features: PLACES.map(feature),
     };
     map.addSource("places", { type: "geojson", data, dynamic: true });
-    for (const [id, p] of PLACE_BY_MAPBOX_ID) setPoiHidden(id, ownMarker(p));
-    for (const [placeId, ids] of dynamicPoiIds) {
-      const p = PLACE_BY_ID.get(placeId);
-      if (p) for (const id of ids) setPoiHidden(id, ownMarker(p));
-    }
+    for (const id of PLACE_BY_MAPBOX_ID.keys()) setPoiHidden(id, true);
+    for (const id of dynamicPoiIds) setPoiHidden(id, true);
     for (const id of HIDDEN_MAPBOX_IDS) setPoiHidden(id, true);
 
     const active: ExpressionSpecification = ["==", ["get", "a"], 1];
@@ -505,7 +495,7 @@ export function createMap(
       "text-emissive-strength": 1,
     } as const;
 
-    // 1. Dots: fallback under active markers (close up only in Explore so overview stays airy).
+    // 1. Dots: fallback under active markers, and subtle close-up dots for other spots.
     map.addLayer({
       id: "gp-dots",
       type: "symbol",
@@ -515,7 +505,7 @@ export function createMap(
         "all",
         [
           "any",
-          ["all", ["!", explore], ["!", active], ["!", isBuilding], ["==", ["get", "mb"], 0]],
+          ["all", ["!", explore], ["!", active], ["!", isBuilding]],
           ["all", ["!", explore], active, shownExp],
           ["all", explore, shownExp, pinExp],
         ],
@@ -523,7 +513,17 @@ export function createMap(
       ] as FilterSpecification,
       layout: {
         "icon-image": ["concat", "gp-dot-", ["get", "group"], ["case", visited, "-done", ""]],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.75, 17, 1, 19, 1.25],
+        "icon-size": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          14,
+          ["case", ["all", ["!", explore], ["!", active]], 0.6, 0.75],
+          17,
+          ["case", ["all", ["!", explore], ["!", active]], 0.8, 1],
+          19,
+          ["case", ["all", ["!", explore], ["!", active]], 1, 1.25],
+        ],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true,
         "symbol-sort-key": ["get", "a"],
@@ -536,13 +536,20 @@ export function createMap(
           16.4,
           ["case", ["all", ["!", explore], active], 1, 0],
           17.2,
-          ["case", ["all", ["!", explore], active], 1, 0.75],
+          [
+            "case",
+            ["all", ["!", explore], active],
+            1,
+            ["all", ["!", explore], ["!", active]],
+            0.6,
+            0.75,
+          ],
         ],
         "icon-emissive-strength": 1,
       },
     });
 
-    // 2. Explore regular buildings: subtle architectural labels that fade in only when zoomed in,
+    // 2. Context buildings: subtle architectural labels that fade in only when zoomed in,
     //    appending the building number at street zoom. Placed before POI layers so spots always win.
     map.addLayer({
       id: "gp-explore-buildings",
@@ -552,11 +559,13 @@ export function createMap(
       minzoom: 16.4,
       filter: [
         "all",
-        explore,
-        shownExp,
         isBuilding,
-        ["!", pinExp],
         notSelected,
+        [
+          "any",
+          ["all", explore, shownExp, ["!", pinExp]],
+          ["all", ["!", explore], ["!", active], ["==", ["get", "util"], 0]],
+        ],
       ] as FilterSpecification,
       layout: {
         "text-field": [
@@ -574,7 +583,15 @@ export function createMap(
       },
       paint: {
         "text-color": colors.buildingSubtle,
-        "text-opacity": ["interpolate", ["linear"], ["zoom"], 16.4, 0, 16.9, 0.88],
+        "text-opacity": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          16.4,
+          0,
+          16.9,
+          ["case", explore, 0.88, 0.72],
+        ],
         ...halo,
       },
     });
@@ -849,16 +866,11 @@ export function createMap(
     if (validId !== undefined) poiFallbackCache.set(validId, matched ?? null);
     return matched;
   }
-  function rememberDynamicPoi(place: Place, feature: mapboxgl.TargetFeature) {
+  function rememberDynamicPoi(feature: mapboxgl.TargetFeature) {
     const validId = poiNumericId(feature);
     if (validId === undefined || PLACE_BY_MAPBOX_ID.has(validId)) return;
-    let ids = dynamicPoiIds.get(place.id);
-    if (!ids) {
-      ids = new Set();
-      dynamicPoiIds.set(place.id, ids);
-    }
-    ids.add(validId);
-    if (ownMarker(place)) setPoiHidden(validId, true);
+    dynamicPoiIds.add(validId);
+    setPoiHidden(validId, true);
   }
   function ownHitAt(
     geometry: mapboxgl.PointLike | [mapboxgl.PointLike, mapboxgl.PointLike],
@@ -889,7 +901,7 @@ export function createMap(
     }
     const poi = poiHitAt(e);
     if (poi) {
-      rememberDynamicPoi(poi.place, poi.feature);
+      rememberDynamicPoi(poi.feature);
       pick(poi.place.id);
       return;
     }
@@ -964,7 +976,6 @@ export function createMap(
       if (source && changes.size) {
         const places = [...changes].flatMap((id) => PLACE_BY_ID.get(id) ?? []);
         source.updateData({ type: "FeatureCollection", features: places.map(feature) });
-        for (const p of places) hidePoi(p);
       }
       if (selectionChanged || (selected && exploreChanged)) showSelected();
       else if (selected && changes.has(selected)) {

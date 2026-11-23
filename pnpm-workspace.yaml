@@ -1,0 +1,9 @@
+permissions:
+  '@cloudflare/oxlint-config':
+    skills: true
+skills:
+  dirs:
+    - .agent/skills
+    - .agents/skills
+    - .claude/skills
+    - .gemini/skills
