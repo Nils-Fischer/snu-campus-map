@@ -1,4 +1,5 @@
-import { createCollection, type PendingMutation } from "@tanstack/db";
+import { createCollection } from "@tanstack/db";
+import type { PendingMutation } from "@tanstack/db";
 import { startOfflineExecutor, WebOnlineDetector } from "@tanstack/offline-transactions";
 import { QueryClient } from "@tanstack/query-core";
 import { queryCollectionOptions } from "@tanstack/query-db-collection";
@@ -208,7 +209,12 @@ export class MarkStore {
 
   /** Sign out and remove the account's marks from this device. */
   async signOut() {
-    await Promise.race([this.writing?.catch(() => {}), new Promise((r) => setTimeout(r, 3000))]);
+    await Promise.race([
+      this.writing?.catch(() => {}),
+      new Promise((resolve) => {
+        setTimeout(resolve, 3000);
+      }),
+    ]);
     const response = await fetch("/api/auth/sign-out", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -405,7 +411,7 @@ export class MarkStore {
   private async firstSyncEdits(local: Record<string, Mark>): Promise<MarkEdit[]> {
     const pending = new Set(
       (await this.executor.peekOutbox()).flatMap(({ mutations }) =>
-        mutations.map(({ key }) => key),
+        mutations.map(({ key }) => String(key)),
       ),
     );
     const edits: MarkEdit[] = [];

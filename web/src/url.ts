@@ -4,7 +4,8 @@
    - /?g=food&f=todo&q=cafe   the list: group, filter and search
    Default values are left out, so the plain list stays at "/". */
 import type { Filter } from "./checklist";
-import { PLACE_BY_ID, VIEW_BY_KEY, placeId, type ViewKey } from "./data";
+import { PLACE_BY_ID, VIEW_BY_KEY, placeId } from "./data";
+import type { ViewKey } from "./data";
 
 type View = {
   place: string | null;

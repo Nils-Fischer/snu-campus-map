@@ -238,7 +238,7 @@ export class Sheet {
     this.drag = null;
     this.el.classList.remove("is-dragging");
     const first = this.samples[0];
-    const last = this.samples[this.samples.length - 1];
+    const last = this.samples.at(-1) ?? first;
     const dt = (last.t - first.t) / 1000;
     // A finger that stopped before lifting carries no velocity.
     const idle = performance.now() - last.t > 60;

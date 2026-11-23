@@ -1,8 +1,5 @@
-import mapboxgl, {
-  type ExpressionSpecification,
-  type FilterSpecification,
-  type MapMouseEvent,
-} from "mapbox-gl";
+import mapboxgl from "mapbox-gl";
+import type { ExpressionSpecification, FilterSpecification, MapMouseEvent } from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import type { Feature, FeatureCollection, Point } from "geojson";
 import {
@@ -16,12 +13,11 @@ import {
   isLandmark,
   mapboxIds,
   matchMapboxPoi,
-  type GroupKey,
-  type Place,
-  type ViewKey,
 } from "./data";
+import type { GroupKey, Place, ViewKey } from "./data";
 import { createCallout } from "./callout";
-import { exploreRank, type OpenCode } from "./checklist";
+import { exploreRank } from "./checklist";
+import type { OpenCode } from "./checklist";
 import { CHECK_PATH } from "./icons";
 import type { MarkStore } from "./store";
 
@@ -193,7 +189,8 @@ function draw(w: number, h: number, paint: (ctx: CanvasRenderingContext2D) => vo
   const canvas = document.createElement("canvas");
   canvas.width = w * PR;
   canvas.height = h * PR;
-  const ctx = canvas.getContext("2d")!;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas 2D is not available.");
   ctx.scale(PR, PR);
   paint(ctx);
   return ctx.getImageData(0, 0, canvas.width, canvas.height);
@@ -965,7 +962,7 @@ export function createMap(
       filtered = nextFiltered;
       openState = nextOpen;
       if (source && changes.size) {
-        const places = [...changes].map((id) => PLACE_BY_ID.get(id)!);
+        const places = [...changes].flatMap((id) => PLACE_BY_ID.get(id) ?? []);
         source.updateData({ type: "FeatureCollection", features: places.map(feature) });
         for (const p of places) hidePoi(p);
       }

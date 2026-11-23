@@ -14,6 +14,6 @@ export default {
     const refreshed = await refreshMenus(env.DB, time).then(() => null, (error: unknown) => error);
     // Translate even when some pages failed, so the pages that loaded get English.
     await translateMenus(env.DB, env.GEMINI_API_KEY, time);
-    if (refreshed) throw refreshed;
+    if (refreshed) throw new Error("Menu refresh failed.", { cause: refreshed });
   },
 } satisfies ExportedHandler<Env>;

@@ -1,14 +1,14 @@
 /* Keyboard shortcuts. One table registers the hotkeys and also fills the "?" help dialog.
    TanStack Hotkeys skips single keys while you type in a field, and matches by key position
    when the layout types other letters, so J also works with a Korean layout (ㅓ). */
-import {
-  formatForDisplay,
-  getHotkeyManager,
-  type Hotkey,
-  type HotkeyCallback,
-  type HotkeyOptions,
-  type HotkeyRegistrationHandle,
-  type RegisterableHotkey,
+import { formatForDisplay, getHotkeyManager } from "@tanstack/hotkeys";
+import type {
+  Hotkey,
+  HotkeyCallback,
+  HotkeyOptions,
+  HotkeyRegistrationHandle,
+  RegisterableHotkey,
+  RegisterableHotkeySequence,
 } from "@tanstack/hotkeys";
 import type { Filter } from "./checklist";
 
@@ -127,6 +127,11 @@ function table(
 }
 
 /** Open a modal dialog. While it is open, only its own keys work. */
+// Array.isArray narrows a readonly array to any[].
+function isSequence(key: RegisterableHotkey): key is RegisterableHotkeySequence {
+  return Array.isArray(key);
+}
+
 function openModal(dialog: HTMLDialogElement) {
   if (dialog.open) return;
   const release = getHotkeyManager().activateScope(`dialog:${dialog.id}`, { exclusive: true });
@@ -176,7 +181,7 @@ export function bindKeys(
           ? [{ index: 0, steps: [label] }]
           : keys.map((key, index) => ({
               index,
-              steps: (Array.isArray(key) ? key : [key]).map((step) => formatForDisplay(step)),
+              steps: (isSequence(key) ? key : [key]).map((step) => formatForDisplay(step)),
             })),
       })),
     })),

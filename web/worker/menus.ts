@@ -97,17 +97,17 @@ const ENTITIES = new Map([
 
 function readableText(text: string): string {
   return text
-    .replace(/&(#\d+|#x[\da-f]+|[a-z]+);/gi, (entity, name: string) => {
+    .replaceAll(/&(#\d+|#x[\da-f]+|[a-z]+);/gi, (entity, name: string) => {
       if (!name.startsWith("#")) return ENTITIES.get(name.toLowerCase()) ?? entity;
       const code = Number(name.replace(/^#x/i, "0x").replace(/^#/, ""));
       return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : entity;
     })
-    .replaceAll("\\'", "'")
-    .replace(/\s+/g, " ")
+    .replaceAll(String.raw`\'`, "'")
+    .replaceAll(/\s+/g, " ")
     .trim();
 }
 
-const compact = (text: string) => text.replace(/\s+/g, "");
+const compact = (text: string) => text.replaceAll(/\s+/g, "");
 
 async function readMenuPage(url: string, headings: string[], includeNotes = false) {
   // The time of the request, not of the end of the response: a slow old response must not
@@ -210,7 +210,7 @@ const newSection = (name: string | null = null, price: number | null = null): Se
   rushHours: [],
   notes: [],
 });
-const wonPrice = (text: string) => Number(text.replace(/[,.]/g, ""));
+const wonPrice = (text: string) => Number(text.replaceAll(/[,.]/g, ""));
 // `8,3000 원` is a typo on the page. Its price is unknown, not 83,000.
 // `5.900원` is also a typo, but its meaning is clear.
 const validPrice = (text: string) => /^(?:\d{1,3}(?:[,.]\d{3})*|\d+)$/.test(text);
@@ -221,7 +221,7 @@ const isSurcharge = (line: string) =>
 function parseDish(line: string): Dish {
   const noMeat = line.includes("(#)");
   const dish = line
-    .replace(/\s*\(#\)/g, "")
+    .replaceAll(/\s*\(#\)/g, "")
     .trim()
     // `5,900 / 8,400원`: the first price has no 원.
     .replace(/(\d[\d,]*)\s*\/\s*(\d[\d,]*\s*원)/, "$1원 / $2");
@@ -245,17 +245,17 @@ function parseDish(line: string): Dish {
 /** "11:30 ~ 14:00" → "11:30–14:00", the format of the place hours. */
 const normalHours = (text: string) =>
   text
-    .replace(
+    .replaceAll(
       /(\d{1,2})\s*:\s*(\d{2})\s*[~∼～-]\s*(\d{1,2})\s*:\s*(\d{2})/g,
       (_, h1: string, m1: string, h2: string, m2: string) =>
         `${h1.padStart(2, "0")}:${m1}–${h2.padStart(2, "0")}:${m2}`,
     )
     // `09 ~ 20시`
-    .replace(
+    .replaceAll(
       /(?<![\d:])(\d{1,2})\s*시?\s*[~∼～]\s*(\d{1,2})\s*시(?!\s*:)/g,
       (_, h1: string, h2: string) => `${h1.padStart(2, "0")}:00–${h2.padStart(2, "0")}:00`,
     )
-    .replace(/(\d{1,2})\s*:\s*(\d{2})(?!\d)/g, (_, h: string, m: string) => `${h.padStart(2, "0")}:${m}`)
+    .replaceAll(/(\d{1,2})\s*:\s*(\d{2})(?!\d)/g, (_, h: string, m: string) => `${h.padStart(2, "0")}:${m}`)
     .trim();
 const RANGE = /\d{2}:\d{2}–\d{2}:\d{2}/g;
 
@@ -270,9 +270,10 @@ function useHours(notes: string[]): string | null {
 /** The earliest start to the latest end, or null if any range is not plain HH:MM–HH:MM. */
 function hoursSpan(ranges: string[]): string | null {
   const parts = ranges.map((range) => /^(\d{2}:\d{2})–(\d{2}:\d{2})$/.exec(range));
-  if (parts.some((part) => !part)) return null;
-  const starts = parts.map((part) => part![1]).sort();
-  const ends = parts.map((part) => part![2]).sort();
+  const matches = parts.filter((part) => part !== null);
+  if (matches.length < parts.length) return null;
+  const starts = matches.map((part) => part[1]).sort();
+  const ends = matches.map((part) => part[2]).sort();
   return `${starts[0]}–${ends.at(-1)}`;
 }
 
@@ -291,7 +292,7 @@ function sectionDishes(section: Section): Dish[] {
   for (const dish of dishes) {
     const last = result.at(-1);
     // A line with `:` is a dish whose price did not parse, not a list of parts.
-    if (dish.price === null && last?.price != null && !/[:：=]/.test(dish.name)) {
+    if (dish.price === null && last !== undefined && last.price !== null && !/[:：=]/.test(dish.name)) {
       last.items = [...(last.items ?? []), ...dish.name.split(",").map((s) => s.trim()).filter(Boolean)];
     } else result.push({ ...dish, ...(counter && { counter }) });
   }
@@ -534,8 +535,8 @@ export async function settleAll<T>(
       const i = next++;
       try {
         results[i] = { status: "fulfilled", value: await jobs[i]() };
-      } catch (reason) {
-        results[i] = { status: "rejected", reason };
+      } catch (error) {
+        results[i] = { status: "rejected", reason: error };
       }
     }
   };

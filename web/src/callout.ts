@@ -2,7 +2,8 @@
    bubble that lifts on a short tail, with a dot at the exact spot. A DOM marker, so it can
    move with a spring; the bold name under the dot stays a map label. */
 import mapboxgl from "mapbox-gl";
-import { GLYPHS, type GlyphKey } from "./icons";
+import { GLYPHS } from "./icons";
+import type { GlyphKey } from "./icons";
 
 export type CalloutLook = {
   lngLat: [number, number];

@@ -6,7 +6,8 @@ import { getRouter } from "./router";
 import { placeTitle, readHref } from "./url";
 
 if (document.documentElement.hasAttribute("data-offline-shell")) {
-  const root = document.getElementById("campus-shell")!;
+  const root = document.getElementById("campus-shell");
+  if (!root) throw new Error("The offline shell has no #campus-shell.");
   const router = getRouter();
   const initial = { view: readHref(router.history.location.href), now: Date.now() };
   document.title = placeTitle(initial.view.place);

@@ -56,7 +56,7 @@ async function translate(apiKey: string, texts: string[]): Promise<{ ko: string;
     const error = new Error(`Gemini HTTP ${response.status}: ${(await response.text()).slice(0, 300)}`);
     throw Object.assign(error, { busy: response.status === 429 || response.status >= 500 });
   }
-  const body = (await response.json()) as { candidates?: Candidate[] };
+  const body = await response.json<{ candidates?: Candidate[] }>();
   const text = body.candidates?.[0]?.content?.parts?.find((part) => !part.thought)?.text;
   if (!text) throw new Error("Gemini gave no text.");
   const items = JSON.parse(text) as { id: unknown; en: unknown }[];
@@ -75,12 +75,14 @@ async function translate(apiKey: string, texts: string[]): Promise<{ ko: string;
 
 // The API often answers 503 "high demand" for a few seconds.
 async function withRetries<T>(call: () => Promise<T>): Promise<T> {
-  for (const wait of [3_000, 10_000]) {
+  for (const wait of [3000, 10_000]) {
     try {
       return await call();
     } catch (error) {
       if (!(error as { busy?: boolean }).busy) throw error;
-      await new Promise((resolve) => setTimeout(resolve, wait));
+      await new Promise((resolve) => {
+        setTimeout(resolve, wait);
+      });
     }
   }
   return call();

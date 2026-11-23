@@ -12,7 +12,8 @@ import {
 } from "solid-js";
 import { createApp } from "@reactivescript/runtime";
 import createCampusView from "./CampusView.rx";
-import { CampusViewContext, type GroupProgress, type PlacePhotos } from "./campus-view-state";
+import { CampusViewContext } from "./campus-view-state";
+import type { GroupProgress, PlacePhotos } from "./campus-view-state";
 import {
   FILTERS,
   exploreSections,
@@ -20,25 +21,19 @@ import {
   metresFrom,
   openStateMap,
   visiblePlaces,
-  type ExploreSectionAction,
-  type Filter,
-  type Position,
 } from "./checklist";
-import {
-  GROUP_BY_KEY,
-  PLACE_BY_ID,
-  VIEWS,
-  VIEW_BY_KEY,
-  parentBuilding,
-  spotsInBuilding,
-  type ViewKey,
-} from "./data";
-import { bindKeys, holdKeys, type ShortcutHelp } from "./keys";
+import type { ExploreSectionAction, Filter, Position } from "./checklist";
+import { GROUP_BY_KEY, PLACE_BY_ID, VIEWS, parentBuilding, spotsInBuilding } from "./data";
+import type { ViewKey } from "./data";
+import { bindKeys, holdKeys } from "./keys";
+import type { ShortcutHelp } from "./keys";
 import type { CampusMap } from "./map";
 import { standardStyle } from "./map-style";
 import { PhotoStore } from "./photos";
-import { Sheet, type Detent } from "./sheet";
-import { MarkStore, type Account, type Mark, type SyncState } from "./store";
+import { Sheet } from "./sheet";
+import type { Detent } from "./sheet";
+import { MarkStore } from "./store";
+import type { Account, Mark, SyncState } from "./store";
 import { placeTitle, readHref, viewHref } from "./url";
 
 const GRABBER_LABEL: Record<Detent, string> = {
@@ -53,6 +48,12 @@ const ROW_PARTS = new Set(["title", "ko", "kind", "open"]);
 const MAP_LOAD_ERROR = "The map could not load.";
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector);
+/** An element the view always renders. */
+function required<T extends HTMLElement = HTMLElement>(selector: string): T {
+  const element = $<T>(selector);
+  if (!element) throw new Error(`The view has no ${selector}.`);
+  return element;
+}
 const makeBrowserStores = createClientOnlyFn(() => ({
   marks: new MarkStore(),
   photos: new PhotoStore(),
@@ -109,8 +110,10 @@ export function CampusApp(props: {
     const available = found();
     const point = here();
     if (!point) return available;
-    const distances = new Map(available.map((p) => [p.id, metresFrom(point, p)]));
-    return available.toSorted((a, b) => distances.get(a.id)! - distances.get(b.id)!);
+    return available
+      .map((place) => ({ place, metres: metresFrom(point, place) }))
+      .toSorted((a, b) => a.metres - b.metres)
+      .map(({ place }) => place);
   });
   const sections = createMemo(() =>
     group() === "all" && !isFiltered() && !near()
@@ -256,7 +259,7 @@ export function CampusApp(props: {
   function nameParts(list: HTMLElement[], scope: Element | null, keys?: Set<string>) {
     const found = new Set<string>();
     for (const element of scope?.querySelectorAll<HTMLElement>("[data-vt]") ?? []) {
-      const key = element.dataset.vt!;
+      const key = element.dataset.vt ?? "";
       if ((keys && !keys.has(key)) || found.has(key) || !inView(element)) continue;
       nameFor(list, element, `vt-${key}`, "vt-part");
       found.add(key);
@@ -366,7 +369,8 @@ export function CampusApp(props: {
         for (const id of shown) if (!previousShown.has(id)) changedMapIds.add(id);
         previousShown = shown;
       }
-      const active = selected() ?? (cursor() && shown.has(cursor()!) ? cursor() : null);
+      const row = cursor();
+      const active = selected() ?? (row && shown.has(row) ? row : null);
       campus?.update(group(), shown, active, {
         filtered: isFiltered(),
         openState: openState(),
@@ -430,9 +434,13 @@ export function CampusApp(props: {
     if (initial.place || initial.group || initial.filter || initial.query || initial.openOnly)
       return;
     try {
-      const saved = JSON.parse(localStorage.getItem("gp-ui") ?? "{}");
-      if (saved.v === 2 && Object.hasOwn(VIEW_BY_KEY, saved.group)) setGroup(saved.group);
-      if (FILTERS.some(([key]) => key === saved.filter)) setFilter(saved.filter);
+      const saved: unknown = JSON.parse(localStorage.getItem("gp-ui") ?? "{}");
+      if (typeof saved !== "object" || saved === null) return;
+      const { v, group, filter } = saved as { v?: unknown; group?: unknown; filter?: unknown };
+      const view = VIEWS.find(({ key }) => key === group);
+      if (v === 2 && view) setGroup(view.key);
+      const known = FILTERS.find(([key]) => key === filter);
+      if (known) setFilter(known[0]);
     } catch {
       // Keep the view from the URL.
     }
@@ -765,13 +773,13 @@ export function CampusApp(props: {
   });
 
   onSettled(() => {
-    mapElement = $<HTMLDivElement>("#map")!;
-    sheetElement = $("#sheet")!;
-    browseScroll = $<HTMLDivElement>("#browse-scroll")!;
-    detail = $("#detail")!;
-    search = $<HTMLInputElement>("#q")!;
-    groups = $<HTMLDivElement>("#groups")!;
-    help = $<HTMLDialogElement>("#keys")!;
+    mapElement = required<HTMLDivElement>("#map");
+    sheetElement = required("#sheet");
+    browseScroll = required<HTMLDivElement>("#browse-scroll");
+    detail = required("#detail");
+    search = required<HTMLInputElement>("#q");
+    groups = required<HTMLDivElement>("#groups");
+    help = required<HTMLDialogElement>("#keys");
     const events = new AbortController();
     const { signal } = events;
     const { marks: markStore, photos: photoStore } = makeBrowserStores();
@@ -935,7 +943,7 @@ export function CampusApp(props: {
       if (to === from) void transition("browse", update, undefined, nextGroup);
       else if (from && to) void transition("place", update, placeToPlace);
       else if (from) void transition("close", update, placeToRow(from));
-      else void transition("open", update, rowToPlace(to!));
+      else if (to) void transition("open", update, rowToPlace(to));
       swiped = false;
     });
     document.addEventListener(
@@ -1043,9 +1051,10 @@ export function CampusApp(props: {
         toggleNear,
         toggleMapFocus() {
           if (!campus) return;
+          const row = cursor();
           if (!mapElement.contains(document.activeElement)) campus.focus();
           else if (selected()) $("#dtitle")?.focus();
-          else if (cursor() && getRow(cursor()!)) focusRow(cursor()!);
+          else if (row && getRow(row)) focusRow(row);
           else search.focus();
         },
         center() {

@@ -6,10 +6,8 @@ import {
   isLandmark,
   isUtilityBuilding,
   kindLabel,
-  type GroupKey,
-  type Place,
-  type ViewKey,
 } from "./data";
+import type { GroupKey, Place, ViewKey } from "./data";
 import { openStatus } from "./hours";
 import type { Mark } from "./store";
 
@@ -84,7 +82,7 @@ export function exploreRank(p: Place, mark: Mark | undefined, open: OpenCode): n
 }
 
 export function groupProgress(group: ViewKey, marks: Marks) {
-  const places = placesByGroup.get(group)!;
+  const places = placesByGroup.get(group) ?? [];
   let visited = 0;
   let stars = 0;
   for (const { id } of places) {
@@ -114,7 +112,7 @@ export function visiblePlaces(
 ) {
   const filterOpen = openOnly && group !== "b";
   const hideUtility = group === "all" && !query && filter === "all" && !filterOpen;
-  const matched = placesByGroup.get(group)!.filter((place) => {
+  const matched = (placesByGroup.get(group) ?? []).filter((place) => {
     const { id } = place;
     if (hideUtility && isUtilityBuilding(place) && !marks[id]?.s) return false;
     if (filter === "todo" && marks[id]?.v) return false;
@@ -123,7 +121,7 @@ export function visiblePlaces(
     if (filterOpen && openState?.get(id) !== 1) return false;
     return (
       !query ||
-      searchById.get(id)!.includes(query) ||
+      searchById.get(id)?.includes(query) ||
       marks[id]?.note?.toLowerCase().includes(query)
     );
   });

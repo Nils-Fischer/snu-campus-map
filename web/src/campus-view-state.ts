@@ -87,7 +87,7 @@ export function photoDate(at: string) {
 }
 
 export function phoneHref(phone: string) {
-  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+  return `tel:${phone.replaceAll(/[^\d+]/g, "")}`;
 }
 
 export const encodeUrlPart = encodeURIComponent;

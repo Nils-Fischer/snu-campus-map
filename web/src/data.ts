@@ -271,7 +271,11 @@ const ALIASES = new Map(PLACES.flatMap((p) => (p.aka ?? []).map((old) => [old, p
 export const placeId = (id: string) => (PLACE_BY_ID.has(id) ? id : ALIASES.get(id));
 /** The Mapbox Standard POI feature IDs linked to a place. */
 export const mapboxIds = (place: Pick<Place, "mb">): readonly number[] =>
-  place.mb == null ? [] : Array.isArray(place.mb) ? place.mb : [place.mb];
+  place.mb === undefined || place.mb === null
+    ? []
+    : Array.isArray(place.mb)
+      ? place.mb
+      : [place.mb];
 
 export const PLACE_BY_MAPBOX_ID = new Map(
   PLACES.flatMap((p) => mapboxIds(p).map((id) => [id, p] as const)),
@@ -396,9 +400,9 @@ function normalizePoiName(text: string): string {
   return text
     .normalize("NFKC")
     .toLowerCase()
-    .replace(/\(.*?\)|\[[a-z]{2,8}\]/gi, "")
+    .replaceAll(/\(.*?\)|\[[a-z]{2,8}\]/gi, "")
     .replace(/^(?:seoul national university|snu|서울대학교|서울대)\s*/i, "")
-    .replace(/[^a-z0-9가-힣]/g, "");
+    .replaceAll(/[^a-z0-9가-힣]/g, "");
 }
 
 const PLACE_NAME_KEYS = new Map(

@@ -1,4 +1,5 @@
-import { auth, userId, type Env } from "./auth";
+import { auth, userId } from "./auth";
+import type { Env } from "./auth";
 import { seoulDate } from "./menus";
 
 type MarkRow = { id: string; visited_at: string | null; favorite: number; note: string | null };
@@ -59,7 +60,7 @@ async function placeMenus(env: Env, place: string | null): Promise<Response> {
   // A day is listed when the page has something for one of its meals.
   const days = new Map<string, MenuDay>();
   for (const row of menus.results as MenuRow[]) {
-    const meal = JSON.parse(row.data_json);
+    const meal: unknown = JSON.parse(row.data_json);
     if (!meal) continue;
     const day = days.get(row.date) ?? { date: row.date, breakfast: null, lunch: null, dinner: null };
     day[row.meal] = meal;
@@ -102,7 +103,7 @@ async function putMark(id: string, request: Request, env: Env, user: string): Pr
   if (value === null || typeof value !== "object" || Array.isArray(value))
     return json({ error: "Body must be a JSON object." }, 400);
   const body = value as Record<string, unknown>;
-  if (body.v && body.vAt != null && typeof body.vAt !== "string")
+  if (body.v && body.vAt !== null && body.vAt !== undefined && typeof body.vAt !== "string")
     return json({ error: "vAt must be an ISO date." }, 400);
   const visitedAt = body.v
     ? typeof body.vAt === "string"
@@ -159,7 +160,9 @@ async function readLimited(request: Request, limit: number): Promise<Uint8Array 
   if (!request.body) return new Uint8Array();
   const chunks: Uint8Array[] = [];
   let size = 0;
-  const reader = request.body.getReader();
+  // workers-types types every request body as ReadableStream<any>. Its chunks are bytes.
+  // oxlint-disable-next-line typescript/no-unsafe-assignment
+  const reader: ReadableStreamDefaultReader<Uint8Array> = request.body.getReader();
   for (;;) {
     const { done, value } = await reader.read();
     if (done) break;

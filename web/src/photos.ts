@@ -6,7 +6,9 @@ export type Photo = { id: string; place: string; w: number; h: number; at: strin
 const MAX_SIDE = 1600;
 
 const toBlob = (canvas: HTMLCanvasElement, type: string, quality: number) =>
-  new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
+  new Promise<Blob | null>((resolve) => {
+    canvas.toBlob(resolve, type, quality);
+  });
 
 /** Scale the image down to MAX_SIDE on its long side and encode it. */
 async function shrink(file: File) {
@@ -17,7 +19,8 @@ async function shrink(file: File) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
-  const context = canvas.getContext("2d")!;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Canvas 2D is not available.");
   context.imageSmoothingQuality = "high";
   context.drawImage(bitmap, 0, 0, width, height);
   bitmap.close();
