@@ -1108,7 +1108,14 @@ export function CampusApp(props: {
     };
   });
 
-  const view = createCampusView(createApp({ root: null }));
+  const runtime = createApp({ root: null });
+  if (import.meta.env.SSR) {
+    // @reactivescript/runtime's server show() HTML-escapes text, and Solid's SSR JSX transform
+    // escapes it a second time, turning "&" into "&amp;". Leave escaping to Solid.
+    const serverShow = runtime.show;
+    runtime.show = (value) => (typeof value === "string" ? value : serverShow(value));
+  }
+  const view = createCampusView(runtime);
   return createComponent(CampusViewContext, {
     value: {
       get group() {
