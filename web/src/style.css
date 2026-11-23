@@ -791,23 +791,27 @@ kbd {
   gap: 18px;
 }
 .acts {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: 8px;
+  display: flex;
+  gap: 6px;
 }
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 48px;
-  padding: 0 14px;
-  border-radius: 14px;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
   background: var(--fill);
-  font-size: 15.5px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 15px;
   font-weight: 650;
   letter-spacing: -0.01em;
   white-space: nowrap;
+}
+.btn:hover {
+  background: color-mix(in srgb, var(--ink) 7%, var(--fill));
 }
 .btn > span {
   overflow: hidden;
@@ -821,9 +825,28 @@ kbd {
   height: 18px;
   flex: none;
 }
+.btn.icon {
+  flex: 0 1 44px;
+  min-width: 36px;
+  padding: 0;
+}
+.btn.icon .brand-icon {
+  width: 20px;
+  height: 20px;
+}
+.btn.icon .line-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+}
 .btn.visit {
+  flex: 1;
+  min-width: 0;
   background: var(--gc);
   color: #fff;
+}
+.btn.visit:hover {
+  background: color-mix(in oklab, var(--gc) 92%, black);
 }
 .btn.visit[aria-pressed="false"] svg {
   display: none;
@@ -831,6 +854,9 @@ kbd {
 .btn.visit[aria-pressed="true"] {
   background: var(--gtint);
   color: var(--gct);
+}
+.btn.visit[aria-pressed="true"]:hover {
+  background: color-mix(in srgb, var(--gc) 18%, transparent);
 }
 .btn.fav svg {
   fill: currentColor;
@@ -1014,41 +1040,41 @@ kbd {
   font-weight: 700;
   letter-spacing: -0.02em;
 }
-/* Hours as a grouped inset card, after Apple Maps: status first, today in bold. */
+/* Hours as a grouped inset card: matching days collapsed, today in bold. */
 .hours-card {
   border-radius: 12px;
   background: var(--cell);
   padding: 4px 14px;
   font-size: 15px;
 }
-.h-status {
-  margin: 0;
-  padding: 10px 0;
-  font-weight: 650;
-  border-bottom: 0.5px solid var(--sep);
-}
 .hours {
   margin: 0;
 }
 .h-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
   gap: 16px;
-  padding: 9px 0;
+  padding: 11px 0;
 }
 .h-row + .h-row {
   border-top: 0.5px solid var(--sep);
 }
 .hours dt {
+  flex: none;
   color: var(--ink2);
 }
+/* One range per line, so a day with several ranges stays a tidy right-aligned column. */
 .hours dd {
   margin: 0;
-  display: grid;
-  justify-items: end;
-  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
+}
+.hours dd span {
+  white-space: nowrap;
 }
 .h-row.today dt,
 .h-row.today dd {
@@ -1057,28 +1083,148 @@ kbd {
 }
 .h-sub {
   margin: 0;
+  padding: 10px 0 2px;
+  border-top: 0.5px solid var(--sep);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink2);
+}
+.h-note {
+  margin: 0;
+  padding: 11px 0;
+  border-top: 0.5px solid var(--sep);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink2);
+}
+.hours-card > :first-child {
+  border-top: 0;
+}
+/* Menus: day pills, a meal switch, then the dishes in a card like the hours. English
+   first, the Korean name under it. */
+.m-days {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--pad));
+  padding: 0 var(--pad);
+}
+.m-day {
+  flex: none;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--cell);
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.m-day[aria-pressed="true"] {
+  background: var(--gc);
+  color: #fff;
+  font-weight: 650;
+}
+.m-meals {
+  flex: none;
+}
+.m-meals .chip:disabled {
+  color: var(--ink3);
+}
+.m-card {
+  border-radius: 12px;
+  background: var(--cell);
+  padding: 4px 14px;
+  font-size: 15px;
+}
+.m-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--ink2);
+  font-variant-numeric: tabular-nums;
+}
+.m-counter {
+  margin: 0;
   padding: 12px 0 2px;
   border-top: 0.5px solid var(--sep);
   font-size: 13px;
   font-weight: 600;
   color: var(--ink2);
 }
-.h-status + .h-sub {
+.m-counter .m-ko {
+  margin-left: 6px;
+  font-weight: 400;
+}
+.m-dishes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.m-dish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  padding: 11px 0;
+  border-top: 0.5px solid var(--sep);
+}
+.m-counter + .m-dishes .m-dish:first-child {
   border-top: 0;
 }
-.h-note {
+.m-card > :first-child,
+.m-card > :first-child .m-dish:first-child {
+  border-top: 0;
+}
+.m-name {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.m-price {
+  font-variant-numeric: tabular-nums;
+}
+.m-ko {
+  grid-column: 1;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.m-leaf {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ok);
+  white-space: nowrap;
+}
+.m-leaf svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+.m-items {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.m-items span {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--fill2);
+  font-size: 13px;
+}
+.m-note {
   margin: 0;
   padding: 10px 0;
   border-top: 0.5px solid var(--sep);
   font-size: 14px;
   line-height: 1.45;
   color: var(--ink2);
-}
-.h-seats {
-  border-top: 0.5px solid var(--sep);
-}
-.hours-card > :first-child {
-  border-top: 0;
 }
 /* Open status: green while open, orange near closing, red when closed. */
 [data-tone="open"] {
@@ -1172,39 +1318,6 @@ kbd {
 .note:focus {
   outline: 0;
   box-shadow: inset 0 0 0 1.5px var(--gc);
-}
-.links {
-  display: grid;
-  border-radius: 12px;
-  background: var(--cell);
-  padding: 0 14px;
-}
-.links a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 46px;
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 15.5px;
-  font-weight: 550;
-}
-.links a + a {
-  border-top: 0.5px solid var(--sep);
-}
-.links svg {
-  order: 2;
-  margin-left: auto;
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.links a:hover {
-  text-decoration: underline;
 }
 
 /* ---------- profile button and account popover ---------- */

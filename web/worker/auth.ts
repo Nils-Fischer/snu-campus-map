@@ -9,6 +9,8 @@ export interface Env {
   GOOGLE_CLIENT_SECRET: string;
   /** The rows from before accounts belong to this Google account. */
   OWNER_EMAIL?: string;
+  /** Google AI Studio key for the menu translations. */
+  GEMINI_API_KEY?: string;
 }
 
 /** Give the marks that have no user to the owner, when the owner signs in. A row whose place

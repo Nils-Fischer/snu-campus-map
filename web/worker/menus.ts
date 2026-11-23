@@ -80,7 +80,7 @@ const DAY = 86_400_000;
 export const seoulDate = (time = Date.now()) =>
   new Date(time + 9 * 3_600_000).toISOString().slice(0, 10);
 
-export function validMenuDate(date: string): boolean {
+function validMenuDate(date: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
   const time = Date.parse(date);
   return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === date;
@@ -523,7 +523,7 @@ async function vetMenus(today: string): Promise<Page> {
 }
 
 /** Like Promise.allSettled, but runs at most `limit` jobs at once. */
-async function settleAll<T>(
+export async function settleAll<T>(
   jobs: (() => Promise<T>)[],
   limit: number,
 ): Promise<PromiseSettledResult<T>[]> {

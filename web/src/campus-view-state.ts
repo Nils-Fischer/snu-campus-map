@@ -36,6 +36,8 @@ type CampusView = {
   shortcuts: ShortcutHelp;
   note: string;
   photos: PlacePhotos;
+  /** True once the app runs in the browser. */
+  client: boolean;
   account: Account | null;
   sync: SyncState;
   profileOpen: boolean;

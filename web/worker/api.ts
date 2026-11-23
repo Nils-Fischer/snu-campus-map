@@ -1,5 +1,5 @@
 import { auth, userId, type Env } from "./auth";
-import { seoulDate, validMenuDate } from "./menus";
+import { seoulDate } from "./menus";
 
 type MarkRow = { id: string; visited_at: string | null; favorite: number; note: string | null };
 type Mark = { v?: true; vAt?: string; s?: true; note?: string };
@@ -15,38 +15,60 @@ type PhotoRow = {
 const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
 const MAX_PHOTO_SIDE = 4096;
 
-const json = (body: unknown, status = 200) =>
+const json = (body: unknown, status = 200, cache = "no-store") =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { "content-type": "application/json", "cache-control": "no-store" },
+    headers: { "content-type": "application/json", "cache-control": cache },
   });
 
 const validPlaceId = (id: string | null): id is string => Boolean(id && id.length <= 200);
 
-type MenuRow = {
-  place_id: string;
-  meal: string;
-  data_json: string;
-  fetched_at: string;
-  changed_at: string;
-};
+type MenuRow = { date: string; meal: "breakfast" | "lunch" | "dinner"; data_json: string };
+type MenuDay = { date: string; breakfast: unknown; lunch: unknown; dinner: unknown };
 
-async function listMenus(env: Env, date: string): Promise<Response> {
-  if (!validMenuDate(date)) return json({ error: "Date must be a valid YYYY-MM-DD date." }, 400);
-  const { results } = await env.DB.prepare(
-    "SELECT place_id, meal, data_json, fetched_at, changed_at FROM menus WHERE date = ?",
-  ).bind(date).all<MenuRow>();
-  // Every place has all three meals. A meal is null when the page has nothing for it.
-  const menus: Record<string, Record<string, unknown>> = {};
-  for (const row of results) {
+// Shops with a fixed menu: when future cells on the Co-op page are still blank, use the last scraped day.
+const FIXED_MENU_PLACES = new Set([
+  "snu_amenity:66",
+  "snu_amenity:67",
+  "snu_amenity:840",
+  "venue:245538bd3ffd4b66",
+]);
+const MENU_START_DATE = `COALESCE(
+  (SELECT min(date) FROM menus WHERE place_id = ?1 AND date >= ?2 AND data_json <> 'null'),
+  CASE WHEN ?3 THEN (SELECT max(date) FROM menus WHERE place_id = ?1 AND data_json <> 'null') ELSE ?2 END
+)`;
+
+/** The place's menus from today on, by day, with English for each Korean text that has one. */
+async function placeMenus(env: Env, place: string | null): Promise<Response> {
+  if (!validPlaceId(place)) return json({ error: "Place id is missing or too long." }, 400);
+  const today = seoulDate();
+  const fixed = FIXED_MENU_PLACES.has(place) ? 1 : 0;
+  const [menus, names] = await env.DB.batch([
+    env.DB.prepare(
+      `SELECT date, meal, data_json FROM menus WHERE place_id = ?1 AND date >= ${MENU_START_DATE} ORDER BY date`,
+    ).bind(place, today, fixed),
+    env.DB.prepare(`
+      SELECT ko, en FROM dish_names WHERE ko IN (
+        SELECT t.value FROM menus m, json_tree(m.data_json) t
+        WHERE m.place_id = ?1 AND m.date >= ${MENU_START_DATE} AND t.type = 'text')`).bind(
+      place,
+      today,
+      fixed,
+    ),
+  ]);
+  // A day is listed when the page has something for one of its meals.
+  const days = new Map<string, MenuDay>();
+  for (const row of menus.results as MenuRow[]) {
     const meal = JSON.parse(row.data_json);
-    (menus[row.place_id] ??= { breakfast: null, lunch: null, dinner: null })[row.meal] = meal && {
-      ...meal,
-      fetchedAt: row.fetched_at,
-      changedAt: row.changed_at,
-    };
+    if (!meal) continue;
+    const day = days.get(row.date) ?? { date: row.date, breakfast: null, lunch: null, dinner: null };
+    day[row.meal] = meal;
+    days.set(row.date, day);
   }
-  return json({ date, menus });
+  const en = Object.fromEntries(
+    (names.results as { ko: string; en: string }[]).map((row) => [row.ko, row.en]),
+  );
+  return json({ today, days: [...days.values()], en }, 200, "public, max-age=300");
 }
 
 function toMark(row: MarkRow): Mark {
@@ -239,7 +261,7 @@ function decodedPath(part: string): string | null {
 
 export async function api(request: Request, env: Env, url: URL): Promise<Response> {
   if (url.pathname === "/api/menus" && request.method === "GET")
-    return listMenus(env, url.searchParams.get("date") ?? seoulDate());
+    return placeMenus(env, url.searchParams.get("place"));
   if (url.pathname.startsWith("/api/auth/")) return auth(env).handler(request);
 
   const user = await userId(request, env);

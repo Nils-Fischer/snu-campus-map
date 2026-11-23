@@ -31,9 +31,37 @@ function parseDay(text?: string): Day | undefined {
   return ranges;
 }
 
-/** The ranges of a day, one per line, for display. */
+/** The place's hours note, without repeating the seat count. */
+export function hoursNote(p: Place): string | undefined {
+  const note = p.note ?? p.hn;
+  return (p.seats ? note?.replace(/\s*\bSeating for \d+\.?/i, "").trim() : note) || undefined;
+}
 export function splitRanges(text: string): string[] {
   return Array.isArray(parseDay(text)) ? text.split(/,\s*/) : [text];
+}
+
+export type HoursRow = { label: string; ranges: string[]; today: boolean };
+
+/** Group matching days (Every day, Weekends & holidays) into compact rows. */
+export function hoursRows(
+  hours: { wd?: string; sa?: string; su?: string },
+  today?: DayKey,
+): HoursRow[] {
+  const { wd, sa, su } = hours;
+  const row = (label: string, text: string, keys: DayKey[]): HoursRow => ({
+    label,
+    ranges: splitRanges(text),
+    today: Boolean(today && keys.includes(today)),
+  });
+  if (wd && wd === sa && sa === su) return [row("Every day", wd, ["wd", "sa", "su"])];
+  const rows: HoursRow[] = [];
+  if (wd) rows.push(row(DAY_LABEL.wd, wd, ["wd"]));
+  if (sa && sa === su) rows.push(row("Weekends & holidays", sa, ["sa", "su"]));
+  else {
+    if (sa) rows.push(row(DAY_LABEL.sa, sa, ["sa"]));
+    if (su) rows.push(row(DAY_LABEL.su, su, ["su"]));
+  }
+  return rows;
 }
 
 const clock = new Intl.DateTimeFormat("en-GB", {

@@ -88,6 +88,8 @@ export function CampusApp(props: {
   const [accountBusy, setAccountBusy] = createSignal(false);
   const [accountError, setAccountError] = createSignal("");
   const [photoVersion, setPhotoVersion] = createSignal(0);
+  // False while the server renders and the page hydrates. Parts that fetch on open wait for it.
+  const [client, setClient] = createSignal(false);
   const [draftNote, setDraftNote] = createSignal<string>();
   const [shortcuts, setShortcuts] = createSignal<ShortcutHelp>([]);
   const [mapError, setMapError] = createSignal(
@@ -773,6 +775,7 @@ export function CampusApp(props: {
     const events = new AbortController();
     const { signal } = events;
     const { marks: markStore, photos: photoStore } = makeBrowserStores();
+    setClient(true);
     store = markStore;
     photos = photoStore;
     let photosFor: string | undefined;
@@ -1175,6 +1178,9 @@ export function CampusApp(props: {
       },
       get photos() {
         return placePhotos();
+      },
+      get client() {
+        return client();
       },
       get account() {
         return account();
