@@ -15,19 +15,23 @@ import createCampusView from "./CampusView.rx";
 import { CampusViewContext, type GroupProgress, type PlacePhotos } from "./campus-view-state";
 import {
   FILTERS,
+  exploreSections,
   groupProgress,
   metresFrom,
+  openStateMap,
   visiblePlaces,
+  type ExploreSectionAction,
   type Filter,
   type Position,
 } from "./checklist";
 import {
-  GROUPS,
   GROUP_BY_KEY,
   PLACE_BY_ID,
+  VIEWS,
+  VIEW_BY_KEY,
   parentBuilding,
   spotsInBuilding,
-  type GroupKey,
+  type ViewKey,
 } from "./data";
 import { bindKeys, holdKeys, type ShortcutHelp } from "./keys";
 import type { CampusMap } from "./map";
@@ -67,10 +71,9 @@ export function CampusApp(props: {
   history: RouterHistory;
 }) {
   const { view: initial, now: initialTime } = untrack(() => props.initial);
-  const [group, setGroup] = createSignal<GroupKey>(
-    initial.group ?? PLACE_BY_ID.get(initial.place ?? "")?.group ?? "b",
-  );
+  const [group, setGroup] = createSignal<ViewKey>(initial.group ?? "all");
   const [filter, setFilter] = createSignal<Filter>(initial.filter ?? "all");
+  const [openOnly, setOpenOnly] = createSignal(Boolean(initial.openOnly));
   const [query, setQuery] = createSignal(initial.query ?? "");
   const [selected, setSelected] = createSignal<string | null>(initial.place);
   const [cursor, setCursor] = createSignal<string | null>(initial.place);
@@ -94,8 +97,11 @@ export function CampusApp(props: {
 
   const place = () => PLACE_BY_ID.get(selected() ?? "");
   const here = () => (near() ? position() : null);
+  const openState = createMemo(() => openStateMap(now()));
+  const openFilterActive = () => openOnly() && group() !== "b";
+  const isFiltered = () => Boolean(query().trim()) || filter() !== "all" || openFilterActive();
   const found = createMemo(() =>
-    visiblePlaces(group(), filter(), query().trim().toLowerCase(), marks),
+    visiblePlaces(group(), filter(), query().trim().toLowerCase(), marks, openOnly(), openState()),
   );
   const places = createMemo(() => {
     const available = found();
@@ -104,20 +110,48 @@ export function CampusApp(props: {
     const distances = new Map(available.map((p) => [p.id, metresFrom(point, p)]));
     return available.toSorted((a, b) => distances.get(a.id)! - distances.get(b.id)!);
   });
+  const sections = createMemo(() =>
+    group() === "all" && !isFiltered() && !near()
+      ? exploreSections(found(), marks, openState())
+      : null,
+  );
+  /** Ordered places currently rendered in the list, used for keyboard stepping. */
+  const listedPlaces = createMemo(() => {
+    const cur = sections();
+    return cur ? cur.flatMap((section) => section.places) : places();
+  });
   const shownPlaces = createMemo(() => new Set(found().map((p) => p.id)));
-  const stats = GROUPS.map((g) => [g.key, createMemo(() => groupProgress(g.key, marks))] as const);
+  const stats = VIEWS.map((v) => [v.key, createMemo(() => groupProgress(v.key, marks))] as const);
   const progress = createMemo(
     () => Object.fromEntries(stats.map(([key, stat]) => [key, stat()])) as GroupProgress,
   );
   const count = () => {
-    const name = GROUP_BY_KEY[group()].label.toLowerCase();
-    const { total, visited } = progress()[group()];
-    const left = total - visited;
-    const size = places().length;
-    const text =
-      size === total
-        ? `${total} ${name}, ${left ? `${left} to visit` : "all visited"}`
-        : `${size} of ${total} ${name}`;
+    const currentGroup = group();
+    const { total, visited } = progress()[currentGroup];
+    let text: string;
+    if (currentGroup === "all") {
+      if (sections()) {
+        let openCount = 0;
+        for (const state of openState().values()) if (state === 1) openCount++;
+        text = openCount
+          ? `${openCount} open now · ${visited} of ${total} visited`
+          : `${visited} of ${total} visited`;
+      } else {
+        const size = places().length;
+        text =
+          size === total
+            ? `${total} places, ${total - visited} to visit`
+            : `${size} of ${total} places`;
+      }
+    } else {
+      const name = GROUP_BY_KEY[currentGroup].label.toLowerCase();
+      const left = total - visited;
+      const size = places().length;
+      text =
+        size === total
+          ? `${total} ${name}, ${left ? `${left} to visit` : "all visited"}`
+          : `${size} of ${total} ${name}`;
+    }
     if (!near() || here()) return text;
     return (
       text +
@@ -126,11 +160,15 @@ export function CampusApp(props: {
   };
   const emptyMessage = () => {
     if (!query().trim()) {
+      if (openFilterActive()) return "Nothing here is open right now.";
       if (filter() === "fav")
         return "No favourites here yet. Star a place to keep it on your shortlist.";
       if (filter() === "done")
         return "Nothing checked off here yet. Tick a place after you visit it.";
-      if (filter() === "todo") return "You have visited every place in this group.";
+      if (filter() === "todo")
+        return group() === "all"
+          ? "You have visited every place on campus."
+          : "You have visited every place in this group.";
     }
     return "No places match this search. Try the Korean name or the building number.";
   };
@@ -153,6 +191,7 @@ export function CampusApp(props: {
   let savingNote: { id: string; note: string | undefined } | undefined;
   let scrollBeforeDetail = 0;
   let detentBeforeDetail: Detent | undefined;
+  let openedFromMap = false;
   let frame = 0;
   let searchFrame = 0;
   let searchHasHistory = false;
@@ -235,7 +274,7 @@ export function CampusApp(props: {
     type: "open" | "close" | "place" | "browse",
     update: () => void,
     parts?: { from: () => Element | null; to: () => Element | null },
-    nextGroup?: GroupKey,
+    nextGroup?: ViewKey,
   ): Promise<void> {
     settle();
     if (
@@ -277,7 +316,7 @@ export function CampusApp(props: {
         );
     if (slide)
       for (const pill of groups.querySelectorAll<HTMLElement>(".grp"))
-        if (pillInView(pill.dataset.g as GroupKey))
+        if (pillInView(pill.dataset.g as ViewKey))
           nameFor(
             mine,
             pill.querySelector(".grp-in"),
@@ -325,12 +364,20 @@ export function CampusApp(props: {
         for (const id of shown) if (!previousShown.has(id)) changedMapIds.add(id);
         previousShown = shown;
       }
-      campus?.update(group(), shown, selected() ?? cursor(), [...changedMapIds]);
+      const active = selected() ?? (cursor() && shown.has(cursor()!) ? cursor() : null);
+      campus?.update(group(), shown, active, {
+        filtered: isFiltered(),
+        openState: openState(),
+        changedIds: [...changedMapIds],
+      });
       changedMapIds.clear();
     });
   }
 
-  createEffect(() => [group(), shownPlaces(), selected(), cursor()], queueMapUpdate);
+  createEffect(
+    () => [group(), shownPlaces(), selected(), cursor(), isFiltered(), openState()],
+    queueMapUpdate,
+  );
 
   function mapPadding() {
     if (sheet?.isMobile) {
@@ -349,7 +396,7 @@ export function CampusApp(props: {
     else pendingFlight = id;
   }
 
-  function pillInView(key: GroupKey) {
+  function pillInView(key: ViewKey) {
     const pill = groups.querySelector(`.grp[data-g="${key}"]`);
     if (!pill) return false;
     const box = pill.getBoundingClientRect();
@@ -371,18 +418,19 @@ export function CampusApp(props: {
 
   function savePreferences() {
     try {
-      localStorage.setItem("gp-ui", JSON.stringify({ group: group(), filter: filter() }));
+      localStorage.setItem("gp-ui", JSON.stringify({ v: 2, group: group(), filter: filter() }));
     } catch {
       // The current view still works without local storage.
     }
   }
 
   function restorePreferences() {
+    if (initial.place || initial.group || initial.filter || initial.query || initial.openOnly)
+      return;
     try {
       const saved = JSON.parse(localStorage.getItem("gp-ui") ?? "{}");
-      if (!initial.place && !initial.group && Object.hasOwn(GROUP_BY_KEY, saved.group))
-        setGroup(saved.group);
-      if (!initial.filter && FILTERS.some(([key]) => key === saved.filter)) setFilter(saved.filter);
+      if (saved.v === 2 && Object.hasOwn(VIEW_BY_KEY, saved.group)) setGroup(saved.group);
+      if (FILTERS.some(([key]) => key === saved.filter)) setFilter(saved.filter);
     } catch {
       // Keep the view from the URL.
     }
@@ -394,6 +442,7 @@ export function CampusApp(props: {
       place: selected(),
       group: group(),
       filter: filter(),
+      openOnly: openFilterActive(),
       query: query().trim(),
     });
     if (href === history.location.href) return false;
@@ -405,17 +454,22 @@ export function CampusApp(props: {
           ? state.gwanakDetailDepth && state.gwanakDetailDepth + 1
           : 1
         : undefined;
-      history.push(href, { gwanakUndo: true, gwanakDetailDepth: detailDepth });
+      history.push(href, {
+        gwanakUndo: true,
+        gwanakDetailDepth: detailDepth,
+        gwanakFromMap: selected() && openedFromMap ? true : undefined,
+      });
     } else {
       history.replace(href, {
         ...state,
         gwanakDetailDepth: selected() ? state.gwanakDetailDepth : undefined,
+        gwanakFromMap: selected() ? openedFromMap || state.gwanakFromMap || undefined : undefined,
       });
     }
     return true;
   }
 
-  function updateGroup(next: GroupKey) {
+  function updateGroup(next: ViewKey) {
     if (next !== group()) {
       setGroup(next);
       setCursor(null);
@@ -423,29 +477,55 @@ export function CampusApp(props: {
   }
 
   function browse(
-    next: { group?: GroupKey; filter?: Filter; query?: string } = {},
+    next: { group?: ViewKey; filter?: Filter; query?: string; openOnly?: boolean } = {},
     animate = true,
+    after?: () => void,
   ) {
     settle();
     const nextGroup = next.group ?? group();
     const nextFilter = next.filter ?? filter();
     const nextQuery = next.query ?? query();
+    const nextOpenOnly = nextGroup === "b" ? false : (next.openOnly ?? openOnly());
     const from = selected();
-    if (!from && nextGroup === group() && nextFilter === filter() && nextQuery === query()) return;
+    const listChanged =
+      nextGroup !== group() || nextFilter !== filter() || nextOpenOnly !== openOnly();
+    if (!from && !listChanged && nextQuery === query()) return;
     const update = () => {
       finishSearch();
       updateGroup(nextGroup);
       setFilter(nextFilter);
       setQuery(nextQuery);
+      setOpenOnly(nextOpenOnly);
+      if (listChanged) setCursor(null);
       select(null);
       flush();
+      if (listChanged) browseScroll.scrollTop = 0;
       savePreferences();
       revealGroup();
       writeUrl("push");
+      after?.();
     };
     if (!animate) update();
     else if (from) void transition("close", update, placeToRow(from));
     else void transition("browse", update, undefined, nextGroup);
+  }
+
+  function toggleOpenOnly() {
+    browse({ openOnly: !openOnly() });
+  }
+
+  function runSectionAction(action: ExploreSectionAction) {
+    if (action.kind === "open") {
+      browse({ openOnly: true }, true, () => {
+        $(".open-btn")?.focus({ preventScroll: true });
+      });
+    } else {
+      browse({ group: action.group }, true, () => {
+        groups
+          .querySelector<HTMLElement>(`.grp[data-g="${action.group}"]`)
+          ?.focus({ preventScroll: true });
+      });
+    }
   }
 
   function commitSearch() {
@@ -513,8 +593,14 @@ export function CampusApp(props: {
         browseScroll.scrollTop = scrollBeforeDetail;
         if (detentBeforeDetail) sheet?.snap(detentBeforeDetail);
         detentBeforeDetail = undefined;
-        if (restoreFocus && previous)
-          getRow(previous)?.querySelector<HTMLElement>(".main")?.focus({ preventScroll: true });
+        const fromMap = openedFromMap;
+        openedFromMap = false;
+        if (restoreFocus && previous) {
+          const row = getRow(previous)?.querySelector<HTMLElement>(".main");
+          if (row) row.focus({ preventScroll: true });
+          else if (fromMap && campus) campus.focus();
+          else search.focus({ preventScroll: true });
+        }
       }
     }
     if (id && options.fly) center(id);
@@ -522,7 +608,7 @@ export function CampusApp(props: {
     if (id && options.scroll) getRow(id)?.scrollIntoView({ block: "nearest" });
   }
 
-  function openPlace(id: string, options: { fly?: boolean; scroll?: boolean }) {
+  function openPlace(id: string, options: { fly?: boolean; scroll?: boolean; fromMap?: boolean }) {
     settle();
     if (id === selected()) {
       select(id, options);
@@ -530,11 +616,12 @@ export function CampusApp(props: {
     }
     const target = PLACE_BY_ID.get(id);
     if (!target) return;
+    if (!selected()) openedFromMap = Boolean(options.fromMap);
     void transition(
       selected() ? "place" : "open",
       () => {
         finishSearch();
-        updateGroup(target.group);
+        if (group() !== "all") updateGroup(target.group);
         select(id, options);
         savePreferences();
         revealGroup(false);
@@ -708,13 +795,24 @@ export function CampusApp(props: {
         const focused =
           document.activeElement instanceof HTMLElement ? document.activeElement : null;
         const focusedId = focused?.closest<HTMLElement>("#list .row")?.dataset.id;
-        const index = focusedId ? places().findIndex((p) => p.id === focusedId) : -1;
+        const focusedControl = focused?.closest<HTMLElement>(".star, .chk, .main");
+        const focusedSelector = focusedControl?.classList.contains("star")
+          ? ".star"
+          : focusedControl?.classList.contains("chk")
+            ? ".chk"
+            : ".main";
+        const index = focusedId ? listedPlaces().findIndex((p) => p.id === focusedId) : -1;
         setMarks((draft) => {
           for (const { type, value, previousValue } of changes) {
             const { id, v, vAt, s, note } = value;
             if (type === "delete") delete draft[id];
             else draft[id] = { v, vAt, s, note };
-            if (PLACE_BY_ID.has(id) && (type === "delete" ? v : v !== previousValue?.v))
+            if (
+              PLACE_BY_ID.has(id) &&
+              (type === "delete"
+                ? Boolean(v || s)
+                : v !== previousValue?.v || s !== previousValue?.s)
+            )
               changedMapIds.add(id);
           }
         });
@@ -730,9 +828,22 @@ export function CampusApp(props: {
         if (focusedId)
           requestAnimationFrame(() => {
             if (signal.aborted || document.activeElement !== document.body) return;
-            if (focused?.isConnected) focused.focus({ preventScroll: true });
-            else if (index >= 0 && places().length)
-              focusRow(places()[Math.min(index, places().length - 1)].id);
+            const visible = listedPlaces();
+            if (focused?.isConnected) {
+              focused.focus({ preventScroll: true });
+              return;
+            }
+            const moved = getRow(focusedId);
+            if (moved) {
+              const target =
+                moved.querySelector<HTMLElement>(focusedSelector) ??
+                moved.querySelector<HTMLElement>(".main");
+              target?.focus({ preventScroll: true });
+              moved.scrollIntoView({ block: "nearest" });
+              return;
+            }
+            if (index >= 0 && visible.length)
+              focusRow(visible[Math.min(index, visible.length - 1)].id);
           });
       },
       { includeInitialState: true },
@@ -806,11 +917,13 @@ export function CampusApp(props: {
       const view = readHref(location.href);
       const from = selected();
       const to = view.place ?? null;
-      const nextGroup = view.group ?? PLACE_BY_ID.get(view.place ?? "")?.group ?? "b";
+      const nextGroup = view.group ?? "all";
       const update = () => {
         updateGroup(nextGroup);
         setFilter(view.filter ?? "all");
+        setOpenOnly(nextGroup === "b" ? false : Boolean(view.openOnly));
         setQuery(view.query ?? "");
+        if (view.place) openedFromMap = Boolean(location.state.gwanakFromMap);
         select(view.place, { fly: Boolean(view.place), scroll: true });
         flush();
         savePreferences();
@@ -865,7 +978,7 @@ export function CampusApp(props: {
           }
         },
         step(delta) {
-          const list = places();
+          const list = listedPlaces();
           if (!list.length) return;
           const index = list.findIndex((p) => p.id === current());
           const next =
@@ -876,7 +989,7 @@ export function CampusApp(props: {
           else focusRow(next.id);
         },
         jump(edge) {
-          const target = places().at(edge === "start" ? 0 : -1);
+          const target = listedPlaces().at(edge === "start" ? 0 : -1);
           if (!target) return;
           if (selected()) openPlace(target.id, { fly: true, scroll: true });
           else focusRow(target.id, edge);
@@ -914,11 +1027,11 @@ export function CampusApp(props: {
           $("#dnote")?.focus();
         },
         stepGroup(delta) {
-          const index = GROUPS.findIndex((g) => g.key === group());
-          browse({ group: GROUPS[(index + delta + GROUPS.length) % GROUPS.length].key });
+          const index = VIEWS.findIndex((g) => g.key === group());
+          browse({ group: VIEWS[(index + delta + VIEWS.length) % VIEWS.length].key });
         },
         goGroup(index) {
-          const target = GROUPS[index];
+          const target = VIEWS[index];
           if (target) browse({ group: target.key });
         },
         setFilter(next) {
@@ -942,7 +1055,7 @@ export function CampusApp(props: {
       }),
       search,
       help,
-      GROUPS.map((g) => g.label),
+      VIEWS.map((g) => g.label),
     );
 
     setShortcuts(keys.shortcuts);
@@ -965,7 +1078,7 @@ export function CampusApp(props: {
             standard,
           );
           campus.onPick((id) => {
-            openPlace(id, { scroll: true });
+            openPlace(id, { scroll: true, fromMap: true });
           });
           campus.onLocateError(() => setBlocked(true));
           campus.onLocate(setLocation);
@@ -1004,11 +1117,17 @@ export function CampusApp(props: {
       get filter() {
         return filter();
       },
+      get openOnly() {
+        return openOnly();
+      },
       get query() {
         return query();
       },
       get places() {
         return places();
+      },
+      get sections() {
+        return sections();
       },
       get place() {
         return place();
@@ -1078,6 +1197,8 @@ export function CampusApp(props: {
       onFinishSearch: finishSearch,
       onGroup: (group) => browse({ group }),
       onFilter: (filter) => browse({ filter }),
+      onOpenOnly: toggleOpenOnly,
+      onSectionAction: runSectionAction,
       onNear: toggleNear,
       onGrab() {
         if (sheet?.detent === "large") sheet.snap("collapsed");

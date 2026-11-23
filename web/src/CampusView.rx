@@ -1,4 +1,4 @@
-import { GROUPS, GROUP_BY_KEY } from "./data"
+import { VIEWS, VIEW_BY_KEY } from "./data"
 import { FILTERS } from "./checklist"
 import pure { useCampusView } from "./campus-view-state"
 import { Close, Glyph } from "./Icons.rx"
@@ -29,7 +29,7 @@ export default component CampusView() {
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" />
               </svg>
-              <input id="q" type="search" enterkeyhint="search" placeholder="Search name, 한글, or number"
+              <input id="q" type="search" enterkeyhint="search" placeholder="Search cafés, buildings, 한글, or #"
                 autocomplete="off" aria-label="Search places" aria-keyshortcuts="/" value={ui.query}
                 onInput={(event) => { ui.onQuery(event.currentTarget.value) }}
                 onFocus={() => { ui.onFocusSearch() }}
@@ -39,7 +39,7 @@ export default component CampusView() {
             </label>
           </div>
           <div class="groups" id="groups" role="group" aria-label="Place groups">
-            {for group in GROUPS {
+            {for group in VIEWS {
               stats = ui.progress[group.key]
               percentage = stats.total ? stats.visited / stats.total * 100 : 0
 
@@ -65,6 +65,14 @@ export default component CampusView() {
                 </button>
               }}
             </div>
+            {if ui.group !== "b" {
+              <button class="open-btn" type="button" aria-pressed={ui.openOnly ? "true" : "false"}
+                aria-label="Open now" title="Open now" onClick={() => { ui.onOpenOnly() }}>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <circle cx="10" cy="10" r="6.8" /><path d="M10 6.4V10l2.5 1.8" />
+                </svg>
+              </button>
+            }}
             <button class="near" type="button" aria-pressed={ui.near ? "true" : "false"}
               aria-label="Nearest first" title="Nearest first" onClick={() => { ui.onNear() }}>
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 3 3 9.2l6.1 1.7L10.8 17z" /></svg>
@@ -77,7 +85,7 @@ export default component CampusView() {
         </div>
       </div>
       <section class="view place"
-        style={{ "--gc": GROUP_BY_KEY[ui.place?.group ?? ui.group].color }}
+        style={{ "--gc": VIEW_BY_KEY[ui.place?.group ?? ui.group].color }}
         id="detail" hidden={!ui.place} aria-label="Place details">
         {for place in detail { <PlaceDetail place={place} ui={ui} /> }}
       </section>

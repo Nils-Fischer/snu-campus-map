@@ -4,6 +4,15 @@ import raw from "../../data/places.json";
 import type { GlyphKey } from "./icons";
 
 export type GroupKey = "b" | "cafe" | "food" | "eat" | "study" | "cvs" | "shop" | "sport";
+export type ViewKey = "all" | GroupKey;
+
+export type View = {
+  key: ViewKey;
+  label: string;
+  /** Marker colour. White glyphs on it must stay legible. */
+  color: string;
+  glyph: GlyphKey;
+};
 
 export type Group = {
   key: GroupKey;
@@ -120,6 +129,37 @@ export const GROUP_BY_KEY = Object.fromEntries(GROUPS.map((g) => [g.key, g])) as
   GroupKey,
   Group
 >;
+
+export const EXPLORE_VIEW: View = {
+  key: "all",
+  label: "Explore",
+  color: "#475569",
+  glyph: "compass",
+};
+
+export const VIEWS: View[] = [EXPLORE_VIEW, ...GROUPS];
+
+export const VIEW_BY_KEY = Object.fromEntries(VIEWS.map((v) => [v.key, v])) as Record<
+  ViewKey,
+  View
+>;
+
+// Iconic campus landmarks shown by name at overview zoom in Explore, mapped to Mapbox Standard Maki icons.
+const LANDMARK_MAKI: Readonly<Record<string, string>> = {
+  "62": "library", // University Library
+  "62-1": "library", // Kwanjeong Library
+  "63": "college", // Student Center
+  "65": "college", // Faculty Club
+  "67": "college", // Dure Cultural Center
+  "70": "museum", // University Museum
+  "71": "fitness-centre", // Gymnasium
+  "72": "library", // Law Library
+  "73": "college", // University Cultural Center
+  "103": "museum", // Kyujanggak Institute for Korean Studies
+  "125": "college", // Hoam Faculty House
+  "151": "art-gallery", // Museum of Art
+  "300": "library", // Ryu Hoi Jin Library
+};
 
 const CATEGORY_LABEL: Record<string, string> = {
   cafe: "Café",
@@ -255,6 +295,28 @@ export function spotsInBuilding(number: Place["n"]) {
   return number ? PLACES.filter((p) => p.kind === "spot" && numbers.has(p.n)) : [];
 }
 
+const BUILDING_SPOT_COUNT = new Map<string, number>();
+for (const p of PLACES) {
+  if (p.kind !== "spot" || !p.n) continue;
+  const b = BUILDING_BY_NUMBER.get(p.n);
+  if (b) BUILDING_SPOT_COUNT.set(b.id, (BUILDING_SPOT_COUNT.get(b.id) ?? 0) + 1);
+}
+
+/** Number of curated spots located inside this building (including its wings). */
+export const buildingSpotCount = (place: Place): number => BUILDING_SPOT_COUNT.get(place.id) ?? 0;
+
+/** True for iconic campus landmarks highlighted by name in Explore. */
+export const isLandmark = (place: Place): boolean =>
+  place.kind === "building" && Boolean(place.n && Object.hasOwn(LANDMARK_MAKI, place.n));
+
+/** Mapbox Standard Maki icon for a building in Explore. */
+export const buildingMaki = (place: Place): string =>
+  (place.n && LANDMARK_MAKI[place.n]) || "college";
+
+/** True for storage or utility buildings suppressed in the default Explore view. */
+export const isUtilityBuilding = (place: Place): boolean =>
+  place.kind === "building" && (place.t === "storage_building" || place.t === "utility_building");
+
 export function distanceMetres(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const dy = (lat2 - lat1) * METRES_PER_DEG_LAT;
   const dx = (lon2 - lon1) * METRES_PER_DEG_LAT * Math.cos((lat1 * Math.PI) / 180);
@@ -353,7 +415,10 @@ function poiNameMatches(featureKey: string, placeKey: string): boolean {
   if (featureKey === placeKey) return true;
   const shorter = Math.min(featureKey.length, placeKey.length);
   const hasHangul = /[가-힣]/.test(featureKey) && /[가-힣]/.test(placeKey);
-  return shorter >= (hasHangul ? 3 : 5) && (featureKey.includes(placeKey) || placeKey.includes(featureKey));
+  return (
+    shorter >= (hasHangul ? 3 : 5) &&
+    (featureKey.includes(placeKey) || placeKey.includes(featureKey))
+  );
 }
 
 export type MapboxPoiCandidate = {

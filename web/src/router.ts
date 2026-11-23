@@ -15,5 +15,6 @@ declare module "@tanstack/history" {
   interface HistoryState {
     gwanakUndo?: boolean;
     gwanakDetailDepth?: number;
+    gwanakFromMap?: boolean;
   }
 }

@@ -1,46 +1,77 @@
 import pure { distanceLabel, metresFrom, whereLabel } from "./checklist"
-import { BUILDING_TYPE, GROUP_BY_KEY, STATUS_LABEL } from "./data"
+import { BUILDING_TYPE, GROUP_BY_KEY, STATUS_LABEL, VIEW_BY_KEY } from "./data"
+import pure { buildingSpotCount } from "./data"
 import pure { openStatus } from "./hours"
 import { Badge, Star } from "./Icons.rx"
 
+component PlaceRow(props: { place; checklist }) {
+  place = props.place
+  checklist = props.checklist
+  mark = checklist.marks[place.id]
+  visited = !!mark?.v
+  favourite = !!mark?.s
+  spots = place.kind === "building" ? buildingSpotCount(place) : 0
+  spotTag = checklist.group === "all" && spots ? (spots === 1 ? "1 spot" : `${spots} spots`) : ""
+  tag = place.kind === "building" ? BUILDING_TYPE[place.t ?? ""] || spotTag : whereLabel(place)
+  status = place.st ? STATUS_LABEL[place.st] ?? place.st : ""
+  open = !place.st && place.kind === "spot" ? openStatus(place, checklist.now) : null
+  distance = checklist.here ? distanceLabel(metresFrom(checklist.here, place)) : ""
+
+  <li class={["row", { done: visited, sel: place.id === checklist.selected }]}
+    style={{ "--gc": GROUP_BY_KEY[place.group].color }}
+    data-id={place.id} onFocusIn={() => { checklist.onFocusPlace(place.id) }}>
+    <button class="chk" type="button" aria-pressed={visited ? "true" : "false"} aria-label={`Visited: ${place.name}`}
+      title={visited ? "Visited. Click to undo." : "Mark visited"}
+      onClick={() => { checklist.onVisit(place.id) }}>
+      <Badge place={place} visited={visited} />
+    </button>
+    <button class="main" type="button" onClick={() => { checklist.onOpen(place.id) }}>
+      <span class="nm" data-vt="title">{place.name}</span>
+      <span class="sub">
+        {if open { <span class="ost" data-tone={open.tone} data-vt="open">{open.short}</span> }}
+        {if place.en && place.ko { <span class="ko" data-vt="ko">{place.ko}</span> }}
+        {if tag { <span class="tag" data-vt="kind">{tag}</span> }}
+        {if status { <span class="tag warn">{status}</span> }}
+      </span>
+    </button>
+    {if distance { <span class="dist">{distance}</span> }}
+    <button class="star" type="button" aria-pressed={favourite ? "true" : "false"} aria-label={`Favourite: ${place.name}`}
+      onClick={() => { checklist.onFavourite(place.id) }}>
+      <Star />
+    </button>
+  </li>
+}
+
 export component PlaceList(props: { checklist }) {
   checklist = props.checklist
+  sections key id = checklist.sections ?? []
   rows key id = checklist.places
-  color = GROUP_BY_KEY[checklist.group].color
+  color = VIEW_BY_KEY[checklist.group].color
 
-  <ul class="list" id="list" style={{ "--gc": color }}>
-    {for place in rows {
-      mark = checklist.marks[place.id]
-      visited = !!mark?.v
-      favourite = !!mark?.s
-      tag = place.kind === "building" ? BUILDING_TYPE[place.t ?? ""] : whereLabel(place)
-      status = place.st ? STATUS_LABEL[place.st] ?? place.st : ""
-      open = !place.st && place.kind === "spot" ? openStatus(place, checklist.now) : null
-      distance = checklist.here ? distanceLabel(metresFrom(checklist.here, place)) : ""
+  {if checklist.sections {
+    <div class="feed" id="list">
+      {for section in sections {
+        sectionRows key id = section.places
 
-      <li class={["row", { done: visited, sel: place.id === checklist.selected }]}
-        data-id={place.id} onFocusIn={() => { checklist.onFocusPlace(place.id) }}>
-        <button class="chk" type="button" aria-pressed={visited ? "true" : "false"} aria-label={`Visited: ${place.name}`}
-          title={visited ? "Visited. Click to undo." : "Mark visited"}
-          onClick={() => { checklist.onVisit(place.id) }}>
-          <Badge place={place} visited={visited} />
-        </button>
-        <button class="main" type="button" onClick={() => { checklist.onOpen(place.id) }}>
-          <span class="nm" data-vt="title">{place.name}</span>
-          <span class="sub">
-            {if open { <span class="ost" data-tone={open.tone} data-vt="open">{open.short}</span> }}
-            {if place.en && place.ko { <span class="ko" data-vt="ko">{place.ko}</span> }}
-            {if tag { <span class="tag" data-vt="kind">{tag}</span> }}
-            {if status { <span class="tag warn">{status}</span> }}
-          </span>
-        </button>
-        {if distance { <span class="dist">{distance}</span> }}
-        <button class="star" type="button" aria-pressed={favourite ? "true" : "false"} aria-label={`Favourite: ${place.name}`}
-          onClick={() => { checklist.onFavourite(place.id) }}>
-          <Star />
-        </button>
-      </li>
-    }}
-    {if !checklist.places.length { <li class="empty">{checklist.emptyMessage}</li> }}
-  </ul>
+        <section class="feed-sec" aria-label={section.title}>
+          <header class="sec-head">
+            <h2>{section.title}</h2>
+            {if section.action {
+              <button class="sec-act" type="button" onClick={() => { checklist.onSectionAction(section.action) }}>
+                {section.action.label}
+              </button>
+            }}
+          </header>
+          <ul class="list">
+            {for place in sectionRows { <PlaceRow place={place} checklist={checklist} /> }}
+          </ul>
+        </section>
+      }}
+    </div>
+  } else {
+    <ul class="list" id="list" style={{ "--gc": color }}>
+      {for place in rows { <PlaceRow place={place} checklist={checklist} /> }}
+      {if !checklist.places.length { <li class="empty">{checklist.emptyMessage}</li> }}
+    </ul>
+  }}
 }

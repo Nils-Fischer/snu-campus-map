@@ -12,12 +12,16 @@ import {
   HIDDEN_MAPBOX_IDS,
   PLACE_BY_MAPBOX_ID,
   PLACES,
+  buildingMaki,
+  isLandmark,
   mapboxIds,
   matchMapboxPoi,
   type GroupKey,
   type Place,
+  type ViewKey,
 } from "./data";
 import { createCallout } from "./callout";
+import { exploreRank, type OpenCode } from "./checklist";
 import { CHECK_PATH } from "./icons";
 import type { MarkStore } from "./store";
 
@@ -109,11 +113,62 @@ function spotIcon(night: boolean): ExpressionSpecification {
   ] as unknown as ExpressionSpecification;
 }
 
+/** Explore icon: uses each feature's Maki (including landmark icons) and highlights favourites in gold. */
+function exploreIcon(night: boolean): ExpressionSpecification {
+  const maki = ["get", "maki"];
+  const color = byGroup((key) => poiColor(key, night));
+  const fav = night ? "#ffc93d" : "#f0a800";
+  const ink = night ? "#0d0d0d" : "#ffffff";
+  const clear = "rgba(0,0,0,0)";
+  return [
+    "case",
+    ["all", ["==", ["get", "fav"], 1], ["==", ["get", "v"], 1]],
+    [
+      "image",
+      maki,
+      {
+        params: {
+          background: "#ffffff",
+          icon: fav,
+          "background-stroke": fav,
+          "icon-stroke": clear,
+        },
+      },
+    ],
+    ["==", ["get", "fav"], 1],
+    [
+      "image",
+      maki,
+      { params: { background: fav, icon: ink, "background-stroke": ink, "icon-stroke": clear } },
+    ],
+    ["==", ["get", "v"], 1],
+    [
+      "image",
+      maki,
+      {
+        params: {
+          background: "#ffffff",
+          icon: color,
+          "background-stroke": color,
+          "icon-stroke": clear,
+        },
+      },
+    ],
+    [
+      "image",
+      maki,
+      { params: { background: color, icon: ink, "background-stroke": ink, "icon-stroke": clear } },
+    ],
+  ] as unknown as ExpressionSpecification;
+}
+
 /** Label colours for the day (light mode) and night (dark mode) basemap. */
 function palette(night: boolean) {
   return {
     label: byGroup((key) => poiText(key, night)),
     name: night ? tint(GROUP_BY_KEY.b.color, 0.55) : shade(GROUP_BY_KEY.b.color, 0.25),
+    buildingSubtle: night ? "#9aa6bf" : "#5a6375",
+    fav: night ? "#ffd15c" : "#b36b00",
     muted: night ? "#9ca3af" : "#6b7280",
     halo: night ? "rgba(16,18,24,0.92)" : "rgba(255,255,255,0.95)",
     haloStrong: night ? "#101218" : "#ffffff",
@@ -238,10 +293,14 @@ function addImages(map: mapboxgl.Map) {
 // ---------- map ----------
 export type CampusMap = {
   update(
-    group: GroupKey,
+    group: ViewKey,
     shownIds: ReadonlySet<string>,
     selected: string | null,
-    changedIds?: readonly string[],
+    options?: {
+      filtered?: boolean;
+      openState?: ReadonlyMap<string, OpenCode>;
+      changedIds?: readonly string[];
+    },
   ): void;
   /** Centre a place in the part of the map that `padding` leaves uncovered. */
   flyTo(id: string, padding?: Padding): void;
@@ -260,7 +319,14 @@ type Padding = { top: number; right: number; bottom: number; left: number };
 
 const dark = matchMedia("(prefers-color-scheme: dark)");
 
-const INTERACTIVE = ["gp-plates", "gp-spots", "gp-names", "gp-dots"];
+const INTERACTIVE = [
+  "gp-plates",
+  "gp-explore-pois",
+  "gp-spots",
+  "gp-names",
+  "gp-explore-buildings",
+  "gp-dots",
+];
 
 // Mapbox's own points of interest. Many are our places too (`mb` in the dataset).
 const POI = { featuresetId: "poi", importId: "basemap" } as const;
@@ -328,11 +394,19 @@ export function createMap(
   );
   geolocate.on("error", () => locateError());
 
-  let group: GroupKey = "b";
+  let group: ViewKey = "all";
   let shown: ReadonlySet<string> = new Set();
   let selected: string | null = null;
+  let filtered = false;
+  let openState: ReadonlyMap<string, OpenCode> = new Map();
 
   function feature(p: Place): Feature<Point> {
+    const mark = store.get(p.id);
+    const fav = mark.s ? 1 : 0;
+    const open = openState.get(p.id) ?? 0;
+    const landmark = isLandmark(p) ? 1 : 0;
+    const explore = group === "all" ? 1 : 0;
+    const pin = p.kind === "spot" || landmark || fav || filtered ? 1 : 0;
     return {
       type: "Feature",
       id: p.id,
@@ -342,11 +416,17 @@ export function createMap(
         kind: p.kind,
         group: p.group,
         glyph: p.glyph,
+        maki: p.kind === "building" ? buildingMaki(p) : POI_LOOK[p.group as SpotGroup].maki,
         n: p.n ?? "",
         name: p.name,
         mb: mapboxIds(p).length ? 1 : 0,
-        v: store.get(p.id).v ? 1 : 0,
-        a: p.group === group ? 1 : 0,
+        v: mark.v ? 1 : 0,
+        fav,
+        open,
+        pin,
+        rank: exploreRank(p, mark, open),
+        e: explore,
+        a: explore || p.group === group ? 1 : 0,
         s: shown.has(p.id) ? 1 : 0,
         sel: p.id === selected ? 1 : 0,
       },
@@ -355,9 +435,14 @@ export function createMap(
 
   const callout = createCallout(map);
   const selectedPlace = () => (selected ? PLACE_BY_ID.get(selected) : undefined);
-  // The same colours as the place's map icon (spotIcon).
+  // Match the place's map icon colour (gold for favourites in Explore).
   const calloutColors = (place: Place) => ({
-    color: poiColor(place.group, dark.matches),
+    color:
+      group === "all" && store.get(place.id).s
+        ? dark.matches
+          ? "#ffc93d"
+          : "#f0a800"
+        : poiColor(place.group, dark.matches),
     ink: dark.matches ? "#0d0d0d" : "#ffffff",
   });
 
@@ -367,15 +452,19 @@ export function createMap(
     callout.show({
       lngLat: [place.mapLon, place.mapLat],
       ...calloutColors(place),
-      ...(place.kind === "building" ? { number: place.n } : { glyph: place.glyph }),
+      ...(place.kind === "building" && group !== "all"
+        ? { number: place.n }
+        : { glyph: place.glyph }),
     });
   }
 
   // Where Mapbox shows one of our places, its icon stays while our marker is hidden (another
-  // group is active). When our marker shows, Mapbox's icon hides, so the place shows once.
+  // group is active). When our marker shows — or in Explore, where our ranked layer owns all
+  // campus places — Mapbox's icon hides, so the place shows once without basemap clutter.
   // Also track fallback-matched Mapbox IDs so rotated IDs hide and restore identically.
   const dynamicPoiIds = new Map<string, Set<number>>();
-  const ownMarker = (p: Place) => (p.group === group && shown.has(p.id)) || p.id === selected;
+  const ownMarker = (p: Place) =>
+    group === "all" || (p.group === group && shown.has(p.id)) || p.id === selected;
   function setPoiHidden(id: number, hide: boolean) {
     // The typings ask for a whole TargetFeature, but Mapbox reads only `id` and `target`.
     const poi = { id, target: POI } as unknown as Parameters<typeof map.setFeatureState>[0];
@@ -403,8 +492,11 @@ export function createMap(
     for (const id of HIDDEN_MAPBOX_IDS) setPoiHidden(id, true);
 
     const active: ExpressionSpecification = ["==", ["get", "a"], 1];
+    const explore: ExpressionSpecification = ["==", ["get", "e"], 1];
     const shownExp: ExpressionSpecification = ["==", ["get", "s"], 1];
     const visited: ExpressionSpecification = ["==", ["get", "v"], 1];
+    const favExp: ExpressionSpecification = ["==", ["get", "fav"], 1];
+    const pinExp: ExpressionSpecification = ["==", ["get", "pin"], 1];
     const notSelected: ExpressionSpecification = ["==", ["get", "sel"], 0];
     const isBuilding: ExpressionSpecification = ["==", ["get", "kind"], "building"];
     const colors = palette(dark.matches);
@@ -416,8 +508,7 @@ export function createMap(
       "text-emissive-strength": 1,
     } as const;
 
-    // 1. Dots: spots of other groups (close up only) and a fallback under each active marker,
-    //    so a place hidden by label collision still shows where it is.
+    // 1. Dots: fallback under active markers (close up only in Explore so overview stays airy).
     map.addLayer({
       id: "gp-dots",
       type: "symbol",
@@ -425,12 +516,11 @@ export function createMap(
       slot: "top",
       filter: [
         "all",
-        // Buildings outside the active group are already drawn by the basemap, and so are
-        // the spots that Mapbox knows.
         [
           "any",
-          ["all", ["!", active], ["!", isBuilding], ["==", ["get", "mb"], 0]],
-          ["all", active, shownExp],
+          ["all", ["!", explore], ["!", active], ["!", isBuilding], ["==", ["get", "mb"], 0]],
+          ["all", ["!", explore], active, shownExp],
+          ["all", explore, shownExp, pinExp],
         ],
         notSelected,
       ] as FilterSpecification,
@@ -447,22 +537,66 @@ export function createMap(
           ["linear"],
           ["zoom"],
           16.4,
-          ["case", active, 1, 0],
+          ["case", ["all", ["!", explore], active], 1, 0],
           17.2,
-          ["case", active, 1, 0.75],
+          ["case", ["all", ["!", explore], active], 1, 0.75],
         ],
         "icon-emissive-strength": 1,
       },
     });
 
-    // 2. Building names under their number plates, once there is room.
+    // 2. Explore regular buildings: subtle architectural labels that fade in only when zoomed in,
+    //    appending the building number at street zoom. Placed before POI layers so spots always win.
+    map.addLayer({
+      id: "gp-explore-buildings",
+      type: "symbol",
+      source: "places",
+      slot: "top",
+      minzoom: 16.4,
+      filter: [
+        "all",
+        explore,
+        shownExp,
+        isBuilding,
+        ["!", pinExp],
+        notSelected,
+      ] as FilterSpecification,
+      layout: {
+        "text-field": [
+          "step",
+          ["zoom"],
+          ["get", "name"],
+          17,
+          ["concat", ["get", "name"], " · ", ["get", "n"]],
+        ],
+        "text-font": FONT_MEDIUM,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 16.4, 10.5, 18, 12],
+        "text-max-width": 9,
+        "text-padding": 4,
+        "symbol-sort-key": ["get", "rank"],
+      },
+      paint: {
+        "text-color": colors.buildingSubtle,
+        "text-opacity": ["interpolate", ["linear"], ["zoom"], 16.4, 0, 16.9, 0.88],
+        ...halo,
+      },
+    });
+
+    // 3. Building names under their number plates in Buildings mode, once there is room.
     map.addLayer({
       id: "gp-names",
       type: "symbol",
       source: "places",
       slot: "top",
       minzoom: 16.4,
-      filter: ["all", active, shownExp, isBuilding, notSelected] as FilterSpecification,
+      filter: [
+        "all",
+        ["!", explore],
+        active,
+        shownExp,
+        isBuilding,
+        notSelected,
+      ] as FilterSpecification,
       layout: {
         "text-field": ["get", "name"],
         "text-font": FONT_MEDIUM,
@@ -476,13 +610,20 @@ export function createMap(
       paint: { "text-color": colors.name, ...halo },
     });
 
-    // 3. Spots of the active group: Standard-style POI marker plus label.
+    // 4. Spots of a single active group: Standard-style POI marker plus label.
     map.addLayer({
       id: "gp-spots",
       type: "symbol",
       source: "places",
       slot: "top",
-      filter: ["all", active, shownExp, ["!", isBuilding], notSelected] as FilterSpecification,
+      filter: [
+        "all",
+        ["!", explore],
+        active,
+        shownExp,
+        ["!", isBuilding],
+        notSelected,
+      ] as FilterSpecification,
       layout: {
         "icon-image": spotIcon(dark.matches),
         "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.8, 16, 1],
@@ -505,13 +646,72 @@ export function createMap(
       },
     });
 
-    // 4. Buildings: number plates.
+    // 5. Explore POIs: ranked spots, iconic landmarks, favourites, and search matches.
+    //    Favourites and open spots win collisions; closed spots soften; building numbers appear close up.
+    map.addLayer({
+      id: "gp-explore-pois",
+      type: "symbol",
+      source: "places",
+      slot: "top",
+      filter: ["all", explore, shownExp, pinExp, notSelected] as FilterSpecification,
+      layout: {
+        "icon-image": exploreIcon(dark.matches),
+        "icon-size": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          13.5,
+          ["case", favExp, 0.92, 0.8],
+          16,
+          ["case", favExp, 1.1, 1],
+          17.5,
+          ["case", favExp, 1.16, 1.08],
+        ],
+        "icon-padding": 2,
+        "text-field": [
+          "step",
+          ["zoom"],
+          ["get", "name"],
+          17,
+          [
+            "case",
+            ["all", isBuilding, ["!=", ["get", "n"], ""]],
+            ["concat", ["get", "name"], " · ", ["get", "n"]],
+            ["get", "name"],
+          ],
+        ],
+        "text-font": FONT_MEDIUM,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11.5, 16.5, 13],
+        "text-max-width": 8.5,
+        "text-anchor": "top",
+        "text-offset": [0, 0.8],
+        "text-padding": 3,
+        "text-optional": true,
+        "symbol-sort-key": ["get", "rank"],
+      },
+      paint: {
+        "icon-opacity": ["case", favExp, 1, ["==", ["get", "open"], -1], 0.55, 1],
+        "text-opacity": ["case", favExp, 1, ["==", ["get", "open"], -1], 0.62, 1],
+        "text-color": ["case", favExp, colors.fav, visited, colors.muted, labelColor],
+        ...halo,
+        "icon-emissive-strength": 1,
+      },
+    });
+
+    // 6. Buildings mode: number plates.
     map.addLayer({
       id: "gp-plates",
       type: "symbol",
       source: "places",
       slot: "top",
-      filter: ["all", active, shownExp, isBuilding, notSelected] as FilterSpecification,
+      filter: [
+        "all",
+        ["!", explore],
+        active,
+        shownExp,
+        isBuilding,
+        notSelected,
+      ] as FilterSpecification,
       layout: {
         "icon-image": ["case", visited, "gp-plate-done", "gp-plate"],
         "icon-text-fit": "both",
@@ -529,7 +729,7 @@ export function createMap(
       },
     });
 
-    // 5. Give the selected label a second position when another label is in its way.
+    // 7. Give the selected label a second position when another label is in its way.
     map.addLayer({
       id: "gp-selected",
       type: "symbol",
@@ -538,10 +738,26 @@ export function createMap(
       filter: ["==", ["get", "sel"], 1],
       layout: {
         "text-field": [
-          "case",
-          isBuilding,
-          ["concat", ["get", "n"], "  ", ["get", "name"]],
-          ["get", "name"],
+          "step",
+          ["zoom"],
+          [
+            "case",
+            ["all", ["!", explore], isBuilding],
+            ["concat", ["get", "n"], "  ", ["get", "name"]],
+            ["get", "name"],
+          ],
+          17,
+          [
+            "case",
+            ["all", isBuilding, ["!=", ["get", "n"], ""]],
+            [
+              "case",
+              explore,
+              ["concat", ["get", "name"], " · ", ["get", "n"]],
+              ["concat", ["get", "n"], "  ", ["get", "name"]],
+            ],
+            ["get", "name"],
+          ],
         ],
         "text-font": FONT_BOLD,
         "text-size": 13,
@@ -568,6 +784,7 @@ export function createMap(
     if (place) callout.recolor(calloutColors(place));
     if (!map.getLayer("gp-names")) return;
     map.setPaintProperty("gp-names", "text-color", colors.name);
+    map.setPaintProperty("gp-explore-buildings", "text-color", colors.buildingSubtle);
     map.setLayoutProperty("gp-spots", "icon-image", spotIcon(night));
     map.setPaintProperty("gp-spots", "text-color", [
       "case",
@@ -575,15 +792,26 @@ export function createMap(
       colors.muted,
       colors.label,
     ]);
+    map.setLayoutProperty("gp-explore-pois", "icon-image", exploreIcon(night));
+    map.setPaintProperty("gp-explore-pois", "text-color", [
+      "case",
+      ["==", ["get", "fav"], 1],
+      colors.fav,
+      ["==", ["get", "v"], 1],
+      colors.muted,
+      colors.label,
+    ]);
     map.setPaintProperty("gp-selected", "text-color", colors.selected);
     map.setPaintProperty("gp-selected", "text-halo-color", colors.haloStrong);
-    for (const id of ["gp-names", "gp-spots"])
+    for (const id of ["gp-names", "gp-spots", "gp-explore-pois", "gp-explore-buildings"])
       map.setPaintProperty(id, "text-halo-color", colors.halo);
   };
   dark.addEventListener("change", applyTheme);
 
   function isVisible(hit: mapboxgl.MapboxGeoJSONFeature) {
-    return hit.layer?.id !== "gp-dots" || hit.properties?.a === 1 || map.getZoom() > 16.4;
+    if (hit.layer?.id === "gp-explore-buildings") return map.getZoom() >= 16.4;
+    if (hit.layer?.id !== "gp-dots") return true;
+    return (hit.properties?.e === 0 && hit.properties?.a === 1) || map.getZoom() > 16.4;
   }
 
   // Cache runtime fallback resolutions per Mapbox feature ID.
@@ -643,7 +871,9 @@ export function createMap(
       INTERACTIVE.indexOf(f.layer?.id ?? "") - (f.properties?.a === 1 ? 10 : 0);
     return hits.sort((a, b) => score(a) - score(b))[0]?.properties?.id as string | undefined;
   }
-  function poiHitAt(e: MapMouseEvent): { place: Place; feature: mapboxgl.TargetFeature } | undefined {
+  function poiHitAt(
+    e: MapMouseEvent,
+  ): { place: Place; feature: mapboxgl.TargetFeature } | undefined {
     for (const feature of map.queryRenderedFeatures(e.point, { target: POI })) {
       const place = resolvePoiFeature(feature, e.lngLat);
       if (place) return { place, feature };
@@ -685,29 +915,65 @@ export function createMap(
   map.getCanvas().addEventListener("mouseleave", clearCursor);
 
   return {
-    update(g, ids, sel, changedIds = []) {
+    update(g, ids, sel, options = {}) {
+      const nextFiltered = options.filtered ?? false;
+      const nextOpen = options.openState ?? openState;
+      const changedIds = options.changedIds ?? [];
       const selectionChanged = sel !== selected;
-      if (g === group && ids === shown && !selectionChanged && !changedIds.length) return;
+      const filteredChanged = nextFiltered !== filtered;
+      const openChanged = nextOpen !== openState;
+      if (
+        g === group &&
+        ids === shown &&
+        !selectionChanged &&
+        !filteredChanged &&
+        !openChanged &&
+        !changedIds.length
+      )
+        return;
       const source = map.getSource<mapboxgl.GeoJSONSource>("places");
       const changes = new Set(changedIds);
       if (source) {
         if (g !== group) {
-          for (const p of PLACES) if (p.group === group || p.group === g) changes.add(p.id);
+          for (const p of PLACES) {
+            if (group === "all" || g === "all" || p.group === group || p.group === g)
+              changes.add(p.id);
+          }
+        }
+        if (ids !== shown) {
+          for (const id of shown) if (!ids.has(id)) changes.add(id);
+          for (const id of ids) if (!shown.has(id)) changes.add(id);
+        }
+        if (filteredChanged && (group === "all" || g === "all")) {
+          for (const p of PLACES) if (p.kind === "building") changes.add(p.id);
+        }
+        if (openChanged) {
+          for (const p of PLACES) {
+            if (p.kind !== "spot") continue;
+            if ((openState.get(p.id) ?? 0) !== (nextOpen.get(p.id) ?? 0)) changes.add(p.id);
+          }
         }
         if (selectionChanged) {
           if (selected) changes.add(selected);
           if (sel) changes.add(sel);
         }
       }
+      const exploreChanged = (group === "all") !== (g === "all");
       group = g;
       shown = ids;
       selected = sel;
+      filtered = nextFiltered;
+      openState = nextOpen;
       if (source && changes.size) {
         const places = [...changes].map((id) => PLACE_BY_ID.get(id)!);
         source.updateData({ type: "FeatureCollection", features: places.map(feature) });
         for (const p of places) hidePoi(p);
       }
-      if (selectionChanged) showSelected();
+      if (selectionChanged || (selected && exploreChanged)) showSelected();
+      else if (selected && changes.has(selected)) {
+        const place = selectedPlace();
+        if (place) callout.recolor(calloutColors(place));
+      }
     },
     flyTo(id, padding) {
       const place = PLACE_BY_ID.get(id);

@@ -1,18 +1,27 @@
 import { createContext, useContext } from "solid-js";
-import type { Filter, Marks, Position, groupProgress } from "./checklist";
-import type { GroupKey, Place } from "./data";
+import type {
+  ExploreSection,
+  ExploreSectionAction,
+  Filter,
+  Marks,
+  Position,
+  groupProgress,
+} from "./checklist";
+import type { Place, ViewKey } from "./data";
 import type { ShortcutHelp } from "./keys";
 import type { Photo } from "./photos";
 import type { Account, Mark, SyncState } from "./store";
 
 export type PlacePhotos = { list: readonly Photo[]; busy: number; error: string };
-export type GroupProgress = Record<GroupKey, ReturnType<typeof groupProgress>>;
+export type GroupProgress = Record<ViewKey, ReturnType<typeof groupProgress>>;
 
 type CampusView = {
-  group: GroupKey;
+  group: ViewKey;
   filter: Filter;
+  openOnly: boolean;
   query: string;
   places: Place[];
+  sections: ExploreSection[] | null;
   place: Place | undefined;
   selected: string | null;
   marks: Marks;
@@ -41,8 +50,10 @@ type CampusView = {
   onQuery: (text: string) => void;
   onFocusSearch: () => void;
   onFinishSearch: () => void;
-  onGroup: (group: GroupKey) => void;
+  onGroup: (group: ViewKey) => void;
   onFilter: (filter: Filter) => void;
+  onOpenOnly: () => void;
+  onSectionAction: (action: ExploreSectionAction) => void;
   onNear: () => void;
   onGrab: () => void;
   onGrabKeyDown: (event: KeyboardEvent) => void;

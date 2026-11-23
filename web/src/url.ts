@@ -4,9 +4,15 @@
    - /?g=food&f=todo&q=cafe   the list: group, filter and search
    Default values are left out, so the plain list stays at "/". */
 import type { Filter } from "./checklist";
-import { GROUP_BY_KEY, PLACE_BY_ID, placeId, type GroupKey } from "./data";
+import { PLACE_BY_ID, VIEW_BY_KEY, placeId, type ViewKey } from "./data";
 
-type View = { place: string | null; group: GroupKey; filter: Filter; query: string };
+type View = {
+  place: string | null;
+  group: ViewKey;
+  filter: Filter;
+  query: string;
+  openOnly?: boolean;
+};
 
 export function placeTitle(id?: string | null) {
   const place = id ? PLACE_BY_ID.get(id) : undefined;
@@ -14,14 +20,15 @@ export function placeTitle(id?: string | null) {
 }
 
 const BUILDING = "gwanak:";
-const DEFAULT_GROUP: GroupKey = "b";
+const DEFAULT_GROUP: ViewKey = "all";
 const FILTERS = new Set<string>(["all", "todo", "done", "fav"] satisfies Filter[]);
 
 export function readHref(href: string): {
   place: string | null;
-  group?: GroupKey;
+  group?: ViewKey;
   filter?: Filter;
   query?: string;
+  openOnly?: boolean;
 } {
   const url = new URL(href, "https://gwanak.invalid");
   let place: string | null = null;
@@ -38,16 +45,18 @@ export function readHref(href: string): {
   const g = url.searchParams.get("g");
   const f = url.searchParams.get("f");
   const q = url.searchParams.get("q")?.trim();
+  const open = url.searchParams.get("open");
   return {
     place,
-    group: g && Object.hasOwn(GROUP_BY_KEY, g) ? (g as GroupKey) : undefined,
+    group: g && Object.hasOwn(VIEW_BY_KEY, g) ? (g as ViewKey) : undefined,
     filter: f && FILTERS.has(f) ? (f as Filter) : undefined,
     query: q || undefined,
+    openOnly: open === "1" || open === "true" ? true : undefined,
   };
 }
 
 /** The path and query preserve the view across reloads and history navigation. */
-export function viewHref({ place, group, filter, query }: View): string {
+export function viewHref({ place, group, filter, query, openOnly }: View): string {
   let path = "/";
   if (place) {
     path = encodeURI(
@@ -55,9 +64,9 @@ export function viewHref({ place, group, filter, query }: View): string {
     );
   }
   const params = new URLSearchParams();
-  const defaultGroup = (place && PLACE_BY_ID.get(place)?.group) || DEFAULT_GROUP;
-  if (group !== defaultGroup) params.set("g", group);
+  if (group !== DEFAULT_GROUP) params.set("g", group);
   if (filter !== "all") params.set("f", filter);
+  if (openOnly && group !== "b") params.set("open", "1");
   if (query) params.set("q", query);
   const search = params.toString();
   return search ? `${path}?${search}` : path;
