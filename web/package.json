@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prepare": "vp config --no-agent",
     "dev": "vp dev",
     "data": "cd .. && uv run python scripts/dataset.py check",
     "build": "vp build && tsc && tsc -p worker",
