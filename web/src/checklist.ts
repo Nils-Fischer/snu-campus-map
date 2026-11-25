@@ -65,14 +65,15 @@ export function exploreRank(p: Place, mark: Mark | undefined, open: OpenCode): n
   if (mark?.s) return 1;
   if (p.kind === "spot") {
     const computer = p.c === "computer_room";
+    const service = p.group === "service";
     const primary =
       p.group === "cafe" ||
       p.group === "food" ||
       p.group === "eat" ||
       (p.group === "study" && !computer);
-    if (open === 1) return primary ? 2 : computer ? 7 : 4;
-    if (open === 0) return primary ? 4 : computer ? 9 : 5;
-    return primary ? 7 : computer ? 9 : 8;
+    if (open === 1) return primary ? 2 : computer ? 8 : service ? 5 : 4;
+    if (open === 0) return primary ? 5 : computer || service ? 8 : 6;
+    return primary ? 7 : 9;
   }
   if (isLandmark(p)) return 3;
   if (isUtilityBuilding(p)) return 15;

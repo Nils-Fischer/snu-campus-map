@@ -57,11 +57,54 @@ function tint(hex: string, amount: number): string {
   return `#${ch(n >> 16)}${ch((n >> 8) & 255)}${ch(n & 255)}`;
 }
 
-// Each place group keeps its own colour from data.ts (matching the sidebar pills and list badges)
-// while using Mapbox Standard's Maki icon glyphs.
+// Each place group keeps its own signature colour in single-category views.
+// In the combined Explore overview, pins use luminous Apple Maps-inspired semantic colours
+// with soft color-tinted labels, reserving bold dark text for the selected place.
+type ExploreFamily = "dining" | "campus" | "shop" | "service" | "health" | "sport";
+const EXPLORE_FAMILIES: readonly ExploreFamily[] = [
+  "dining",
+  "campus",
+  "shop",
+  "service",
+  "health",
+  "sport",
+];
+const EXPLORE_PALETTE: Record<
+  ExploreFamily,
+  { icon: string; iconNight: string; text: string; textNight: string }
+> = {
+  dining: { icon: "#ff9500", iconNight: "#ffb340", text: "#c26700", textNight: "#ffc266" },
+  campus: { icon: "#9e7858", iconNight: "#c7a78b", text: "#78583e", textNight: "#d6bda6" },
+  shop: { icon: "#3ba3b8", iconNight: "#74c8d8", text: "#24788a", textNight: "#8fd6e3" },
+  service: { icon: "#7e90a8", iconNight: "#a8b7cc", text: "#5a6b82", textNight: "#bcc8da" },
+  health: { icon: "#f25c69", iconNight: "#ff8791", text: "#c43b47", textNight: "#ff9ea6" },
+  sport: { icon: "#4db857", iconNight: "#7dd686", text: "#32853a", textNight: "#99e0a0" },
+};
+
+function exploreFamily(p: Pick<Place, "group" | "c">): ExploreFamily {
+  if (p.group === "cafe" || p.group === "food" || p.group === "eat") return "dining";
+  if (p.group === "b" || p.group === "study") return "campus";
+  if (p.group === "cvs" || p.group === "shop") return "shop";
+  if (p.group === "sport") return "sport";
+  if (p.c === "hospital" || p.c === "pharmacy" || p.c === "health") return "health";
+  return "service";
+}
+
+const byFamily = (pick: (fam: ExploreFamily) => string): ExpressionSpecification =>
+  [
+    "match",
+    ["get", "fam"],
+    ...EXPLORE_FAMILIES.flatMap((fam) => [fam, pick(fam)]),
+    "#7e90a8",
+  ] as ExpressionSpecification;
+
 const groupColor = (key: GroupKey, night: boolean) => {
   const base = GROUP_BY_KEY[key].color;
   return night ? tint(base, 0.38) : base;
+};
+const exploreColor = (p: Pick<Place, "group" | "c">, night: boolean) => {
+  const c = EXPLORE_PALETTE[exploreFamily(p)];
+  return night ? c.iconNight : c.icon;
 };
 const groupText = (key: GroupKey, night: boolean) => {
   const base = GROUP_BY_KEY[key].color;
@@ -101,13 +144,15 @@ function spotIcon(night: boolean): ExpressionSpecification {
   ] as unknown as ExpressionSpecification;
 }
 
-/** Explore icon: uses each feature's Maki (including landmark icons) and highlights favourites in gold. */
+/** Explore icon: Apple Maps-inspired luminous semantic colours (favourites in gold). */
 function exploreIcon(night: boolean): ExpressionSpecification {
   const maki = ["get", "maki"];
-  const color = byGroup((key) => groupColor(key, night));
-  const visitedColor = byGroup((key) => GROUP_BY_KEY[key].color);
-  const fav = night ? "#ffc93d" : "#f0a800";
-  const favVisited = "#f0a800";
+  const color = byFamily((fam) =>
+    night ? EXPLORE_PALETTE[fam].iconNight : EXPLORE_PALETTE[fam].icon,
+  );
+  const visitedColor = byFamily((fam) => EXPLORE_PALETTE[fam].icon);
+  const fav = night ? "#ffc93d" : "#f5a600";
+  const favVisited = "#e09600";
   const ink = night ? "#0d0d0d" : "#ffffff";
   const clear = "rgba(0,0,0,0)";
   return [
@@ -156,9 +201,12 @@ function exploreIcon(night: boolean): ExpressionSpecification {
 function palette(night: boolean) {
   return {
     label: byGroup((key) => groupText(key, night)),
+    exploreLabel: byFamily((fam) =>
+      night ? EXPLORE_PALETTE[fam].textNight : EXPLORE_PALETTE[fam].text,
+    ),
     name: night ? tint(GROUP_BY_KEY.b.color, 0.55) : shade(GROUP_BY_KEY.b.color, 0.25),
     buildingSubtle: night ? "#9aa6bf" : "#5a6375",
-    fav: night ? "#ffd15c" : "#b36b00",
+    fav: night ? "#ffd666" : "#b37300",
     muted: night ? "#9ca3af" : "#6b7280",
     halo: night ? "rgba(16,18,24,0.92)" : "rgba(255,255,255,0.95)",
     haloStrong: night ? "#101218" : "#ffffff",
@@ -241,6 +289,35 @@ function addImages(map: mapboxgl.Map) {
     );
     add(
       `gp-dot-${g.key}-done`,
+      draw(10, 10, (ctx) => {
+        ctx.beginPath();
+        ctx.arc(5, 5, 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = "#fff";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(5, 5, 3, 0, Math.PI * 2);
+        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = color;
+        ctx.stroke();
+      }),
+    );
+  }
+  for (const fam of EXPLORE_FAMILIES) {
+    const color = EXPLORE_PALETTE[fam].icon;
+    add(
+      `gp-edot-${fam}`,
+      draw(10, 10, (ctx) => {
+        ctx.beginPath();
+        ctx.arc(5, 5, 3.4, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.lineWidth = 1.3;
+        ctx.strokeStyle = "#fff";
+        ctx.stroke();
+      }),
+    );
+    add(
+      `gp-edot-${fam}-done`,
       draw(10, 10, (ctx) => {
         ctx.beginPath();
         ctx.arc(5, 5, 3.6, 0, Math.PI * 2);
@@ -550,6 +627,7 @@ export function createMap(
         id: p.id,
         kind: p.kind,
         group: p.group,
+        fam: exploreFamily(p),
         glyph: p.glyph,
         maki: p.kind === "building" ? buildingMaki(p) : spotMaki(p),
         n: p.n ?? "",
@@ -571,13 +649,16 @@ export function createMap(
 
   const callout = createCallout(map);
   const selectedPlace = () => (selected ? PLACE_BY_ID.get(selected) : undefined);
-  // Match the place's map icon colour (gold for favourites in Explore).
+  // Match the place's map icon colour (family colour or gold for favourites in Explore;
+  // signature group colour in single-category views).
   const calloutColors = (place: Place) => ({
     color:
-      group === "all" && store.get(place.id).s
-        ? dark.matches
-          ? "#ffc93d"
-          : "#f0a800"
+      group === "all"
+        ? store.get(place.id).s
+          ? dark.matches
+            ? "#ffc93d"
+            : "#f5a600"
+          : exploreColor(place, dark.matches)
         : groupColor(place.group, dark.matches),
     ink: dark.matches ? "#0d0d0d" : "#ffffff",
   });
@@ -656,7 +737,12 @@ export function createMap(
         notSelected,
       ] as FilterSpecification,
       layout: {
-        "icon-image": ["concat", "gp-dot-", ["get", "group"], ["case", visited, "-done", ""]],
+        "icon-image": [
+          "case",
+          explore,
+          ["concat", "gp-edot-", ["get", "fam"], ["case", visited, "-done", ""]],
+          ["concat", "gp-dot-", ["get", "group"], ["case", visited, "-done", ""]],
+        ],
         "icon-size": [
           "interpolate",
           ["linear"],
@@ -820,7 +906,8 @@ export function createMap(
     });
 
     // 5. Explore POIs: ranked spots, iconic landmarks, favourites, and search matches.
-    //    Favourites and open spots win collisions; closed spots soften; building numbers appear close up.
+    //    Favourites, open spots and landmarks win collisions; overview shows only pins whose
+    //    label fits (no orphan circles), at full crisp opacity.
     map.addLayer({
       id: "gp-explore-pois",
       type: "symbol",
@@ -834,13 +921,13 @@ export function createMap(
           ["linear"],
           ["zoom"],
           13.5,
-          ["case", favExp, 1.05, filteredExp, 1.05, 0.92],
+          ["case", favExp, 0.98, filteredExp, 1.0, 0.85],
           16,
-          ["case", favExp, 1.22, filteredExp, 1.22, 1.1],
+          ["case", favExp, 1.15, filteredExp, 1.18, 1.0],
           17.5,
-          ["case", favExp, 1.28, filteredExp, 1.28, 1.18],
+          ["case", favExp, 1.22, filteredExp, 1.24, 1.1],
         ],
-        "icon-padding": 2,
+        "icon-padding": 5,
         "text-field": [
           "step",
           ["zoom"],
@@ -854,32 +941,16 @@ export function createMap(
           ],
         ],
         "text-font": FONT_MEDIUM,
-        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11.5, 16.5, 13],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 16.5, 12.2],
         "text-max-width": 8.5,
         "text-anchor": "top",
-        "text-offset": [0, 0.9],
-        "text-padding": 3,
-        "text-optional": true,
+        "text-offset": [0, 0.85],
+        "text-padding": 5,
+        "text-optional": filtered,
         "symbol-sort-key": ["get", "rank"],
       },
       paint: {
-        "icon-opacity": [
-          "case",
-          ["any", favExp, filteredExp],
-          1,
-          ["==", ["get", "open"], -1],
-          0.55,
-          1,
-        ],
-        "text-opacity": [
-          "case",
-          ["any", favExp, filteredExp],
-          1,
-          ["==", ["get", "open"], -1],
-          0.62,
-          1,
-        ],
-        "text-color": ["case", favExp, colors.fav, visited, colors.muted, labelColor],
+        "text-color": ["case", favExp, colors.fav, visited, colors.muted, colors.exploreLabel],
         ...halo,
         "icon-emissive-strength": 1,
       },
@@ -1004,7 +1075,7 @@ export function createMap(
       colors.fav,
       ["==", ["get", "v"], 1],
       colors.muted,
-      colors.label,
+      colors.exploreLabel,
     ]);
     map.setPaintProperty("gp-selected", "text-color", colors.selected);
     map.setPaintProperty("gp-selected", "text-halo-color", colors.haloStrong);
@@ -1197,7 +1268,10 @@ export function createMap(
             group === "all" && !filtered,
           );
         }
-        if (filteredChanged) map.setLayoutProperty("gp-spots", "icon-allow-overlap", filtered);
+        if (filteredChanged) {
+          map.setLayoutProperty("gp-spots", "icon-allow-overlap", filtered);
+          map.setLayoutProperty("gp-explore-pois", "text-optional", filtered);
+        }
       }
       if (source && changes.size) {
         const places = [...changes].flatMap((id) => PLACE_BY_ID.get(id) ?? []);
