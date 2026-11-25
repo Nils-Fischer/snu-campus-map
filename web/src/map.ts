@@ -9,17 +9,23 @@ import {
   HIDDEN_MAPBOX_IDS,
   PLACE_BY_MAPBOX_ID,
   PLACES,
+  buildingByNumber,
   buildingMaki,
   isLandmark,
   isUtilityBuilding,
   matchMapboxPoi,
+  spotMaki,
 } from "./data";
 import type { GroupKey, Place, ViewKey } from "./data";
 import { createCallout } from "./callout";
 import { exploreRank } from "./checklist";
 import type { OpenCode } from "./checklist";
-import { CHECK_PATH } from "./icons";
+import { openStatus } from "./hours";
+import { CHECK_PATH, GLYPHS } from "./icons";
+import type { GlyphKey } from "./icons";
 import type { MarkStore } from "./store";
+import { UTILITIES, UTILITY_BY_ID, UTILITY_LAYERS, UTILITY_LAYER_BY_KIND } from "./utilities";
+import type { Utility, UtilityKind } from "./utilities";
 
 // Frame every place on first load.
 const CAMPUS_BOUNDS: [[number, number], [number, number]] = [
@@ -53,16 +59,6 @@ function tint(hex: string, amount: number): string {
 
 // Each place group keeps its own colour from data.ts (matching the sidebar pills and list badges)
 // while using Mapbox Standard's Maki icon glyphs.
-type SpotGroup = Exclude<GroupKey, "b">;
-const SPOT_MAKI: Record<SpotGroup, string> = {
-  cafe: "cafe",
-  food: "restaurant",
-  eat: "restaurant-noodle",
-  study: "library",
-  cvs: "convenience",
-  shop: "shop",
-  sport: "fitness-centre",
-};
 const groupColor = (key: GroupKey, night: boolean) => {
   const base = GROUP_BY_KEY[key].color;
   return night ? tint(base, 0.38) : base;
@@ -74,7 +70,7 @@ const groupText = (key: GroupKey, night: boolean) => {
 
 /** A spot's icon from Mapbox's own icon set, coloured by its place group. */
 function spotIcon(night: boolean): ExpressionSpecification {
-  const maki = byGroup((key) => (key === "b" ? "marker" : SPOT_MAKI[key]));
+  const maki = ["get", "maki"];
   const color = byGroup((key) => groupColor(key, night));
   const visitedColor = byGroup((key) => GROUP_BY_KEY[key].color);
   // At night Mapbox draws a dark glyph and rim on a light disc.
@@ -205,6 +201,21 @@ function tick(ctx: CanvasRenderingContext2D, cx: number, cy: number, size: numbe
   ctx.restore();
 }
 
+function drawGlyph(
+  ctx: CanvasRenderingContext2D,
+  key: GlyphKey,
+  cx: number,
+  cy: number,
+  size: number,
+) {
+  ctx.save();
+  ctx.translate(cx - size / 2, cy - size / 2);
+  ctx.scale(size / 15, size / 15);
+  // oxlint-disable-next-line unicorn/no-array-fill-with-reference-type -- CanvasRenderingContext2D.fill(Path2D), not Array.prototype.fill
+  ctx.fill(new Path2D(GLYPHS[key]));
+  ctx.restore();
+}
+
 function addImages(map: mapboxgl.Map) {
   const add = (
     id: string,
@@ -283,6 +294,24 @@ function addImages(map: mapboxgl.Map) {
       content: [15.5 * PR, 3 * PR, 27 * PR, 17 * PR],
     },
   );
+
+  // Utility overlays: compact rounded-square badges distinct from circular place markers.
+  for (const layer of UTILITY_LAYERS) {
+    add(
+      `gp-util-${layer.kind}`,
+      draw(22, 22, (ctx) => {
+        ctx.beginPath();
+        ctx.roundRect(1.5, 1.5, 19, 19, 6);
+        ctx.fillStyle = layer.color;
+        ctx.fill();
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = "#fff";
+        ctx.stroke();
+        ctx.fillStyle = "#fff";
+        drawGlyph(ctx, layer.glyph, 11, 11, 11.5);
+      }),
+    );
+  }
 }
 
 // ---------- map ----------
@@ -297,6 +326,7 @@ export type CampusMap = {
       changedIds?: readonly string[];
     },
   ): void;
+  setUtilities(activeKinds: ReadonlySet<UtilityKind>): void;
   /** Centre a place in the part of the map that `padding` leaves uncovered. */
   flyTo(id: string, padding?: Padding): void;
   /** Pan a short way so the place is in view. Do nothing if it is in view already. */
@@ -394,6 +424,116 @@ export function createMap(
   let selected: string | null = null;
   let filtered = false;
   let openState: ReadonlyMap<string, OpenCode> = new Map();
+  let activeUtilities: ReadonlySet<UtilityKind> = new Set();
+  let utilityPopup: mapboxgl.Popup | null = null;
+
+  function utilityFeatures(): FeatureCollection<Point> {
+    if (!activeUtilities.size) return { type: "FeatureCollection", features: [] };
+    return {
+      type: "FeatureCollection",
+      features: UTILITIES.filter((u) => activeUtilities.has(u.kind)).map((u) => ({
+        type: "Feature",
+        id: u.id,
+        geometry: { type: "Point", coordinates: [u.mapLon, u.mapLat] },
+        properties: { id: u.id, kind: u.kind, label: u.en },
+      })),
+    };
+  }
+
+  function closeUtilityPopup() {
+    utilityPopup?.remove();
+    utilityPopup = null;
+  }
+
+  function formatUtilityFloor(rawFloor: string): string {
+    return rawFloor
+      .split(",")
+      .map((part) => {
+        const clean = part.trim();
+        return /^B/i.test(clean) ? clean.toUpperCase() : `${clean}F`;
+      })
+      .join(", ");
+  }
+
+  function openUtilityPopup(u: Utility) {
+    closeUtilityPopup();
+    const layer = UTILITY_LAYER_BY_KIND[u.kind];
+    const root = document.createElement("div");
+    root.className = "gp-upop";
+    root.style.setProperty("--lc", layer.color);
+
+    const head = document.createElement("div");
+    head.className = "gp-upop-head";
+    const tag = document.createElement("span");
+    tag.className = "gp-upop-tag";
+    tag.textContent = layer.one;
+    head.append(tag);
+    if (u.wd || u.sa || u.su) {
+      const status = openStatus(u, new Date());
+      if (status) {
+        const st = document.createElement("span");
+        st.className = "ost";
+        st.dataset.tone = status.tone;
+        st.textContent = status.short;
+        head.append(st);
+      }
+    }
+    root.append(head);
+
+    const title = document.createElement("p");
+    title.className = "gp-upop-title";
+    title.textContent = u.en;
+    root.append(title);
+
+    if (u.ko && u.ko !== u.en) {
+      const ko = document.createElement("p");
+      ko.className = "gp-upop-ko";
+      ko.lang = "ko";
+      ko.textContent = u.ko;
+      root.append(ko);
+    }
+
+    const where = [u.n && `Building ${u.n}`, u.f && formatUtilityFloor(u.f)]
+      .filter(Boolean)
+      .join(" · ");
+    if (where) {
+      const meta = document.createElement("p");
+      meta.className = "gp-upop-meta";
+      meta.textContent = where;
+      root.append(meta);
+    }
+
+    if (u.wd) {
+      const hours = document.createElement("p");
+      hours.className = "gp-upop-meta";
+      hours.textContent = u.wd === u.sa && u.wd === u.su ? `Daily ${u.wd}` : `Weekdays ${u.wd}`;
+      root.append(hours);
+    }
+
+    const building = buildingByNumber(u.n);
+    if (building) {
+      const action = document.createElement("button");
+      action.type = "button";
+      action.className = "gp-upop-btn";
+      action.textContent = `Open Building ${building.n}`;
+      action.addEventListener("click", () => {
+        closeUtilityPopup();
+        pick(building.id);
+      });
+      root.append(action);
+    }
+
+    utilityPopup = new mapboxgl.Popup({
+      closeButton: true,
+      closeOnClick: true,
+      maxWidth: "260px",
+      offset: 14,
+      className: "gp-util-popup",
+    })
+      .setLngLat([u.mapLon, u.mapLat])
+      .setDOMContent(root)
+      .addTo(map);
+  }
 
   function feature(p: Place): Feature<Point> {
     const mark = store.get(p.id);
@@ -411,7 +551,7 @@ export function createMap(
         kind: p.kind,
         group: p.group,
         glyph: p.glyph,
-        maki: p.kind === "building" ? buildingMaki(p) : SPOT_MAKI[p.group as SpotGroup],
+        maki: p.kind === "building" ? buildingMaki(p) : spotMaki(p),
         n: p.n ?? "",
         name: p.name,
         util: isUtilityBuilding(p) ? 1 : 0,
@@ -473,6 +613,7 @@ export function createMap(
       features: PLACES.map(feature),
     };
     map.addSource("places", { type: "geojson", data, dynamic: true });
+    map.addSource("utilities", { type: "geojson", data: utilityFeatures() });
     for (const id of PLACE_BY_MAPBOX_ID.keys()) setPoiHidden(id, true);
     for (const id of dynamicPoiIds) setPoiHidden(id, true);
     for (const id of HIDDEN_MAPBOX_IDS) setPoiHidden(id, true);
@@ -775,6 +916,24 @@ export function createMap(
       },
     });
 
+    // 6b. Optional utility overlays (ATMs, AEDs, parking, bike racks, e-scooter zones,
+    //     accessible restrooms, smoking areas). Empty unless toggled on in Map Layers.
+    map.addLayer({
+      id: "gp-utilities",
+      type: "symbol",
+      source: "utilities",
+      slot: "top",
+      layout: {
+        "icon-image": ["concat", "gp-util-", ["get", "kind"]],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.78, 16, 0.95, 18, 1.08],
+        "icon-allow-overlap": true,
+        "icon-padding": 1,
+      },
+      paint: {
+        "icon-emissive-strength": 1,
+      },
+    });
+
     // 7. Give the selected label a second position when another label is in its way.
     map.addLayer({
       id: "gp-selected",
@@ -922,17 +1081,33 @@ export function createMap(
     return undefined;
   }
 
-  // Click and hover share the same point priority: exact own marker -> exact basemap POI ->
-  // (click only) 6 px tolerance around own markers when the exact pixel has no target.
+  function utilityHitAt(
+    geometry: mapboxgl.PointLike | [mapboxgl.PointLike, mapboxgl.PointLike],
+  ): Utility | undefined {
+    if (!activeUtilities.size || !map.getLayer("gp-utilities")) return undefined;
+    const hit = map.queryRenderedFeatures(geometry, { layers: ["gp-utilities"] })[0];
+    const id: unknown = hit?.properties?.id;
+    return typeof id === "string" ? UTILITY_BY_ID.get(id) : undefined;
+  }
+
+  // Click and hover share the same point priority: exact own marker -> exact utility marker ->
+  // exact basemap POI -> (click only) 6 px tolerance around own/utility markers.
   map.on("click", (e: MapMouseEvent) => {
     if (!map.getSource("places")) return;
     const exactOwn = ownHitAt(e.point);
     if (exactOwn) {
+      closeUtilityPopup();
       pick(exactOwn);
+      return;
+    }
+    const exactUtility = utilityHitAt(e.point);
+    if (exactUtility) {
+      openUtilityPopup(exactUtility);
       return;
     }
     const poi = poiHitAt(e);
     if (poi) {
+      closeUtilityPopup();
       rememberDynamicPoi(poi.feature);
       pick(poi.place.id);
       return;
@@ -942,13 +1117,20 @@ export function createMap(
       [e.point.x + 6, e.point.y + 6],
     ];
     const nearbyOwn = ownHitAt(box);
-    if (nearbyOwn) pick(nearbyOwn);
+    if (nearbyOwn) {
+      closeUtilityPopup();
+      pick(nearbyOwn);
+      return;
+    }
+    const nearbyUtility = utilityHitAt(box);
+    if (nearbyUtility) openUtilityPopup(nearbyUtility);
   });
 
   // Derive hover cursor directly from rendered features at the pointer, avoiding stale leave state.
   map.on("mousemove", (e: MapMouseEvent) => {
     if (!map.getSource("places") || e.originalEvent.buttons) return;
-    map.getCanvas().style.cursor = ownHitAt(e.point) || poiHitAt(e) ? "pointer" : "";
+    map.getCanvas().style.cursor =
+      ownHitAt(e.point) || utilityHitAt(e.point) || poiHitAt(e) ? "pointer" : "";
   });
   const clearCursor = () => {
     map.getCanvas().style.cursor = "";
@@ -1027,6 +1209,12 @@ export function createMap(
         if (place) callout.recolor(calloutColors(place));
       }
     },
+    setUtilities(activeKinds) {
+      activeUtilities = new Set(activeKinds);
+      closeUtilityPopup();
+      const source = map.getSource<mapboxgl.GeoJSONSource>("utilities");
+      if (source) source.setData(utilityFeatures());
+    },
     flyTo(id, padding) {
       const place = PLACE_BY_ID.get(id);
       if (!place) return;
@@ -1071,6 +1259,7 @@ export function createMap(
       return geolocate.trigger();
     },
     destroy() {
+      closeUtilityPopup();
       dark.removeEventListener("change", applyTheme);
       map.getCanvas().removeEventListener("mouseleave", clearCursor);
       map.remove();

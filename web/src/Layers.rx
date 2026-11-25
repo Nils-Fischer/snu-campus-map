@@ -1,0 +1,45 @@
+import { UTILITY_LAYERS } from "./utilities"
+import { Glyph } from "./Icons.rx"
+
+export component Layers(props: { ui }) {
+  ui = props.ui
+  activeCount = ui.activeLayers.size
+  label = activeCount ? `Map layers (${activeCount} active)`
+    : "Map layers (ATMs, AEDs, parking, bike racks, accessible restrooms)"
+
+  <button class={["layers-btn", { active: activeCount > 0 }]} id="layers-btn" type="button"
+    popovertarget="layers-pop" aria-controls="layers-pop"
+    aria-expanded={ui.layersOpen ? "true" : "false"} aria-label={label} title={label}>
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M10 3.2 2.8 7l7.2 3.8L17.2 7 10 3.2Z" />
+      <path d="m2.8 10.4 7.2 3.8 7.2-3.8" />
+      <path d="m2.8 13.6 7.2 3.8 7.2-3.8" />
+    </svg>
+    {if activeCount > 0 { <span class="layers-badge" aria-hidden="true">{activeCount}</span> }}
+  </button>
+  <div class="layers-pop" id="layers-pop" popover="auto" role="dialog" aria-labelledby="layers-title"
+    onToggle={(event) => { ui.onLayersToggle(event) }}>
+    <header class="layers-head">
+      <h2 id="layers-title">Map layers</h2>
+      {if activeCount > 0 {
+        <button class="layers-clear" type="button" onClick={() => { ui.onClearLayers() }}>Clear</button>
+      }}
+    </header>
+    <p class="layers-sub">Campus utilities &amp; infrastructure</p>
+    <ul class="layers-list">
+      {for layer in UTILITY_LAYERS {
+        active = ui.activeLayers.has(layer.kind)
+
+        <li>
+          <button class="layer-row" type="button" aria-pressed={active ? "true" : "false"}
+            style={{ "--lc": layer.color }} onClick={() => { ui.onToggleLayer(layer.kind) }}>
+            <span class="layer-ic"><Glyph name={layer.glyph} /></span>
+            <span class="layer-name">{layer.label}</span>
+            <span class="layer-count">{layer.count}</span>
+            <span class="layer-sw" aria-hidden="true" />
+          </button>
+        </li>
+      }}
+    </ul>
+  </div>
+}

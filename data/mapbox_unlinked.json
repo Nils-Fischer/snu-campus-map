@@ -20,5 +20,8 @@
   {"id": 4397078791, "reason": "관악사 (Gwanak-sa Family House); complex-level label covering multiple family housing buildings."},
   {"id": 6054346491, "reason": "저류조 입구 (detention basin entrance); utility entrance outside our building list."},
   {"id": 7008721511, "reason": "삼성전자서울대연구소 (Samsung R&D Center); outside our campus building list."},
-  {"id": 15378399251, "reason": "한국경제혁신센터 (Korea Bureau of Economic Research and Innovation); tenant institute inside building 16 (사회과학관), kept visible as its own label."}
+  {"id": 15378399251, "reason": "한국경제혁신센터 (Korea Bureau of Economic Research and Innovation); tenant institute inside building 16 (사회과학관), kept visible as its own label."},
+  {"id": 3688757790, "reason": "SNU Post Office moved from building 60 to building 67 on August 3, 2026.", "hide": true},
+  {"id": 35406025360, "reason": "SNU lists an ATM at building 44-1 and a staffed Shinhan branch at building 63.", "hide": true},
+  {"id": 45649998930, "reason": "The NH Bank office in building 39 closed on December 5, 2025.", "hide": true}
 ]

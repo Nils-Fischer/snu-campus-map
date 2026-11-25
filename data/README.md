@@ -4,7 +4,8 @@ The finished dataset for the map. It is maintained by hand; there is no build st
 
 | File | Contents |
 | --- | --- |
-| `places.json` | Buildings and spots (cafés, cafeterias, restaurants, shops, study spaces, sports). One record per line. |
+| `places.json` | Buildings and spots, including shops and services. One record per line. |
+| `utilities.json` | Campus utility overlays. One record per line. |
 | `mapbox_pois.json` | Snapshot of the Mapbox points of interest on campus (from `scripts/mapbox_pois.py`). |
 | `mapbox_unlinked.json` | Mapbox points of a kind we cover that are not linked to a place, each with the reason. |
 
@@ -33,6 +34,23 @@ Buildings: `id` (`gwanak:<n>`), `n` (building number, a string), `parts` (wing n
 Spots: `id`, `n`, `ko`, `en`, `c` (category), `f` (floors), `lat`, `lon`, `phone`, `web`, `wd`/`sa`/`su` (hours on weekdays, Saturday, Sunday and holidays), `vac` (vacation hours), `note`, `seats`, `st` (opening status), `photo`, `pa`/`pu` (photo author and link), `mb` (Mapbox feature ID or list of IDs).
 
 `aka` lists the IDs of records merged into this one. Old links resolve to the kept record; `web/migrations/0004_merge_places.sql` moved stored marks and photos.
+
+Shops use `bookstore`, `stationery`, `gift_shop`, `optician`, `florist`, `art_supply` and `retail`. Services use `bank`, `post_office`, `pharmacy`, `health`, `hospital`, `copy_shop`, `service` and `support_center`.
+
+## Utilities
+
+`utilities.json` is an array. Each record has these fields.
+
+| Field | Type and use |
+| --- | --- |
+| `id` | Unique string from the source dataset. |
+| `kind` | `atm`, `aed`, `parking`, `bicycle`, `mobility`, `restroom` or `smoking`. |
+| `ko`, `en` | Korean and English labels. |
+| `lat`, `lon` | Numeric coordinates in decimal degrees. Indoor utilities can share a building point. |
+| `n`, `f` | Building number and floor strings, when known. Both are required for accessible restrooms. Floor lists can include basements, for example `B1, 1, 2`. |
+| `wd`, `sa`, `su` | Optional ATM hours, in the same format as spot hours. |
+
+The overlay uses records from `41cb8f6~1:data/processed/amenities.csv` and `accessibility_buildings.csv` at the same revision. An accessible restroom record lists all documented floors in one building. Construction notices are excluded.
 
 ## Naver Maps
 

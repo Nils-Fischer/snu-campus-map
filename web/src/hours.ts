@@ -106,7 +106,9 @@ export function currentRow(p: Place, date = new Date()): { key: DayKey; vacation
   return { key, vacation: inVacation(now.month, now.day) && Boolean(p.vac?.[key]) };
 }
 
-function dayHours(p: Place, key: DayKey, vacation: boolean): Day | undefined {
+type HoursLike = Pick<Place, "wd" | "sa" | "su" | "vac">;
+
+function dayHours(p: HoursLike, key: DayKey, vacation: boolean): Day | undefined {
   return parseDay(vacation && p.vac?.[key] ? p.vac[key] : p[key]);
 }
 
@@ -118,7 +120,7 @@ const fmt = (m: number) => {
 export type Status = { tone: "open" | "soon" | "closed"; short: string; text: string };
 
 /** Open or closed now, from the listed hours. Null when the place lists no readable hours. */
-export function openStatus(p: Place, date = new Date()): Status | null {
+export function openStatus(p: HoursLike, date = new Date()): Status | null {
   if (!p.wd && !p.sa && !p.su) return null;
   const now = seoulNow(date);
   const vacation = inVacation(now.month, now.day);

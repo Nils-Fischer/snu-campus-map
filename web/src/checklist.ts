@@ -143,7 +143,7 @@ export function visiblePlaces(
 
 /** Pick a balanced mix of spots across categories, preserving order within each category. */
 function pickDiverse(candidates: readonly Place[], limit: number): Place[] {
-  const order: GroupKey[] = ["cafe", "food", "eat", "study", "cvs", "sport", "shop"];
+  const order: GroupKey[] = ["cafe", "food", "eat", "study", "cvs", "sport", "shop", "service"];
   const buckets = new Map<GroupKey, Place[]>();
   for (const key of order) buckets.set(key, []);
   for (const p of candidates) buckets.get(p.group)?.push(p);

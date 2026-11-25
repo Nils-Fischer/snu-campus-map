@@ -35,6 +35,8 @@ import type { Detent } from "./sheet";
 import { MarkStore } from "./store";
 import type { Account, Mark, SyncState } from "./store";
 import { placeTitle, readHref, viewHref } from "./url";
+import { matchingUtilityLayers } from "./utilities";
+import type { UtilityKind } from "./utilities";
 
 const GRABBER_LABEL: Record<Detent, string> = {
   collapsed: "Expand panel",
@@ -86,6 +88,8 @@ export function CampusApp(props: {
   const [account, setAccount] = createSignal<Account | null>(null);
   const [sync, setSync] = createSignal<SyncState>("local");
   const [profileOpen, setProfileOpen] = createSignal(false);
+  const [layersOpen, setLayersOpen] = createSignal(false);
+  const [activeLayers, setActiveLayers] = createSignal<ReadonlySet<UtilityKind>>(new Set());
   const [accountBusy, setAccountBusy] = createSignal(false);
   const [accountError, setAccountError] = createSignal("");
   const [photoVersion, setPhotoVersion] = createSignal(0);
@@ -126,6 +130,7 @@ export function CampusApp(props: {
     return cur ? cur.flatMap((section) => section.places) : places();
   });
   const shownPlaces = createMemo(() => new Set(found().map((p) => p.id)));
+  const matchingLayers = createMemo(() => matchingUtilityLayers(query()));
   const stats = VIEWS.map((v) => [v.key, createMemo(() => groupProgress(v.key, marks))] as const);
   const progress = createMemo(
     () => Object.fromEntries(stats.map(([key, stat]) => [key, stat()])) as GroupProgress,
@@ -201,6 +206,7 @@ export function CampusApp(props: {
   let searchFrame = 0;
   let searchHasHistory = false;
   let releaseKeys: (() => void) | undefined;
+  let releaseLayersKeys: (() => void) | undefined;
   const changedMapIds = new Set<string>();
   let previousShown = new Set<string>();
   const getRow = (id: string) => $(`#list .row[data-id="${CSS.escape(id)}"]`);
@@ -384,6 +390,9 @@ export function CampusApp(props: {
     () => [group(), shownPlaces(), selected(), cursor(), isFiltered(), openState()],
     queueMapUpdate,
   );
+  createEffect(activeLayers, (layers) => {
+    campus?.setUtilities(layers);
+  });
 
   function mapPadding() {
     if (sheet?.isMobile) {
@@ -711,6 +720,38 @@ export function CampusApp(props: {
         { timeout: 10_000 },
       );
     } else setBlocked(true);
+  }
+
+  function toggleLayer(kind: UtilityKind) {
+    setActiveLayers((prev) => {
+      const next = new Set(prev);
+      if (next.has(kind)) next.delete(kind);
+      else next.add(kind);
+      return next;
+    });
+  }
+
+  function clearLayers() {
+    setActiveLayers(new Set<UtilityKind>());
+  }
+
+  function layersToggle(event: ToggleEvent) {
+    const open = event.newState === "open";
+    setLayersOpen(open);
+    if (open) {
+      releaseLayersKeys ??= holdKeys("layers");
+      return;
+    }
+    releaseLayersKeys?.();
+    releaseLayersKeys = undefined;
+    const active = document.activeElement;
+    if (
+      !active ||
+      active === document.body ||
+      (event.currentTarget as HTMLElement)?.contains(active)
+    ) {
+      $("#layers-btn")?.focus({ preventScroll: true });
+    }
   }
 
   function profileToggle(event: ToggleEvent) {
@@ -1094,6 +1135,7 @@ export function CampusApp(props: {
           });
           campus.onLocateError(() => setBlocked(true));
           campus.onLocate(setLocation);
+          campus.setUtilities(activeLayers());
           queueMapUpdate();
           if (pendingFlight) center(pendingFlight);
         })
@@ -1108,6 +1150,7 @@ export function CampusApp(props: {
       cancelAnimationFrame(frame);
       cancelAnimationFrame(searchFrame);
       releaseKeys?.();
+      releaseLayersKeys?.();
       keys.dispose();
       stopHistory();
       subscription.unsubscribe();
@@ -1200,6 +1243,15 @@ export function CampusApp(props: {
       get profileOpen() {
         return profileOpen();
       },
+      get layersOpen() {
+        return layersOpen();
+      },
+      get activeLayers() {
+        return activeLayers();
+      },
+      get matchingLayers() {
+        return matchingLayers();
+      },
       get accountBusy() {
         return accountBusy();
       },
@@ -1245,6 +1297,9 @@ export function CampusApp(props: {
       onProfileToggle: profileToggle,
       onSignIn: signIn,
       onSignOut: signOut,
+      onToggleLayer: toggleLayer,
+      onClearLayers: clearLayers,
+      onLayersToggle: layersToggle,
     },
     get children() {
       return view();

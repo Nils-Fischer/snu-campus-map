@@ -2,7 +2,7 @@ import pure { distanceLabel, metresFrom, whereLabel } from "./checklist"
 import { BUILDING_TYPE, GROUP_BY_KEY, STATUS_LABEL, VIEW_BY_KEY } from "./data"
 import pure { buildingSpotCount } from "./data"
 import pure { openStatus } from "./hours"
-import { Badge, Star } from "./Icons.rx"
+import { Badge, Glyph, Star } from "./Icons.rx"
 
 component PlaceRow(props: { place; checklist }) {
   place = props.place
@@ -46,8 +46,22 @@ export component PlaceList(props: { checklist }) {
   checklist = props.checklist
   sections key id = checklist.sections ?? []
   rows key id = checklist.places
+  matchedLayers key kind = checklist.matchingLayers
   color = VIEW_BY_KEY[checklist.group].color
 
+  {if matchedLayers.length {
+    <div class="util-shortcuts" aria-label="Map layer shortcuts">
+      {for layer in matchedLayers {
+        active = checklist.activeLayers.has(layer.kind)
+
+        <button class="util-chip" type="button" aria-pressed={active ? "true" : "false"}
+          style={{ "--lc": layer.color }} onClick={() => { checklist.onToggleLayer(layer.kind) }}>
+          <span class="util-chip-ic"><Glyph name={layer.glyph} /></span>
+          <span>{active ? `Hide ${layer.label.toLowerCase()}` : `Show ${layer.count} ${layer.label.toLowerCase()} on map`}</span>
+        </button>
+      }}
+    </div>
+  }}
   {if checklist.sections {
     <div class="feed" id="list">
       {for section in sections {

@@ -6,7 +6,8 @@ import pure { photoUrl } from "./photos"
 import { MEALS } from "./menus"
 import pure { counters, dayLabel, fetchMenus, firstMeal, fixedMenu, listedMeals, won } from "./menus"
 import pure { encodeUrlPart, phoneHref, photoDate, visitLabel } from "./campus-view-state"
-import { Badge, Check, Close, Star } from "./Icons.rx"
+import { Badge, Check, Close, Glyph, Star } from "./Icons.rx"
+import pure { utilitiesInBuilding } from "./utilities"
 
 days = ["wd", "sa", "su"]
 
@@ -241,6 +242,7 @@ export component PlaceDetail(props: { place; ui }) {
   borrowed = !place.photo && building?.photo ? building : undefined
   related = place.kind === "building" ? spotsInBuilding(place.n)
     : building ? [building] : []
+  facilities = place.kind === "building" ? utilitiesInBuilding(place.n, place.parts) : []
   hours = days.some(day => place[day])
   vacation = days.some(day => place.vac?.[day])
   note = hoursNote(place)
@@ -293,6 +295,27 @@ export component PlaceDetail(props: { place; ui }) {
       }}
       {if place.kind === "spot" && ui.client {
         loading fallback { } { <Menus place={place} now={ui.now} /> }
+      }}
+      {if facilities.length {
+        <section class="d-sec" data-vt="facilities">
+          <h3>Building facilities</h3>
+          <div class="b-utils">
+            {for item in facilities {
+              active = ui.activeLayers.has(item.kind)
+
+              <button class="b-util" type="button" aria-pressed={active ? "true" : "false"}
+                style={{ "--lc": item.layer.color }}
+                title={active ? `Hide ${item.layer.label.toLowerCase()} on map` : `Show ${item.layer.label.toLowerCase()} on map`}
+                onClick={() => { ui.onToggleLayer(item.kind) }}>
+                <span class="b-util-ic"><Glyph name={item.layer.glyph} /></span>
+                <span class="b-util-body">
+                  <span class="b-util-name">{item.layer.one}</span>
+                  <span class="b-util-meta">{item.summary}</span>
+                </span>
+              </button>
+            }}
+          </div>
+        </section>
       }}
       {if related.length {
         <section class="d-sec" data-vt="related">

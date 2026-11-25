@@ -3,7 +3,16 @@ import raw from "../../data/places.json";
 
 import type { GlyphKey } from "./icons";
 
-export type GroupKey = "b" | "cafe" | "food" | "eat" | "study" | "cvs" | "shop" | "sport";
+export type GroupKey =
+  | "b"
+  | "cafe"
+  | "food"
+  | "eat"
+  | "study"
+  | "cvs"
+  | "shop"
+  | "service"
+  | "sport";
 export type ViewKey = "all" | GroupKey;
 
 export type View = {
@@ -113,7 +122,24 @@ export const GROUPS: Group[] = [
     one: "Shop",
     color: "#1c7fc4",
     glyph: "shop",
-    cats: ["bookstore", "stationery", "gift_shop"],
+    cats: ["bookstore", "stationery", "gift_shop", "optician", "florist", "art_supply", "retail"],
+  },
+  {
+    key: "service",
+    label: "Services",
+    one: "Service",
+    color: "#b83276",
+    glyph: "service",
+    cats: [
+      "bank",
+      "post_office",
+      "pharmacy",
+      "health",
+      "hospital",
+      "copy_shop",
+      "service",
+      "support_center",
+    ],
   },
   {
     key: "sport",
@@ -173,6 +199,18 @@ const CATEGORY_LABEL: Record<string, string> = {
   bookstore: "Bookstore",
   stationery: "Stationery",
   gift_shop: "Gift shop",
+  optician: "Optical shop",
+  florist: "Florist",
+  art_supply: "Art supply",
+  retail: "Shop",
+  bank: "Bank",
+  post_office: "Post office",
+  pharmacy: "Pharmacy",
+  health: "Health center",
+  hospital: "Hospital",
+  copy_shop: "Copy shop",
+  service: "Campus service",
+  support_center: "Support center",
   sports: "Sports facility",
 };
 
@@ -293,6 +331,10 @@ export function parentBuilding(place: Place) {
   return place.kind === "spot" && place.n ? BUILDING_BY_NUMBER.get(place.n) : undefined;
 }
 
+export function buildingByNumber(number: string | undefined) {
+  return number ? BUILDING_BY_NUMBER.get(number) : undefined;
+}
+
 export function spotsInBuilding(number: Place["n"]) {
   const building = number ? BUILDING_BY_NUMBER.get(number) : undefined;
   const numbers = new Set(building ? [building.n, ...(building.parts ?? [])] : [number]);
@@ -316,6 +358,45 @@ export const isLandmark = (place: Place): boolean =>
 /** Mapbox Standard Maki icon for a building in Explore. */
 export const buildingMaki = (place: Place): string =>
   (place.n && LANDMARK_MAKI[place.n]) || "college";
+
+/** Mapbox Standard Maki icon for a spot, using specific icons for services where Standard has them. */
+export function spotMaki(place: Place): string {
+  switch (place.group) {
+    case "cafe":
+      return "cafe";
+    case "food":
+      return "restaurant";
+    case "eat":
+      return "restaurant-noodle";
+    case "study":
+      return "library";
+    case "cvs":
+      return "convenience";
+    case "shop":
+      return "shop";
+    case "sport":
+      return "fitness-centre";
+    case "service":
+      switch (place.c) {
+        case "bank":
+          return "bank";
+        case "post_office":
+          return "post";
+        case "hospital":
+          return place.n === "86" ? "dentist" : place.n === "80" ? "veterinary" : "hospital";
+        case "pharmacy":
+          return "pharmacy";
+        case "health":
+          return "hospital";
+        case "support_center":
+          return "information";
+        default:
+          return "marker";
+      }
+    default:
+      return "marker";
+  }
+}
 
 /** True for storage or utility buildings suppressed in the default Explore view. */
 export const isUtilityBuilding = (place: Place): boolean =>

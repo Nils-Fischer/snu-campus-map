@@ -1,7 +1,7 @@
-"""Check or format the campus dataset (data/places.json).
+"""Check or format the campus datasets (data/places.json and data/utilities.json).
 
     uv run python scripts/dataset.py check    # exit 1 and list the problems, if any
-    uv run python scripts/dataset.py format   # rewrite the file in its canonical form
+    uv run python scripts/dataset.py format   # rewrite both files in canonical form
 
 The dataset is maintained by hand. Every edit must pass `check`.
 """
@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PLACES = ROOT / "data" / "places.json"
+UTILITIES = ROOT / "data" / "utilities.json"
 MAPBOX = ROOT / "data" / "mapbox_pois.json"
 MAPBOX_UNLINKED = ROOT / "data" / "mapbox_unlinked.json"
 PHOTOS = ROOT / "web" / "public" / "photos"
@@ -30,15 +31,20 @@ SPOT_KEYS = [
     "id", "aka", "n", "ko", "en", "c", "f", "lat", "lon", "phone", "web",
     "wd", "sa", "su", "vac", "note", "seats", "st", "photo", "pa", "pu", "mb", "naver", "naverSearch",
 ]
+UTILITY_KEYS = ["id", "kind", "n", "ko", "en", "f", "lat", "lon", "wd", "sa", "su"]
+UTILITY_KINDS = {"atm", "aed", "parking", "bicycle", "mobility", "restroom", "smoking"}
 BUILDING_TYPES = {"building", "complex", "residential_building", "storage_building", "utility_building"}
 CATEGORIES = {
     "cafe", "cafeteria", "restaurant", "study_space", "library", "lounge", "computer_room",
     "convenience_store", "bookstore", "stationery", "gift_shop", "sports",
+    "optician", "florist", "art_supply", "retail", "bank", "post_office", "pharmacy",
+    "health", "hospital", "copy_shop", "service", "support_center",
 }
 # Categories that can stand for the same outlet in two sources.
 FAMILY = {
     "cafe": "food", "cafeteria": "food", "restaurant": "food", "convenience_store": "shop",
     "bookstore": "shop", "stationery": "shop", "gift_shop": "shop",
+    "optician": "shop", "florist": "shop", "art_supply": "shop", "retail": "shop",
 }
 STATUSES = {"opening_announced", "reopening_announced", "historical_opening_announcement"}
 # Mapbox icons and building marker classes for the kinds of places this dataset covers. Each such
@@ -47,7 +53,7 @@ MAPBOX_KINDS = {
     "cafe", "restaurant", "restaurant-noodle", "restaurant-pizza", "restaurant-seafood",
     "fast-food", "bakery", "ice-cream", "bar", "beer", "convenience", "grocery", "shop",
     "library", "fitness-centre", "college", "museum", "art-gallery", "stadium",
-    "dentist", "veterinary", "car-repair",
+    "dentist", "veterinary", "car-repair", "bank", "post", "pharmacy", "hospital",
 }
 MAPBOX_MARKER_CLASSES = {
     "education", "building", "place_like", "general", "sport_and_leisure", "commercial_services",
@@ -273,6 +279,63 @@ def check(data: dict) -> list[str]:
     return problems
 
 
+def check_utilities(data: object) -> list[str]:
+    if not isinstance(data, list):
+        return ["data/utilities.json must contain an array"]
+
+    problems = []
+    ids = set()
+    locations = set()
+    for index, entry in enumerate(data, 1):
+        where = f"utilities row {index}"
+        if not isinstance(entry, dict):
+            problems.append(f"{where}: expected a record")
+            continue
+        uid = entry.get("id")
+        if not isinstance(uid, str) or not uid or uid != uid.strip():
+            problems.append(f"{where}: invalid id {uid!r}")
+        elif uid in ids:
+            problems.append(f"{where}: duplicate id {uid}")
+        else:
+            where = uid
+            ids.add(uid)
+        for key in entry.keys() - set(UTILITY_KEYS):
+            problems.append(f"{where}: unknown utility field {key!r}")
+        kind = entry.get("kind")
+        if not isinstance(kind, str) or kind not in UTILITY_KINDS:
+            problems.append(f"{where}: unknown utility kind {kind!r}")
+        for key in ("ko", "en"):
+            name = entry.get(key)
+            if not isinstance(name, str) or not name or name != name.strip():
+                problems.append(f"{where}: invalid {key} name {name!r}")
+        n = entry.get("n")
+        if ("n" in entry or kind == "restroom") and (
+            not isinstance(n, str) or not re.fullmatch(r"[0-9]+(?:-[0-9]+)?[A-Z]?", n)
+        ):
+            problems.append(f"{where}: invalid building number {n!r}")
+        f = entry.get("f")
+        if ("f" in entry or kind == "restroom") and (not isinstance(f, str) or not FLOOR.fullmatch(f)):
+            problems.append(f"{where}: invalid floor {f!r}")
+        for key, bounds in (("lat", LAT), ("lon", LON)):
+            coordinate = entry.get(key)
+            if not isinstance(coordinate, float) or not bounds[0] < coordinate < bounds[1]:
+                problems.append(f"{where}: {key} {coordinate!r} is outside the campus")
+        for key in ("wd", "sa", "su"):
+            if key in entry and (
+                kind != "atm" or not isinstance(entry[key], str) or not HOURS.fullmatch(entry[key])
+            ):
+                problems.append(f"{where}: invalid {key} hours {entry[key]!r}")
+        if kind == "restroom":
+            location = (kind, n)
+        else:
+            location = tuple(entry.get(key) for key in ("kind", "ko", "lat", "lon", "f"))
+        if all(isinstance(value, (str, float, type(None))) for value in location):
+            if location in locations:
+                problems.append(f"{where}: duplicate utility location")
+            locations.add(location)
+    return problems
+
+
 def ordered(record: dict, keys: list[str]) -> dict:
     out = {k: record[k] for k in keys if k in record}
     out.update({k: v for k, v in record.items() if k not in out})
@@ -288,30 +351,45 @@ def number_key(record: dict) -> tuple:
     return (int(m.group(1)), m.group(2)) if m else (10**9, ""), record["id"]
 
 
-def canonical(data: dict) -> str:
-    def block(records: list[dict], keys: list[str]) -> str:
-        records = sorted(records, key=number_key)
-        lines = ",\n".join("  " + json.dumps(ordered(r, keys), ensure_ascii=False) for r in records)
-        return "[\n" + lines + "\n]"
+def block(records: list[dict], keys: list[str], sort_key=number_key) -> str:
+    lines = ",\n".join(
+        "  " + json.dumps(ordered(record, keys), ensure_ascii=False)
+        for record in sorted(records, key=sort_key)
+    )
+    return "[\n" + lines + "\n]"
 
+
+def canonical(data: dict) -> str:
     return (
         '{\n"buildings": ' + block(data["buildings"], BUILDING_KEYS)
         + ',\n"spots": ' + block(data["spots"], SPOT_KEYS) + "\n}\n"
     )
 
 
+def canonical_utilities(data: list[dict]) -> str:
+    return block(data, UTILITY_KEYS, lambda entry: (entry["kind"], number_key(entry))) + "\n"
+
+
 def main() -> None:
     command = sys.argv[1] if len(sys.argv) > 1 else "check"
     text = PLACES.read_text()
     data = json.loads(text)
+    utilities_text = UTILITIES.read_text()
+    utilities = json.loads(utilities_text)
+    utility_problems = check_utilities(utilities)
     if command == "format":
+        if utility_problems:
+            sys.exit("\n".join(utility_problems))
         PLACES.write_text(canonical(data))
+        UTILITIES.write_text(canonical_utilities(utilities))
         return
     if command != "check":
         sys.exit(__doc__)
-    problems = check(data)
+    problems = check(data) + utility_problems
     if text != canonical(data):
         problems.append("data/places.json is not in canonical form (run: scripts/dataset.py format)")
+    if not utility_problems and utilities_text != canonical_utilities(utilities):
+        problems.append("data/utilities.json is not in canonical form (run: scripts/dataset.py format)")
     for problem in problems:
         print(problem)
     counts = f"{len(data['buildings'])} buildings, {len(data['spots'])} spots"
@@ -319,7 +397,7 @@ def main() -> None:
         sys.exit(f"{len(problems)} problems ({counts})")
     linked_buildings = sum("mb" in b for b in data["buildings"])
     linked_spots = sum("mb" in s for s in data["spots"])
-    print(f"OK: {counts}, {linked_buildings} buildings and {linked_spots} spots linked to Mapbox")
+    print(f"OK: {counts}, {len(utilities)} utilities, {linked_buildings} buildings and {linked_spots} spots linked to Mapbox")
 
 
 if __name__ == "__main__":

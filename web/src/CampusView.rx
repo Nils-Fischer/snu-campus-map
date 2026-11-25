@@ -5,6 +5,7 @@ import { Close, Glyph } from "./Icons.rx"
 import { PlaceList } from "./PlaceList.rx"
 import { PlaceDetail } from "./PlaceDetail.rx"
 import { Profile } from "./Profile.rx"
+import { Layers } from "./Layers.rx"
 
 export default component CampusView() {
   ui = useCampusView()
@@ -90,6 +91,7 @@ export default component CampusView() {
         {for place in detail { <PlaceDetail place={place} ui={ui} /> }}
       </section>
     </section>
+    <Layers ui={ui} />
     <Profile ui={ui} />
   </div>
   <dialog id="keys" class="keys" aria-labelledby="keys-title">

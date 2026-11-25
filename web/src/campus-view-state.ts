@@ -11,6 +11,7 @@ import type { Place, ViewKey } from "./data";
 import type { ShortcutHelp } from "./keys";
 import type { Photo } from "./photos";
 import type { Account, Mark, SyncState } from "./store";
+import type { UtilityKind, UtilityLayer } from "./utilities";
 
 export type PlacePhotos = { list: readonly Photo[]; busy: number; error: string };
 export type GroupProgress = Record<ViewKey, ReturnType<typeof groupProgress>>;
@@ -43,6 +44,9 @@ type CampusView = {
   profileOpen: boolean;
   accountBusy: boolean;
   accountError: string;
+  activeLayers: ReadonlySet<UtilityKind>;
+  layersOpen: boolean;
+  matchingLayers: readonly UtilityLayer[];
   onVisit: (id: string) => void;
   onFavourite: (id: string) => void;
   onFocusPlace: (id: string) => void;
@@ -67,6 +71,9 @@ type CampusView = {
   onProfileToggle: (event: ToggleEvent) => void;
   onSignIn: () => void;
   onSignOut: () => void;
+  onToggleLayer: (kind: UtilityKind) => void;
+  onClearLayers: () => void;
+  onLayersToggle: (event: ToggleEvent) => void;
 };
 
 export const CampusViewContext = createContext<CampusView>();
