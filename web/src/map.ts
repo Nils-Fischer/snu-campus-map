@@ -31,56 +31,52 @@ const CAMPUS_BOUNDS: [[number, number], [number, number]] = [
 const FONT_MEDIUM = ["DIN Pro Medium", "Arial Unicode MS Regular"];
 const FONT_BOLD = ["DIN Pro Bold", "Arial Unicode MS Bold"];
 
+function hexChannel(v: number): string {
+  return Math.max(0, Math.min(255, Math.round(v)))
+    .toString(16)
+    .padStart(2, "0");
+}
+
 /** Darker shade of a hex colour, for map label text on the light basemap. */
 function shade(hex: string, amount: number): string {
   const n = Number.parseInt(hex.slice(1), 16);
-  const ch = (v: number) => Math.round(v * (1 - amount));
-  return `rgb(${ch(n >> 16)},${ch((n >> 8) & 255)},${ch(n & 255)})`;
+  const ch = (v: number) => hexChannel(v * (1 - amount));
+  return `#${ch(n >> 16)}${ch((n >> 8) & 255)}${ch(n & 255)}`;
 }
 
-/** Lighter tint of a hex colour, for map label text on the night basemap. */
+/** Lighter tint of a hex colour, for markers and labels on the night basemap. */
 function tint(hex: string, amount: number): string {
   const n = Number.parseInt(hex.slice(1), 16);
-  const ch = (v: number) => Math.round(v + (255 - v) * amount);
-  return `rgb(${ch(n >> 16)},${ch((n >> 8) & 255)},${ch(n & 255)})`;
+  const ch = (v: number) => hexChannel(v + (255 - v) * amount);
+  return `#${ch(n >> 16)}${ch((n >> 8) & 255)}${ch(n & 255)}`;
 }
 
-// Mapbox Standard colours its POI icons and labels by class (style JSON, layer poi-label).
-// Our spots use the same icons and colours, so they look like Mapbox's own places.
-const POI_CLASS = {
-  food: { icon: "#ff9933", iconNight: "#fbcb6a", text: "#f57a00" },
-  store: { icon: "#63a6e9", iconNight: "#93bfec", text: "#2d87e1" },
-  sport: { icon: "#20bfdf", iconNight: "#85d1e0", text: "#1891aa" },
-  general: { icon: "#7594a3", iconNight: "#a3b3c2", text: "#56717e" },
-};
+// Each place group keeps its own colour from data.ts (matching the sidebar pills and list badges)
+// while using Mapbox Standard's Maki icon glyphs.
 type SpotGroup = Exclude<GroupKey, "b">;
-const POI_LOOK: Record<SpotGroup, { maki: string; cls: keyof typeof POI_CLASS }> = {
-  cafe: { maki: "cafe", cls: "food" },
-  food: { maki: "restaurant", cls: "food" },
-  eat: { maki: "restaurant-noodle", cls: "food" },
-  study: { maki: "library", cls: "general" },
-  cvs: { maki: "convenience", cls: "store" },
-  shop: { maki: "shop", cls: "store" },
-  sport: { maki: "fitness-centre", cls: "sport" },
+const SPOT_MAKI: Record<SpotGroup, string> = {
+  cafe: "cafe",
+  food: "restaurant",
+  eat: "restaurant-noodle",
+  study: "library",
+  cvs: "convenience",
+  shop: "shop",
+  sport: "fitness-centre",
 };
-const poiColor = (key: GroupKey, night: boolean) => {
-  if (key === "b") return GROUP_BY_KEY.b.color;
-  const c = POI_CLASS[POI_LOOK[key].cls];
-  return night ? c.iconNight : c.icon;
+const groupColor = (key: GroupKey, night: boolean) => {
+  const base = GROUP_BY_KEY[key].color;
+  return night ? tint(base, 0.38) : base;
 };
-const poiText = (key: GroupKey, night: boolean) =>
-  key === "b"
-    ? night
-      ? tint(GROUP_BY_KEY.b.color, 0.5)
-      : shade(GROUP_BY_KEY.b.color, 0.18)
-    : night
-      ? POI_CLASS[POI_LOOK[key].cls].iconNight
-      : POI_CLASS[POI_LOOK[key].cls].text;
+const groupText = (key: GroupKey, night: boolean) => {
+  const base = GROUP_BY_KEY[key].color;
+  return night ? tint(base, 0.5) : shade(base, 0.18);
+};
 
-/** A spot's icon from Mapbox's own icon set, coloured like Mapbox colours its POIs. */
+/** A spot's icon from Mapbox's own icon set, coloured by its place group. */
 function spotIcon(night: boolean): ExpressionSpecification {
-  const maki = byGroup((key) => (key === "b" ? "marker" : POI_LOOK[key].maki));
-  const color = byGroup((key) => poiColor(key, night));
+  const maki = byGroup((key) => (key === "b" ? "marker" : SPOT_MAKI[key]));
+  const color = byGroup((key) => groupColor(key, night));
+  const visitedColor = byGroup((key) => GROUP_BY_KEY[key].color);
   // At night Mapbox draws a dark glyph and rim on a light disc.
   const ink = night ? "#0d0d0d" : "#ffffff";
   // Mapbox clears "icon-stroke" for circle icons; without it, store icons draw a white fill.
@@ -88,15 +84,15 @@ function spotIcon(night: boolean): ExpressionSpecification {
   return [
     "case",
     ["==", ["get", "v"], 1],
-    // Visited: a white disc with a coloured glyph and rim.
+    // Visited: a white disc with a coloured glyph and rim (uses base colour for contrast on white).
     [
       "image",
       maki,
       {
         params: {
           background: "#ffffff",
-          icon: color,
-          "background-stroke": color,
+          icon: visitedColor,
+          "background-stroke": visitedColor,
           "icon-stroke": clear,
         },
       },
@@ -112,8 +108,10 @@ function spotIcon(night: boolean): ExpressionSpecification {
 /** Explore icon: uses each feature's Maki (including landmark icons) and highlights favourites in gold. */
 function exploreIcon(night: boolean): ExpressionSpecification {
   const maki = ["get", "maki"];
-  const color = byGroup((key) => poiColor(key, night));
+  const color = byGroup((key) => groupColor(key, night));
+  const visitedColor = byGroup((key) => GROUP_BY_KEY[key].color);
   const fav = night ? "#ffc93d" : "#f0a800";
+  const favVisited = "#f0a800";
   const ink = night ? "#0d0d0d" : "#ffffff";
   const clear = "rgba(0,0,0,0)";
   return [
@@ -125,8 +123,8 @@ function exploreIcon(night: boolean): ExpressionSpecification {
       {
         params: {
           background: "#ffffff",
-          icon: fav,
-          "background-stroke": fav,
+          icon: favVisited,
+          "background-stroke": favVisited,
           "icon-stroke": clear,
         },
       },
@@ -144,8 +142,8 @@ function exploreIcon(night: boolean): ExpressionSpecification {
       {
         params: {
           background: "#ffffff",
-          icon: color,
-          "background-stroke": color,
+          icon: visitedColor,
+          "background-stroke": visitedColor,
           "icon-stroke": clear,
         },
       },
@@ -161,7 +159,7 @@ function exploreIcon(night: boolean): ExpressionSpecification {
 /** Label colours for the day (light mode) and night (dark mode) basemap. */
 function palette(night: boolean) {
   return {
-    label: byGroup((key) => poiText(key, night)),
+    label: byGroup((key) => groupText(key, night)),
     name: night ? tint(GROUP_BY_KEY.b.color, 0.55) : shade(GROUP_BY_KEY.b.color, 0.25),
     buildingSubtle: night ? "#9aa6bf" : "#5a6375",
     fav: night ? "#ffd15c" : "#b36b00",
@@ -216,7 +214,7 @@ function addImages(map: mapboxgl.Map) {
     if (!map.hasImage(id)) map.addImage(id, data, { pixelRatio: PR, ...options });
   };
   for (const g of GROUPS) {
-    const color = poiColor(g.key, false);
+    const color = g.color;
     // Small dots for places outside the active group, and under every active marker.
     add(
       `gp-dot-${g.key}`,
@@ -413,7 +411,7 @@ export function createMap(
         kind: p.kind,
         group: p.group,
         glyph: p.glyph,
-        maki: p.kind === "building" ? buildingMaki(p) : POI_LOOK[p.group as SpotGroup].maki,
+        maki: p.kind === "building" ? buildingMaki(p) : SPOT_MAKI[p.group as SpotGroup],
         n: p.n ?? "",
         name: p.name,
         util: isUtilityBuilding(p) ? 1 : 0,
@@ -423,6 +421,7 @@ export function createMap(
         pin,
         rank: exploreRank(p, mark, open),
         e: explore,
+        f: filtered ? 1 : 0,
         a: explore || p.group === group ? 1 : 0,
         s: shown.has(p.id) ? 1 : 0,
         sel: p.id === selected ? 1 : 0,
@@ -439,7 +438,7 @@ export function createMap(
         ? dark.matches
           ? "#ffc93d"
           : "#f0a800"
-        : poiColor(place.group, dark.matches),
+        : groupColor(place.group, dark.matches),
     ink: dark.matches ? "#0d0d0d" : "#ffffff",
   });
 
@@ -477,9 +476,13 @@ export function createMap(
     for (const id of PLACE_BY_MAPBOX_ID.keys()) setPoiHidden(id, true);
     for (const id of dynamicPoiIds) setPoiHidden(id, true);
     for (const id of HIDDEN_MAPBOX_IDS) setPoiHidden(id, true);
+    // Keep basemap POI labels only in the unfiltered Explore overview; in category or filtered
+    // views they compete visually with the matching places.
+    map.setConfigProperty("basemap", "showPointOfInterestLabels", group === "all" && !filtered);
 
     const active: ExpressionSpecification = ["==", ["get", "a"], 1];
     const explore: ExpressionSpecification = ["==", ["get", "e"], 1];
+    const filteredExp: ExpressionSpecification = ["==", ["get", "f"], 1];
     const shownExp: ExpressionSpecification = ["==", ["get", "s"], 1];
     const visited: ExpressionSpecification = ["==", ["get", "v"], 1];
     const favExp: ExpressionSpecification = ["==", ["get", "fav"], 1];
@@ -495,7 +498,7 @@ export function createMap(
       "text-emissive-strength": 1,
     } as const;
 
-    // 1. Dots: fallback under active markers, and subtle close-up dots for other spots.
+    // 1. Dots: fallback under active markers, and subtle close-up dots for other spots (unfiltered).
     map.addLayer({
       id: "gp-dots",
       type: "symbol",
@@ -505,7 +508,7 @@ export function createMap(
         "all",
         [
           "any",
-          ["all", ["!", explore], ["!", active], ["!", isBuilding]],
+          ["all", ["!", explore], ["!", active], ["!", isBuilding], ["!", filteredExp]],
           ["all", ["!", explore], active, shownExp],
           ["all", explore, shownExp, pinExp],
         ],
@@ -624,7 +627,7 @@ export function createMap(
       paint: { "text-color": colors.name, ...halo },
     });
 
-    // 4. Spots of a single active group: Standard-style POI marker plus label.
+    // 4. Spots of a single active group: group-coloured POI marker plus label.
     map.addLayer({
       id: "gp-spots",
       type: "symbol",
@@ -640,18 +643,33 @@ export function createMap(
       ] as FilterSpecification,
       layout: {
         "icon-image": spotIcon(dark.matches),
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.8, 16, 1],
+        "icon-size": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          14,
+          ["case", filteredExp, 1.15, 1],
+          16,
+          ["case", filteredExp, 1.3, 1.2],
+          17.5,
+          1.35,
+        ],
         "icon-padding": 1,
-        "text-field": ["step", ["zoom"], "", 15.8, ["get", "name"]],
+        "icon-allow-overlap": filtered,
+        "text-field": ["get", "name"],
         "text-font": FONT_MEDIUM,
-        "text-size": 13,
-        "text-max-width": 8,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11.5, 16, 13],
+        "text-max-width": 9,
         "text-anchor": "top",
-        "text-offset": [0, 0.8],
+        "text-offset": [0, 0.95],
         "text-padding": 3,
         "text-optional": true,
-        // Places still to visit win collisions.
-        "symbol-sort-key": ["get", "v"],
+        // Unvisited open places win collisions first, then unvisited, then visited.
+        "symbol-sort-key": [
+          "+",
+          ["*", ["get", "v"], 10],
+          ["case", ["==", ["get", "open"], 1], 0, ["==", ["get", "open"], 0], 1, 2],
+        ],
       },
       paint: {
         "text-color": ["case", visited, colors.muted, labelColor],
@@ -675,11 +693,11 @@ export function createMap(
           ["linear"],
           ["zoom"],
           13.5,
-          ["case", favExp, 0.92, 0.8],
+          ["case", favExp, 1.05, filteredExp, 1.05, 0.92],
           16,
-          ["case", favExp, 1.1, 1],
+          ["case", favExp, 1.22, filteredExp, 1.22, 1.1],
           17.5,
-          ["case", favExp, 1.16, 1.08],
+          ["case", favExp, 1.28, filteredExp, 1.28, 1.18],
         ],
         "icon-padding": 2,
         "text-field": [
@@ -698,14 +716,28 @@ export function createMap(
         "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11.5, 16.5, 13],
         "text-max-width": 8.5,
         "text-anchor": "top",
-        "text-offset": [0, 0.8],
+        "text-offset": [0, 0.9],
         "text-padding": 3,
         "text-optional": true,
         "symbol-sort-key": ["get", "rank"],
       },
       paint: {
-        "icon-opacity": ["case", favExp, 1, ["==", ["get", "open"], -1], 0.55, 1],
-        "text-opacity": ["case", favExp, 1, ["==", ["get", "open"], -1], 0.62, 1],
+        "icon-opacity": [
+          "case",
+          ["any", favExp, filteredExp],
+          1,
+          ["==", ["get", "open"], -1],
+          0.55,
+          1,
+        ],
+        "text-opacity": [
+          "case",
+          ["any", favExp, filteredExp],
+          1,
+          ["==", ["get", "open"], -1],
+          0.62,
+          1,
+        ],
         "text-color": ["case", favExp, colors.fav, visited, colors.muted, labelColor],
         ...halo,
         "icon-emissive-strength": 1,
@@ -953,8 +985,8 @@ export function createMap(
           for (const id of shown) if (!ids.has(id)) changes.add(id);
           for (const id of ids) if (!shown.has(id)) changes.add(id);
         }
-        if (filteredChanged && (group === "all" || g === "all")) {
-          for (const p of PLACES) if (p.kind === "building") changes.add(p.id);
+        if (filteredChanged) {
+          for (const p of PLACES) changes.add(p.id);
         }
         if (openChanged) {
           for (const p of PLACES) {
@@ -968,11 +1000,23 @@ export function createMap(
         }
       }
       const exploreChanged = (group === "all") !== (g === "all");
+      const showBasemapPoisChanged =
+        (group === "all" && !filtered) !== (g === "all" && !nextFiltered);
       group = g;
       shown = ids;
       selected = sel;
       filtered = nextFiltered;
       openState = nextOpen;
+      if (map.getLayer("gp-spots")) {
+        if (showBasemapPoisChanged) {
+          map.setConfigProperty(
+            "basemap",
+            "showPointOfInterestLabels",
+            group === "all" && !filtered,
+          );
+        }
+        if (filteredChanged) map.setLayoutProperty("gp-spots", "icon-allow-overlap", filtered);
+      }
       if (source && changes.size) {
         const places = [...changes].flatMap((id) => PLACE_BY_ID.get(id) ?? []);
         source.updateData({ type: "FeatureCollection", features: places.map(feature) });
