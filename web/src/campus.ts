@@ -23,10 +23,12 @@ import {
   visiblePlaces,
 } from "./checklist";
 import type { ExploreSectionAction, Filter, Position } from "./checklist";
-import { GROUP_BY_KEY, PLACE_BY_ID, VIEWS, parentBuilding, spotsInBuilding } from "./data";
+import { PLACE_BY_ID, VIEWS, parentBuilding, spotsInBuilding } from "./data";
 import type { ViewKey } from "./data";
-import { bindKeys, holdKeys } from "./keys";
-import type { ShortcutHelp } from "./keys";
+import { MESSAGES, createLang } from "./i18n";
+import type { Lang } from "./i18n";
+import { bindKeys, holdKeys, shortcutHelp } from "./keys";
+import type { ShortcutTable } from "./keys";
 import type { CampusMap } from "./map";
 import { standardStyle } from "./map-style";
 import { PhotoStore } from "./photos";
@@ -38,16 +40,15 @@ import { placeTitle, readHref, viewHref } from "./url";
 import { matchingUtilityLayers } from "./utilities";
 import type { UtilityKind } from "./utilities";
 
-const GRABBER_LABEL: Record<Detent, string> = {
-  collapsed: "Expand panel",
-  medium: "Expand panel to full height",
-  large: "Collapse panel",
-};
+const GRABBER_LABEL = {
+  collapsed: "grabCollapsed",
+  medium: "grabMedium",
+  large: "grabLarge",
+} as const satisfies Record<Detent, keyof typeof MESSAGES.en>;
 const EMPTY_PHOTOS: PlacePhotos = { list: [], busy: 0, error: "" };
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN;
 // The parts (`data-vt`) a list row shares with the place view.
 const ROW_PARTS = new Set(["title", "ko", "kind", "open"]);
-const MAP_LOAD_ERROR = "The map could not load.";
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector);
 /** An element the view always renders. */
@@ -70,10 +71,15 @@ const loadFont = createClientOnlyFn(
 );
 
 export function CampusApp(props: {
-  initial: { view: ReturnType<typeof readHref>; now: number };
+  initial: { view: ReturnType<typeof readHref>; now: number; lang?: Lang };
   history: RouterHistory;
 }) {
-  const { view: initial, now: initialTime } = untrack(() => props.initial);
+  const { view: initial, now: initialTime, lang: initialLang } = untrack(() => props.initial);
+  const [lang, setLang] = createLang(initialLang ?? "en", (next) => {
+    document.title = placeTitle(selected(), next);
+    campus?.setLanguage(next);
+  });
+  const t = () => MESSAGES[lang()];
   const [group, setGroup] = createSignal<ViewKey>(initial.group ?? "all");
   const [filter, setFilter] = createSignal<Filter>(initial.filter ?? "all");
   const [openOnly, setOpenOnly] = createSignal(Boolean(initial.openOnly));
@@ -84,22 +90,20 @@ export function CampusApp(props: {
   const [position, setPosition] = createSignal<Position | null>(null);
   const [blocked, setBlocked] = createSignal(false);
   const [now, setNow] = createSignal(new Date(initialTime));
-  const [grabLabel, setGrabLabel] = createSignal(GRABBER_LABEL.collapsed);
+  const [detent, setDetent] = createSignal<Detent>("collapsed");
   const [account, setAccount] = createSignal<Account | null>(null);
   const [sync, setSync] = createSignal<SyncState>("local");
   const [profileOpen, setProfileOpen] = createSignal(false);
   const [layersOpen, setLayersOpen] = createSignal(false);
   const [activeLayers, setActiveLayers] = createSignal<ReadonlySet<UtilityKind>>(new Set());
   const [accountBusy, setAccountBusy] = createSignal(false);
-  const [accountError, setAccountError] = createSignal("");
+  const [accountError, setAccountError] = createSignal<"" | "signIn" | "signOut">("");
   const [photoVersion, setPhotoVersion] = createSignal(0);
   // False while the server renders and the page hydrates. Parts that fetch on open wait for it.
   const [client, setClient] = createSignal(false);
   const [draftNote, setDraftNote] = createSignal<string>();
-  const [shortcuts, setShortcuts] = createSignal<ShortcutHelp>([]);
-  const [mapError, setMapError] = createSignal(
-    MAPBOX_TOKEN ? "" : "The map needs a Mapbox token (VITE_MAPBOX_TOKEN).",
-  );
+  const [shortcuts, setShortcuts] = createSignal<ShortcutTable>([]);
+  const [mapError, setMapError] = createSignal<"" | "load" | "token">(MAPBOX_TOKEN ? "" : "token");
   const [marks, setMarks] = createStore<Record<string, Mark | undefined>>({});
 
   const place = () => PLACE_BY_ID.get(selected() ?? "");
@@ -121,7 +125,7 @@ export function CampusApp(props: {
   });
   const sections = createMemo(() =>
     group() === "all" && !isFiltered() && !near()
-      ? exploreSections(found(), marks, openState())
+      ? exploreSections(found(), marks, openState(), lang())
       : null,
   );
   /** Ordered places currently rendered in the list, used for keyboard stepping. */
@@ -136,51 +140,39 @@ export function CampusApp(props: {
     () => Object.fromEntries(stats.map(([key, stat]) => [key, stat()])) as GroupProgress,
   );
   const count = () => {
+    const text = t();
     const currentGroup = group();
     const { total, visited } = progress()[currentGroup];
-    let text: string;
+    let line: string;
     if (currentGroup === "all") {
       if (sections()) {
         let openCount = 0;
         for (const state of openState().values()) if (state === 1) openCount++;
-        text = openCount
-          ? `${openCount} open now · ${visited} of ${total} visited`
-          : `${visited} of ${total} visited`;
+        line = text.countExplore(openCount, visited, total);
       } else {
         const size = places().length;
-        text =
-          size === total
-            ? `${total} places, ${total - visited} to visit`
-            : `${size} of ${total} places`;
+        line = size === total ? text.countAll(total, total - visited) : text.countSome(size, total);
       }
     } else {
-      const name = GROUP_BY_KEY[currentGroup].label.toLowerCase();
-      const left = total - visited;
+      const name = text.group[currentGroup];
       const size = places().length;
-      text =
+      line =
         size === total
-          ? `${total} ${name}, ${left ? `${left} to visit` : "all visited"}`
-          : `${size} of ${total} ${name}`;
+          ? text.countGroup(total, name, total - visited)
+          : text.countGroupSome(size, total, name);
     }
-    if (!near() || here()) return text;
-    return (
-      text +
-      (blocked() ? ". Allow location access to sort by distance." : ". Finding your location…")
-    );
+    if (!near() || here()) return line;
+    return line + (blocked() ? text.locationBlocked : text.locationFinding);
   };
   const emptyMessage = () => {
+    const text = t();
     if (!query().trim()) {
-      if (openFilterActive()) return "Nothing here is open right now.";
-      if (filter() === "fav")
-        return "No favourites here yet. Star a place to keep it on your shortlist.";
-      if (filter() === "done")
-        return "Nothing checked off here yet. Tick a place after you visit it.";
-      if (filter() === "todo")
-        return group() === "all"
-          ? "You have visited every place on campus."
-          : "You have visited every place in this group.";
+      if (openFilterActive()) return text.emptyOpen;
+      if (filter() === "fav") return text.emptyFav;
+      if (filter() === "done") return text.emptyDone;
+      if (filter() === "todo") return group() === "all" ? text.emptyTodoAll : text.emptyTodoGroup;
     }
-    return "No places match this search. Try the Korean name or the building number.";
+    return text.emptySearch;
   };
 
   let mapElement!: HTMLDivElement;
@@ -448,8 +440,8 @@ export function CampusApp(props: {
       const { v, group, filter } = saved as { v?: unknown; group?: unknown; filter?: unknown };
       const view = VIEWS.find(({ key }) => key === group);
       if (v === 2 && view) setGroup(view.key);
-      const known = FILTERS.find(([key]) => key === filter);
-      if (known) setFilter(known[0]);
+      const known = FILTERS.find((key) => key === filter);
+      if (known) setFilter(known);
     } catch {
       // Keep the view from the URL.
     }
@@ -604,7 +596,7 @@ export function CampusApp(props: {
       if (id) setCursor(id);
       flush();
       sheet?.layout();
-      document.title = placeTitle(id);
+      document.title = placeTitle(id, lang());
       if (id) {
         if (sheet?.detent === "collapsed") sheet.snap("medium");
         $("#dtitle")?.focus({ preventScroll: true });
@@ -782,20 +774,19 @@ export function CampusApp(props: {
       await store?.signIn();
     } catch {
       setAccountBusy(false);
-      setAccountError("Could not start sign-in. Check your connection and try again.");
+      setAccountError("signIn");
     }
   }
 
   async function signOut() {
-    if (store?.unsaved && !confirm("Some changes have not synced yet. Sign out and lose them?"))
-      return;
+    if (store?.unsaved && !confirm(t().signOutConfirm)) return;
     setAccountBusy(true);
     flushNote();
     try {
       await store?.signOut();
       location.reload();
     } catch {
-      setAccountError("Could not sign out. Check your connection.");
+      setAccountError("signOut");
       setAccountBusy(false);
     }
   }
@@ -804,13 +795,17 @@ export function CampusApp(props: {
   const placePhotos = createMemo((): PlacePhotos => {
     photoVersion();
     const id = selected();
-    return photos && id
-      ? {
-          list: photos.forPlace(id).slice(),
-          busy: photos.uploading.get(id) ?? 0,
-          error: photos.errors.get(id) ?? "",
-        }
-      : EMPTY_PHOTOS;
+    if (!photos || !id) return EMPTY_PHOTOS;
+    const error = photos.errors.get(id);
+    return {
+      list: photos.forPlace(id).slice(),
+      busy: photos.uploading.get(id) ?? 0,
+      error: !error
+        ? ""
+        : error.kind === "delete"
+          ? t().photoDeleteFailed
+          : t().photoUploadFailed(error.count),
+    };
   });
 
   onSettled(() => {
@@ -905,7 +900,7 @@ export function CampusApp(props: {
     const bottomSheet = (sheet = new Sheet(sheetElement, {
       onMove: (visible) =>
         document.documentElement.style.setProperty("--sheet-visible", `${Math.round(visible)}px`),
-      onDetent: (detent) => setGrabLabel(GRABBER_LABEL[detent]),
+      onDetent: setDetent,
     }));
     if (initial.place) {
       detentBeforeDetail = bottomSheet.detent;
@@ -1108,7 +1103,7 @@ export function CampusApp(props: {
       }),
       search,
       help,
-      VIEWS.map((g) => g.label),
+      VIEWS.map((g) => g.key),
     );
 
     setShortcuts(keys.shortcuts);
@@ -1122,14 +1117,18 @@ export function CampusApp(props: {
       void loadMap()
         .then(([{ createMap }, standard]) => {
           if (signal.aborted) return;
+          const initialTarget = pendingFlight;
           campus = createMap(
             mapElement,
             MAPBOX_TOKEN,
             markStore,
             mapPadding(),
-            (failed) => setMapError(failed ? MAP_LOAD_ERROR : ""),
+            (failed) => setMapError(failed ? "load" : ""),
             standard,
+            lang(),
+            initialTarget,
           );
+          if (pendingFlight === initialTarget) pendingFlight = null;
           campus.onPick((id) => {
             openPlace(id, { scroll: true, fromMap: true });
           });
@@ -1139,7 +1138,7 @@ export function CampusApp(props: {
           queueMapUpdate();
           if (pendingFlight) center(pendingFlight);
         })
-        .catch(() => setMapError(MAP_LOAD_ERROR));
+        .catch(() => setMapError("load"));
     }
     void loadFont().catch(() => {});
 
@@ -1217,13 +1216,20 @@ export function CampusApp(props: {
         return progress();
       },
       get mapError() {
-        return mapError();
+        const error = mapError();
+        return error === "load" ? t().mapError : error === "token" ? t().mapToken : "";
       },
       get grabLabel() {
-        return grabLabel();
+        return t()[GRABBER_LABEL[detent()]];
       },
       get shortcuts() {
-        return shortcuts();
+        return shortcutHelp(shortcuts(), lang());
+      },
+      get lang() {
+        return lang();
+      },
+      get t() {
+        return t();
       },
       get note() {
         return draftNote() ?? marks[selected() ?? ""]?.note ?? "";
@@ -1256,7 +1262,8 @@ export function CampusApp(props: {
         return accountBusy();
       },
       get accountError() {
-        return accountError();
+        const error = accountError();
+        return error === "signIn" ? t().signInError : error === "signOut" ? t().signOutError : "";
       },
       onVisit: visit,
       onFavourite: favourite,
@@ -1292,7 +1299,7 @@ export function CampusApp(props: {
         input.value = "";
       },
       onRemovePhoto(photo) {
-        if (confirm("Delete this photo?")) void photos?.remove(photo);
+        if (confirm(t().deletePhotoConfirm)) void photos?.remove(photo);
       },
       onProfileToggle: profileToggle,
       onSignIn: signIn,
@@ -1300,6 +1307,7 @@ export function CampusApp(props: {
       onToggleLayer: toggleLayer,
       onClearLayers: clearLayers,
       onLayersToggle: layersToggle,
+      onLang: setLang,
     },
     get children() {
       return view();

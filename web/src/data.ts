@@ -1,6 +1,8 @@
 import unlinked from "../../data/mapbox_unlinked.json";
 import raw from "../../data/places.json";
 
+import { MESSAGES, lookup } from "./i18n";
+import type { Lang } from "./i18n";
 import type { GlyphKey } from "./icons";
 
 export type GroupKey =
@@ -17,7 +19,6 @@ export type ViewKey = "all" | GroupKey;
 
 export type View = {
   key: ViewKey;
-  label: string;
   /** Marker colour. White glyphs on it must stay legible. */
   color: string;
   glyph: GlyphKey;
@@ -25,9 +26,6 @@ export type View = {
 
 export type Group = {
   key: GroupKey;
-  label: string;
-  /** Singular noun for one place in this group. */
-  one: string;
   /** Marker colour. White glyphs on it must stay legible. */
   color: string;
   glyph: GlyphKey;
@@ -71,6 +69,8 @@ export type Place = {
   vac?: { wd?: string; sa?: string; su?: string };
   /** Hours notes in English. */
   note?: string;
+  /** Hours notes in Korean. */
+  noteKo?: string;
   /** Raw Korean hours notes, when no English translation exists yet. */
   hn?: string;
   /** Photo author (Google Places photos only), with a link to their profile. */
@@ -82,52 +82,40 @@ export type Place = {
 };
 
 export const GROUPS: Group[] = [
-  { key: "b", label: "Buildings", one: "Building", color: "#3d4db7", glyph: "college" },
-  { key: "cafe", label: "Cafés", one: "Café", color: "#a35a26", glyph: "cafe", cats: ["cafe"] },
+  { key: "b", color: "#3d4db7", glyph: "college" },
+  { key: "cafe", color: "#a35a26", glyph: "cafe", cats: ["cafe"] },
   {
     key: "food",
-    label: "Cafeterias",
-    one: "Cafeteria",
     color: "#d4402c",
     glyph: "restaurant",
     cats: ["cafeteria"],
   },
   {
     key: "eat",
-    label: "Restaurants",
-    one: "Restaurant",
     color: "#e07800",
     glyph: "noodle",
     cats: ["restaurant"],
   },
   {
     key: "study",
-    label: "Study spots",
-    one: "Study spot",
     color: "#7a48cc",
     glyph: "library",
     cats: ["study_space", "library", "lounge", "computer_room"],
   },
   {
     key: "cvs",
-    label: "Convenience stores",
-    one: "Convenience store",
     color: "#0d8a7e",
     glyph: "convenience",
     cats: ["convenience_store"],
   },
   {
     key: "shop",
-    label: "Shops",
-    one: "Shop",
     color: "#1c7fc4",
     glyph: "shop",
     cats: ["bookstore", "stationery", "gift_shop", "optician", "florist", "art_supply", "retail"],
   },
   {
     key: "service",
-    label: "Services",
-    one: "Service",
     color: "#b83276",
     glyph: "service",
     cats: [
@@ -143,8 +131,6 @@ export const GROUPS: Group[] = [
   },
   {
     key: "sport",
-    label: "Sports",
-    one: "Sports facility",
     color: "#2b8f47",
     glyph: "fitness",
     cats: ["sports"],
@@ -158,7 +144,6 @@ export const GROUP_BY_KEY = Object.fromEntries(GROUPS.map((g) => [g.key, g])) as
 
 export const EXPLORE_VIEW: View = {
   key: "all",
-  label: "Explore",
   color: "#475569",
   glyph: "compass",
 };
@@ -187,46 +172,24 @@ const LANDMARK_MAKI: Readonly<Record<string, string>> = {
   "300": "library", // Ryu Hoi Jin Library
 };
 
-const CATEGORY_LABEL: Record<string, string> = {
-  cafe: "Café",
-  cafeteria: "Cafeteria",
-  restaurant: "Restaurant",
-  study_space: "Study space",
-  library: "Library",
-  lounge: "Lounge",
-  computer_room: "Computer room",
-  convenience_store: "Convenience store",
-  bookstore: "Bookstore",
-  stationery: "Stationery",
-  gift_shop: "Gift shop",
-  optician: "Optical shop",
-  florist: "Florist",
-  art_supply: "Art supply",
-  retail: "Shop",
-  bank: "Bank",
-  post_office: "Post office",
-  pharmacy: "Pharmacy",
-  health: "Health center",
-  hospital: "Hospital",
-  copy_shop: "Copy shop",
-  service: "Campus service",
-  support_center: "Support center",
-  sports: "Sports facility",
-};
+/** The name of a place group in the language, such as "Cafés". */
+export const groupLabel = (key: ViewKey, lang: Lang): string => MESSAGES[lang].group[key];
 
-export const BUILDING_TYPE: Record<string, string> = {
-  residential_building: "Residence",
-  storage_building: "Storage",
-  utility_building: "Utility",
-};
+/** The type of a residence, storage or utility building, if it has one. */
+export const buildingType = (p: Pick<Place, "t">, lang: Lang): string =>
+  lookup(MESSAGES[lang].buildingType, p.t) ?? "";
 
-export const STATUS_LABEL: Record<string, string> = {
-  closure_announced: "Closure announced",
-  closure_claim: "Reported closed",
-  reopening_announced: "Reopening announced",
-  opening_announced: "Newly opened",
-  historical_opening_announcement: "Opening notice is old",
-};
+/** A warning about the place's status, such as "Reported closed". */
+export const statusLabel = (p: Pick<Place, "st">, lang: Lang): string =>
+  p.st ? (lookup(MESSAGES[lang].status, p.st) ?? p.st) : "";
+
+/** The place's name in the language, or in the other language if it has none. */
+export const placeName = (p: Pick<Place, "ko" | "en" | "id">, lang: Lang): string =>
+  (lang === "ko" ? p.ko || p.en : p.en || p.ko) || p.id;
+
+/** The place's name in the other language, if it differs from the primary name. */
+export const altName = (p: Pick<Place, "ko" | "en">, lang: Lang): string =>
+  p.ko && p.en && p.ko !== p.en ? (lang === "ko" ? p.en : p.ko) : "";
 
 const groupOfCategory: Record<string, GroupKey> = {};
 for (const g of GROUPS) for (const c of g.cats ?? []) groupOfCategory[c] = g.key;
@@ -236,10 +199,12 @@ const spotGroup = (category?: string): GroupKey => groupOfCategory[category ?? "
 const spotGlyph = (group: GroupKey): GlyphKey => GROUP_BY_KEY[group].glyph;
 
 /** What kind of place this is, in a few words. */
-export const kindLabel = (p: Place): string =>
-  p.kind === "building"
-    ? (p.t && BUILDING_TYPE[p.t]) || "Building"
-    : (p.c && CATEGORY_LABEL[p.c]) || GROUP_BY_KEY[p.group].one;
+export const kindLabel = (p: Place, lang: Lang): string => {
+  const t = MESSAGES[lang];
+  return p.kind === "building"
+    ? buildingType(p, lang) || t.building
+    : lookup(t.category, p.c) || t.groupOne[p.group];
+};
 
 type RawRecord = Omit<Place, "kind" | "group" | "name" | "glyph" | "mapLat" | "mapLon">;
 const source = raw as { buildings: RawRecord[]; spots: RawRecord[] };

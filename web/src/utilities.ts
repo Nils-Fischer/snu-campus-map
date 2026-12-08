@@ -1,4 +1,7 @@
 import raw from "../../data/utilities.json";
+import { floorLabel } from "./checklist";
+import { MESSAGES } from "./i18n";
+import type { Lang } from "./i18n";
 import type { GlyphKey } from "./icons";
 
 export type UtilityKind =
@@ -28,8 +31,6 @@ export type Utility = {
 
 export type UtilityLayer = {
   kind: UtilityKind;
-  label: string;
-  one: string;
   color: string;
   glyph: GlyphKey;
   count: number;
@@ -39,16 +40,12 @@ export type UtilityLayer = {
 const LAYER_DEFS: readonly Omit<UtilityLayer, "count">[] = [
   {
     kind: "atm",
-    label: "ATMs",
-    one: "ATM",
     color: "#0f766e",
     glyph: "atm",
-    keywords: ["atm", "cash", "현금", "인출", "은행"],
+    keywords: ["atm", "cash", "현금", "인출", "은행", "에이티엠"],
   },
   {
     kind: "restroom",
-    label: "Accessible restrooms",
-    one: "Accessible restroom",
     color: "#2563eb",
     glyph: "restroom",
     keywords: [
@@ -63,47 +60,38 @@ const LAYER_DEFS: readonly Omit<UtilityLayer, "count">[] = [
       "화장실",
       "장애인",
       "배리어프리",
+      "휠체어",
     ],
   },
   {
     kind: "aed",
-    label: "AEDs",
-    one: "AED",
     color: "#dc2626",
     glyph: "aed",
-    keywords: ["aed", "defibrillator", "심장", "충격기", "제세동기", "응급"],
+    keywords: ["aed", "defibrillator", "심장", "충격기", "제세동기", "응급", "자동심장"],
   },
   {
     kind: "parking",
-    label: "Parking",
-    one: "Parking lot",
     color: "#4f46e5",
     glyph: "parking",
     keywords: ["parking", "car", "garage", "주차", "주차장"],
   },
   {
     kind: "bicycle",
-    label: "Bicycle racks",
-    one: "Bicycle rack",
     color: "#16a34a",
     glyph: "bicycle",
     keywords: ["bike", "bicycle", "cycling", "rack", "자전거", "거치대"],
   },
   {
     kind: "mobility",
-    label: "E-scooter parking",
-    one: "E-scooter parking",
     color: "#d97706",
     glyph: "mobility",
-    keywords: ["scooter", "kickboard", "mobility", "pm", "킥보드", "전동", "개인형"],
+    keywords: ["scooter", "kickboard", "mobility", "pm", "킥보드", "전동", "개인형", "퀵보드"],
   },
   {
     kind: "smoking",
-    label: "Smoking areas",
-    one: "Smoking area",
     color: "#64748b",
     glyph: "smoking",
-    keywords: ["smoking", "smoke", "cigarette", "흡연", "담배", "꽁초"],
+    keywords: ["smoking", "smoke", "cigarette", "흡연", "담배", "꽁초", "흡연구역"],
   },
 ];
 
@@ -143,6 +131,15 @@ export const UTILITY_LAYERS: readonly UtilityLayer[] = LAYER_DEFS.map((layer) =>
   count: counts.get(layer.kind) ?? 0,
 }));
 
+/** A layer's name in the language: `label` for the layer ("ATMs"), `one` for one item ("ATM"). */
+export const layerLabel = (kind: UtilityKind, lang: Lang) => MESSAGES[lang].utility[kind];
+
+/** A utility's name in the language, and in the other language if it differs. */
+export function utilityNames(u: Pick<Utility, "ko" | "en">, lang: Lang) {
+  const [name, other] = lang === "ko" ? [u.ko, u.en] : [u.en, u.ko];
+  return { name: name || other, alt: name && other && other !== name ? other : "" };
+}
+
 export const UTILITY_LAYER_BY_KIND = Object.fromEntries(
   UTILITY_LAYERS.map((l) => [l.kind, l]),
 ) as Record<UtilityKind, UtilityLayer>;
@@ -162,16 +159,13 @@ export type BuildingFacility = {
   summary: string;
 };
 
-function formatFloors(rawFloors: readonly (string | undefined)[]): string {
+function formatFloors(rawFloors: readonly (string | undefined)[], lang: Lang): string {
   const seen = new Set<string>();
   const out: string[] = [];
   for (const item of rawFloors) {
-    if (!item) continue;
-    for (const part of item.split(",")) {
-      const clean = part.trim();
-      if (!clean) continue;
-      const label = /^B/i.test(clean) ? clean.toUpperCase() : `${clean}F`;
-      if (!seen.has(label)) {
+    for (const part of item?.split(",") ?? []) {
+      const label = floorLabel(part, lang);
+      if (label && !seen.has(label)) {
         seen.add(label);
         out.push(label);
       }
@@ -183,8 +177,10 @@ function formatFloors(rawFloors: readonly (string | undefined)[]): string {
 /** Compact per-layer summary of utilities located in or immediately outside a building. */
 export function utilitiesInBuilding(
   number: string | undefined,
-  parts?: readonly string[],
+  parts: readonly string[] | undefined,
+  lang: Lang,
 ): BuildingFacility[] {
+  const t = MESSAGES[lang];
   if (!number) return [];
   const numbers = [number, ...(parts ?? [])];
   const found: Utility[] = [];
@@ -209,21 +205,32 @@ export function utilitiesInBuilding(
   for (const layer of UTILITY_LAYERS) {
     const items = grouped.get(layer.kind);
     if (!items?.length) continue;
-    const floors = formatFloors(items.map((u) => u.f));
+    const floors = formatFloors(
+      items.map((u) => u.f),
+      lang,
+    );
     let summary: string;
     if (layer.kind === "atm") {
       const banks = [
-        ...new Set(items.map((u) => u.en.replace(/\s*ATM.*$/i, "").trim()).filter(Boolean)),
+        ...new Set(
+          items
+            .map((u) =>
+              utilityNames(u, lang)
+                .name.replace(/\s*ATM.*$/i, "")
+                .trim(),
+            )
+            .filter(Boolean),
+        ),
       ];
-      const bankText = banks.length ? banks.join(", ") : `${items.length} ATM`;
+      const bankText = banks.length ? banks.join(", ") : t.atmCount(items.length);
       summary = floors ? `${bankText} · ${floors}` : bankText;
     } else if (layer.kind === "restroom") {
-      summary = floors || "Available";
+      summary = floors || t.available;
     } else if (layer.kind === "aed") {
-      const countText = items.length > 1 ? `${items.length} units` : "1 unit";
+      const countText = t.units(items.length);
       summary = floors ? `${countText} · ${floors}` : countText;
     } else {
-      summary = floors || (items.length > 1 ? `${items.length} spots` : "Nearby");
+      summary = floors || (items.length > 1 ? t.utilitySpots(items.length) : t.nearby);
     }
     result.push({ kind: layer.kind, layer, count: items.length, summary });
   }

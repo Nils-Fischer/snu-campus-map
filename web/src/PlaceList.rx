@@ -1,41 +1,46 @@
 import pure { distanceLabel, metresFrom, whereLabel } from "./checklist"
-import { BUILDING_TYPE, GROUP_BY_KEY, STATUS_LABEL, VIEW_BY_KEY } from "./data"
-import pure { buildingSpotCount } from "./data"
+import { GROUP_BY_KEY, VIEW_BY_KEY } from "./data"
+import pure { altName, buildingSpotCount, buildingType, placeName, statusLabel } from "./data"
 import pure { openStatus } from "./hours"
+import pure { layerLabel } from "./utilities"
 import { Badge, Glyph, Star } from "./Icons.rx"
 
 component PlaceRow(props: { place; checklist }) {
   place = props.place
   checklist = props.checklist
+  lang = checklist.lang
+  t = checklist.t
+  name = placeName(place, lang)
+  alt = altName(place, lang)
   mark = checklist.marks[place.id]
   visited = !!mark?.v
   favourite = !!mark?.s
   spots = place.kind === "building" ? buildingSpotCount(place) : 0
-  spotTag = checklist.group === "all" && spots ? (spots === 1 ? "1 spot" : `${spots} spots`) : ""
-  tag = place.kind === "building" ? BUILDING_TYPE[place.t ?? ""] || spotTag : whereLabel(place)
-  status = place.st ? STATUS_LABEL[place.st] ?? place.st : ""
-  open = !place.st && place.kind === "spot" ? openStatus(place, checklist.now) : null
+  spotTag = checklist.group === "all" && spots ? t.spots(spots) : ""
+  tag = place.kind === "building" ? buildingType(place, lang) || spotTag : whereLabel(place, lang)
+  status = statusLabel(place, lang)
+  open = !place.st && place.kind === "spot" ? openStatus(place, checklist.now, lang) : null
   distance = checklist.here ? distanceLabel(metresFrom(checklist.here, place)) : ""
 
   <li class={["row", { done: visited, sel: place.id === checklist.selected }]}
     style={{ "--gc": GROUP_BY_KEY[place.group].color }}
     data-id={place.id} onFocusIn={() => { checklist.onFocusPlace(place.id) }}>
-    <button class="chk" type="button" aria-pressed={visited ? "true" : "false"} aria-label={`Visited: ${place.name}`}
-      title={visited ? "Visited. Click to undo." : "Mark visited"}
+    <button class="chk" type="button" aria-pressed={visited ? "true" : "false"} aria-label={t.visitedOn(name)}
+      title={visited ? t.visitedUndo : t.markVisited}
       onClick={() => { checklist.onVisit(place.id) }}>
       <Badge place={place} visited={visited} />
     </button>
     <button class="main" type="button" onClick={() => { checklist.onOpen(place.id) }}>
-      <span class="nm" data-vt="title">{place.name}</span>
+      <span class="nm" data-vt="title">{name}</span>
       <span class="sub">
         {if open { <span class="ost" data-tone={open.tone} data-vt="open">{open.short}</span> }}
-        {if place.en && place.ko { <span class="ko" data-vt="ko">{place.ko}</span> }}
+        {if alt { <span class="ko" data-vt="ko" lang={lang === "ko" ? "en" : "ko"}>{alt}</span> }}
         {if tag { <span class="tag" data-vt="kind">{tag}</span> }}
         {if status { <span class="tag warn">{status}</span> }}
       </span>
     </button>
     {if distance { <span class="dist">{distance}</span> }}
-    <button class="star" type="button" aria-pressed={favourite ? "true" : "false"} aria-label={`Favourite: ${place.name}`}
+    <button class="star" type="button" aria-pressed={favourite ? "true" : "false"} aria-label={t.favouriteOn(name)}
       onClick={() => { checklist.onFavourite(place.id) }}>
       <Star />
     </button>
@@ -48,16 +53,18 @@ export component PlaceList(props: { checklist }) {
   rows key id = checklist.places
   matchedLayers key kind = checklist.matchingLayers
   color = VIEW_BY_KEY[checklist.group].color
+  t = checklist.t
 
   {if matchedLayers.length {
-    <div class="util-shortcuts" aria-label="Map layer shortcuts">
+    <div class="util-shortcuts" aria-label={t.layerShortcuts}>
       {for layer in matchedLayers {
         active = checklist.activeLayers.has(layer.kind)
+        label = layerLabel(layer.kind, checklist.lang).label
 
         <button class="util-chip" type="button" aria-pressed={active ? "true" : "false"}
           style={{ "--lc": layer.color }} onClick={() => { checklist.onToggleLayer(layer.kind) }}>
           <span class="util-chip-ic"><Glyph name={layer.glyph} /></span>
-          <span>{active ? `Hide ${layer.label.toLowerCase()}` : `Show ${layer.count} ${layer.label.toLowerCase()} on map`}</span>
+          <span>{active ? t.hideLayer(label) : t.showLayerCount(layer.count, label)}</span>
         </button>
       }}
     </div>

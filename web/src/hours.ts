@@ -2,17 +2,18 @@
    or ranges such as "11:30–14:00, 17:00–18:30" (end before start means after midnight).
    Times are Seoul time. Public holidays are not known, so they count as normal days. */
 import type { Place } from "./data";
+import { MESSAGES } from "./i18n";
+import type { Lang } from "./i18n";
 
 export type DayKey = "wd" | "sa" | "su";
 type Range = [start: number, end: number];
 /** Ranges in minutes after midnight, or a whole-day value. `null` means text we cannot read. */
 type Day = Range[] | "closed" | "24h" | null;
 
-export const DAY_LABEL: Record<DayKey, string> = {
-  wd: "Weekdays",
-  sa: "Saturday",
-  su: "Sun & holidays",
-};
+export function dayLabels(lang: Lang): Record<DayKey, string> {
+  const t = MESSAGES[lang];
+  return { wd: t.weekdays, sa: t.saturday, su: t.sunday };
+}
 
 function parseDay(text?: string): Day | undefined {
   if (!text) return undefined;
@@ -31,13 +32,19 @@ function parseDay(text?: string): Day | undefined {
   return ranges;
 }
 
-/** The place's hours note, without repeating the seat count. */
-export function hoursNote(p: Place): string | undefined {
-  const note = p.note ?? p.hn;
-  return (p.seats ? note?.replace(/\s*\bSeating for \d+\.?/i, "").trim() : note) || undefined;
+/** The place's hours note in the language, without repeating the seat count. */
+export function hoursNote(p: Place, lang: Lang): string | undefined {
+  const note = (lang === "ko" ? (p.noteKo ?? p.hn) : undefined) ?? p.note ?? p.hn;
+  const seats = /\s*(?:\bSeating for \d+\.?|좌석 \d+석\.?)/i;
+  return (p.seats ? note?.replace(seats, "").trim() : note) || undefined;
 }
-export function splitRanges(text: string): string[] {
-  return Array.isArray(parseDay(text)) ? text.split(/,\s*/) : [text];
+
+/** A day's hours as ranges to show, with "Closed" and "24 hours" in the language. */
+export function splitRanges(text: string, lang: Lang): string[] {
+  const day = parseDay(text);
+  if (day === "closed") return [MESSAGES[lang].closed];
+  if (day === "24h") return [MESSAGES[lang].allDay];
+  return Array.isArray(day) ? text.split(/,\s*/) : [text];
 }
 
 export type HoursRow = { label: string; ranges: string[]; today: boolean };
@@ -45,21 +52,24 @@ export type HoursRow = { label: string; ranges: string[]; today: boolean };
 /** Group matching days (Every day, Weekends & holidays) into compact rows. */
 export function hoursRows(
   hours: { wd?: string; sa?: string; su?: string },
-  today?: DayKey,
+  today: DayKey | undefined,
+  lang: Lang,
 ): HoursRow[] {
   const { wd, sa, su } = hours;
+  const t = MESSAGES[lang];
+  const labels = dayLabels(lang);
   const row = (label: string, text: string, keys: DayKey[]): HoursRow => ({
     label,
-    ranges: splitRanges(text),
+    ranges: splitRanges(text, lang),
     today: Boolean(today && keys.includes(today)),
   });
-  if (wd && wd === sa && sa === su) return [row("Every day", wd, ["wd", "sa", "su"])];
+  if (wd && wd === sa && sa === su) return [row(t.everyDay, wd, ["wd", "sa", "su"])];
   const rows: HoursRow[] = [];
-  if (wd) rows.push(row(DAY_LABEL.wd, wd, ["wd"]));
-  if (sa && sa === su) rows.push(row("Weekends & holidays", sa, ["sa", "su"]));
+  if (wd) rows.push(row(labels.wd, wd, ["wd"]));
+  if (sa && sa === su) rows.push(row(t.weekends, sa, ["sa", "su"]));
   else {
-    if (sa) rows.push(row(DAY_LABEL.sa, sa, ["sa"]));
-    if (su) rows.push(row(DAY_LABEL.su, su, ["su"]));
+    if (sa) rows.push(row(labels.sa, sa, ["sa"]));
+    if (su) rows.push(row(labels.su, su, ["su"]));
   }
   return rows;
 }
@@ -120,7 +130,7 @@ const fmt = (m: number) => {
 export type Status = { tone: "open" | "soon" | "closed"; short: string; text: string };
 
 /** Open or closed now, from the listed hours. Null when the place lists no readable hours. */
-export function openStatus(p: HoursLike, date = new Date()): Status | null {
+export function openStatus(p: HoursLike, date: Date, lang: Lang): Status | null {
   if (!p.wd && !p.sa && !p.su) return null;
   const now = seoulNow(date);
   const vacation = inVacation(now.month, now.day);
@@ -128,12 +138,13 @@ export function openStatus(p: HoursLike, date = new Date()): Status | null {
   const before = dayHours(p, keyFor((now.dow + 6) % 7), vacation);
   const next = dayHours(p, keyFor((now.dow + 1) % 7), vacation);
   if (today === null || today === undefined) return null;
-  if (today === "24h") return { tone: "open", short: "Open", text: "Open 24 hours" };
+  const t = MESSAGES[lang];
+  if (today === "24h") return { tone: "open", short: t.open, text: t.open24 };
 
   const open = (end: number): Status =>
     end - now.minutes <= 30
-      ? { tone: "soon", short: "Closes soon", text: `Closes soon, at ${fmt(end)}` }
-      : { tone: "open", short: "Open", text: `Open until ${fmt(end)}` };
+      ? { tone: "soon", short: t.closesSoon, text: t.closesSoonAt(fmt(end)) }
+      : { tone: "open", short: t.open, text: t.openUntil(fmt(end)) };
   // Still open from a range that started yesterday and runs past midnight.
   if (Array.isArray(before))
     for (const [, end] of before)
@@ -142,15 +153,14 @@ export function openStatus(p: HoursLike, date = new Date()): Status | null {
     for (const [start, end] of today)
       if (now.minutes >= start && now.minutes < end) return open(end);
     const later = today.find(([start]) => start > now.minutes);
-    if (later)
-      return { tone: "closed", short: "Closed", text: `Closed, opens at ${fmt(later[0])}` };
+    if (later) return { tone: "closed", short: t.closedNow, text: t.opensAt(fmt(later[0])) };
   }
-  if (next === "24h") return { tone: "closed", short: "Closed", text: "Closed, opens at midnight" };
+  if (next === "24h") return { tone: "closed", short: t.closedNow, text: t.opensMidnight };
   if (Array.isArray(next) && next.length)
-    return {
-      tone: "closed",
-      short: "Closed",
-      text: `Closed, opens tomorrow at ${fmt(next[0][0])}`,
-    };
-  return { tone: "closed", short: "Closed", text: today === "closed" ? "Closed today" : "Closed" };
+    return { tone: "closed", short: t.closedNow, text: t.opensTomorrow(fmt(next[0][0])) };
+  return {
+    tone: "closed",
+    short: t.closedNow,
+    text: today === "closed" ? t.closedToday : t.closedNow,
+  };
 }

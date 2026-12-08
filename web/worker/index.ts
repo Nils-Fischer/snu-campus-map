@@ -5,13 +5,22 @@ import { refreshMenus } from "./menus";
 import { translateMenus } from "./translate";
 
 export default {
-  fetch(request, env) {
+  async fetch(request, env) {
     const url = new URL(request.url);
-    return url.pathname.startsWith("/api/") ? api(request, env, url) : start.fetch(request);
+    if (url.pathname.startsWith("/api/")) return api(request, env, url);
+    // Pages render in the language from the `lang` cookie or Accept-Language (src/i18n.ts).
+    const response = await start.fetch(request);
+    if (!response.headers.get("content-type")?.startsWith("text/html")) return response;
+    const page = new Response(response.body, response);
+    page.headers.append("Vary", "Cookie, Accept-Language");
+    return page;
   },
   async scheduled(controller, env) {
     const time = controller.scheduledTime;
-    const refreshed = await refreshMenus(env.DB, time).then(() => null, (error: unknown) => error);
+    const refreshed = await refreshMenus(env.DB, time).then(
+      () => null,
+      (error: unknown) => error,
+    );
     // Translate even when some pages failed, so the pages that loaded get English.
     await translateMenus(env.DB, env.GEMINI_API_KEY, time);
     if (refreshed) throw new Error("Menu refresh failed.", { cause: refreshed });

@@ -9,16 +9,19 @@ import {
 } from "./data";
 import type { GroupKey, Place, ViewKey } from "./data";
 import { openStatus } from "./hours";
+import { LANGS, MESSAGES } from "./i18n";
+import type { Lang } from "./i18n";
 import type { Mark } from "./store";
 
-export const FILTERS = [
-  ["all", "All"],
-  ["todo", "To visit"],
-  ["done", "Visited"],
-  ["fav", "Favourites"],
-] as const;
+export const FILTERS = ["all", "todo", "done", "fav"] as const;
 
-export type Filter = (typeof FILTERS)[number][0];
+export type Filter = (typeof FILTERS)[number];
+
+/** "To visit" or "가 볼 곳". */
+export function filterLabel(filter: Filter, lang: Lang): string {
+  const t = MESSAGES[lang];
+  return { all: t.filterAll, todo: t.filterTodo, done: t.filterDone, fav: t.filterFav }[filter];
+}
 export type Position = { lat: number; lon: number };
 export type Marks = Readonly<Record<string, Mark | undefined>>;
 /** Live opening state for a spot: 1 = open/closing soon, -1 = closed, 0 = unknown or building. */
@@ -39,10 +42,18 @@ const placesByGroup = new Map<ViewKey, Place[]>([
   ["all", PLACES],
   ...GROUPS.map(({ key }) => [key, PLACES.filter((p) => p.group === key)] as const),
 ]);
+// Both languages, so "cafe" and "카페" each find cafés whichever language shows.
 const searchById = new Map(
   PLACES.map((p) => [
     p.id,
-    [p.name, p.ko, p.en, p.n, p.n && `${p.n}동`, kindLabel(p)]
+    [
+      p.name,
+      p.ko,
+      p.en,
+      p.n,
+      p.n && `${p.n}동`,
+      ...LANGS.flatMap((lang) => [kindLabel(p, lang), MESSAGES[lang].group[p.group]]),
+    ]
       .filter(Boolean)
       .join("\n")
       .toLowerCase(),
@@ -53,7 +64,7 @@ export function openStateMap(now: Date): ReadonlyMap<string, OpenCode> {
   const map = new Map<string, OpenCode>();
   for (const p of PLACES) {
     if (p.kind !== "spot" || p.st) continue;
-    const status = openStatus(p, now);
+    const status = openStatus(p, now, "en");
     if (!status) continue;
     map.set(p.id, status.tone === "closed" ? -1 : 1);
   }
@@ -168,7 +179,9 @@ export function exploreSections(
   places: readonly Place[],
   marks: Marks,
   openState: ReadonlyMap<string, OpenCode>,
+  lang: Lang,
 ): ExploreSection[] {
+  const t = MESSAGES[lang];
   const used = new Set<string>();
   const sections: ExploreSection[] = [];
 
@@ -179,7 +192,7 @@ export function exploreSections(
         (openState.get(b.id) ?? 0) - (openState.get(a.id) ?? 0) || a.name.localeCompare(b.name),
     );
   if (favourites.length) {
-    sections.push({ id: "fav", title: "Favourites", places: favourites });
+    sections.push({ id: "fav", title: t.secFav, places: favourites });
     for (const p of favourites) used.add(p.id);
   }
 
@@ -196,10 +209,10 @@ export function exploreSections(
   if (openPicked.length) {
     sections.push({
       id: "open",
-      title: "Open now",
+      title: t.secOpen,
       places: openPicked,
       ...(allOpen.length > openPicked.length
-        ? { action: { label: `See all (${allOpen.length})`, kind: "open" as const } }
+        ? { action: { label: t.seeAll(allOpen.length), kind: "open" as const } }
         : {}),
     });
     for (const p of openPicked) used.add(p.id);
@@ -220,9 +233,9 @@ export function exploreSections(
   if (landmarks.length) {
     sections.push({
       id: "landmarks",
-      title: "Landmarks & hubs",
+      title: t.secLandmarks,
       places: landmarks,
-      action: { label: "All buildings", kind: "group", group: "b" },
+      action: { label: t.allBuildings, kind: "group", group: "b" },
     });
     for (const p of landmarks) used.add(p.id);
   }
@@ -240,7 +253,7 @@ export function exploreSections(
   if (aroundCampus.length) {
     sections.push({
       id: "spots",
-      title: "Around campus",
+      title: t.secSpots,
       places: aroundCampus,
     });
   }
@@ -254,11 +267,17 @@ export const metresFrom = (here: Position, place: Place) =>
 export const distanceLabel = (d: number) =>
   d < 1000 ? `${Math.round(d / 10) * 10} m` : `${(d / 1000).toFixed(1)} km`;
 
-const floorLabel = (f: string) =>
+/** Floors such as "1, B1" as "1F, B1" or "1층, 지하 1층". */
+export const floorLabel = (f: string, lang: Lang) =>
   f
-    .split(", ")
-    .map((x) => (/^B/i.test(x) ? x.toUpperCase() : `${x}F`))
+    .split(",")
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .map((x) => (/^B/i.test(x) ? MESSAGES[lang].basement(x) : MESSAGES[lang].floor(x)))
     .join(", ");
 
-export const whereLabel = (p: Place) =>
-  [p.n && `Building ${p.n}`, p.f && floorLabel(p.f)].filter(Boolean).join(", ");
+/** "Building 63, 1F" or "63동 1층". */
+export const whereLabel = (p: Pick<Place, "n" | "f">, lang: Lang) =>
+  [p.n && MESSAGES[lang].buildingN(p.n), p.f && floorLabel(p.f, lang)]
+    .filter(Boolean)
+    .join(lang === "ko" ? " " : ", ");

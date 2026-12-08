@@ -1,31 +1,32 @@
-import { GROUP_BY_KEY, STATUS_LABEL } from "./data"
-import pure { kindLabel, parentBuilding, spotsInBuilding } from "./data"
+import { GROUP_BY_KEY } from "./data"
+import pure { altName, kindLabel, parentBuilding, placeName, spotsInBuilding, statusLabel } from "./data"
 import pure { whereLabel } from "./checklist"
 import pure { currentRow, hoursNote, hoursRows, openStatus } from "./hours"
 import pure { photoUrl } from "./photos"
 import { MEALS } from "./menus"
-import pure { counters, dayLabel, fetchMenus, firstMeal, fixedMenu, listedMeals, won } from "./menus"
+import pure { counters, dayLabel, fetchMenus, firstMeal, fixedMenu, listedMeals, mealLabel, menuText, won } from "./menus"
 import pure { encodeUrlPart, phoneHref, photoDate, visitLabel } from "./campus-view-state"
 import { Badge, Check, Close, Glyph, Star } from "./Icons.rx"
-import pure { utilitiesInBuilding } from "./utilities"
+import pure { layerLabel, utilitiesInBuilding } from "./utilities"
 
 days = ["wd", "sa", "su"]
 
-component HoursRows(props: { hours; today }) {
-  rows = hoursRows(props.hours, props.today)
+component HoursRows(props: { hours; today; ui }) {
+  rows = hoursRows(props.hours, props.today, props.ui.lang)
 
   <dl class="hours">
     {for row in rows {
       <div class={["h-row", { today: row.today }]}>
-        <dt>{row.label}{if row.today { <span class="vh">, today</span> }}</dt>
+        <dt>{row.label}{if row.today { <span class="vh">{props.ui.t.today}</span> }}</dt>
         <dd>{for range in row.ranges { <span>{range}</span> }}</dd>
       </div>
     }}
   </dl>
 }
 
-component PlaceLinks(props: { place }) {
+component PlaceLinks(props: { place; ui }) {
   place = props.place
+  t = props.ui.t
   name = place.ko || place.name
   // Kakao treats commas and slashes as URL separators after decoding the label.
   kakaoName = name.replaceAll(",", "，").replaceAll("/", "／")
@@ -33,10 +34,10 @@ component PlaceLinks(props: { place }) {
     : name.includes("서울대") ? name : `${name} 서울대`
   naverHref = place.naver ? `https://map.naver.com/p/entry/place/${place.naver}`
     : `https://map.naver.com/p/search/${encodeUrlPart(place.naverSearch ?? naverQuery)}`
-  naverLabel = place.naver ? "Naver Map" : "Search Naver Map"
+  naverLabel = place.naver ? t.naver : t.naverSearch
 
   <a class="btn icon" href={`https://map.kakao.com/link/map/${encodeUrlPart(kakaoName)},${place.lat},${place.lon}`}
-    target="_blank" rel="noopener" aria-label="Kakao Map" title="Kakao Map">
+    target="_blank" rel="noopener" aria-label={t.kakao} title={t.kakao}>
     <svg class="brand-icon" viewBox="0 0 20 20" aria-hidden="true">
       <rect width="20" height="20" rx="5" fill="#FEE500" />
       <path fill="#186BFF" d="M10 3.6c-2.65 0-4.8 2.08-4.8 4.65 0 3.32 4.12 7.36 4.42 7.65.21.2.55.2.76 0 .3-.29 4.42-4.33 4.42-7.65 0-2.57-2.15-4.65-4.8-4.65z" />
@@ -50,7 +51,7 @@ component PlaceLinks(props: { place }) {
     </svg>
   </a>
   {if place.web {
-    <a class="btn icon" href={place.web} target="_blank" rel="noopener" aria-label="Website" title="Website">
+    <a class="btn icon" href={place.web} target="_blank" rel="noopener" aria-label={t.website} title={t.website}>
       <svg class="line-icon" viewBox="0 0 18 18" aria-hidden="true">
         <circle cx="9" cy="9" r="6.8" />
         <ellipse cx="9" cy="9" rx="3.1" ry="6.8" />
@@ -59,7 +60,7 @@ component PlaceLinks(props: { place }) {
     </a>
   }}
   {if place.phone {
-    <a class="btn icon" href={phoneHref(place.phone)} aria-label={`Call ${place.phone}`} title={place.phone}>
+    <a class="btn icon" href={phoneHref(place.phone)} aria-label={t.call(place.phone)} title={place.phone}>
       <svg viewBox="0 0 16 16" aria-hidden="true">
         <path fill="currentColor" d="M5.2 2.5 3.4 2.6c-.6.1-1 .6-.9 1.2.6 5 4.5 8.9 9.5 9.5.6.1 1.1-.3 1.2-.9l.1-1.8-2.6-1.1-1.3 1.3a7.6 7.6 0 0 1-3.6-3.6l1.3-1.3z" />
       </svg>
@@ -67,8 +68,9 @@ component PlaceLinks(props: { place }) {
   }}
 }
 
-component ListedPhoto(props: { place; borrowed }) {
+component ListedPhoto(props: { place; borrowed; ui }) {
   source failed := false
+  t = props.ui.t
   place = props.place
   borrowed = props.borrowed
   photo = `/photos/${encodeUrlPart(place.photo ?? borrowed?.photo)}`
@@ -77,11 +79,11 @@ component ListedPhoto(props: { place; borrowed }) {
     <img src={`${photo}-480.webp`} srcset={`${photo}-480.webp 480w, ${photo}-768.webp 768w`}
       sizes="(max-width: 760px) calc(100vw - 32px), 352px" width="480" height="270"
       alt="" loading="lazy" decoding="async" hidden={failed} onError={() => { failed := true }} />
-    <span class="photo-fallback" hidden={!failed}>Photo unavailable</span>
+    <span class="photo-fallback" hidden={!failed}>{t.photoUnavailable}</span>
     {if borrowed {
-      <span class="photo-label">Building {borrowed.n}</span>
+      <span class="photo-label">{t.buildingN(borrowed.n)}</span>
     } else if place.pa {
-      <span class="photo-credit">Photo:{" "}
+      <span class="photo-credit">{t.photoBy}{" "}
         {if place.pu {
           <a href={place.pu} target="_blank" rel="noopener">{place.pa}</a>
         } else {
@@ -95,20 +97,21 @@ component ListedPhoto(props: { place; borrowed }) {
 
 component PersonalPhotos(props: { ui }) {
   ui = props.ui
+  t = ui.t
   photos = ui.photos
 
-  <section class="shots" id="dphotos" aria-label="Your photos" data-vt="shots">
+  <section class="shots" id="dphotos" aria-label={t.yourPhotos} data-vt="shots">
     <div class="shot-row">
       {for photo in photos.list {
         href = photoUrl(photo)
-        date = photoDate(photo.at)
+        date = photoDate(photo.at, ui.lang)
 
         <div class="shot" style={{ "aspect-ratio": `${photo.w}/${photo.h}` }}>
           <a href={href} target="_blank" rel="noopener">
-            <img src={href} width={photo.w} height={photo.h} alt={`Your photo from ${date}`}
+            <img src={href} width={photo.w} height={photo.h} alt={t.yourPhotoFrom(date)}
               loading="lazy" decoding="async" />
           </a>
-          <button class="shot-x" type="button" aria-label={`Delete photo from ${date}`}
+          <button class="shot-x" type="button" aria-label={t.deletePhotoFrom(date)}
             onClick={() => { ui.onRemovePhoto(photo) }}><Close /></button>
         </div>
       }}
@@ -118,7 +121,7 @@ component PersonalPhotos(props: { ui }) {
           <path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.4-2h6.2l1.4 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z" />
           <circle cx="12" cy="12.8" r="3.4" />
         </svg>
-        <span>{photos.busy ? `Uploading ${photos.busy}…` : photos.list.length ? "Add" : "Add photos"}</span>
+        <span>{photos.busy ? t.uploading(photos.busy) : photos.list.length ? t.add : t.addPhotos}</span>
       </button>
     </div>
     {if photos.error { <p class="shot-err" role="status">{photos.error}</p> }}
@@ -127,9 +130,10 @@ component PersonalPhotos(props: { ui }) {
   </section>
 }
 
-component DishRow(props: { dish; en }) {
+component DishRow(props: { dish; en; ui }) {
   dish = props.dish
-  name = props.en[dish.name] ?? dish.name
+  lang = props.ui.lang
+  name = menuText(dish.name, props.en, lang)
 
   <li class="m-dish">
     <span class="m-name">
@@ -139,31 +143,33 @@ component DishRow(props: { dish; en }) {
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d="M14 2C7 2 3 5 3 10c0 1 .3 2 .7 2.7L2 14.5l1 1 1.8-1.8c.7.4 1.6.6 2.6.6C12 14.3 14 9 14 2z" />
           </svg>
-          No meat
+          {props.ui.t.noMeat}
         </span>
       }}
     </span>
-    {if dish.price !== null { <span class="m-price">{won(dish.price)}</span> }}
+    {if dish.price !== null { <span class="m-price">{won(dish.price, lang)}</span> }}
     {if name !== dish.name { <span class="m-ko" lang="ko">{dish.name}</span> }}
     {if dish.hours { <span class="m-ko">{dish.hours}</span> }}
     {if dish.items?.length {
       <span class="m-items">
-        {for item in dish.items { <span title={item}>{props.en[item] ?? item}</span> }}
+        {for item in dish.items { <span title={item}>{menuText(item, props.en, lang)}</span> }}
       </span>
     }}
   </li>
 }
 
-component Menus(props: { place; now }) {
+component Menus(props: { place; now; ui }) {
   menus = await fetchMenus(props.place.id) catch (e) => null
   source dayPick: string | null := null
   source mealPick: string | null := null
   source counterPick: string | null := null
+  lang = props.ui.lang
+  t = props.ui.t
   days = menus?.days ?? []
   en = menus?.en ?? {}
   fixed = fixedMenu(days)
   meals = listedMeals(days)
-  onlyMeal = !fixed && meals.length === 1 ? meals[0][1] : null
+  onlyMeal = !fixed && meals.length === 1 ? mealLabel(meals[0], lang) : null
   day = days.find(d => d.date === dayPick) ?? days[0]
   mealKey = day && mealPick && day[mealPick] ? mealPick : day ? firstMeal(day, menus.today, props.now) : null
   meal = fixed ?? (day && mealKey ? day[mealKey] : null)
@@ -171,35 +177,35 @@ component Menus(props: { place; now }) {
   tabbed = !!fixed && runs.length > 1 && runs.every(r => r.counter)
   activeRun = tabbed ? (runs.find(r => r.counter === counterPick) ?? runs[0]) : null
   shownRuns = activeRun ? [activeRun] : runs
-  heading = fixed ? "Regular menu" : "Menu"
+  heading = fixed ? t.regularMenu : t.menu
 
   {if day {
     <section class="d-sec" data-vt="menu" aria-label={heading}>
       <h3>{heading}</h3>
       {if !fixed && days.length > 1 {
-        <div class="m-days" role="group" aria-label="Day">
+        <div class="m-days" role="group" aria-label={t.day}>
           {for d in days {
             <button class="m-day" type="button" aria-pressed={d.date === day.date ? "true" : "false"}
-              onClick={() => { dayPick := d.date }}>{dayLabel(d.date, menus.today)}</button>
+              onClick={() => { dayPick := d.date }}>{dayLabel(d.date, menus.today, lang)}</button>
           }}
         </div>
       }}
       {if !fixed && meals.length > 1 {
-        <div class="seg m-meals" role="group" aria-label="Meal">
+        <div class="seg m-meals" role="group" aria-label={t.meal}>
           {for item in MEALS {
-            <button class="chip" type="button" disabled={!day[item[0]]}
-              aria-pressed={item[0] === mealKey ? "true" : "false"}
-              onClick={() => { mealPick := item[0] }}>
-              <span class="chip-on" /><span class="chip-t">{item[1]}</span>
+            <button class="chip" type="button" disabled={!day[item]}
+              aria-pressed={item === mealKey ? "true" : "false"}
+              onClick={() => { mealPick := item }}>
+              <span class="chip-on" /><span class="chip-t">{mealLabel(item, lang)}</span>
             </button>
           }}
         </div>
       }}
       {if tabbed {
-        <div class="m-days" role="group" aria-label="Vendor">
+        <div class="m-days" role="group" aria-label={t.vendor}>
           {for run in runs {
             <button class="m-day" type="button" aria-pressed={run === activeRun ? "true" : "false"}
-              onClick={() => { counterPick := run.counter }}>{en[run.counter] ?? run.counter}</button>
+              onClick={() => { counterPick := run.counter }}>{menuText(run.counter, en, lang)}</button>
           }}
         </div>
       }}
@@ -209,21 +215,21 @@ component Menus(props: { place; now }) {
             <p class="m-meta">
               {if onlyMeal { <span>{onlyMeal}</span> }}
               {if meal.hours { <span>{meal.hours}</span> }}
-              {if meal.rushHours { <span>Busiest {meal.rushHours}</span> }}
+              {if meal.rushHours { <span>{t.busiest(meal.rushHours)}</span> }}
             </p>
           }}
           {for run in shownRuns {
-            {if run.counter && (!tabbed || en[run.counter]) {
+            {if run.counter && (!tabbed || (lang !== "ko" && en[run.counter])) {
               <p class="m-counter">
-                {en[run.counter] ?? run.counter}
-                {if en[run.counter] { <span class="m-ko" lang="ko">{run.counter}</span> }}
+                {menuText(run.counter, en, lang)}
+                {if lang !== "ko" && en[run.counter] { <span class="m-ko" lang="ko">{run.counter}</span> }}
               </p>
             }}
             <ul class="m-dishes">
-              {for dish in run.dishes { <DishRow dish={dish} en={en} /> }}
+              {for dish in run.dishes { <DishRow dish={dish} en={en} ui={props.ui} /> }}
             </ul>
           }}
-          {for note in meal.notes { <p class="m-note">{en[note] ?? note}</p> }}
+          {for note in meal.notes { <p class="m-note">{menuText(note, en, lang)}</p> }}
         </div>
       }}
     </section>
@@ -233,83 +239,89 @@ component Menus(props: { place; now }) {
 export component PlaceDetail(props: { place; ui }) {
   place = props.place
   ui = props.ui
-  where = whereLabel(place)
-  location = where.startsWith("Building") ? "building" + where.slice(8) : where
-  baseKind = place.kind === "building" ? `${kindLabel(place)} ${place.n}`
-    : `${kindLabel(place)}${location ? ` in ${location}` : ""}`
-  kind = place.seats ? `${baseKind} · ${place.seats} seats` : baseKind
+  lang = ui.lang
+  t = ui.t
+  name = placeName(place, lang)
+  alt = altName(place, lang)
+  where = whereLabel(place, lang)
+  kindName = kindLabel(place, lang)
+  baseKind = place.kind === "building" ? t.kindBuilding(kindName, place.n)
+    : where ? t.kindIn(kindName, where) : kindName
+  kind = place.seats ? t.seats(baseKind, place.seats) : baseKind
+  status = statusLabel(place, lang)
   building = parentBuilding(place)
   borrowed = !place.photo && building?.photo ? building : undefined
   related = place.kind === "building" ? spotsInBuilding(place.n)
     : building ? [building] : []
-  facilities = place.kind === "building" ? utilitiesInBuilding(place.n, place.parts) : []
+  facilities = place.kind === "building" ? utilitiesInBuilding(place.n, place.parts, lang) : []
   hours = days.some(day => place[day])
   vacation = days.some(day => place.vac?.[day])
-  note = hoursNote(place)
-  open = openStatus(place, ui.now)
+  note = hoursNote(place, lang)
+  open = openStatus(place, ui.now, lang)
   today = currentRow(place, ui.now)
   mark = ui.marks[place.id]
   photoSection = ui.account && (mark?.v || ui.photos.list.length || ui.photos.busy || ui.photos.error)
 
   <header class="d-head" data-sheet-handle data-sheet-peek>
     <div class="d-top">
-      <h2 id="dtitle" tabindex={-1} data-vt="title">{place.name}</h2>
-      {if place.en && place.ko { <p class="ko" lang="ko" data-vt="ko">{place.ko}</p> }}
+      <h2 id="dtitle" tabindex={-1} data-vt="title">{name}</h2>
+      {if alt { <p class="ko" lang={lang === "ko" ? "en" : "ko"} data-vt="ko">{alt}</p> }}
       <p class="kind" data-vt="kind">{kind}</p>
       {if open { <p class="d-open" data-tone={open.tone} data-vt="open">{open.text}</p> }}
     </div>
-    <button class="x" id="dclose" type="button" data-vt="close" aria-label="Close" onClick={() => { ui.onClosePlace() }}><Close /></button>
+    <button class="x" id="dclose" type="button" data-vt="close" aria-label={t.close} onClick={() => { ui.onClosePlace() }}><Close /></button>
   </header>
   <div class="scroll" data-sheet-scroll>
     <div class="d-body">
       <div class="acts" data-vt="acts">
         <button class="btn visit" id="dvisit" type="button" aria-pressed={mark?.v ? "true" : "false"}
           onClick={() => { ui.onVisit(place.id) }}>
-          <Check /><span>{visitLabel(mark)}</span>
+          <Check /><span>{visitLabel(mark, lang)}</span>
         </button>
-        <button class="btn icon fav" id="dfav" type="button" aria-label="Favourite"
-          aria-pressed={mark?.s ? "true" : "false"} title={mark?.s ? "Remove from favourites" : "Add to favourites"}
+        <button class="btn icon fav" id="dfav" type="button" aria-label={t.favourite}
+          aria-pressed={mark?.s ? "true" : "false"} title={mark?.s ? t.favRemove : t.favAdd}
           onClick={() => { ui.onFavourite(place.id) }}>
           <Star />
         </button>
-        <PlaceLinks place={place} />
+        <PlaceLinks place={place} ui={ui} />
       </div>
       {if photoSection { <PersonalPhotos ui={ui} /> }}
-      {if place.photo || borrowed { <ListedPhoto place={place} borrowed={borrowed} /> }}
-      {if place.st { <p class="warn" data-vt="status">{STATUS_LABEL[place.st] ?? place.st}. Check before you go.</p> }}
+      {if place.photo || borrowed { <ListedPhoto place={place} borrowed={borrowed} ui={ui} /> }}
+      {if status { <p class="warn" data-vt="status">{t.checkFirst(status)}</p> }}
       {if place.t === "storage_building" || place.t === "utility_building" {
-        <p class="warn" data-vt="access">Storage or utility building. Students may not be allowed inside.</p>
+        <p class="warn" data-vt="access">{t.storageWarning}</p>
       }}
       {if hours || vacation || note {
         <section class="d-sec" data-vt="hours">
-          <h3>Hours</h3>
+          <h3>{t.hours}</h3>
           <div class="hours-card">
-            {if hours { <HoursRows hours={place} today={today.vacation ? undefined : today.key} /> }}
+            {if hours { <HoursRows hours={place} today={today.vacation ? undefined : today.key} ui={ui} /> }}
             {if vacation {
-              <p class="h-sub">During vacations</p>
-              <HoursRows hours={place.vac} today={today.vacation ? today.key : undefined} />
+              <p class="h-sub">{t.vacationHours}</p>
+              <HoursRows hours={place.vac} today={today.vacation ? today.key : undefined} ui={ui} />
             }}
             {if note { <p class="h-note">{note}</p> }}
           </div>
         </section>
       }}
       {if place.kind === "spot" && ui.client {
-        loading fallback { } { <Menus place={place} now={ui.now} /> }
+        loading fallback { } { <Menus place={place} now={ui.now} ui={ui} /> }
       }}
       {if facilities.length {
         <section class="d-sec" data-vt="facilities">
-          <h3>Building facilities</h3>
+          <h3>{t.facilities}</h3>
           <div class="b-utils">
             {for item in facilities {
               active = ui.activeLayers.has(item.kind)
+              layerName = layerLabel(item.kind, lang)
 
               <button class="b-util" type="button" aria-pressed={active ? "true" : "false"}
                 style={{ "--lc": item.layer.color }}
-                title={active ? `Hide ${item.layer.label.toLowerCase()} on map` : `Show ${item.layer.label.toLowerCase()} on map`}
+                title={active ? t.hideLayerOnMap(layerName.label) : t.showLayerOnMap(layerName.label)}
                 onClick={() => { ui.onToggleLayer(item.kind) }}>
                 <span class="b-util-ic"><Glyph name={item.layer.glyph} /></span>
                 <span class="b-util-body">
-                  <span class="b-util-name">{item.layer.one}</span>
+                  <span class="b-util-name">{layerName.one}</span>
                   <span class="b-util-meta">{item.summary}</span>
                 </span>
               </button>
@@ -319,21 +331,21 @@ export component PlaceDetail(props: { place; ui }) {
       }}
       {if related.length {
         <section class="d-sec" data-vt="related">
-          <h3>{place.kind === "building" ? `Inside building ${place.n}` : "Building"}</h3>
+          <h3>{place.kind === "building" ? t.insideBuilding(place.n) : t.building}</h3>
           <div class="inside">
             {for item in related {
               <button type="button" style={{ "--gc": GROUP_BY_KEY[item.group].color }}
                 onClick={() => { ui.onRelatedPlace(item.id) }}>
-                <Badge place={item} visited={!!ui.marks[item.id]?.v} /><span>{item.name}</span>
+                <Badge place={item} visited={!!ui.marks[item.id]?.v} /><span>{placeName(item, lang)}</span>
               </button>
             }}
           </div>
         </section>
       }}
       <section class="d-sec" data-vt="notes">
-        <h3><label for="dnote">Your notes</label></h3>
+        <h3><label for="dnote">{t.notes}</label></h3>
         <textarea class="note" id="dnote" rows="3" maxlength={4000}
-          placeholder="Quiet tables on 3F, good outlets, best iced latte…" value={ui.note}
+          placeholder={t.notesPlaceholder} value={ui.note}
           onInput={(event) => { ui.onNote(event.currentTarget.value) }}
           onBlur={() => { ui.onFlushNote() }} />
       </section>

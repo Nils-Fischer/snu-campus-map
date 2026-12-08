@@ -1,11 +1,12 @@
 import { UTILITY_LAYERS } from "./utilities"
+import pure { layerLabel } from "./utilities"
 import { Glyph } from "./Icons.rx"
 
 export component Layers(props: { ui }) {
   ui = props.ui
+  t = ui.t
   activeCount = ui.activeLayers.size
-  label = activeCount ? `Map layers (${activeCount} active)`
-    : "Map layers (ATMs, AEDs, parking, bike racks, accessible restrooms)"
+  label = activeCount ? t.layersActive(activeCount) : t.layersIdle
 
   <button class={["layers-btn", { active: activeCount > 0 }]} id="layers-btn" type="button"
     popovertarget="layers-pop" aria-controls="layers-pop"
@@ -20,12 +21,12 @@ export component Layers(props: { ui }) {
   <div class="layers-pop" id="layers-pop" popover="auto" role="dialog" aria-labelledby="layers-title"
     onToggle={(event) => { ui.onLayersToggle(event) }}>
     <header class="layers-head">
-      <h2 id="layers-title">Map layers</h2>
+      <h2 id="layers-title">{t.layers}</h2>
       {if activeCount > 0 {
-        <button class="layers-clear" type="button" onClick={() => { ui.onClearLayers() }}>Clear</button>
+        <button class="layers-clear" type="button" onClick={() => { ui.onClearLayers() }}>{t.clear}</button>
       }}
     </header>
-    <p class="layers-sub">Campus utilities &amp; infrastructure</p>
+    <p class="layers-sub">{t.layersSub}</p>
     <ul class="layers-list">
       {for layer in UTILITY_LAYERS {
         active = ui.activeLayers.has(layer.kind)
@@ -34,7 +35,7 @@ export component Layers(props: { ui }) {
           <button class="layer-row" type="button" aria-pressed={active ? "true" : "false"}
             style={{ "--lc": layer.color }} onClick={() => { ui.onToggleLayer(layer.kind) }}>
             <span class="layer-ic"><Glyph name={layer.glyph} /></span>
-            <span class="layer-name">{layer.label}</span>
+            <span class="layer-name">{layerLabel(layer.kind, ui.lang).label}</span>
             <span class="layer-count">{layer.count}</span>
             <span class="layer-sw" aria-hidden="true" />
           </button>

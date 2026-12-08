@@ -18,19 +18,34 @@ import {
 } from "./data";
 import type { GroupKey, Place, ViewKey } from "./data";
 import { createCallout } from "./callout";
-import { exploreRank } from "./checklist";
+import { exploreRank, whereLabel } from "./checklist";
 import type { OpenCode } from "./checklist";
 import { openStatus } from "./hours";
+import { MESSAGES } from "./i18n";
+import type { Lang } from "./i18n";
 import { CHECK_PATH, GLYPHS } from "./icons";
 import type { GlyphKey } from "./icons";
 import type { MarkStore } from "./store";
-import { UTILITIES, UTILITY_BY_ID, UTILITY_LAYERS, UTILITY_LAYER_BY_KIND } from "./utilities";
+import {
+  UTILITIES,
+  UTILITY_BY_ID,
+  UTILITY_LAYERS,
+  UTILITY_LAYER_BY_KIND,
+  layerLabel,
+  utilityNames,
+} from "./utilities";
 import type { Utility, UtilityKind } from "./utilities";
 
 // Frame every place on first load.
 const CAMPUS_BOUNDS: [[number, number], [number, number]] = [
   [Math.min(...PLACES.map((p) => p.mapLon)), Math.min(...PLACES.map((p) => p.mapLat))],
   [Math.max(...PLACES.map((p) => p.mapLon)), Math.max(...PLACES.map((p) => p.mapLat))],
+];
+
+// Generous pan boundary (~2.5 km around Gwanak campus) to prevent wasted off-campus tile fetches.
+const MAX_BOUNDS: [[number, number], [number, number]] = [
+  [CAMPUS_BOUNDS[0][0] - 0.025, CAMPUS_BOUNDS[0][1] - 0.025],
+  [CAMPUS_BOUNDS[1][0] + 0.025, CAMPUS_BOUNDS[1][1] + 0.025],
 ];
 
 // Standard draws its POI labels in DIN Pro; ours match.
@@ -371,11 +386,15 @@ function addImages(map: mapboxgl.Map) {
       content: [15.5 * PR, 3 * PR, 27 * PR, 17 * PR],
     },
   );
+}
 
+function addUtilityImages(map: mapboxgl.Map) {
   // Utility overlays: compact rounded-square badges distinct from circular place markers.
   for (const layer of UTILITY_LAYERS) {
-    add(
-      `gp-util-${layer.kind}`,
+    const id = `gp-util-${layer.kind}`;
+    if (map.hasImage(id)) continue;
+    map.addImage(
+      id,
       draw(22, 22, (ctx) => {
         ctx.beginPath();
         ctx.roundRect(1.5, 1.5, 19, 19, 6);
@@ -387,6 +406,7 @@ function addImages(map: mapboxgl.Map) {
         ctx.fillStyle = "#fff";
         drawGlyph(ctx, layer.glyph, 11, 11, 11.5);
       }),
+      { pixelRatio: PR },
     );
   }
 }
@@ -404,6 +424,8 @@ export type CampusMap = {
     },
   ): void;
   setUtilities(activeKinds: ReadonlySet<UtilityKind>): void;
+  /** Show the place labels, the basemap and the popups in this language. */
+  setLanguage(lang: Lang): void;
   /** Centre a place in the part of the map that `padding` leaves uncovered. */
   flyTo(id: string, padding?: Padding): void;
   /** Pan a short way so the place is in view. Do nothing if it is in view already. */
@@ -433,6 +455,28 @@ const INTERACTIVE = [
 // Mapbox's own points of interest. Many are our places too (`mb` in the dataset).
 const POI = { featuresetId: "poi", importId: "basemap" } as const;
 
+/** Each place label's text, with the name in the language. Features carry both names. */
+function textFields(lang: Lang): Record<string, ExpressionSpecification> {
+  const name: ExpressionSpecification = ["get", lang === "ko" ? "name_ko" : "name_en"];
+  const isBuilding: ExpressionSpecification = ["==", ["get", "kind"], "building"];
+  const explore: ExpressionSpecification = ["==", ["get", "e"], 1];
+  const withNumber: ExpressionSpecification = ["concat", name, " · ", ["get", "n"]];
+  const numbered: ExpressionSpecification = ["all", isBuilding, ["!=", ["get", "n"], ""]];
+  return {
+    "gp-explore-buildings": ["step", ["zoom"], name, 17, withNumber],
+    "gp-names": name,
+    "gp-spots": name,
+    "gp-explore-pois": ["step", ["zoom"], name, 17, ["case", numbered, withNumber, name]],
+    "gp-selected": [
+      "step",
+      ["zoom"],
+      ["case", ["all", ["!", explore], isBuilding], ["concat", ["get", "n"], "  ", name], name],
+      17,
+      ["case", numbered, ["case", explore, withNumber, ["concat", ["get", "n"], "  ", name]], name],
+    ],
+  };
+}
+
 export function createMap(
   container: HTMLElement,
   token: string,
@@ -441,10 +485,36 @@ export function createMap(
   onLoadError: (failed: boolean) => void,
   /** The Standard style JSON, if it was fetched ahead. */
   standard: mapboxgl.StyleSpecification | null = null,
+  initialLang: Lang = "en",
+  /** Direct place URL landing target; initializes the camera directly instead of fitting campus bounds first. */
+  initialPlaceId?: string | null,
 ): CampusMap {
+  let lang = initialLang;
+  const initialPlace = initialPlaceId ? PLACE_BY_ID.get(initialPlaceId) : undefined;
+  const initialCamera: Partial<
+    Pick<mapboxgl.MapOptions, "center" | "zoom" | "bounds" | "fitBoundsOptions">
+  > = initialPlace
+    ? {
+        center: [initialPlace.mapLon, initialPlace.mapLat],
+        zoom: 17,
+      }
+    : {
+        bounds: CAMPUS_BOUNDS,
+        fitBoundsOptions: {
+          padding: {
+            top: 24 + inset.top,
+            right: 24 + inset.right,
+            bottom: 24 + inset.bottom,
+            left: 24 + inset.left,
+          },
+        },
+      };
+
   const map = new mapboxgl.Map({
     container,
     accessToken: token,
+    // The basemap's own labels (streets, Mapbox points of interest) in the app's language.
+    language: lang,
     // Standard as an import, so that our own layers can use its icon set (the sprite). With
     // the same sprite URL as the import, the icon set downloads once.
     style: {
@@ -458,24 +528,19 @@ export function createMap(
           id: "basemap",
           url: "mapbox://styles/mapbox/standard",
           ...(standard ? { data: standard } : {}),
-          config: { lightPreset: dark.matches ? "night" : "day" },
+          // Defer heavy 3D objects until after the initial viewport renders.
+          config: { lightPreset: dark.matches ? "night" : "day", show3dObjects: false },
         },
       ],
       sources: {},
       layers: [],
     },
-    bounds: CAMPUS_BOUNDS,
-    fitBoundsOptions: {
-      padding: {
-        top: 24 + inset.top,
-        right: 24 + inset.right,
-        bottom: 24 + inset.bottom,
-        left: 24 + inset.left,
-      },
-    },
+    ...initialCamera,
+    maxBounds: MAX_BOUNDS,
     pitch: 30,
     hash: false,
   });
+  if (initialPlace) map.setPadding(inset);
   map.addControl(new mapboxgl.NavigationControl({ visualizePitch: true }), "top-right");
   const geolocate = new mapboxgl.GeolocateControl({
     positionOptions: { enableHighAccuracy: true },
@@ -483,7 +548,15 @@ export function createMap(
     showUserHeading: true,
   });
   map.addControl(geolocate, "top-right");
-  map.addControl(new mapboxgl.ScaleControl({ unit: "metric" }), "bottom-right");
+  let destroyed = false;
+  let scaleMounted = false;
+  function mountScale() {
+    if (scaleMounted || destroyed) return;
+    scaleMounted = true;
+    map.addControl(new mapboxgl.ScaleControl({ unit: "metric" }), "bottom-right");
+  }
+  let idleCallbackId: number | undefined;
+  let idleTimeoutId: ReturnType<typeof setTimeout> | undefined;
   map.on("error", () => {
     if (!map.getSource("places")) onLoadError(true);
   });
@@ -512,7 +585,7 @@ export function createMap(
         type: "Feature",
         id: u.id,
         geometry: { type: "Point", coordinates: [u.mapLon, u.mapLat] },
-        properties: { id: u.id, kind: u.kind, label: u.en },
+        properties: { id: u.id, kind: u.kind, label_en: u.en, label_ko: u.ko },
       })),
     };
   }
@@ -522,18 +595,13 @@ export function createMap(
     utilityPopup = null;
   }
 
-  function formatUtilityFloor(rawFloor: string): string {
-    return rawFloor
-      .split(",")
-      .map((part) => {
-        const clean = part.trim();
-        return /^B/i.test(clean) ? clean.toUpperCase() : `${clean}F`;
-      })
-      .join(", ");
-  }
+  let popupUtility: Utility | null = null;
 
   function openUtilityPopup(u: Utility) {
     closeUtilityPopup();
+    popupUtility = u;
+    const t = MESSAGES[lang];
+    const names = utilityNames(u, lang);
     const layer = UTILITY_LAYER_BY_KIND[u.kind];
     const root = document.createElement("div");
     root.className = "gp-upop";
@@ -543,10 +611,10 @@ export function createMap(
     head.className = "gp-upop-head";
     const tag = document.createElement("span");
     tag.className = "gp-upop-tag";
-    tag.textContent = layer.one;
+    tag.textContent = layerLabel(u.kind, lang).one;
     head.append(tag);
     if (u.wd || u.sa || u.su) {
-      const status = openStatus(u, new Date());
+      const status = openStatus(u, new Date(), lang);
       if (status) {
         const st = document.createElement("span");
         st.className = "ost";
@@ -559,20 +627,18 @@ export function createMap(
 
     const title = document.createElement("p");
     title.className = "gp-upop-title";
-    title.textContent = u.en;
+    title.textContent = names.name;
     root.append(title);
 
-    if (u.ko && u.ko !== u.en) {
-      const ko = document.createElement("p");
-      ko.className = "gp-upop-ko";
-      ko.lang = "ko";
-      ko.textContent = u.ko;
-      root.append(ko);
+    if (names.alt) {
+      const alt = document.createElement("p");
+      alt.className = "gp-upop-ko";
+      alt.lang = lang === "ko" ? "en" : "ko";
+      alt.textContent = names.alt;
+      root.append(alt);
     }
 
-    const where = [u.n && `Building ${u.n}`, u.f && formatUtilityFloor(u.f)]
-      .filter(Boolean)
-      .join(" · ");
+    const where = whereLabel(u, lang);
     if (where) {
       const meta = document.createElement("p");
       meta.className = "gp-upop-meta";
@@ -583,7 +649,7 @@ export function createMap(
     if (u.wd) {
       const hours = document.createElement("p");
       hours.className = "gp-upop-meta";
-      hours.textContent = u.wd === u.sa && u.wd === u.su ? `Daily ${u.wd}` : `Weekdays ${u.wd}`;
+      hours.textContent = u.wd === u.sa && u.wd === u.su ? t.daily(u.wd) : t.weekdayHours(u.wd);
       root.append(hours);
     }
 
@@ -592,7 +658,7 @@ export function createMap(
       const action = document.createElement("button");
       action.type = "button";
       action.className = "gp-upop-btn";
-      action.textContent = `Open Building ${building.n}`;
+      action.textContent = t.openBuilding(building.n ?? "");
       action.addEventListener("click", () => {
         closeUtilityPopup();
         pick(building.id);
@@ -610,6 +676,9 @@ export function createMap(
       .setLngLat([u.mapLon, u.mapLat])
       .setDOMContent(root)
       .addTo(map);
+    utilityPopup.on("close", () => {
+      if (popupUtility === u) popupUtility = null;
+    });
   }
 
   function feature(p: Place): Feature<Point> {
@@ -631,7 +700,8 @@ export function createMap(
         glyph: p.glyph,
         maki: p.kind === "building" ? buildingMaki(p) : spotMaki(p),
         n: p.n ?? "",
-        name: p.name,
+        name_en: p.en || p.ko || p.id,
+        name_ko: p.ko || p.en || p.id,
         util: isUtilityBuilding(p) ? 1 : 0,
         v: mark.v ? 1 : 0,
         fav,
@@ -686,15 +756,28 @@ export function createMap(
     map.setFeatureState(poi, { hide });
   }
 
+  // Standard takes the language from the map's `language` option. A Standard version with a
+  // `language` config option also gets it there.
+  function setBasemapLanguage() {
+    const schema = (standard as { schema?: Record<string, unknown> } | null)?.schema;
+    if (!schema || !Object.hasOwn(schema, "language")) return;
+    try {
+      map.setConfigProperty("basemap", "language", lang);
+    } catch {
+      // The map option already set the language.
+    }
+  }
+
   map.on("style.load", () => {
     onLoadError(false);
+    setBasemapLanguage();
+    const fields = textFields(lang);
     addImages(map);
     const data: FeatureCollection<Point> = {
       type: "FeatureCollection",
       features: PLACES.map(feature),
     };
     map.addSource("places", { type: "geojson", data, dynamic: true });
-    map.addSource("utilities", { type: "geojson", data: utilityFeatures() });
     for (const id of PLACE_BY_MAPBOX_ID.keys()) setPoiHidden(id, true);
     for (const id of dynamicPoiIds) setPoiHidden(id, true);
     for (const id of HIDDEN_MAPBOX_IDS) setPoiHidden(id, true);
@@ -798,13 +881,7 @@ export function createMap(
         ],
       ] as FilterSpecification,
       layout: {
-        "text-field": [
-          "step",
-          ["zoom"],
-          ["get", "name"],
-          17,
-          ["concat", ["get", "name"], " · ", ["get", "n"]],
-        ],
+        "text-field": fields["gp-explore-buildings"],
         "text-font": FONT_MEDIUM,
         "text-size": ["interpolate", ["linear"], ["zoom"], 16.4, 10.5, 18, 12],
         "text-max-width": 9,
@@ -842,7 +919,7 @@ export function createMap(
         notSelected,
       ] as FilterSpecification,
       layout: {
-        "text-field": ["get", "name"],
+        "text-field": fields["gp-names"],
         "text-font": FONT_MEDIUM,
         "text-size": 11.5,
         "text-max-width": 8,
@@ -883,7 +960,7 @@ export function createMap(
         ],
         "icon-padding": 1,
         "icon-allow-overlap": filtered,
-        "text-field": ["get", "name"],
+        "text-field": fields["gp-spots"],
         "text-font": FONT_MEDIUM,
         "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11.5, 16, 13],
         "text-max-width": 9,
@@ -928,18 +1005,7 @@ export function createMap(
           ["case", favExp, 1.22, filteredExp, 1.24, 1.1],
         ],
         "icon-padding": 5,
-        "text-field": [
-          "step",
-          ["zoom"],
-          ["get", "name"],
-          17,
-          [
-            "case",
-            ["all", isBuilding, ["!=", ["get", "n"], ""]],
-            ["concat", ["get", "name"], " · ", ["get", "n"]],
-            ["get", "name"],
-          ],
-        ],
+        "text-field": fields["gp-explore-pois"],
         "text-font": FONT_MEDIUM,
         "text-size": ["interpolate", ["linear"], ["zoom"], 14, 11, 16.5, 12.2],
         "text-max-width": 8.5,
@@ -987,23 +1053,8 @@ export function createMap(
       },
     });
 
-    // 6b. Optional utility overlays (ATMs, AEDs, parking, bike racks, e-scooter zones,
-    //     accessible restrooms, smoking areas). Empty unless toggled on in Map Layers.
-    map.addLayer({
-      id: "gp-utilities",
-      type: "symbol",
-      source: "utilities",
-      slot: "top",
-      layout: {
-        "icon-image": ["concat", "gp-util-", ["get", "kind"]],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.78, 16, 0.95, 18, 1.08],
-        "icon-allow-overlap": true,
-        "icon-padding": 1,
-      },
-      paint: {
-        "icon-emissive-strength": 1,
-      },
-    });
+    // 6b. Optional utility overlays are added lazily once toggled on or after first idle.
+    if (activeUtilities.size) ensureUtilitiesLayer();
 
     // 7. Give the selected label a second position when another label is in its way.
     map.addLayer({
@@ -1013,28 +1064,7 @@ export function createMap(
       slot: "top",
       filter: ["==", ["get", "sel"], 1],
       layout: {
-        "text-field": [
-          "step",
-          ["zoom"],
-          [
-            "case",
-            ["all", ["!", explore], isBuilding],
-            ["concat", ["get", "n"], "  ", ["get", "name"]],
-            ["get", "name"],
-          ],
-          17,
-          [
-            "case",
-            ["all", isBuilding, ["!=", ["get", "n"], ""]],
-            [
-              "case",
-              explore,
-              ["concat", ["get", "name"], " · ", ["get", "n"]],
-              ["concat", ["get", "n"], "  ", ["get", "name"]],
-            ],
-            ["get", "name"],
-          ],
-        ],
+        "text-field": fields["gp-selected"],
         "text-font": FONT_BOLD,
         "text-size": 13,
         "text-max-width": 10,
@@ -1049,6 +1079,47 @@ export function createMap(
         "text-emissive-strength": 1,
       },
     });
+  });
+
+  function ensureUtilitiesLayer() {
+    if (destroyed || !map.getSource("places") || map.getLayer("gp-utilities")) return;
+    addUtilityImages(map);
+    if (!map.getSource("utilities")) {
+      map.addSource("utilities", { type: "geojson", data: utilityFeatures() });
+    }
+    map.addLayer(
+      {
+        id: "gp-utilities",
+        type: "symbol",
+        source: "utilities",
+        slot: "top",
+        layout: {
+          "icon-image": ["concat", "gp-util-", ["get", "kind"]],
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.78, 16, 0.95, 18, 1.08],
+          "icon-allow-overlap": true,
+          "icon-padding": 1,
+        },
+        paint: {
+          "icon-emissive-strength": 1,
+        },
+      },
+      map.getLayer("gp-selected") ? "gp-selected" : undefined,
+    );
+  }
+
+  map.once("idle", () => {
+    if (destroyed) return;
+    mountScale();
+    const enableDeferred = () => {
+      if (destroyed) return;
+      ensureUtilitiesLayer();
+      map.setConfigProperty("basemap", "show3dObjects", true);
+    };
+    if (typeof requestIdleCallback === "function") {
+      idleCallbackId = requestIdleCallback(enableDeferred, { timeout: 1500 });
+    } else {
+      idleTimeoutId = setTimeout(enableDeferred, 150);
+    }
   });
 
   // Follow the system appearance: the night basemap and light label text in dark mode.
@@ -1283,9 +1354,20 @@ export function createMap(
         if (place) callout.recolor(calloutColors(place));
       }
     },
+    setLanguage(next) {
+      if (next === lang) return;
+      lang = next;
+      map.setLanguage(lang);
+      setBasemapLanguage();
+      if (map.getLayer("gp-selected"))
+        for (const [id, field] of Object.entries(textFields(lang)))
+          map.setLayoutProperty(id, "text-field", field);
+      if (popupUtility) openUtilityPopup(popupUtility);
+    },
     setUtilities(activeKinds) {
       activeUtilities = new Set(activeKinds);
       closeUtilityPopup();
+      if (activeUtilities.size) ensureUtilitiesLayer();
       const source = map.getSource<mapboxgl.GeoJSONSource>("utilities");
       if (source) source.setData(utilityFeatures());
     },
@@ -1333,6 +1415,11 @@ export function createMap(
       return geolocate.trigger();
     },
     destroy() {
+      destroyed = true;
+      if (idleCallbackId !== undefined && typeof cancelIdleCallback === "function") {
+        cancelIdleCallback(idleCallbackId);
+      }
+      if (idleTimeoutId !== undefined) clearTimeout(idleTimeoutId);
       closeUtilityPopup();
       dark.removeEventListener("change", applyTheme);
       map.getCanvas().removeEventListener("mouseleave", clearCursor);

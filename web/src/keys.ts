@@ -11,6 +11,11 @@ import type {
   RegisterableHotkeySequence,
 } from "@tanstack/hotkeys";
 import type { Filter } from "./checklist";
+import type { ViewKey } from "./data";
+import { MESSAGES } from "./i18n";
+import type { Lang, Messages } from "./i18n";
+
+type KeyName = keyof Messages["keys"];
 
 type KeyActions = {
   focusSearch: (text?: string) => void;
@@ -39,7 +44,8 @@ type Shortcut = {
   keys: RegisterableHotkey[];
   /** Text for the help dialog, when the keys are too many to list. */
   label?: string;
-  name: string;
+  /** The shortcut's name in the help dialog: a text key, or a place group. */
+  name: KeyName | { group: ViewKey };
   run: HotkeyCallback;
   options?: HotkeyOptions;
 };
@@ -49,80 +55,80 @@ const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 function table(
   a: KeyActions,
   help: HTMLDialogElement,
-  groups: readonly string[],
-): [string, Shortcut[]][] {
+  groups: readonly ViewKey[],
+): [KeyName, Shortcut[]][] {
   return [
     [
-      "Search",
+      "search",
       [
-        { keys: ["/", "Mod+K"], name: "Search", run: () => a.focusSearch() },
-        { keys: ["I"], name: "Focus search from the list", run: a.focusListSearch },
+        { keys: ["/", "Mod+K"], name: "focusSearch", run: () => a.focusSearch() },
+        { keys: ["I"], name: "focusListSearch", run: a.focusListSearch },
         {
           // In the search field or a note, ⌘F opens the browser's own find.
           keys: ["Mod+F"],
-          name: "Search (again for the browser's find)",
+          name: "findAgain",
           run: () => a.focusSearch(),
           options: { ignoreInputs: true },
         },
         {
           keys: [...DIGITS],
           label: "0 – 9",
-          name: "Find a building by number",
+          name: "findNumber",
           run: (e) => a.focusSearch(e.key),
         },
       ],
     ],
     [
-      "Places",
+      "places",
       [
-        { keys: ["J", "ArrowDown"], name: "Next place", run: () => a.step(1) },
-        { keys: ["K", "ArrowUp"], name: "Previous place", run: () => a.step(-1) },
-        { keys: [["G", "G"]], name: "First place", run: () => a.jump("start") },
-        { keys: ["Shift+G"], name: "Last place", run: () => a.jump("end") },
-        { keys: ["Enter", "O"], name: "Open place", run: a.open },
-        { keys: ["W"], name: "Next café in building", run: () => a.stepCafe(1) },
-        { keys: ["B"], name: "Previous café in building", run: () => a.stepCafe(-1) },
-        { keys: ["P"], name: "Open parent building", run: a.openParentBuilding },
-        { keys: ["ArrowLeft", "Backspace"], name: "Back to the list", run: a.closePlace },
-        { keys: ["U"], name: "Undo view change", run: a.undo },
-        { keys: ["Escape"], name: "Close, or clear the search", run: a.escape },
-        { keys: ["Mod+Enter"], name: "Mark visited", run: a.toggleVisit },
-        { keys: ["F"], name: "Favourite", run: a.toggleFavourite },
-        { keys: ["N"], name: "Write a note", run: a.focusNote },
+        { keys: ["J", "ArrowDown"], name: "next", run: () => a.step(1) },
+        { keys: ["K", "ArrowUp"], name: "previous", run: () => a.step(-1) },
+        { keys: [["G", "G"]], name: "first", run: () => a.jump("start") },
+        { keys: ["Shift+G"], name: "last", run: () => a.jump("end") },
+        { keys: ["Enter", "O"], name: "open", run: a.open },
+        { keys: ["W"], name: "nextCafe", run: () => a.stepCafe(1) },
+        { keys: ["B"], name: "previousCafe", run: () => a.stepCafe(-1) },
+        { keys: ["P"], name: "parent", run: a.openParentBuilding },
+        { keys: ["ArrowLeft", "Backspace"], name: "back", run: a.closePlace },
+        { keys: ["U"], name: "undo", run: a.undo },
+        { keys: ["Escape"], name: "escape", run: a.escape },
+        { keys: ["Mod+Enter"], name: "visit", run: a.toggleVisit },
+        { keys: ["F"], name: "favourite", run: a.toggleFavourite },
+        { keys: ["N"], name: "note", run: a.focusNote },
       ],
     ],
     [
-      "Groups",
+      "groups",
       [
-        { keys: ["L"], name: "Next group", run: () => a.stepGroup(1) },
-        { keys: ["H"], name: "Previous group", run: () => a.stepGroup(-1) },
+        { keys: ["L"], name: "nextGroup", run: () => a.stepGroup(1) },
+        { keys: ["H"], name: "previousGroup", run: () => a.stepGroup(-1) },
         // Shift and a digit, because the digits alone search by building number.
-        ...groups.slice(0, 9).map((name, i): Shortcut => ({
+        ...groups.slice(0, 9).map((group, i): Shortcut => ({
           keys: [`Shift+${i + 1}` as Hotkey],
-          name,
+          name: { group },
           run: () => a.goGroup(i),
         })),
       ],
     ],
     [
-      "Filter",
+      "filter",
       [
-        { keys: [["G", "A"]], name: "Show all", run: () => a.setFilter("all") },
-        { keys: [["G", "T"]], name: "Show to visit", run: () => a.setFilter("todo") },
-        { keys: [["G", "V"]], name: "Show visited", run: () => a.setFilter("done") },
-        { keys: [["G", "F"]], name: "Show favourites", run: () => a.setFilter("fav") },
-        { keys: [["G", "N"]], name: "Nearest first", run: a.toggleNear },
+        { keys: [["G", "A"]], name: "showAll", run: () => a.setFilter("all") },
+        { keys: [["G", "T"]], name: "showTodo", run: () => a.setFilter("todo") },
+        { keys: [["G", "V"]], name: "showDone", run: () => a.setFilter("done") },
+        { keys: [["G", "F"]], name: "showFav", run: () => a.setFilter("fav") },
+        { keys: [["G", "N"]], name: "near", run: a.toggleNear },
       ],
     ],
     [
-      "Map",
+      "map",
       [
-        { keys: ["M"], name: "Move focus to the map and back", run: a.toggleMapFocus },
-        { keys: ["C"], name: "Center on the place", run: a.center },
-        { keys: ["Shift+C"], name: "Show my location", run: a.locate },
+        { keys: ["M"], name: "mapFocus", run: a.toggleMapFocus },
+        { keys: ["C"], name: "center", run: a.center },
+        { keys: ["Shift+C"], name: "locate", run: a.locate },
       ],
     ],
-    ["Help", [{ keys: ["?"], name: "Keyboard shortcuts", run: () => openModal(help) }]],
+    ["help", [{ keys: ["?"], name: "shortcuts", run: () => openModal(help) }]],
   ];
 }
 
@@ -148,7 +154,7 @@ export function bindKeys(
   actions: KeyActions,
   search: HTMLInputElement,
   help: HTMLDialogElement,
-  groups: readonly string[],
+  groups: readonly ViewKey[],
 ) {
   const manager = getHotkeyManager();
   const sections = table(actions, help, groups);
@@ -156,7 +162,12 @@ export function bindKeys(
   for (const [group, shortcuts] of sections)
     for (const { keys, name, run, options } of shortcuts)
       for (const key of keys)
-        handles.push(manager.register(key, run, { ...options, meta: { name, group } }));
+        handles.push(
+          manager.register(key, run, {
+            ...options,
+            meta: { name: typeof name === "string" ? name : name.group, group },
+          }),
+        );
 
   // In the search field, Escape clears the text first, then leaves the field.
   handles.push(
@@ -192,4 +203,18 @@ export function bindKeys(
   };
 }
 
-export type ShortcutHelp = ReturnType<typeof bindKeys>["shortcuts"];
+export type ShortcutTable = ReturnType<typeof bindKeys>["shortcuts"];
+
+/** The shortcut table with its names in the language, for the help dialog. */
+export function shortcutHelp(sections: ShortcutTable, lang: Lang) {
+  const t = MESSAGES[lang];
+  return sections.map(({ group, shortcuts }) => ({
+    group: t.keys[group],
+    shortcuts: shortcuts.map(({ name, alternatives }) => ({
+      name: typeof name === "string" ? t.keys[name] : t.group[name.group],
+      alternatives,
+    })),
+  }));
+}
+
+export type ShortcutHelp = ReturnType<typeof shortcutHelp>;

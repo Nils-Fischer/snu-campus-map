@@ -1,4 +1,6 @@
 import { GROUPS, PLACES } from "./data"
+import { LANGS, MESSAGES } from "./i18n"
+import pure { groupLabel } from "./data"
 import pure { avatarInitial, visitPercentage } from "./campus-view-state"
 
 ringLength = GROUPS.length * 100
@@ -41,16 +43,18 @@ component Avatar(props: { account }) {
 }
 
 export component Profile(props: { ui }) {
+  t = props.ui.t
+  lang = props.ui.lang
   progress = props.ui.progress
   visited = GROUPS.reduce((total, group) => total + progress[group.key].visited, 0)
   stars = GROUPS.reduce((total, group) => total + progress[group.key].stars, 0)
   percent = visitPercentage(visited, PLACES.length)
-  totalText = `${visited} of ${PLACES.length} visited`
+  totalText = t.visitedOf(visited, PLACES.length)
   account = props.ui.account
   offline = !!account && props.ui.sync === "offline"
-  who = account ? `Account ${account.name || account.email}` : "Not signed in"
-  favourites = stars ? `, ${stars} ${stars === 1 ? "favourite" : "favourites"}` : ""
-  label = `Passport, ${totalText}${favourites}. ${who}${offline ? ". Offline, changes sync later" : ""}`
+  who = account ? t.account(account.name || account.email) : t.notSignedIn
+  favourites = stars ? `, ${t.favouriteCount(stars)}` : ""
+  label = t.passportLabel(`${totalText}${favourites}`, who, offline ? t.offlineLater : "")
 
   <button class="profile" id="profile" type="button" popovertarget="account" aria-controls="account"
     aria-expanded={props.ui.profileOpen ? "true" : "false"} aria-label={label} title={label}>
@@ -72,8 +76,8 @@ export component Profile(props: { ui }) {
     <div class="summary">
       <Ring radius={20} progress={progress} percent={percent} />
       <div class="sum-text">
-        <h2 id="account-title">Gwanak Passport</h2>
-        <p>{totalText}{if stars { {`, ${stars} `} <span class="tstar" aria-label="favourites">★</span> }}</p>
+        <h2 id="account-title">{t.appName}</h2>
+        <p>{totalText}{if stars { {`, ${stars} `} <span class="tstar" aria-label={t.favourites}>★</span> }}</p>
       </div>
     </div>
     <ul class="acc-groups">
@@ -81,21 +85,32 @@ export component Profile(props: { ui }) {
         stats = progress[group.key]
 
         <li style={{ "--gc": group.color }}>
-          <span class="ag-dot" /><span class="ag-l">{group.label}</span>
+          <span class="ag-dot" /><span class="ag-l">{groupLabel(group.key, lang)}</span>
           <span class="ag-n">{stats.visited}/{stats.total}</span>
         </li>
       }}
     </ul>
-    <p class="acc-sync" role="status" hidden={!offline}>Offline. Changes sync later.</p>
+    <div class="acc-lang">
+      <span class="acc-lang-l" id="acc-lang-l">{t.langSwitch}</span>
+      <div class="seg" role="group" aria-labelledby="acc-lang-l">
+        {for code in LANGS {
+          <button class="chip" type="button" lang={code} aria-pressed={code === lang ? "true" : "false"}
+            onClick={() => { props.ui.onLang(code) }}>
+            <span class="chip-on" /><span class="chip-t">{MESSAGES[code].langName}</span>
+          </button>
+        }}
+      </div>
+    </div>
+    <p class="acc-sync" role="status" hidden={!offline}>{t.offline}</p>
     {if account {
       <button class="btn acc-out" id="signout" type="button" disabled={props.ui.accountBusy}
-        onClick={() => { props.ui.onSignOut() }}>Sign out</button>
+        onClick={() => { props.ui.onSignOut() }}>{t.signOut}</button>
     } else {
       <div class="acc-signin">
-        <p>Visits are saved on this device until you sign in.</p>
+        <p>{t.signInHint}</p>
         <button class="gsi" id="signin" type="button" disabled={props.ui.accountBusy} onClick={() => { props.ui.onSignIn() }}>
           <GoogleLogo />
-          <span>Sign in with Google</span>
+          <span>{t.signIn}</span>
         </button>
       </div>
     }}

@@ -38,7 +38,8 @@ export class PhotoStore {
   /** Uploads in progress, per place. */
   readonly uploading = new Map<string, number>();
   /** The last upload or delete error, per place. */
-  readonly errors = new Map<string, string>();
+  /** The last failure per place: how many uploads failed, or a failed delete. */
+  readonly errors = new Map<string, { kind: "upload"; count: number } | { kind: "delete" }>();
 
   onChange(fn: (place: string | null) => void) {
     this.listeners.add(fn);
@@ -98,10 +99,7 @@ export class PhotoStore {
       this.emit(place);
     }
     if (failed) {
-      this.errors.set(
-        place,
-        failed === 1 ? "A photo did not upload. Try again." : `${failed} photos did not upload.`,
-      );
+      this.errors.set(place, { kind: "upload", count: failed });
       this.emit(place);
     }
   }
@@ -110,7 +108,7 @@ export class PhotoStore {
     this.errors.delete(photo.place);
     const response = await fetch(photoUrl(photo), { method: "DELETE" }).catch(() => null);
     if (!response?.ok && response?.status !== 404) {
-      this.errors.set(photo.place, "The photo was not deleted. Try again.");
+      this.errors.set(photo.place, { kind: "delete" });
       this.emit(photo.place);
       return;
     }

@@ -31,7 +31,7 @@ uv run python scripts/dataset.py check    # must print OK
 
 Buildings: `id` (`gwanak:<n>`), `n` (building number, a string), `parts` (wing numbers), `ko`, `en`, `t` (building, complex, residential_building, storage_building, utility_building), `lat`, `lon`, `phone`, `photo`, `mb` (Mapbox feature ID, or list of IDs when a building has multiple Mapbox labels).
 
-Spots: `id`, `n`, `ko`, `en`, `c` (category), `f` (floors), `lat`, `lon`, `phone`, `web`, `wd`/`sa`/`su` (hours on weekdays, Saturday, Sunday and holidays), `vac` (vacation hours), `note`, `seats`, `st` (opening status), `photo`, `pa`/`pu` (photo author and link), `mb` (Mapbox feature ID or list of IDs).
+Spots: `id`, `n`, `ko`, `en`, `c` (category), `f` (floors), `lat`, `lon`, `phone`, `web`, `wd`/`sa`/`su` (hours on weekdays, Saturday, Sunday and holidays), `vac` (vacation hours), `note`/`noteKo` (hours note in English and Korean), `seats`, `st` (opening status), `photo`, `pa`/`pu` (photo author and link), `mb` (Mapbox feature ID or list of IDs).
 
 `aka` lists the IDs of records merged into this one. Old links resolve to the kept record; `web/migrations/0004_merge_places.sql` moved stored marks and photos.
 

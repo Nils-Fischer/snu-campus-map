@@ -8,6 +8,8 @@ import type {
   groupProgress,
 } from "./checklist";
 import type { Place, ViewKey } from "./data";
+import { MESSAGES } from "./i18n";
+import type { Lang, Messages } from "./i18n";
 import type { ShortcutHelp } from "./keys";
 import type { Photo } from "./photos";
 import type { Account, Mark, SyncState } from "./store";
@@ -17,6 +19,9 @@ export type PlacePhotos = { list: readonly Photo[]; busy: number; error: string 
 export type GroupProgress = Record<ViewKey, ReturnType<typeof groupProgress>>;
 
 type CampusView = {
+  /** The language of the app, and its texts. */
+  lang: Lang;
+  t: Messages;
   group: ViewKey;
   filter: Filter;
   openOnly: boolean;
@@ -74,6 +79,7 @@ type CampusView = {
   onToggleLayer: (kind: UtilityKind) => void;
   onClearLayers: () => void;
   onLayersToggle: (event: ToggleEvent) => void;
+  onLang: (lang: Lang) => void;
 };
 
 export const CampusViewContext = createContext<CampusView>();
@@ -89,8 +95,10 @@ export function avatarInitial(account: Account) {
   return first?.segment.toUpperCase() ?? "?";
 }
 
-export function photoDate(at: string) {
-  return new Date(at).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+const LOCALE: Record<Lang, string> = { en: "en-GB", ko: "ko-KR" };
+
+export function photoDate(at: string, lang: Lang) {
+  return new Date(at).toLocaleDateString(LOCALE[lang], { day: "numeric", month: "short" });
 }
 
 export function phoneHref(phone: string) {
@@ -103,14 +111,15 @@ export function visitPercentage(visited: number, total: number) {
   return Math.round((visited / total) * 100);
 }
 
-export function visitLabel(mark: Mark | undefined) {
+export function visitLabel(mark: Mark | undefined, lang: Lang) {
+  const t = MESSAGES[lang];
   if (mark?.vAt) {
-    const date = new Date(mark.vAt).toLocaleDateString(undefined, {
+    const date = new Date(mark.vAt).toLocaleDateString(LOCALE[lang], {
       day: "numeric",
       month: "short",
       year: "numeric",
     });
-    return `Visited ${date}`;
+    return t.visitedDate(date);
   }
-  return mark?.v ? "Visited" : "Mark visited";
+  return mark?.v ? t.visited : t.markVisited;
 }

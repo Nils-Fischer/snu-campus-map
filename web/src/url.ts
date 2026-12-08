@@ -4,8 +4,10 @@
    - /?g=food&f=todo&q=cafe   the list: group, filter and search
    Default values are left out, so the plain list stays at "/". */
 import type { Filter } from "./checklist";
-import { PLACE_BY_ID, VIEW_BY_KEY, placeId } from "./data";
+import { PLACE_BY_ID, VIEW_BY_KEY, placeId, placeName } from "./data";
 import type { ViewKey } from "./data";
+import { MESSAGES } from "./i18n";
+import type { Lang } from "./i18n";
 
 type View = {
   place: string | null;
@@ -15,9 +17,10 @@ type View = {
   openOnly?: boolean;
 };
 
-export function placeTitle(id?: string | null) {
+export function placeTitle(id: string | null | undefined, lang: Lang) {
   const place = id ? PLACE_BY_ID.get(id) : undefined;
-  return place ? `${place.name} · Gwanak Passport` : "Gwanak Passport";
+  const app = MESSAGES[lang].appName;
+  return place ? `${placeName(place, lang)} · ${app}` : app;
 }
 
 const BUILDING = "gwanak:";

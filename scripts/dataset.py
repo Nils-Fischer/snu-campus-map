@@ -29,7 +29,7 @@ BUILDING_KEYS = [
 ]
 SPOT_KEYS = [
     "id", "aka", "n", "ko", "en", "c", "f", "lat", "lon", "phone", "web",
-    "wd", "sa", "su", "vac", "note", "seats", "st", "photo", "pa", "pu", "mb", "naver", "naverSearch",
+    "wd", "sa", "su", "vac", "note", "noteKo", "seats", "st", "photo", "pa", "pu", "mb", "naver", "naverSearch",
 ]
 UTILITY_KEYS = ["id", "kind", "n", "ko", "en", "f", "lat", "lon", "wd", "sa", "su"]
 UTILITY_KINDS = {"atm", "aed", "parking", "bicycle", "mobility", "restroom", "smoking"}
@@ -199,6 +199,11 @@ def check(data: dict) -> list[str]:
                 add(f"{where}: vacation hours {key}={value!r}")
         if s.get("st") and s["st"] not in STATUSES:
             add(f"{where}: status {s['st']!r}")
+        for key in ("note", "noteKo"):
+            if key in s and not (isinstance(s[key], str) and s[key] and s[key] == s[key].strip()):
+                add(f"{where}: invalid {key} {s[key]!r}")
+        if ("note" in s) != ("noteKo" in s):
+            add(f"{where}: an hours note needs both note (English) and noteKo (Korean)")
         if ("pa" in s) != ("pu" in s) or ("pa" in s and "photo" not in s):
             add(f"{where}: photo author needs pa, pu and photo")
 
