@@ -1,7 +1,8 @@
 /* The selected place, the way Apple Maps shows it: the small map icon grows into a large
    bubble that lifts on a short tail, with a dot at the exact spot. A DOM marker, so it can
    move with a spring; the bold name under the dot stays a map label. */
-import mapboxgl from "mapbox-gl";
+import { Marker } from "maplibre-gl";
+import type { Map as MapLibreMap } from "maplibre-gl";
 import { GLYPHS } from "./icons";
 import type { GlyphKey } from "./icons";
 
@@ -94,9 +95,9 @@ function element(look: CalloutLook) {
   return { root, svg, dot };
 }
 
-export function createCallout(map: mapboxgl.Map) {
+export function createCallout(map: MapLibreMap) {
   let current: {
-    marker: mapboxgl.Marker;
+    marker: Marker;
     root: HTMLElement;
     svg: SVGElement;
     dot: HTMLElement;
@@ -125,7 +126,7 @@ export function createCallout(map: mapboxgl.Map) {
   function show(look: CalloutLook) {
     hide();
     const { root, svg, dot } = element(look);
-    const marker = new mapboxgl.Marker({ element: root, anchor: "center" })
+    const marker = new Marker({ element: root, anchor: "center" })
       .setLngLat(look.lngLat)
       .addTo(map);
     if (reducedMotion.matches) {

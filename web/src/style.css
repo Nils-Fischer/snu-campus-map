@@ -1,4 +1,4 @@
-/* A full-screen Mapbox Standard map with one translucent panel over it, after Apple Maps.
+/* A full-screen MapLibre map with one translucent panel over it, after Apple Maps.
    Phones: the panel is a bottom sheet with three detents (see sheet.ts).
    Wider screens: the same panel floats as a card on the left.
    Each place group has one colour (--gc). The list badges copy the map markers:
@@ -172,7 +172,7 @@ svg {
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
 }
 /* Map controls as small glass plates. */
-#map .mapboxgl-ctrl-group {
+#map .maplibregl-ctrl-group {
   background: var(--material);
   -webkit-backdrop-filter: blur(24px) saturate(1.8);
   backdrop-filter: blur(24px) saturate(1.8);
@@ -182,31 +182,39 @@ svg {
     inset 0 0 0 0.5px var(--rim);
   overflow: hidden;
 }
-#map .mapboxgl-ctrl-group button {
+#map .maplibregl-ctrl-group button {
   width: 40px;
   height: 40px;
 }
-#map .mapboxgl-ctrl-group button:not(:disabled):hover {
+#map .maplibregl-ctrl-group button:not(:disabled):hover {
   background-color: var(--fill2);
 }
-#map .mapboxgl-ctrl-group button + button {
+#map .maplibregl-ctrl-group button + button {
   border-top: 0.5px solid var(--sep);
 }
 /* The profile button sits above the zoom buttons, so the controls start one button lower. */
-#map .mapboxgl-ctrl-top-right {
+#map .maplibregl-ctrl-top-right {
   top: calc(env(safe-area-inset-top) + 52px);
   right: env(safe-area-inset-right);
 }
-#map .mapboxgl-ctrl-top-right .mapboxgl-ctrl {
+#map .maplibregl-ctrl-top-right .maplibregl-ctrl {
   margin: 12px 12px 0 0;
 }
-#map .mapboxgl-ctrl-scale {
+#map .maplibregl-ctrl-scale {
   background: var(--material);
   border-color: var(--ink2);
   color: var(--ink);
 }
+#map .maplibregl-ctrl-attrib {
+  background: var(--material);
+  color: var(--ink2);
+}
+#map .maplibregl-ctrl-attrib a {
+  color: inherit;
+}
 @media (prefers-color-scheme: dark) {
-  #map .mapboxgl-ctrl-icon {
+  #map .maplibregl-ctrl-icon,
+  #map .maplibregl-ctrl-attrib-button {
     filter: invert(1) hue-rotate(180deg);
   }
 }
@@ -1771,8 +1779,8 @@ kbd {
   transform: translateX(14px);
 }
 
-/* Mapbox popup for clicked utility markers */
-#map .gp-util-popup .mapboxgl-popup-content {
+/* Map popup for clicked utility markers */
+#map .gp-util-popup .maplibregl-popup-content {
   padding: 12px 14px;
   border-radius: 14px;
   background: var(--material);
@@ -1784,11 +1792,11 @@ kbd {
     inset 0 0 0 0.5px var(--rim);
   font: 14px/1.35 var(--font);
 }
-#map .gp-util-popup .mapboxgl-popup-tip {
+#map .gp-util-popup .maplibregl-popup-tip {
   border-top-color: var(--material);
   border-bottom-color: var(--material);
 }
-#map .gp-util-popup .mapboxgl-popup-close-button {
+#map .gp-util-popup .maplibregl-popup-close-button {
   top: 6px;
   right: 8px;
   width: 24px;
@@ -1798,7 +1806,7 @@ kbd {
   font-size: 17px;
   line-height: 1;
 }
-#map .gp-util-popup .mapboxgl-popup-close-button:hover {
+#map .gp-util-popup .maplibregl-popup-close-button:hover {
   background: var(--fill2);
   color: var(--ink);
 }
@@ -2228,7 +2236,7 @@ dialog.keys {
   .d-head {
     padding-top: 16px;
   }
-  #map .mapboxgl-ctrl-bottom-left {
+  #map .maplibregl-ctrl-bottom-left {
     left: calc(max(12px, env(safe-area-inset-left)) + 396px);
   }
 }
@@ -2282,17 +2290,17 @@ dialog.keys {
     overflow-y: hidden;
   }
   /* The zoom buttons and scale bar give way to pinch, as in Apple Maps. */
-  #map .mapboxgl-ctrl-zoom-in,
-  #map .mapboxgl-ctrl-zoom-out,
-  #map .mapboxgl-ctrl-scale {
+  #map .maplibregl-ctrl-zoom-in,
+  #map .maplibregl-ctrl-zoom-out,
+  #map .maplibregl-ctrl-scale {
     display: none;
   }
-  #map .mapboxgl-ctrl-compass {
+  #map .maplibregl-ctrl-compass {
     border-top: 0 !important;
   }
-  /* Mapbox logo and attribution ride on top of the sheet, up to the medium detent. */
-  #map .mapboxgl-ctrl-bottom-left,
-  #map .mapboxgl-ctrl-bottom-right {
+  /* Attribution and scale ride on top of the sheet, up to the medium detent. */
+  #map .maplibregl-ctrl-bottom-left,
+  #map .maplibregl-ctrl-bottom-right {
     transform: translate3d(0, calc(-1 * min(var(--sheet-visible), 50dvh)), 0);
   }
 }
@@ -2451,8 +2459,8 @@ dialog.keys {
   .layers-btn,
   .lang-btn,
   .layers-pop,
-  #map .gp-util-popup .mapboxgl-popup-content,
-  #map .mapboxgl-ctrl-group {
+  #map .gp-util-popup .maplibregl-popup-content,
+  #map .maplibregl-ctrl-group {
     background: var(--solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -2465,8 +2473,8 @@ dialog.keys {
   .layers-btn,
   .lang-btn,
   .layers-pop,
-  #map .gp-util-popup .mapboxgl-popup-content,
-  #map .mapboxgl-ctrl-group {
+  #map .gp-util-popup .maplibregl-popup-content,
+  #map .maplibregl-ctrl-group {
     background: var(--solid);
     box-shadow: 0 0 0 1px var(--ink2);
   }

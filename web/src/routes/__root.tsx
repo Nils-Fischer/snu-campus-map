@@ -16,8 +16,7 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "preconnect", href: "https://api.mapbox.com", crossOrigin: "anonymous" },
-      { rel: "preconnect", href: "https://events.mapbox.com", crossOrigin: "anonymous" },
+      { rel: "preconnect", href: "https://tiles.openfreemap.org", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: styles },
     ],
   }),

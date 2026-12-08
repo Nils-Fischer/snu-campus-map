@@ -6,8 +6,6 @@ The finished dataset for the map. It is maintained by hand; there is no build st
 | --- | --- |
 | `places.json` | Buildings and spots, including shops and services. One record per line. |
 | `utilities.json` | Campus utility overlays. One record per line. |
-| `mapbox_pois.json` | Snapshot of the Mapbox points of interest on campus (from `scripts/mapbox_pois.py`). |
-| `mapbox_unlinked.json` | Mapbox points of a kind we cover that are not linked to a place, each with the reason. |
 
 ## Check every edit
 
@@ -25,13 +23,12 @@ uv run python scripts/dataset.py check    # must print OK
 - Hours that are not `Closed`, `24 hours` or `HH:MM–HH:MM, …`. Floors that are not `1`, `B1`, `1, 2`, ….
 - Missing or unused photo files in `web/public/photos`.
 - Possible duplicates: two spots in one building with the same or a contained name (Korean or English), or the same phone in the same category. Separate places with similar names are listed in `DISTINCT` in the script.
-- Mapbox links (`mb`) that are used twice, unknown, or more than 150 m away. Each Mapbox café, restaurant, shop, library, gym, stadium, museum, college or campus building marker point must be linked or listed in `mapbox_unlinked.json`. An unlinked point with `"hide": true` is wrong (for example, the place moved or was mislabeled), and the map hides it.
 
 ## Fields
 
-Buildings: `id` (`gwanak:<n>`), `n` (building number, a string), `parts` (wing numbers), `ko`, `en`, `t` (building, complex, residential_building, storage_building, utility_building), `lat`, `lon`, `phone`, `photo`, `mb` (Mapbox feature ID, or list of IDs when a building has multiple Mapbox labels).
+Buildings: `id` (`gwanak:<n>`), `n` (building number, a string), `parts` (wing numbers), `ko`, `en`, `t` (building, complex, residential_building, storage_building, utility_building), `lat`, `lon`, `phone`, `photo`.
 
-Spots: `id`, `n`, `ko`, `en`, `c` (category), `f` (floors), `lat`, `lon`, `phone`, `web`, `wd`/`sa`/`su` (hours on weekdays, Saturday, Sunday and holidays), `vac` (vacation hours), `note`/`noteKo` (hours note in English and Korean), `seats`, `st` (opening status), `photo`, `pa`/`pu` (photo author and link), `mb` (Mapbox feature ID or list of IDs).
+Spots: `id`, `n`, `ko`, `en`, `c` (category), `f` (floors), `lat`, `lon`, `phone`, `web`, `wd`/`sa`/`su` (hours on weekdays, Saturday, Sunday and holidays), `vac` (vacation hours), `note`/`noteKo` (hours note in English and Korean), `seats`, `st` (opening status), `photo`, `pa`/`pu` (photo author and link).
 
 `aka` lists the IDs of records merged into this one. Old links resolve to the kept record; `web/migrations/0004_merge_places.sql` moved stored marks and photos.
 
@@ -59,14 +56,3 @@ Open the Naver Maps place link and confirm the name and location match the campu
 Other entries open a Naver Maps search. Use `naverSearch` to override the default term when another query returns a better match. Check the result name and coordinates against the campus record.
 
 The [Naver Local Search API](https://developers.naver.com/docs/serviceapi/search/local/local.md) returns names, coordinates, and a `link` field that can point to the business website. It has no place ID field.
-
-## Mapbox
-
-`mb` links a building or spot to the Mapbox Standard POI(s) at the same place (a single ID, or an array when a building spans multiple Mapbox labels). A linked place can use coordinates from a more precise source. The map hides Mapbox's icon while our marker shows, and a click on Mapbox's icon opens our place. To refresh the snapshot:
-
-```sh
-uv run python scripts/mapbox_pois.py
-uv run python scripts/dataset.py check
-```
-
-New Mapbox points then fail the check until they are linked or listed in `mapbox_unlinked.json`.

@@ -36,7 +36,6 @@ const en = {
   grabMedium: "Expand panel to full height",
   grabLarge: "Collapse panel",
   mapError: "The map could not load.",
-  mapToken: "The map needs a Mapbox token (VITE_MAPBOX_TOKEN).",
 
   // Filters and Explore
   filterAll: "All",
@@ -324,7 +323,6 @@ const ko: Messages = {
   grabMedium: "패널 전체 화면으로 펼치기",
   grabLarge: "패널 접기",
   mapError: "지도를 불러오지 못했습니다.",
-  mapToken: "지도를 표시하려면 Mapbox 토큰(VITE_MAPBOX_TOKEN)이 필요합니다.",
 
   filterAll: "전체",
   filterTodo: "가 볼 곳",

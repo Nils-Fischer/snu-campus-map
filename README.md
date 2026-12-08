@@ -2,7 +2,7 @@
 
 A personal map of Seoul National University's Gwanak campus, with facility search and a building visit checklist. The website, Gwanak Passport, is in `web/` and runs at https://gwanak-passport.nils-fischer7.workers.dev.
 
-The dataset is in [data/](data/README.md): 230 buildings and 178 spots, linked to Mapbox's points of interest. It is maintained by hand and checked with one script.
+The dataset is in [data/](data/README.md): 230 buildings and 178 spots. It is maintained by hand and checked with one script.
 
 ```sh
 uv run python scripts/dataset.py check
@@ -10,7 +10,7 @@ uv run python scripts/dataset.py check
 
 ## Website
 
-`web/` uses TanStack Start, Solid 2, and Vite+. The campus views are written in ReactiveScript. A Cloudflare Worker renders the site and serves `/api/*`. The site uses Mapbox GL, Better Auth for Google sign-in, prepared SQL against the D1 database `gwanak-passport`, and the R2 bucket `gwanak-passport-photos`.
+`web/` uses TanStack Start, Solid 2, and Vite+. The campus views are written in ReactiveScript. A Cloudflare Worker renders the site and serves `/api/*`. The site uses MapLibre GL with OpenFreeMap tiles (no API key), Better Auth for Google sign-in, prepared SQL against the D1 database `gwanak-passport`, and the R2 bucket `gwanak-passport-photos`.
 
 ```sh
 cd web
@@ -23,7 +23,7 @@ vp run deploy     # build and deploy to Cloudflare
 
 Signed-out visitors keep their visits in the browser. On sign-in, the app merges them into the account. Signed-in users can add photos to a place; the browser resizes each one to WebP (at most 1600 px) before the upload, and only the owner can see or delete it.
 
-`web/.env` holds `VITE_MAPBOX_TOKEN`. `web/.dev.vars` holds the Worker variables for local development:
+`web/.dev.vars` holds the Worker variables for local development:
 
 | Variable | Value |
 | --- | --- |

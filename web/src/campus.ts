@@ -30,7 +30,7 @@ import type { Lang } from "./i18n";
 import { bindKeys, holdKeys, shortcutHelp } from "./keys";
 import type { ShortcutTable } from "./keys";
 import type { CampusMap } from "./map";
-import { standardStyle } from "./map-style";
+import { openFreeMapStyle } from "./map-style";
 import { PhotoStore } from "./photos";
 import { Sheet } from "./sheet";
 import type { Detent } from "./sheet";
@@ -46,7 +46,6 @@ const GRABBER_LABEL = {
   large: "grabLarge",
 } as const satisfies Record<Detent, keyof typeof MESSAGES.en>;
 const EMPTY_PHOTOS: PlacePhotos = { list: [], busy: 0, error: "" };
-const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN;
 // The parts (`data-vt`) a list row shares with the place view.
 const ROW_PARTS = new Set(["title", "ko", "kind", "open"]);
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) =>
@@ -62,10 +61,10 @@ const makeBrowserStores = createClientOnlyFn(() => ({
   photos: new PhotoStore(),
 }));
 // Start the map code and the basemap style downloads before the app mounts.
-const loadMap = createClientOnlyFn(() =>
-  Promise.all([import("./map"), MAPBOX_TOKEN ? standardStyle(MAPBOX_TOKEN) : null]),
-);
-if (!import.meta.env.SSR && MAPBOX_TOKEN) void loadMap();
+const loadMap = createClientOnlyFn(() => Promise.all([import("./map"), openFreeMapStyle()]));
+// A failure here shows later, when the app awaits loadMap() again.
+const warmMap = () => loadMap().catch(() => {});
+if (!import.meta.env.SSR) void warmMap();
 const loadFont = createClientOnlyFn(
   () => import("pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"),
 );
@@ -103,7 +102,7 @@ export function CampusApp(props: {
   const [client, setClient] = createSignal(false);
   const [draftNote, setDraftNote] = createSignal<string>();
   const [shortcuts, setShortcuts] = createSignal<ShortcutTable>([]);
-  const [mapError, setMapError] = createSignal<"" | "load" | "token">(MAPBOX_TOKEN ? "" : "token");
+  const [mapError, setMapError] = createSignal<"" | "load">("");
   const [marks, setMarks] = createStore<Record<string, Mark | undefined>>({});
 
   const place = () => PLACE_BY_ID.get(selected() ?? "");
@@ -1113,33 +1112,30 @@ export function CampusApp(props: {
       if (!signal.aborted) bottomSheet.layout();
     });
     void markStore.sync();
-    if (MAPBOX_TOKEN) {
-      void loadMap()
-        .then(([{ createMap }, standard]) => {
-          if (signal.aborted) return;
-          const initialTarget = pendingFlight;
-          campus = createMap(
-            mapElement,
-            MAPBOX_TOKEN,
-            markStore,
-            mapPadding(),
-            (failed) => setMapError(failed ? "load" : ""),
-            standard,
-            lang(),
-            initialTarget,
-          );
-          if (pendingFlight === initialTarget) pendingFlight = null;
-          campus.onPick((id) => {
-            openPlace(id, { scroll: true, fromMap: true });
-          });
-          campus.onLocateError(() => setBlocked(true));
-          campus.onLocate(setLocation);
-          campus.setUtilities(activeLayers());
-          queueMapUpdate();
-          if (pendingFlight) center(pendingFlight);
-        })
-        .catch(() => setMapError("load"));
-    }
+    void loadMap()
+      .then(([{ createMap }, baseStyle]) => {
+        if (signal.aborted) return;
+        const initialTarget = pendingFlight;
+        campus = createMap(
+          mapElement,
+          markStore,
+          mapPadding(),
+          (failed) => setMapError(failed ? "load" : ""),
+          baseStyle,
+          lang(),
+          initialTarget,
+        );
+        if (pendingFlight === initialTarget) pendingFlight = null;
+        campus.onPick((id) => {
+          openPlace(id, { scroll: true, fromMap: true });
+        });
+        campus.onLocateError(() => setBlocked(true));
+        campus.onLocate(setLocation);
+        campus.setUtilities(activeLayers());
+        queueMapUpdate();
+        if (pendingFlight) center(pendingFlight);
+      })
+      .catch(() => setMapError("load"));
     void loadFont().catch(() => {});
 
     return () => {
@@ -1216,8 +1212,7 @@ export function CampusApp(props: {
         return progress();
       },
       get mapError() {
-        const error = mapError();
-        return error === "load" ? t().mapError : error === "token" ? t().mapToken : "";
+        return mapError() === "load" ? t().mapError : "";
       },
       get grabLabel() {
         return t()[GRABBER_LABEL[detent()]];

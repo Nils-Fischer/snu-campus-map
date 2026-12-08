@@ -81,12 +81,12 @@ export default defineConfig({
     overrides: [
       ...(cloudflareLint.overrides ?? []),
       {
-        // Mapbox expression and feature-state typings reject valid values.
+        // MapLibre expression and feature-state typings reject valid values.
         files: ["src/map.ts"],
         rules: { "quality/no-chained-type-assertions": "off" },
       },
       {
-        // These records hold untrusted JSON (request body, Mapbox feature properties) before parsing.
+        // These records hold untrusted JSON (request body, map feature properties) before parsing.
         files: ["worker/api.ts", "src/map.ts"],
         rules: { "quality/no-unsafe-dictionary-type": "off" },
       },

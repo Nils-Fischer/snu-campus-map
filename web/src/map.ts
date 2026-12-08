@@ -1,19 +1,34 @@
-import mapboxgl from "mapbox-gl";
-import type { ExpressionSpecification, FilterSpecification, MapMouseEvent } from "mapbox-gl";
-import "mapbox-gl/dist/mapbox-gl.css";
+import {
+  GeolocateControl,
+  Map as MapLibreMap,
+  NavigationControl,
+  Popup,
+  ScaleControl,
+  setWorkerUrl,
+} from "maplibre-gl";
+import type {
+  ExpressionSpecification,
+  FilterSpecification,
+  GeoJSONFeatureDiff,
+  GeoJSONSource,
+  MapGeoJSONFeature,
+  MapMouseEvent,
+  MapOptions,
+  PointLike,
+  StyleSpecification,
+} from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import type { Feature, FeatureCollection, Point } from "geojson";
 import {
   GROUP_BY_KEY,
   GROUPS,
   PLACE_BY_ID,
-  HIDDEN_MAPBOX_IDS,
-  PLACE_BY_MAPBOX_ID,
   PLACES,
   buildingByNumber,
   buildingMaki,
   isLandmark,
   isUtilityBuilding,
-  matchMapboxPoi,
   spotMaki,
 } from "./data";
 import type { GroupKey, Place, ViewKey } from "./data";
@@ -23,8 +38,15 @@ import type { OpenCode } from "./checklist";
 import { openStatus } from "./hours";
 import { MESSAGES } from "./i18n";
 import type { Lang } from "./i18n";
-import { CHECK_PATH, GLYPHS } from "./icons";
+import { CHECK_PATH, GLYPHS, MAKI_PATHS } from "./icons";
 import type { GlyphKey } from "./icons";
+import {
+  applyBasemapLanguage,
+  applyBasemapTheme,
+  prepareBasemapStyle,
+  setBasemap3d,
+  setBasemapTransit,
+} from "./basemap";
 import type { MarkStore } from "./store";
 import {
   UTILITIES,
@@ -37,6 +59,9 @@ import {
 import type { Utility, UtilityKind } from "./utilities";
 
 // Frame every place on first load.
+// MapLibre derives its worker URL from import.meta.url, which breaks once Vite pre-bundles or hashes the module.
+setWorkerUrl(workerUrl);
+
 const CAMPUS_BOUNDS: [[number, number], [number, number]] = [
   [Math.min(...PLACES.map((p) => p.mapLon)), Math.min(...PLACES.map((p) => p.mapLat))],
   [Math.max(...PLACES.map((p) => p.mapLon)), Math.max(...PLACES.map((p) => p.mapLat))],
@@ -48,9 +73,11 @@ const MAX_BOUNDS: [[number, number], [number, number]] = [
   [CAMPUS_BOUNDS[1][0] + 0.025, CAMPUS_BOUNDS[1][1] + 0.025],
 ];
 
-// Standard draws its POI labels in DIN Pro; ours match.
-const FONT_MEDIUM = ["DIN Pro Medium", "Arial Unicode MS Regular"];
-const FONT_BOLD = ["DIN Pro Bold", "Arial Unicode MS Bold"];
+// OpenFreeMap ships Noto Sans Regular/Bold; Korean glyphs render locally via Pretendard/system fonts.
+const FONT_MEDIUM = ["Noto Sans Regular"];
+const FONT_BOLD = ["Noto Sans Bold"];
+const LOCAL_CJK_FONT =
+  '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
 
 function hexChannel(v: number): string {
   return Math.max(0, Math.min(255, Math.round(v)))
@@ -109,7 +136,9 @@ const byFamily = (pick: (fam: ExploreFamily) => string): ExpressionSpecification
   [
     "match",
     ["get", "fam"],
-    ...EXPLORE_FAMILIES.flatMap((fam) => [fam, pick(fam)]),
+    EXPLORE_FAMILIES[0],
+    pick(EXPLORE_FAMILIES[0]),
+    ...EXPLORE_FAMILIES.slice(1).flatMap((fam) => [fam, pick(fam)]),
     "#7e90a8",
   ] as ExpressionSpecification;
 
@@ -126,90 +155,38 @@ const groupText = (key: GroupKey, night: boolean) => {
   return night ? tint(base, 0.5) : shade(base, 0.18);
 };
 
-/** A spot's icon from Mapbox's own icon set, coloured by its place group. */
+/** Canvas-rendered circular POI icon IDs for single-category views. */
 function spotIcon(night: boolean): ExpressionSpecification {
-  const maki = ["get", "maki"];
-  const color = byGroup((key) => groupColor(key, night));
-  const visitedColor = byGroup((key) => GROUP_BY_KEY[key].color);
-  // At night Mapbox draws a dark glyph and rim on a light disc.
-  const ink = night ? "#0d0d0d" : "#ffffff";
-  // Mapbox clears "icon-stroke" for circle icons; without it, store icons draw a white fill.
-  const clear = "rgba(0,0,0,0)";
+  const theme = night ? "1" : "0";
   return [
-    "case",
-    ["==", ["get", "v"], 1],
-    // Visited: a white disc with a coloured glyph and rim (uses base colour for contrast on white).
-    [
-      "image",
-      maki,
-      {
-        params: {
-          background: "#ffffff",
-          icon: visitedColor,
-          "background-stroke": visitedColor,
-          "icon-stroke": clear,
-        },
-      },
-    ],
-    [
-      "image",
-      maki,
-      { params: { background: color, icon: ink, "background-stroke": ink, "icon-stroke": clear } },
-    ],
-  ] as unknown as ExpressionSpecification;
+    "concat",
+    "gp-s:",
+    ["get", "group"],
+    ":",
+    ["get", "maki"],
+    ":",
+    ["case", ["==", ["get", "v"], 1], "1", "0"],
+    ":",
+    theme,
+  ] as ExpressionSpecification;
 }
 
-/** Explore icon: Apple Maps-inspired luminous semantic colours (favourites in gold). */
+/** Canvas-rendered circular POI icon IDs for Explore (favourites in gold). */
 function exploreIcon(night: boolean): ExpressionSpecification {
-  const maki = ["get", "maki"];
-  const color = byFamily((fam) =>
-    night ? EXPLORE_PALETTE[fam].iconNight : EXPLORE_PALETTE[fam].icon,
-  );
-  const visitedColor = byFamily((fam) => EXPLORE_PALETTE[fam].icon);
-  const fav = night ? "#ffc93d" : "#f5a600";
-  const favVisited = "#e09600";
-  const ink = night ? "#0d0d0d" : "#ffffff";
-  const clear = "rgba(0,0,0,0)";
+  const theme = night ? "1" : "0";
   return [
-    "case",
-    ["all", ["==", ["get", "fav"], 1], ["==", ["get", "v"], 1]],
-    [
-      "image",
-      maki,
-      {
-        params: {
-          background: "#ffffff",
-          icon: favVisited,
-          "background-stroke": favVisited,
-          "icon-stroke": clear,
-        },
-      },
-    ],
-    ["==", ["get", "fav"], 1],
-    [
-      "image",
-      maki,
-      { params: { background: fav, icon: ink, "background-stroke": ink, "icon-stroke": clear } },
-    ],
-    ["==", ["get", "v"], 1],
-    [
-      "image",
-      maki,
-      {
-        params: {
-          background: "#ffffff",
-          icon: visitedColor,
-          "background-stroke": visitedColor,
-          "icon-stroke": clear,
-        },
-      },
-    ],
-    [
-      "image",
-      maki,
-      { params: { background: color, icon: ink, "background-stroke": ink, "icon-stroke": clear } },
-    ],
-  ] as unknown as ExpressionSpecification;
+    "concat",
+    "gp-e:",
+    ["get", "fam"],
+    ":",
+    ["get", "maki"],
+    ":",
+    ["case", ["==", ["get", "fav"], 1], "1", "0"],
+    ":",
+    ["case", ["==", ["get", "v"], 1], "1", "0"],
+    ":",
+    theme,
+  ] as ExpressionSpecification;
 }
 
 /** Label colours for the day (light mode) and night (dark mode) basemap. */
@@ -233,13 +210,14 @@ const byGroup = (pick: (key: GroupKey) => string): ExpressionSpecification =>
   [
     "match",
     ["get", "group"],
-    ...GROUPS.flatMap((g) => [g.key, pick(g.key)]),
+    GROUPS[0].key,
+    pick(GROUPS[0].key),
+    ...GROUPS.slice(1).flatMap((g) => [g.key, pick(g.key)]),
     "#555",
   ] as ExpressionSpecification;
 
 // ---------- marker images ----------
-// Spot icons come from Mapbox's own icon set (the style's sprite). These are the extras:
-// small dots and building number plates. Drawn once at 2×.
+// Spot/Explore circular pins, small dots, and building number plates, drawn at 2×.
 const PR = 2;
 
 function draw(w: number, h: number, paint: (ctx: CanvasRenderingContext2D) => void) {
@@ -264,9 +242,9 @@ function tick(ctx: CanvasRenderingContext2D, cx: number, cy: number, size: numbe
   ctx.restore();
 }
 
-function drawGlyph(
+function drawPath(
   ctx: CanvasRenderingContext2D,
-  key: GlyphKey,
+  path: string,
   cx: number,
   cy: number,
   size: number,
@@ -275,15 +253,100 @@ function drawGlyph(
   ctx.translate(cx - size / 2, cy - size / 2);
   ctx.scale(size / 15, size / 15);
   // oxlint-disable-next-line unicorn/no-array-fill-with-reference-type -- CanvasRenderingContext2D.fill(Path2D), not Array.prototype.fill
-  ctx.fill(new Path2D(GLYPHS[key]));
+  ctx.fill(new Path2D(path));
   ctx.restore();
 }
 
-function addImages(map: mapboxgl.Map) {
+function drawGlyph(
+  ctx: CanvasRenderingContext2D,
+  key: GlyphKey,
+  cx: number,
+  cy: number,
+  size: number,
+) {
+  drawPath(ctx, GLYPHS[key], cx, cy, size);
+}
+
+/** Circular Maki badge matching Mapbox Standard's POI marker proportions. */
+function drawPinBadge(maki: string, background: string, ink: string, stroke: string) {
+  const path = MAKI_PATHS[maki] ?? MAKI_PATHS.marker;
+  return draw(22, 22, (ctx) => {
+    ctx.beginPath();
+    ctx.arc(11, 11, 9.2, 0, Math.PI * 2);
+    ctx.fillStyle = background;
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+    ctx.fillStyle = ink;
+    drawPath(ctx, path, 11, 11, 11);
+  });
+}
+
+function resolvePinStyle(
+  id: string,
+): { maki: string; bg: string; ink: string; stroke: string } | null {
+  const parts = id.split(":");
+  if (parts[0] === "gp-s" && parts.length === 5) {
+    const group = parts[1] as GroupKey;
+    const maki = parts[2];
+    const visited = parts[3] === "1";
+    const night = parts[4] === "1";
+    if (!Object.hasOwn(GROUP_BY_KEY, group)) return null;
+    if (visited) {
+      const c = GROUP_BY_KEY[group].color;
+      return { maki, bg: "#ffffff", ink: c, stroke: c };
+    }
+    const ink = night ? "#0d0d0d" : "#ffffff";
+    return { maki, bg: groupColor(group, night), ink, stroke: ink };
+  }
+  if (parts[0] === "gp-e" && parts.length === 6) {
+    const fam = parts[1] as ExploreFamily;
+    const maki = parts[2];
+    const fav = parts[3] === "1";
+    const visited = parts[4] === "1";
+    const night = parts[5] === "1";
+    if (!Object.hasOwn(EXPLORE_PALETTE, fam)) return null;
+    const ink = night ? "#0d0d0d" : "#ffffff";
+    if (fav && visited) return { maki, bg: "#ffffff", ink: "#e09600", stroke: "#e09600" };
+    if (fav) return { maki, bg: night ? "#ffc93d" : "#f5a600", ink, stroke: ink };
+    if (visited) {
+      const c = EXPLORE_PALETTE[fam].icon;
+      return { maki, bg: "#ffffff", ink: c, stroke: c };
+    }
+    const bg = night ? EXPLORE_PALETTE[fam].iconNight : EXPLORE_PALETTE[fam].icon;
+    return { maki, bg, ink, stroke: ink };
+  }
+  return null;
+}
+
+function ensurePinImage(map: MapLibreMap, id: string): boolean {
+  if (map.hasImage(id)) return true;
+  const spec = resolvePinStyle(id);
+  if (!spec) return false;
+  map.addImage(id, drawPinBadge(spec.maki, spec.bg, spec.ink, spec.stroke), { pixelRatio: PR });
+  return true;
+}
+
+function prewarmPinImages(map: MapLibreMap, night: boolean) {
+  const theme = night ? "1" : "0";
+  const seen = new Set<string>();
+  for (const p of PLACES) {
+    const maki = p.kind === "building" ? buildingMaki(p) : spotMaki(p);
+    const fam = exploreFamily(p);
+    for (const v of ["0", "1"] as const) {
+      seen.add(`gp-e:${fam}:${maki}:0:${v}:${theme}`);
+      if (p.kind === "spot") seen.add(`gp-s:${p.group}:${maki}:${v}:${theme}`);
+    }
+  }
+  for (const id of seen) ensurePinImage(map, id);
+}
+
+function addImages(map: MapLibreMap, night: boolean) {
   const add = (
     id: string,
     data: ImageData,
-    options: Parameters<mapboxgl.Map["addImage"]>[2] = {},
+    options: Parameters<MapLibreMap["addImage"]>[2] = {},
   ) => {
     if (!map.hasImage(id)) map.addImage(id, data, { pixelRatio: PR, ...options });
   };
@@ -386,9 +449,11 @@ function addImages(map: mapboxgl.Map) {
       content: [15.5 * PR, 3 * PR, 27 * PR, 17 * PR],
     },
   );
+
+  prewarmPinImages(map, night);
 }
 
-function addUtilityImages(map: mapboxgl.Map) {
+function addUtilityImages(map: MapLibreMap) {
   // Utility overlays: compact rounded-square badges distinct from circular place markers.
   for (const layer of UTILITY_LAYERS) {
     const id = `gp-util-${layer.kind}`;
@@ -452,9 +517,6 @@ const INTERACTIVE = [
   "gp-dots",
 ];
 
-// Mapbox's own points of interest. Many are our places too (`mb` in the dataset).
-const POI = { featuresetId: "poi", importId: "basemap" } as const;
-
 /** Each place label's text, with the name in the language. Features carry both names. */
 function textFields(lang: Lang): Record<string, ExpressionSpecification> {
   const name: ExpressionSpecification = ["get", lang === "ko" ? "name_ko" : "name_en"];
@@ -479,12 +541,11 @@ function textFields(lang: Lang): Record<string, ExpressionSpecification> {
 
 export function createMap(
   container: HTMLElement,
-  token: string,
   store: MarkStore,
   inset: Padding,
   onLoadError: (failed: boolean) => void,
-  /** The Standard style JSON, if it was fetched ahead. */
-  standard: mapboxgl.StyleSpecification | null = null,
+  /** The OpenFreeMap style JSON, fetched ahead in parallel with the map code. */
+  baseStyle: StyleSpecification,
   initialLang: Lang = "en",
   /** Direct place URL landing target; initializes the camera directly instead of fitting campus bounds first. */
   initialPlaceId?: string | null,
@@ -492,7 +553,7 @@ export function createMap(
   let lang = initialLang;
   const initialPlace = initialPlaceId ? PLACE_BY_ID.get(initialPlaceId) : undefined;
   const initialCamera: Partial<
-    Pick<mapboxgl.MapOptions, "center" | "zoom" | "bounds" | "fitBoundsOptions">
+    Pick<MapOptions, "center" | "zoom" | "bounds" | "fitBoundsOptions">
   > = initialPlace
     ? {
         center: [initialPlace.mapLon, initialPlace.mapLat],
@@ -510,42 +571,28 @@ export function createMap(
         },
       };
 
-  const map = new mapboxgl.Map({
+  const preparedStyle = prepareBasemapStyle(baseStyle, {
+    night: dark.matches,
+    lang,
+    showTransit: true,
+    show3d: false,
+  });
+
+  const map = new MapLibreMap({
     container,
-    accessToken: token,
-    // The basemap's own labels (streets, Mapbox points of interest) in the app's language.
-    language: lang,
-    // Standard as an import, so that our own layers can use its icon set (the sprite). With
-    // the same sprite URL as the import, the icon set downloads once.
-    style: {
-      version: 8,
-      sprite:
-        (typeof standard?.sprite === "string" && standard.sprite) ||
-        "mapbox://sprites/mapbox/standard",
-      glyphs: "mapbox://fonts/mapbox/{fontstack}/{range}.pbf",
-      imports: [
-        {
-          id: "basemap",
-          url: "mapbox://styles/mapbox/standard",
-          ...(standard ? { data: standard } : {}),
-          // Defer heavy 3D objects until after the initial viewport renders.
-          config: { lightPreset: dark.matches ? "night" : "day", show3dObjects: false },
-        },
-      ],
-      sources: {},
-      layers: [],
-    },
+    style: preparedStyle,
+    localIdeographFontFamily: LOCAL_CJK_FONT,
+    attributionControl: { compact: true },
     ...initialCamera,
     maxBounds: MAX_BOUNDS,
     pitch: 30,
     hash: false,
   });
   if (initialPlace) map.setPadding(inset);
-  map.addControl(new mapboxgl.NavigationControl({ visualizePitch: true }), "top-right");
-  const geolocate = new mapboxgl.GeolocateControl({
+  map.addControl(new NavigationControl({ visualizePitch: true }), "top-right");
+  const geolocate = new GeolocateControl({
     positionOptions: { enableHighAccuracy: true },
     trackUserLocation: true,
-    showUserHeading: true,
   });
   map.addControl(geolocate, "top-right");
   let destroyed = false;
@@ -553,20 +600,21 @@ export function createMap(
   function mountScale() {
     if (scaleMounted || destroyed) return;
     scaleMounted = true;
-    map.addControl(new mapboxgl.ScaleControl({ unit: "metric" }), "bottom-right");
+    map.addControl(new ScaleControl({ unit: "metric" }), "bottom-right");
   }
   let idleCallbackId: number | undefined;
   let idleTimeoutId: ReturnType<typeof setTimeout> | undefined;
   map.on("error", () => {
     if (!map.getSource("places")) onLoadError(true);
   });
+  map.on("styleimagemissing", (e) => {
+    ensurePinImage(map, e.id);
+  });
 
   let pick: (id: string) => void = () => {};
   let locate: (lat: number, lon: number) => void = () => {};
   let locateError: () => void = () => {};
-  geolocate.on("geolocate", (e: GeolocationPosition) =>
-    locate(e.coords.latitude, e.coords.longitude),
-  );
+  geolocate.on("geolocate", (e) => locate(e.coords.latitude, e.coords.longitude));
   geolocate.on("error", () => locateError());
 
   let group: ViewKey = "all";
@@ -575,7 +623,7 @@ export function createMap(
   let filtered = false;
   let openState: ReadonlyMap<string, OpenCode> = new Map();
   let activeUtilities: ReadonlySet<UtilityKind> = new Set();
-  let utilityPopup: mapboxgl.Popup | null = null;
+  let utilityPopup: Popup | null = null;
 
   function utilityFeatures(): FeatureCollection<Point> {
     if (!activeUtilities.size) return { type: "FeatureCollection", features: [] };
@@ -666,7 +714,7 @@ export function createMap(
       root.append(action);
     }
 
-    utilityPopup = new mapboxgl.Popup({
+    utilityPopup = new Popup({
       closeButton: true,
       closeOnClick: true,
       maxWidth: "260px",
@@ -681,7 +729,7 @@ export function createMap(
     });
   }
 
-  function feature(p: Place): Feature<Point> {
+  function featureProperties(p: Place): Record<string, string | number> {
     const mark = store.get(p.id);
     const fav = mark.s ? 1 : 0;
     const open = openState.get(p.id) ?? 0;
@@ -689,31 +737,35 @@ export function createMap(
     const explore = group === "all" ? 1 : 0;
     const pin = p.kind === "spot" || landmark || fav || filtered ? 1 : 0;
     return {
+      id: p.id,
+      kind: p.kind,
+      group: p.group,
+      fam: exploreFamily(p),
+      glyph: p.glyph,
+      maki: p.kind === "building" ? buildingMaki(p) : spotMaki(p),
+      n: p.n ?? "",
+      name_en: p.en || p.ko || p.id,
+      name_ko: p.ko || p.en || p.id,
+      util: isUtilityBuilding(p) ? 1 : 0,
+      v: mark.v ? 1 : 0,
+      fav,
+      open,
+      pin,
+      rank: exploreRank(p, mark, open),
+      e: explore,
+      f: filtered ? 1 : 0,
+      a: explore || p.group === group ? 1 : 0,
+      s: shown.has(p.id) ? 1 : 0,
+      sel: p.id === selected ? 1 : 0,
+    };
+  }
+
+  function feature(p: Place): Feature<Point> {
+    return {
       type: "Feature",
       id: p.id,
       geometry: { type: "Point", coordinates: [p.mapLon, p.mapLat] },
-      properties: {
-        id: p.id,
-        kind: p.kind,
-        group: p.group,
-        fam: exploreFamily(p),
-        glyph: p.glyph,
-        maki: p.kind === "building" ? buildingMaki(p) : spotMaki(p),
-        n: p.n ?? "",
-        name_en: p.en || p.ko || p.id,
-        name_ko: p.ko || p.en || p.id,
-        util: isUtilityBuilding(p) ? 1 : 0,
-        v: mark.v ? 1 : 0,
-        fav,
-        open,
-        pin,
-        rank: exploreRank(p, mark, open),
-        e: explore,
-        f: filtered ? 1 : 0,
-        a: explore || p.group === group ? 1 : 0,
-        s: shown.has(p.id) ? 1 : 0,
-        sel: p.id === selected ? 1 : 0,
-      },
+      properties: featureProperties(p),
     };
   }
 
@@ -745,45 +797,17 @@ export function createMap(
     });
   }
 
-  // Always hide Mapbox's own POIs for places in our dataset so our layers control visibility
-  // and visual hierarchy in both Explore and category views (without basemap clutter popping
-  // back at full size when filtering by category). Also remember fallback-matched Mapbox IDs
-  // so rotated IDs stay hidden across style reloads.
-  const dynamicPoiIds = new Set<number>();
-  function setPoiHidden(id: number, hide: boolean) {
-    // The typings ask for a whole TargetFeature, but Mapbox reads only `id` and `target`.
-    const poi = { id, target: POI } as unknown as Parameters<typeof map.setFeatureState>[0];
-    map.setFeatureState(poi, { hide });
-  }
-
-  // Standard takes the language from the map's `language` option. A Standard version with a
-  // `language` config option also gets it there.
-  function setBasemapLanguage() {
-    const schema = (standard as { schema?: Record<string, unknown> } | null)?.schema;
-    if (!schema || !Object.hasOwn(schema, "language")) return;
-    try {
-      map.setConfigProperty("basemap", "language", lang);
-    } catch {
-      // The map option already set the language.
-    }
-  }
-
   map.on("style.load", () => {
     onLoadError(false);
-    setBasemapLanguage();
+    setBasemapTransit(map, group === "all" && !filtered);
+
     const fields = textFields(lang);
-    addImages(map);
+    addImages(map, dark.matches);
     const data: FeatureCollection<Point> = {
       type: "FeatureCollection",
       features: PLACES.map(feature),
     };
-    map.addSource("places", { type: "geojson", data, dynamic: true });
-    for (const id of PLACE_BY_MAPBOX_ID.keys()) setPoiHidden(id, true);
-    for (const id of dynamicPoiIds) setPoiHidden(id, true);
-    for (const id of HIDDEN_MAPBOX_IDS) setPoiHidden(id, true);
-    // Keep basemap POI labels only in the unfiltered Explore overview; in category or filtered
-    // views they compete visually with the matching places.
-    map.setConfigProperty("basemap", "showPointOfInterestLabels", group === "all" && !filtered);
+    map.addSource("places", { type: "geojson", data, promoteId: "id" });
 
     const active: ExpressionSpecification = ["==", ["get", "a"], 1];
     const explore: ExpressionSpecification = ["==", ["get", "e"], 1];
@@ -800,7 +824,6 @@ export function createMap(
       "text-halo-color": colors.halo,
       "text-halo-width": 1.3,
       "text-halo-blur": 0.2,
-      "text-emissive-strength": 1,
     } as const;
 
     // 1. Dots: fallback under active markers, and subtle close-up dots for other spots (unfiltered).
@@ -808,7 +831,6 @@ export function createMap(
       id: "gp-dots",
       type: "symbol",
       source: "places",
-      slot: "top",
       filter: [
         "all",
         [
@@ -858,7 +880,6 @@ export function createMap(
             0.75,
           ],
         ],
-        "icon-emissive-strength": 1,
       },
     });
 
@@ -868,7 +889,6 @@ export function createMap(
       id: "gp-explore-buildings",
       type: "symbol",
       source: "places",
-      slot: "top",
       minzoom: 16.4,
       filter: [
         "all",
@@ -908,7 +928,6 @@ export function createMap(
       id: "gp-names",
       type: "symbol",
       source: "places",
-      slot: "top",
       minzoom: 16.4,
       filter: [
         "all",
@@ -936,7 +955,6 @@ export function createMap(
       id: "gp-spots",
       type: "symbol",
       source: "places",
-      slot: "top",
       filter: [
         "all",
         ["!", explore],
@@ -978,7 +996,6 @@ export function createMap(
       paint: {
         "text-color": ["case", visited, colors.muted, labelColor],
         ...halo,
-        "icon-emissive-strength": 1,
       },
     });
 
@@ -989,7 +1006,6 @@ export function createMap(
       id: "gp-explore-pois",
       type: "symbol",
       source: "places",
-      slot: "top",
       filter: ["all", explore, shownExp, pinExp, notSelected] as FilterSpecification,
       layout: {
         "icon-image": exploreIcon(dark.matches),
@@ -1018,7 +1034,6 @@ export function createMap(
       paint: {
         "text-color": ["case", favExp, colors.fav, visited, colors.muted, colors.exploreLabel],
         ...halo,
-        "icon-emissive-strength": 1,
       },
     });
 
@@ -1027,7 +1042,6 @@ export function createMap(
       id: "gp-plates",
       type: "symbol",
       source: "places",
-      slot: "top",
       filter: [
         "all",
         ["!", explore],
@@ -1048,8 +1062,6 @@ export function createMap(
       },
       paint: {
         "text-color": ["case", visited, GROUP_BY_KEY.b.color, "#ffffff"],
-        "text-emissive-strength": 1,
-        "icon-emissive-strength": 1,
       },
     });
 
@@ -1061,7 +1073,6 @@ export function createMap(
       id: "gp-selected",
       type: "symbol",
       source: "places",
-      slot: "top",
       filter: ["==", ["get", "sel"], 1],
       layout: {
         "text-field": fields["gp-selected"],
@@ -1076,7 +1087,6 @@ export function createMap(
         "text-color": colors.selected,
         "text-halo-color": colors.haloStrong,
         "text-halo-width": 2,
-        "text-emissive-strength": 1,
       },
     });
   });
@@ -1092,15 +1102,11 @@ export function createMap(
         id: "gp-utilities",
         type: "symbol",
         source: "utilities",
-        slot: "top",
         layout: {
           "icon-image": ["concat", "gp-util-", ["get", "kind"]],
           "icon-size": ["interpolate", ["linear"], ["zoom"], 14, 0.78, 16, 0.95, 18, 1.08],
           "icon-allow-overlap": true,
           "icon-padding": 1,
-        },
-        paint: {
-          "icon-emissive-strength": 1,
         },
       },
       map.getLayer("gp-selected") ? "gp-selected" : undefined,
@@ -1113,7 +1119,7 @@ export function createMap(
     const enableDeferred = () => {
       if (destroyed) return;
       ensureUtilitiesLayer();
-      map.setConfigProperty("basemap", "show3dObjects", true);
+      setBasemap3d(map, true);
     };
     if (typeof requestIdleCallback === "function") {
       idleCallbackId = requestIdleCallback(enableDeferred, { timeout: 1500 });
@@ -1122,11 +1128,12 @@ export function createMap(
     }
   });
 
-  // Follow the system appearance: the night basemap and light label text in dark mode.
+  // Follow the system appearance: update basemap and overlay colours in place without reloading tiles.
   const applyTheme = () => {
     const night = dark.matches;
     const colors = palette(night);
-    map.setConfigProperty("basemap", "lightPreset", night ? "night" : "day");
+    applyBasemapTheme(map, night);
+    prewarmPinImages(map, night);
     const place = selectedPlace();
     if (place) callout.recolor(calloutColors(place));
     if (!map.getLayer("gp-names")) return;
@@ -1155,77 +1162,20 @@ export function createMap(
   };
   dark.addEventListener("change", applyTheme);
 
-  function isVisible(hit: mapboxgl.MapboxGeoJSONFeature) {
-    if (hit.layer?.id === "gp-explore-buildings") return map.getZoom() >= 16.4;
-    if (hit.layer?.id !== "gp-dots") return true;
+  function isVisible(hit: MapGeoJSONFeature) {
+    if (hit.layer.id === "gp-explore-buildings") return map.getZoom() >= 16.4;
+    if (hit.layer.id !== "gp-dots") return true;
     return (hit.properties?.e === 0 && hit.properties?.a === 1) || map.getZoom() > 16.4;
   }
 
-  // Cache runtime fallback resolutions per Mapbox feature ID.
-  const poiFallbackCache = new Map<number, Place | null>();
-  function poiNumericId(feature: mapboxgl.TargetFeature | undefined): number | undefined {
-    const rawId = feature?.id;
-    if (rawId === undefined) return undefined;
-    const id = Number(rawId);
-    return Number.isFinite(id) ? id : undefined;
-  }
-  function resolvePoiFeature(
-    feature: mapboxgl.TargetFeature | undefined,
-    fallbackLngLat: mapboxgl.LngLat,
-  ): Place | undefined {
-    const validId = poiNumericId(feature);
-    if (validId !== undefined) {
-      const exact = PLACE_BY_MAPBOX_ID.get(validId);
-      if (exact) return exact;
-      if (poiFallbackCache.has(validId)) return poiFallbackCache.get(validId) ?? undefined;
-    }
-    const props = (feature?.properties ?? {}) as Record<string, unknown>;
-    const names = [props.name, props.name_en, props.name_ko].filter(
-      (v): v is string => typeof v === "string" && v.length > 0,
-    );
-    const geom = feature?.geometry;
-    const [lon, lat] =
-      geom?.type === "Point"
-        ? (geom.coordinates as [number, number])
-        : [fallbackLngLat.lng, fallbackLngLat.lat];
-    const matched = matchMapboxPoi({
-      id: validId,
-      names,
-      lat,
-      lon,
-      class: typeof props.class === "string" ? props.class : undefined,
-      maki: typeof props.maki === "string" ? props.maki : undefined,
-    });
-    if (validId !== undefined) poiFallbackCache.set(validId, matched ?? null);
-    return matched;
-  }
-  function rememberDynamicPoi(feature: mapboxgl.TargetFeature) {
-    const validId = poiNumericId(feature);
-    if (validId === undefined || PLACE_BY_MAPBOX_ID.has(validId)) return;
-    dynamicPoiIds.add(validId);
-    setPoiHidden(validId, true);
-  }
-  function ownHitAt(
-    geometry: mapboxgl.PointLike | [mapboxgl.PointLike, mapboxgl.PointLike],
-  ): string | undefined {
+  function ownHitAt(geometry: PointLike | [PointLike, PointLike]): string | undefined {
     const hits = map.queryRenderedFeatures(geometry, { layers: INTERACTIVE }).filter(isVisible);
     const score = (f: (typeof hits)[number]) =>
-      INTERACTIVE.indexOf(f.layer?.id ?? "") - (f.properties?.a === 1 ? 10 : 0);
+      INTERACTIVE.indexOf(f.layer.id) - (f.properties?.a === 1 ? 10 : 0);
     return hits.sort((a, b) => score(a) - score(b))[0]?.properties?.id as string | undefined;
   }
-  function poiHitAt(
-    e: MapMouseEvent,
-  ): { place: Place; feature: mapboxgl.TargetFeature } | undefined {
-    for (const feature of map.queryRenderedFeatures(e.point, { target: POI })) {
-      const place = resolvePoiFeature(feature, e.lngLat);
-      if (place) return { place, feature };
-    }
-    return undefined;
-  }
 
-  function utilityHitAt(
-    geometry: mapboxgl.PointLike | [mapboxgl.PointLike, mapboxgl.PointLike],
-  ): Utility | undefined {
+  function utilityHitAt(geometry: PointLike | [PointLike, PointLike]): Utility | undefined {
     if (!activeUtilities.size || !map.getLayer("gp-utilities")) return undefined;
     const hit = map.queryRenderedFeatures(geometry, { layers: ["gp-utilities"] })[0];
     const id: unknown = hit?.properties?.id;
@@ -1233,7 +1183,7 @@ export function createMap(
   }
 
   // Click and hover share the same point priority: exact own marker -> exact utility marker ->
-  // exact basemap POI -> (click only) 6 px tolerance around own/utility markers.
+  // (click only) 6 px tolerance around own/utility markers.
   map.on("click", (e: MapMouseEvent) => {
     if (!map.getSource("places")) return;
     const exactOwn = ownHitAt(e.point);
@@ -1245,13 +1195,6 @@ export function createMap(
     const exactUtility = utilityHitAt(e.point);
     if (exactUtility) {
       openUtilityPopup(exactUtility);
-      return;
-    }
-    const poi = poiHitAt(e);
-    if (poi) {
-      closeUtilityPopup();
-      rememberDynamicPoi(poi.feature);
-      pick(poi.place.id);
       return;
     }
     const box: [[number, number], [number, number]] = [
@@ -1271,8 +1214,7 @@ export function createMap(
   // Derive hover cursor directly from rendered features at the pointer, avoiding stale leave state.
   map.on("mousemove", (e: MapMouseEvent) => {
     if (!map.getSource("places") || e.originalEvent.buttons) return;
-    map.getCanvas().style.cursor =
-      ownHitAt(e.point) || utilityHitAt(e.point) || poiHitAt(e) ? "pointer" : "";
+    map.getCanvas().style.cursor = ownHitAt(e.point) || utilityHitAt(e.point) ? "pointer" : "";
   });
   const clearCursor = () => {
     map.getCanvas().style.cursor = "";
@@ -1296,7 +1238,7 @@ export function createMap(
         !changedIds.length
       )
         return;
-      const source = map.getSource<mapboxgl.GeoJSONSource>("places");
+      const source = map.getSource<GeoJSONSource>("places");
       const changes = new Set(changedIds);
       if (source) {
         if (g !== group) {
@@ -1324,7 +1266,7 @@ export function createMap(
         }
       }
       const exploreChanged = (group === "all") !== (g === "all");
-      const showBasemapPoisChanged =
+      const showBasemapTransitChanged =
         (group === "all" && !filtered) !== (g === "all" && !nextFiltered);
       group = g;
       shown = ids;
@@ -1332,21 +1274,26 @@ export function createMap(
       filtered = nextFiltered;
       openState = nextOpen;
       if (map.getLayer("gp-spots")) {
-        if (showBasemapPoisChanged) {
-          map.setConfigProperty(
-            "basemap",
-            "showPointOfInterestLabels",
-            group === "all" && !filtered,
-          );
-        }
+        if (showBasemapTransitChanged) setBasemapTransit(map, group === "all" && !filtered);
         if (filteredChanged) {
           map.setLayoutProperty("gp-spots", "icon-allow-overlap", filtered);
           map.setLayoutProperty("gp-explore-pois", "text-optional", filtered);
         }
       }
       if (source && changes.size) {
-        const places = [...changes].flatMap((id) => PLACE_BY_ID.get(id) ?? []);
-        source.updateData({ type: "FeatureCollection", features: places.map(feature) });
+        const update: GeoJSONFeatureDiff[] = [...changes].flatMap((id) => {
+          const place = PLACE_BY_ID.get(id);
+          if (!place) return [];
+          return [
+            {
+              id: place.id,
+              addOrUpdateProperties: Object.entries(featureProperties(place)).map(
+                ([key, value]) => ({ key, value }),
+              ),
+            },
+          ];
+        });
+        void source.updateData({ update });
       }
       if (selectionChanged || (selected && exploreChanged)) showSelected();
       else if (selected && changes.has(selected)) {
@@ -1357,8 +1304,7 @@ export function createMap(
     setLanguage(next) {
       if (next === lang) return;
       lang = next;
-      map.setLanguage(lang);
-      setBasemapLanguage();
+      applyBasemapLanguage(map, lang);
       if (map.getLayer("gp-selected"))
         for (const [id, field] of Object.entries(textFields(lang)))
           map.setLayoutProperty(id, "text-field", field);
@@ -1368,8 +1314,8 @@ export function createMap(
       activeUtilities = new Set(activeKinds);
       closeUtilityPopup();
       if (activeUtilities.size) ensureUtilitiesLayer();
-      const source = map.getSource<mapboxgl.GeoJSONSource>("utilities");
-      if (source) source.setData(utilityFeatures());
+      const source = map.getSource<GeoJSONSource>("utilities");
+      if (source) void source.setData(utilityFeatures());
     },
     flyTo(id, padding) {
       const place = PLACE_BY_ID.get(id);
