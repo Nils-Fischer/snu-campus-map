@@ -3,6 +3,8 @@ import { betterAuth } from "better-auth";
 export interface Env {
   DB: D1Database;
   PHOTOS: R2Bucket;
+  /** The same bucket as PHOTOS. Basemap tiles live under tiles/. */
+  TILES: R2Bucket;
   BETTER_AUTH_SECRET: string;
   BETTER_AUTH_URL?: string;
   GOOGLE_CLIENT_ID: string;

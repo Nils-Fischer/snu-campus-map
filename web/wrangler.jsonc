@@ -6,9 +6,10 @@
   // Better Auth uses AsyncLocalStorage from node:async_hooks.
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
-  "triggers": { "crons": ["0 21-23,0-11 * * *"] },
+  // Hourly menus (worker/menus.ts), and weekly basemap tiles (worker/tiles.ts).
+  "triggers": { "crons": ["0 21-23,0-11 * * *", "0 18 * * SUN"] },
   "assets": {
-    "run_worker_first": ["/api/*"],
+    "run_worker_first": ["/api/*", "/tiles/*"],
   },
   "d1_databases": [
     {
@@ -18,6 +19,10 @@
       "migrations_dir": "migrations",
     },
   ],
-  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "gwanak-passport-photos" }],
+  // One bucket: user photos, and basemap tiles under tiles/.
+  "r2_buckets": [
+    { "binding": "PHOTOS", "bucket_name": "gwanak-passport-photos" },
+    { "binding": "TILES", "bucket_name": "gwanak-passport-photos" },
+  ],
   "observability": { "enabled": true },
 }

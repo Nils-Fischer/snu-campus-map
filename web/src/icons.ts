@@ -63,6 +63,12 @@ export const MAKI_PATHS: Readonly<Record<string, string>> = {
 };
 
 /** A tick in the same 15 × 15 box, drawn as a stroke. */
+/** Bus and train fronts on a 15-unit grid. Inner shapes are holes under an even-odd fill. */
+export const TRANSIT_PATHS = {
+  bus: "M4 1.5h7A1.5 1.5 0 0 1 12.5 3v8.5h-10V3A1.5 1.5 0 0 1 4 1.5ZM3.8 3.6h7.4v3.6H3.8ZM4.4 8.8h1.4v1.4H4.4ZM9.2 8.8h1.4v1.4H9.2ZM3.2 12h2.2v1.6H3.2ZM9.6 12h2.2v1.6H9.6Z",
+  rail: "M4.5 1h6A2.5 2.5 0 0 1 13 3.5V10a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 2 10V3.5A2.5 2.5 0 0 1 4.5 1ZM3.8 3.2h7.4v3.4H3.8ZM4.3 8.2h1.6v1.6H4.3ZM9.1 8.2h1.6v1.6H9.1ZM4.6 12h1.6l-1.3 2.2H3.3ZM8.8 12h1.6l1.3 2.2h-1.6Z",
+} as const;
+
 export const CHECK_PATH = "M3.4 7.9 6.2 10.6 11.6 4.6";
 export const STAR_PATH =
   "M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z";

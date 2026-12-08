@@ -15,12 +15,12 @@ import type {
   MapMouseEvent,
   MapOptions,
   PointLike,
-  StyleSpecification,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import type { Feature, FeatureCollection, Point } from "geojson";
 import {
+  CAMPUS_BOUNDS,
   GROUP_BY_KEY,
   GROUPS,
   PLACE_BY_ID,
@@ -38,15 +38,17 @@ import type { OpenCode } from "./checklist";
 import { openStatus } from "./hours";
 import { MESSAGES } from "./i18n";
 import type { Lang } from "./i18n";
-import { CHECK_PATH, GLYPHS, MAKI_PATHS } from "./icons";
+import { CHECK_PATH, GLYPHS, MAKI_PATHS, TRANSIT_PATHS } from "./icons";
 import type { GlyphKey } from "./icons";
 import {
+  TRANSIT_ICONS,
   applyBasemapLanguage,
   applyBasemapTheme,
-  prepareBasemapStyle,
+  basemapStyle,
   setBasemap3d,
   setBasemapTransit,
 } from "./basemap";
+import { TILE_BOUNDS } from "./tiles";
 import type { MarkStore } from "./store";
 import {
   UTILITIES,
@@ -58,22 +60,10 @@ import {
 } from "./utilities";
 import type { Utility, UtilityKind } from "./utilities";
 
-// Frame every place on first load.
 // MapLibre derives its worker URL from import.meta.url, which breaks once Vite pre-bundles or hashes the module.
 setWorkerUrl(workerUrl);
 
-const CAMPUS_BOUNDS: [[number, number], [number, number]] = [
-  [Math.min(...PLACES.map((p) => p.mapLon)), Math.min(...PLACES.map((p) => p.mapLat))],
-  [Math.max(...PLACES.map((p) => p.mapLon)), Math.max(...PLACES.map((p) => p.mapLat))],
-];
-
-// Generous pan boundary (~2.5 km around Gwanak campus) to prevent wasted off-campus tile fetches.
-const MAX_BOUNDS: [[number, number], [number, number]] = [
-  [CAMPUS_BOUNDS[0][0] - 0.025, CAMPUS_BOUNDS[0][1] - 0.025],
-  [CAMPUS_BOUNDS[1][0] + 0.025, CAMPUS_BOUNDS[1][1] + 0.025],
-];
-
-// OpenFreeMap ships Noto Sans Regular/Bold; Korean glyphs render locally via Pretendard/system fonts.
+// public/fonts has Noto Sans Regular/Bold/Italic; Korean glyphs render locally via Pretendard/system fonts.
 const FONT_MEDIUM = ["Noto Sans Regular"];
 const FONT_BOLD = ["Noto Sans Bold"];
 const LOCAL_CJK_FONT =
@@ -450,6 +440,28 @@ function addImages(map: MapLibreMap, night: boolean) {
     },
   );
 
+  // Basemap transit stops: a small blue badge, in place of a sprite.
+  const transit = (path: string) =>
+    draw(16, 16, (ctx) => {
+      ctx.beginPath();
+      ctx.roundRect(1, 1, 14, 14, 4);
+      ctx.fillStyle = "#3f78b5";
+      ctx.fill();
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = "#fff";
+      ctx.stroke();
+      ctx.save();
+      ctx.translate(3, 3);
+      ctx.scale(10 / 15, 10 / 15);
+      ctx.fillStyle = "#fff";
+      // Windows and lamps are holes in the vehicle, so the fill is even-odd.
+      // oxlint-disable-next-line unicorn/no-array-fill-with-reference-type -- CanvasRenderingContext2D.fill(Path2D), not Array.prototype.fill
+      ctx.fill(new Path2D(path), "evenodd");
+      ctx.restore();
+    });
+  add(TRANSIT_ICONS.bus, transit(TRANSIT_PATHS.bus));
+  add(TRANSIT_ICONS.rail, transit(TRANSIT_PATHS.rail));
+
   prewarmPinImages(map, night);
 }
 
@@ -544,8 +556,6 @@ export function createMap(
   store: MarkStore,
   inset: Padding,
   onLoadError: (failed: boolean) => void,
-  /** The OpenFreeMap style JSON, fetched ahead in parallel with the map code. */
-  baseStyle: StyleSpecification,
   initialLang: Lang = "en",
   /** Direct place URL landing target; initializes the camera directly instead of fitting campus bounds first. */
   initialPlaceId?: string | null,
@@ -571,7 +581,7 @@ export function createMap(
         },
       };
 
-  const preparedStyle = prepareBasemapStyle(baseStyle, {
+  const style = basemapStyle({
     night: dark.matches,
     lang,
     showTransit: true,
@@ -580,11 +590,12 @@ export function createMap(
 
   const map = new MapLibreMap({
     container,
-    style: preparedStyle,
+    style,
     localIdeographFontFamily: LOCAL_CJK_FONT,
     attributionControl: { compact: true },
     ...initialCamera,
-    maxBounds: MAX_BOUNDS,
+    // The self-hosted tiles cover only this area.
+    maxBounds: TILE_BOUNDS,
     pitch: 30,
     hash: false,
   });

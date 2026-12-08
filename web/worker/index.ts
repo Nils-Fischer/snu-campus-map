@@ -2,12 +2,28 @@ import start from "@tanstack/solid-start/server-entry";
 import { api } from "./api";
 import type { Env } from "./auth";
 import { refreshMenus } from "./menus";
+import { refreshTiles, serveTile } from "./tiles";
 import { translateMenus } from "./translate";
 
+/** The weekly tile refresh: Monday 03:00 KST. The hourly menu cron never runs at 18:00 UTC. */
+const TILES_CRON = "0 18 * * SUN";
+// MapLibre asks for a glyph range when a label has a character in it. Only the ranges that campus
+// labels use are in public/fonts. Any other range gets an empty glyph set, not a 404.
+const FONT_RANGE = /^\/fonts\/[^/]+\/\d+-\d+\.pbf$/;
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) return api(request, env, url);
+    if (url.pathname.startsWith("/tiles/")) return serveTile(request, env, url, ctx);
+    if (FONT_RANGE.test(url.pathname)) {
+      return new Response(null, {
+        headers: {
+          "content-type": "application/x-protobuf",
+          "cache-control": "public, max-age=604800",
+        },
+      });
+    }
     // Pages render in the language from the `lang` cookie or Accept-Language (src/i18n.ts).
     const response = await start.fetch(request);
     if (!response.headers.get("content-type")?.startsWith("text/html")) return response;
@@ -17,6 +33,7 @@ export default {
   },
   async scheduled(controller, env) {
     const time = controller.scheduledTime;
+    if (controller.cron === TILES_CRON) return refreshTiles(env, time);
     const refreshed = await refreshMenus(env.DB, time).then(
       () => null,
       (error: unknown) => error,

@@ -11,6 +11,7 @@ import {
   untrack,
 } from "solid-js";
 import { createApp } from "@reactivescript/runtime";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import createCampusView from "./CampusView.rx";
 import { CampusViewContext } from "./campus-view-state";
 import type { GroupProgress, PlacePhotos } from "./campus-view-state";
@@ -23,19 +24,19 @@ import {
   visiblePlaces,
 } from "./checklist";
 import type { ExploreSectionAction, Filter, Position } from "./checklist";
-import { PLACE_BY_ID, VIEWS, parentBuilding, spotsInBuilding } from "./data";
+import { CAMPUS_BOUNDS, PLACE_BY_ID, VIEWS, parentBuilding, spotsInBuilding } from "./data";
 import type { ViewKey } from "./data";
 import { MESSAGES, createLang } from "./i18n";
 import type { Lang } from "./i18n";
 import { bindKeys, holdKeys, shortcutHelp } from "./keys";
 import type { ShortcutTable } from "./keys";
 import type { CampusMap } from "./map";
-import { openFreeMapStyle } from "./map-style";
 import { PhotoStore } from "./photos";
 import { Sheet } from "./sheet";
 import type { Detent } from "./sheet";
 import { MarkStore } from "./store";
 import type { Account, Mark, SyncState } from "./store";
+import { coreTilePaths } from "./tiles";
 import { placeTitle, readHref, viewHref } from "./url";
 import { matchingUtilityLayers } from "./utilities";
 import type { UtilityKind } from "./utilities";
@@ -60,8 +61,24 @@ const makeBrowserStores = createClientOnlyFn(() => ({
   marks: new MarkStore(),
   photos: new PhotoStore(),
 }));
-// Start the map code and the basemap style downloads before the app mounts.
-const loadMap = createClientOnlyFn(() => Promise.all([import("./map"), openFreeMapStyle()]));
+// The map worker, the campus tiles and the Latin label fonts. MapLibre asks for them only after
+// the map code runs; fetching them now puts them in the HTTP cache in the same burst.
+const MAP_PREFETCH = [
+  workerUrl,
+  ...coreTilePaths(CAMPUS_BOUNDS),
+  "/fonts/Noto Sans Regular/0-255.pbf",
+  "/fonts/Noto Sans Bold/0-255.pbf",
+];
+// Start the map code and its data downloads before the app mounts.
+let prefetched = false;
+const loadMap = createClientOnlyFn(() => {
+  if (!prefetched) {
+    prefetched = true;
+    // A failed prefetch only means MapLibre fetches the file again later.
+    for (const url of MAP_PREFETCH) void fetch(url).catch(() => {});
+  }
+  return import("./map");
+});
 // A failure here shows later, when the app awaits loadMap() again.
 const warmMap = () => loadMap().catch(() => {});
 if (!import.meta.env.SSR) void warmMap();
@@ -1113,7 +1130,7 @@ export function CampusApp(props: {
     });
     void markStore.sync();
     void loadMap()
-      .then(([{ createMap }, baseStyle]) => {
+      .then(({ createMap }) => {
         if (signal.aborted) return;
         const initialTarget = pendingFlight;
         campus = createMap(
@@ -1121,7 +1138,6 @@ export function CampusApp(props: {
           markStore,
           mapPadding(),
           (failed) => setMapError(failed ? "load" : ""),
-          baseStyle,
           lang(),
           initialTarget,
         );

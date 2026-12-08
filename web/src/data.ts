@@ -252,6 +252,12 @@ for (const [key, list] of stacks) {
   });
 }
 
+/** The box around every place, which the map frames on first load. */
+export const CAMPUS_BOUNDS: [[number, number], [number, number]] = [
+  [Math.min(...PLACES.map((p) => p.mapLon)), Math.min(...PLACES.map((p) => p.mapLat))],
+  [Math.max(...PLACES.map((p) => p.mapLon)), Math.max(...PLACES.map((p) => p.mapLat))],
+];
+
 const naturalKey = (n?: string): [number, string] => {
   const m = /^(\d+)(.*)$/.exec(n ?? "");
   return m ? [Number(m[1]), m[2]] : [Number.MAX_SAFE_INTEGER, n ?? ""];

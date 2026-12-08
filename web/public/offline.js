@@ -1,5 +1,7 @@
 const entry = new URL(self.location.href).searchParams.get("entry");
 const cacheName = `gwanak-shell:${entry}`;
+// Basemap tiles and fonts outlive app deployments, so they have their own cache.
+const mapCacheName = "gwanak-map";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -53,6 +55,21 @@ self.addEventListener("fetch", (event) => {
         const cache = await caches.open(cacheName);
         return (await cache.match("/")) ?? Response.error();
       }),
+    );
+  } else if (url.pathname.startsWith("/tiles/") || url.pathname.startsWith("/fonts/")) {
+    // Stale-while-revalidate: answer from the cache at once, and refresh it in the background.
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(mapCacheName);
+        const cached = await cache.match(request);
+        const network = fetch(request).then(async (response) => {
+          if (response.ok) await cache.put(request, response.clone());
+          return response;
+        });
+        if (!cached) return network;
+        event.waitUntil(network.catch(() => {}));
+        return cached;
+      })(),
     );
   } else if (url.pathname.startsWith("/assets/")) {
     event.respondWith(
