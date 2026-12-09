@@ -63,11 +63,11 @@ import type { Utility, UtilityKind } from "./utilities";
 // MapLibre derives its worker URL from import.meta.url, which breaks once Vite pre-bundles or hashes the module.
 setWorkerUrl(workerUrl);
 
-// public/fonts has Noto Sans Regular/Bold/Italic; Korean glyphs render locally via Pretendard/system fonts.
+// public/fonts has Noto Sans Regular/Bold; Korean glyphs render locally with the page's fonts.
 const FONT_MEDIUM = ["Noto Sans Regular"];
 const FONT_BOLD = ["Noto Sans Bold"];
 const LOCAL_CJK_FONT =
-  '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif';
 
 function hexChannel(v: number): string {
   return Math.max(0, Math.min(255, Math.round(v)))

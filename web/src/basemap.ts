@@ -16,7 +16,6 @@ import { TILE_BOUNDS, TILE_MAXZOOM, TILE_MINZOOM } from "./tiles";
 
 const SOURCE = "protomaps";
 const FONT_REGULAR = ["Noto Sans Regular"];
-const FONT_ITALIC = ["Noto Sans Italic"];
 
 /** Icons for transit stops. src/map.ts draws them, so the style needs no sprite. */
 export const TRANSIT_ICONS = { bus: "gp-transit-bus", rail: "gp-transit-rail" } as const;
@@ -371,8 +370,8 @@ function basemapLayers(night: boolean, lang: Lang): LayerSpecification[] {
       layer.filter = ["in", ["get", "kind"], ["literal", GREEN_KINDS]];
     }
     if (layer.type === "symbol") {
-      const italic = layer.id.startsWith("water_");
-      layer.layout = { ...layer.layout, "text-font": italic ? FONT_ITALIC : FONT_REGULAR };
+      // Water labels stay upright too: an italic font would be one more glyph download.
+      layer.layout = { ...layer.layout, "text-font": FONT_REGULAR };
       if (localized.has(layer.id)) layer.layout["text-field"] = textField(lang);
       if (layer.id === "places_locality") {
         delete layer.layout["icon-image"];

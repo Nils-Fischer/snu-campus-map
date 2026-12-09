@@ -56,7 +56,7 @@ export class PhotoStore {
 
   async load() {
     const response = await fetch("/api/photos", { cache: "no-store" });
-    if (!response.ok) return;
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { photos } = (await response.json()) as { photos: Photo[] };
     this.byPlace.clear();
     for (const photo of photos) this.push(photo);

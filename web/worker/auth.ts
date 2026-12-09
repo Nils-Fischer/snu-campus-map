@@ -48,6 +48,8 @@ function createAuth(env: Env) {
     session: {
       expiresIn: 60 * 60 * 24 * 90,
       updateAge: 60 * 60 * 24,
+      // Read the session from a signed cookie for 5 minutes instead of querying D1 each time.
+      cookieCache: { enabled: true, maxAge: 5 * 60 },
     },
     databaseHooks: {
       session: {

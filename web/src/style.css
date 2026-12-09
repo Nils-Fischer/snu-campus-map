@@ -23,8 +23,9 @@
   --bad: #d4402c;
   --rim: rgb(255 255 255 / 0.6);
   --shadow: 0 10px 40px rgb(0 0 0 / 0.14), 0 1px 4px rgb(0 0 0 / 0.08);
+  /* Apple devices use their system fonts, so they never download Pretendard. */
   --font:
-    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard,
     "Noto Sans KR", system-ui, sans-serif;
   --pad: 16px;
   --sheet-visible: 0px;

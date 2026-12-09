@@ -24,7 +24,7 @@ import {
   visiblePlaces,
 } from "./checklist";
 import type { ExploreSectionAction, Filter, Position } from "./checklist";
-import { CAMPUS_BOUNDS, PLACE_BY_ID, VIEWS, parentBuilding, spotsInBuilding } from "./data";
+import { PLACE_BY_ID, VIEWS, parentBuilding, spotsInBuilding } from "./data";
 import type { ViewKey } from "./data";
 import { MESSAGES, createLang } from "./i18n";
 import type { Lang } from "./i18n";
@@ -36,7 +36,7 @@ import { Sheet } from "./sheet";
 import type { Detent } from "./sheet";
 import { MarkStore } from "./store";
 import type { Account, Mark, SyncState } from "./store";
-import { coreTilePaths } from "./tiles";
+import { MAP_DATA_PREFETCH } from "./map-prefetch";
 import { placeTitle, readHref, viewHref } from "./url";
 import { matchingUtilityLayers } from "./utilities";
 import type { UtilityKind } from "./utilities";
@@ -63,12 +63,7 @@ const makeBrowserStores = createClientOnlyFn(() => ({
 }));
 // The map worker, the campus tiles and the Latin label fonts. MapLibre asks for them only after
 // the map code runs; fetching them now puts them in the HTTP cache in the same burst.
-const MAP_PREFETCH = [
-  workerUrl,
-  ...coreTilePaths(CAMPUS_BOUNDS),
-  "/fonts/Noto Sans Regular/0-255.pbf",
-  "/fonts/Noto Sans Bold/0-255.pbf",
-];
+const MAP_PREFETCH = [workerUrl, ...MAP_DATA_PREFETCH];
 // Start the map code and its data downloads before the app mounts.
 let prefetched = false;
 const loadMap = createClientOnlyFn(() => {
@@ -82,6 +77,7 @@ const loadMap = createClientOnlyFn(() => {
 // A failure here shows later, when the app awaits loadMap() again.
 const warmMap = () => loadMap().catch(() => {});
 if (!import.meta.env.SSR) void warmMap();
+const APPLE = !import.meta.env.SSR && /\b(Macintosh|iPhone|iPad|iPod)\b/.test(navigator.userAgent);
 const loadFont = createClientOnlyFn(
   () => import("pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"),
 );
@@ -843,7 +839,8 @@ export function CampusApp(props: {
       setAccount(markStore.account);
       setSync(markStore.state);
       const user = markStore.account?.id;
-      if (!user || user === photosFor || markStore.state !== "synced") return;
+      // Load photos with the marks, not after them. A stale account gets 401 and tries again later.
+      if (!user || user === photosFor) return;
       photosFor = user;
       void photoStore.load().catch(() => {
         photosFor = undefined;
@@ -1152,7 +1149,8 @@ export function CampusApp(props: {
         if (pendingFlight) center(pendingFlight);
       })
       .catch(() => setMapError("load"));
-    void loadFont().catch(() => {});
+    // Apple devices show their system fonts (style.css), so they skip the Pretendard download.
+    if (!APPLE) void loadFont().catch(() => {});
 
     return () => {
       flushNote();
