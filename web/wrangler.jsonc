@@ -1,9 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // Historical Worker, D1, and R2 resource names are kept to preserve existing deployments and data.
   "name": "gwanak-passport",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
-  // Better Auth uses AsyncLocalStorage from node:async_hooks.
+  // TanStack Start SSR uses Node.js compatibility APIs.
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   // Hourly menus (worker/menus.ts), and weekly basemap tiles (worker/tiles.ts).
@@ -19,10 +20,7 @@
       "migrations_dir": "migrations",
     },
   ],
-  // One bucket: user photos, and basemap tiles under tiles/.
-  "r2_buckets": [
-    { "binding": "PHOTOS", "bucket_name": "gwanak-passport-photos" },
-    { "binding": "TILES", "bucket_name": "gwanak-passport-photos" },
-  ],
+  // Basemap tiles live under tiles/ (historical bucket name kept to avoid migrating tiles).
+  "r2_buckets": [{ "binding": "TILES", "bucket_name": "gwanak-passport-photos" }],
   "observability": { "enabled": true },
 }

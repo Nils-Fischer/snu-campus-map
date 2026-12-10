@@ -5,8 +5,8 @@
 import { MESSAGES } from "./i18n";
 import type { Lang } from "./i18n";
 
-export type MealKey = "breakfast" | "lunch" | "dinner";
-export type Dish = {
+type MealKey = "breakfast" | "lunch" | "dinner";
+type Dish = {
   name: string;
   price: number | null;
   noMeat: boolean;
@@ -14,14 +14,14 @@ export type Dish = {
   counter?: string;
   hours?: string;
 };
-export type Meal = {
+type Meal = {
   hours: string | null;
   rushHours: string | null;
   dishes: Dish[];
   notes: string[];
 };
-export type MenuDay = { date: string } & Record<MealKey, Meal | null>;
-export type PlaceMenus = { today: string; days: MenuDay[]; en: Record<string, string> };
+type MenuDay = { date: string } & Record<MealKey, Meal | null>;
+type PlaceMenus = { today: string; days: MenuDay[]; en: Record<string, string> };
 
 export const MEALS: MealKey[] = ["breakfast", "lunch", "dinner"];
 

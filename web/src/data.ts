@@ -16,14 +16,14 @@ export type GroupKey =
   | "sport";
 export type ViewKey = "all" | GroupKey;
 
-export type View = {
+type View = {
   key: ViewKey;
   /** Marker colour. White glyphs on it must stay legible. */
   color: string;
   glyph: GlyphKey;
 };
 
-export type Group = {
+type Group = {
   key: GroupKey;
   /** Marker colour. White glyphs on it must stay legible. */
   color: string;
@@ -33,7 +33,7 @@ export type Group = {
 
 export type Place = {
   id: string;
-  /** IDs of records merged into this one. Old links and marks may use them. */
+  /** IDs of records merged into this one. Old links may use them. */
   aka?: string[];
   /** Building numbers of wings that belong to this building. */
   parts?: string[];
@@ -139,7 +139,7 @@ export const GROUP_BY_KEY = Object.fromEntries(GROUPS.map((g) => [g.key, g])) as
   Group
 >;
 
-export const EXPLORE_VIEW: View = {
+const EXPLORE_VIEW: View = {
   key: "all",
   color: "#475569",
   glyph: "compass",

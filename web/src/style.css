@@ -1,8 +1,7 @@
 /* A full-screen MapLibre map with one translucent panel over it, after Apple Maps.
    Phones: the panel is a bottom sheet with three detents (see sheet.ts).
    Wider screens: the same panel floats as a card on the left.
-   Each place group has one colour (--gc). The list badges copy the map markers:
-   solid disc = still to visit, white disc with a tick = visited. */
+   Each place group has one colour (--gc). */
 :root {
   --ink: #1c1c1e;
   --ink2: rgb(60 60 67 / 0.66);
@@ -15,7 +14,6 @@
   --solid: #f2f2f7;
   --raised: #ffffff;
   --accent: #3d4db7;
-  --star: #f0a800;
   --warn-bg: rgb(255 204 0 / 0.2);
   --warn-fg: #7a4a00;
   --ok: #24883f;
@@ -44,7 +42,6 @@
     --solid: #1c1c1e;
     --raised: #636366;
     --accent: #8f9cff;
-    --star: #ffc93d;
     --warn-bg: rgb(255 204 0 / 0.16);
     --warn-fg: #f4cf80;
     --ok: #3fc463;
@@ -97,18 +94,16 @@ svg {
   display: block;
 }
 
-/* Group text colour: darker on light surfaces, lighter on dark ones. */
+/* Group tint: light wash for selected rows and related place buttons. */
 [style*="--gc"],
 .list,
 .place {
-  --gct: color-mix(in oklab, var(--gc) 82%, black);
   --gtint: color-mix(in srgb, var(--gc) 12%, transparent);
 }
 @media (prefers-color-scheme: dark) {
   [style*="--gc"],
   .list,
   .place {
-    --gct: color-mix(in oklab, var(--gc) 50%, white);
     --gtint: color-mix(in srgb, var(--gc) 24%, transparent);
   }
 }
@@ -193,7 +188,7 @@ svg {
 #map .maplibregl-ctrl-group button + button {
   border-top: 0.5px solid var(--sep);
 }
-/* The profile button sits above the zoom buttons, so the controls start one button lower. */
+/* The layers button sits above the zoom buttons, so the controls start one button lower. */
 #map .maplibregl-ctrl-top-right {
   top: calc(env(safe-area-inset-top) + 52px);
   right: env(safe-area-inset-right);
@@ -333,7 +328,7 @@ kbd {
   font: 600 12.5px/1 var(--font);
 }
 
-/* ---------- groups: one pill per group, filled as you visit ---------- */
+/* ---------- groups: one pill per group ---------- */
 .groups {
   position: relative;
   display: flex;
@@ -363,8 +358,7 @@ kbd {
   height: 38px;
   padding: 0 12px 0 5px;
   border-radius: 999px;
-  background:
-    linear-gradient(to right, var(--gtint) var(--p, 0%), transparent var(--p, 0%)), var(--fill2);
+  background: var(--fill2);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.012em;
@@ -372,8 +366,7 @@ kbd {
   transition: background-color 0.15s;
 }
 .grp:hover {
-  background:
-    linear-gradient(to right, var(--gtint) var(--p, 0%), transparent var(--p, 0%)), var(--fill);
+  background: var(--fill);
 }
 .grp:active {
   transform: scale(0.97);
@@ -383,10 +376,6 @@ kbd {
   font-weight: 500;
   color: var(--ink2);
   font-variant-numeric: tabular-nums;
-}
-.grp .gn b {
-  font-weight: 650;
-  color: var(--ink);
 }
 .grp-in {
   display: inline-flex;
@@ -400,9 +389,7 @@ kbd {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background:
-    linear-gradient(to right, rgb(255 255 255 / 0.2) var(--p, 0%), transparent var(--p, 0%)),
-    var(--gc);
+  background: var(--gc);
 }
 .grp[aria-pressed="true"] {
   background: transparent;
@@ -411,8 +398,7 @@ kbd {
 .grp[aria-pressed="true"] .grp-on {
   display: block;
 }
-.grp[aria-pressed="true"] .gn,
-.grp[aria-pressed="true"] .gn b {
+.grp[aria-pressed="true"] .gn {
   color: rgb(255 255 255 / 0.85);
 }
 .grp[aria-pressed="true"] .poi {
@@ -434,63 +420,30 @@ kbd {
   gap: 8px;
   padding: 0 var(--pad);
 }
-.seg {
-  flex: 1;
-  display: flex;
-  background: var(--fill);
-  border-radius: 10px;
-  padding: 2px;
-  min-width: 0;
-}
-.chip {
-  position: relative;
-  isolation: isolate;
-  flex: 1 1 auto;
-  min-height: 30px;
-  padding: 0 4px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 550;
-  color: var(--ink);
-  white-space: nowrap;
-}
-.chip[aria-pressed="true"] {
-  font-weight: 650;
-}
-.chip-on {
-  display: none;
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--raised);
-  box-shadow:
-    0 3px 8px rgb(0 0 0 / 0.12),
-    0 1px 1px rgb(0 0 0 / 0.04),
-    0 0 0 0.5px rgb(0 0 0 / 0.04);
-}
-.chip[aria-pressed="true"] .chip-on {
-  display: block;
-}
 .open-btn,
 .near {
-  flex: none;
-  width: 34px;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
   border-radius: 10px;
   background: var(--fill);
   color: var(--ink2);
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
 }
 .open-btn svg,
 .near svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+  flex: none;
 }
 .open-btn:hover,
 .near:hover {
@@ -573,11 +526,6 @@ kbd {
   width: 16px;
   height: 16px;
 }
-.poi.done {
-  background: #fff;
-  color: color-mix(in oklab, var(--gc) 82%, black);
-  box-shadow: inset 0 0 0 2px var(--gc);
-}
 .plate {
   min-width: 36px;
   height: 24px;
@@ -592,20 +540,8 @@ kbd {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 2px;
   white-space: nowrap;
   flex: none;
-}
-.plate.done {
-  background: #fff;
-  color: color-mix(in oklab, var(--gc) 82%, black);
-  box-shadow: inset 0 0 0 1.8px var(--gc);
-  padding-left: 4px;
-}
-.plate svg {
-  width: 12px;
-  height: 12px;
-  margin-top: -1px;
 }
 
 /* ---------- list ---------- */
@@ -615,9 +551,6 @@ kbd {
   padding: 0 8px;
 }
 .row {
-  display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) auto auto;
-  align-items: center;
   border-radius: 12px;
   position: relative;
 }
@@ -649,22 +582,23 @@ kbd {
 .row > .main:focus-visible {
   outline: 0;
 }
-.chk {
+.main {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  text-align: left;
+  padding: 0 10px 0 0;
+  min-height: 56px;
+}
+.row-badge {
   height: 56px;
   display: grid;
   place-items: center;
 }
-.chk > span {
-  transition: transform 0.12s;
-}
-.chk:active > span {
-  transform: scale(0.9);
-}
-.main {
-  text-align: left;
+.row-body {
   padding: 9px 4px 9px 0;
   min-width: 0;
-  min-height: 56px;
   display: grid;
   align-content: center;
   gap: 1px;
@@ -676,9 +610,6 @@ kbd {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-.row.done .nm {
-  color: var(--ink2);
 }
 .sub {
   display: flex;
@@ -715,24 +646,6 @@ kbd {
   color: var(--ink2);
   font-variant-numeric: tabular-nums;
   padding: 0 2px;
-}
-.star {
-  width: 40px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  color: var(--ink3);
-}
-.star svg {
-  width: 18px;
-  height: 18px;
-  fill: currentColor;
-}
-.star:active svg {
-  transform: scale(0.88);
-}
-.star[aria-pressed="true"] {
-  color: var(--star);
 }
 .empty {
   padding: 28px 12px;
@@ -885,49 +798,23 @@ kbd {
   height: 18px;
   flex: none;
 }
-.btn.icon {
-  flex: 0 1 44px;
-  min-width: 36px;
-  padding: 0;
+.btn.link {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
 }
-.btn.icon .brand-icon {
+.btn.link .brand-icon {
   width: 20px;
   height: 20px;
+}
+.btn.icon {
+  flex: 0 0 44px;
+  padding: 0;
 }
 .btn.icon .line-icon {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.65;
-}
-.btn.visit {
-  flex: 1;
-  min-width: 0;
-  background: var(--gc);
-  color: #fff;
-}
-.btn.visit:hover {
-  background: color-mix(in oklab, var(--gc) 92%, black);
-}
-.btn.visit[aria-pressed="false"] svg {
-  display: none;
-}
-.btn.visit[aria-pressed="true"] {
-  background: var(--gtint);
-  color: var(--gct);
-}
-.btn.visit[aria-pressed="true"]:hover {
-  background: color-mix(in srgb, var(--gc) 18%, transparent);
-}
-.btn.fav svg {
-  fill: currentColor;
-  color: var(--ink3);
-}
-.btn.fav[aria-pressed="true"] svg {
-  color: var(--star);
-}
-.btn.primary {
-  background: var(--accent);
-  color: #fff;
 }
 .photo {
   position: relative;
@@ -983,104 +870,6 @@ kbd {
   display: grid;
   place-items: center;
   color: var(--ink2);
-}
-/* The user's own photos: a row of tiles in their own shape, then an add button. */
-.shots {
-  display: grid;
-  gap: 6px;
-}
-.shot-row {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin-inline: calc(-1 * var(--pad));
-  padding-inline: var(--pad);
-  scroll-padding-inline: var(--pad);
-}
-.shot-row::-webkit-scrollbar {
-  display: none;
-}
-.shot,
-.shot-add {
-  position: relative;
-  flex: none;
-  height: 104px;
-  border-radius: 12px;
-}
-.shot {
-  max-width: 200px;
-  min-width: 64px;
-  overflow: hidden;
-  background: var(--fill2);
-}
-.shot a,
-.shot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.shot img {
-  object-fit: cover;
-}
-.shot-x {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  background: rgb(0 0 0 / 0.5);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-.shot-x::before {
-  content: "";
-  position: absolute;
-  inset: -6px;
-}
-.shot-x svg {
-  width: 10px;
-  height: 10px;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-}
-.shot-add {
-  width: 104px;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 4px;
-  background: var(--cell);
-  color: var(--gct);
-  font-size: 13.5px;
-  font-weight: 600;
-}
-.shot-add:hover {
-  background: var(--gtint);
-}
-.shot-add:active {
-  transform: scale(0.97);
-}
-.shot-add svg {
-  width: 26px;
-  height: 26px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linejoin: round;
-}
-.shot-add[aria-busy="true"] {
-  color: var(--ink2);
-}
-.shot-err {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--bad);
 }
 .warn {
   margin: 0;
@@ -1184,6 +973,43 @@ kbd {
   background: var(--gc);
   color: #fff;
   font-weight: 650;
+}
+.seg {
+  display: flex;
+  background: var(--fill);
+  border-radius: 10px;
+  padding: 2px;
+  min-width: 0;
+}
+.chip {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 auto;
+  min-height: 30px;
+  padding: 0 4px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.chip[aria-pressed="true"] {
+  font-weight: 650;
+}
+.chip-on {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--raised);
+  box-shadow:
+    0 3px 8px rgb(0 0 0 / 0.12),
+    0 1px 1px rgb(0 0 0 / 0.04),
+    0 0 0 0.5px rgb(0 0 0 / 0.04);
+}
+.chip[aria-pressed="true"] .chip-on {
+  display: block;
 }
 .m-meals {
   flex: none;
@@ -1296,7 +1122,6 @@ kbd {
 [data-tone="closed"] {
   --tone: var(--bad);
 }
-.h-status,
 .d-open,
 .ost {
   color: var(--tone);
@@ -1423,112 +1248,8 @@ kbd {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.note {
-  display: block;
-  width: 100%;
-  min-height: 88px;
-  resize: vertical;
-  border: 0;
-  border-radius: 12px;
-  background: var(--cell);
-  color: var(--ink);
-  padding: 11px 14px;
-  font: inherit;
-  /* 16px or more stops iOS from zooming in on focus. */
-  font-size: 16px;
-}
-.note::placeholder {
-  color: var(--ink3);
-}
-.note:focus {
-  outline: 0;
-  box-shadow: inset 0 0 0 1.5px var(--gc);
-}
 
-/* ---------- profile button and account popover ---------- */
-/* A glass disc like the map controls, ringed with the passport: one arc per group. */
-.profile {
-  position: fixed;
-  z-index: 4;
-  top: calc(env(safe-area-inset-top) + 12px);
-  right: calc(env(safe-area-inset-right) + 12px);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--material);
-  -webkit-backdrop-filter: blur(24px) saturate(1.8);
-  backdrop-filter: blur(24px) saturate(1.8);
-  box-shadow:
-    var(--shadow),
-    inset 0 0 0 0.5px var(--rim);
-  transition:
-    opacity 0.2s,
-    visibility 0.2s,
-    transform 0.12s;
-}
-.profile:active {
-  transform: scale(0.94);
-}
-.profile .ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.profile .ring circle {
-  stroke-width: 3;
-}
-.avatar {
-  position: relative;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: var(--fill);
-  color: var(--ink2);
-}
-.avatar > * {
-  grid-area: 1 / 1;
-}
-.avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.avatar svg {
-  width: 17px;
-  height: 17px;
-  fill: currentColor;
-}
-.avatar .initial {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1;
-}
-.avatar[data-kind="initial"] {
-  background: var(--accent);
-  color: #fff;
-}
-.avatar[data-kind="photo"] .initial {
-  visibility: hidden;
-}
-/* Sync trouble only: a small red dot. Nothing shows while sync works. */
-.sync-dot {
-  position: absolute;
-  top: -1px;
-  right: -1px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--bad);
-  box-shadow: 0 0 0 2px var(--solid);
-}
-/* At the large detent the sheet covers the top of the map, so the button steps aside. */
-.app:has(.sheet.is-large) .profile,
+/* At the large detent the sheet covers the top of the map, so the map controls step aside. */
 .app:has(.sheet.is-large) .layers-btn,
 .app:has(.sheet.is-large) .lang-btn {
   opacity: 0;
@@ -1541,7 +1262,7 @@ kbd {
   position: fixed;
   z-index: 4;
   top: calc(env(safe-area-inset-top) + 16px);
-  right: calc(env(safe-area-inset-right) + 108px);
+  right: calc(env(safe-area-inset-right) + 60px);
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -1565,23 +1286,13 @@ kbd {
 .lang-btn:active {
   transform: scale(0.94);
 }
-.acc-lang {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 13.5px;
-}
-.acc-lang-l {
-  color: var(--ink2);
-  flex: none;
-}
 
 /* ---------- map layers button, popover and utility popup ---------- */
 .layers-btn {
   position: fixed;
   z-index: 4;
   top: calc(env(safe-area-inset-top) + 12px);
-  right: calc(env(safe-area-inset-right) + 60px);
+  right: calc(env(safe-area-inset-right) + 12px);
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -1653,7 +1364,7 @@ kbd {
   box-shadow:
     var(--shadow),
     inset 0 0 0 0.5px var(--rim);
-  transform-origin: calc(100% - 68px) -8px;
+  transform-origin: calc(100% - 20px) -8px;
   opacity: 0;
   transform: scale(0.9);
   transition:
@@ -1861,270 +1572,7 @@ kbd {
   background: color-mix(in srgb, var(--ink) 8%, var(--fill));
 }
 
-.account {
-  position: fixed;
-  inset: auto;
-  top: calc(env(safe-area-inset-top) + 60px);
-  right: calc(env(safe-area-inset-right) + 12px);
-  margin: 0;
-  width: min(320px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
-  max-height: calc(100dvh - env(safe-area-inset-top) - 72px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 16px;
-  border: 0;
-  border-radius: 20px;
-  background: var(--material);
-  -webkit-backdrop-filter: blur(30px) saturate(1.8);
-  backdrop-filter: blur(30px) saturate(1.8);
-  color: var(--ink);
-  box-shadow:
-    var(--shadow),
-    inset 0 0 0 0.5px var(--rim);
-  /* It grows out of the button above it, and goes back the same way. */
-  transform-origin: calc(100% - 20px) -8px;
-  opacity: 0;
-  transform: scale(0.9);
-  transition:
-    opacity 0.16s,
-    transform 0.24s cubic-bezier(0.2, 0.9, 0.25, 1),
-    overlay 0.24s allow-discrete,
-    display 0.24s allow-discrete;
-}
-.account:popover-open {
-  display: grid;
-  gap: 14px;
-  opacity: 1;
-  transform: none;
-}
-@starting-style {
-  .account:popover-open {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-}
-.account p {
-  margin: 0;
-}
-.acc-user {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 14px;
-  border-bottom: 0.5px solid var(--sep);
-}
-.acc-user .avatar {
-  width: 44px;
-  height: 44px;
-  flex: none;
-}
-.acc-user .avatar .initial {
-  font-size: 19px;
-}
-.acc-id {
-  min-width: 0;
-}
-.acc-name {
-  font-size: 16px;
-  font-weight: 650;
-  letter-spacing: -0.016em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.acc-email {
-  font-size: 13.5px;
-  color: var(--ink2);
-  overflow-wrap: anywhere;
-}
-.acc-email:empty {
-  display: none;
-}
-
-/* The passport: overall progress, one ring arc per group. */
-.summary {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.ring {
-  flex: none;
-  transform: rotate(-90deg);
-  overflow: visible;
-}
-.summary .ring {
-  width: 48px;
-  height: 48px;
-}
-.ring circle {
-  fill: none;
-  stroke: var(--gc);
-  stroke-width: 5;
-}
-.r-track {
-  opacity: 0.2;
-}
-@media (prefers-color-scheme: dark) {
-  .r-track {
-    opacity: 0.32;
-  }
-}
-.r-fill {
-  transition: stroke-dasharray 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.r-pct {
-  transform: rotate(90deg);
-  transform-origin: 24px 24px;
-  font: 700 11.5px/1 var(--font);
-  letter-spacing: -0.03em;
-  text-anchor: middle;
-  dominant-baseline: central;
-  fill: var(--ink);
-}
-.sum-text {
-  flex: 1;
-  min-width: 0;
-}
-.sum-text h2 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.022em;
-  line-height: 1.2;
-}
-.sum-text p {
-  margin: 1px 0 0;
-  font-size: 13.5px;
-  color: var(--ink2);
-  font-variant-numeric: tabular-nums;
-}
-.tstar {
-  color: var(--star);
-}
-/* Each group's count, coloured like its arc in the ring. */
-.acc-groups {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px 16px;
-  font-size: 13px;
-}
-.acc-groups li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-  min-height: 22px;
-}
-.ag-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--gc);
-  flex: none;
-}
-.ag-l {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.ag-n {
-  color: var(--ink2);
-  font-variant-numeric: tabular-nums;
-}
-.acc-sync,
-.acc-err {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 13.5px;
-  color: var(--ink2);
-}
-.acc-sync::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--bad);
-}
-.acc-err {
-  color: var(--bad);
-}
-.acc-signin {
-  display: grid;
-  gap: 10px;
-  padding-top: 14px;
-  border-top: 0.5px solid var(--sep);
-}
-.acc-signin p {
-  font-size: 13.5px;
-  color: var(--ink2);
-}
-.acc-out {
-  width: 100%;
-  min-height: 44px;
-  color: var(--bad);
-}
-
-/* Sign in with Google, after Google's branding guidelines: neutral style, pill shape. */
-.gsi {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  height: 40px;
-  padding: 0 12px;
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px #747775;
-  color: #1f1f1f;
-  font:
-    500 14px/20px Roboto,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Arial,
-    sans-serif;
-  letter-spacing: 0.25px;
-  white-space: nowrap;
-  transition: background-color 0.15s;
-}
-.gsi-logo {
-  width: 20px;
-  height: 20px;
-  flex: none;
-}
-.gsi:hover {
-  background: color-mix(in srgb, #1f1f1f 8%, #fff);
-}
-.gsi:active {
-  background: color-mix(in srgb, #1f1f1f 12%, #fff);
-}
-.gsi:disabled {
-  opacity: 0.6;
-  cursor: progress;
-}
-@media (prefers-color-scheme: dark) {
-  .gsi {
-    background: #131314;
-    box-shadow: inset 0 0 0 1px #8e918f;
-    color: #e3e3e3;
-  }
-  .gsi:hover {
-    background: color-mix(in srgb, #e3e3e3 8%, #131314);
-  }
-  .gsi:active {
-    background: color-mix(in srgb, #e3e3e3 12%, #131314);
-  }
-}
-
-/* ---------- dialogs ---------- */
+/* ---------- keyboard shortcuts dialog ---------- */
 dialog {
   border: 0;
   border-radius: 20px;
@@ -2132,37 +1580,11 @@ dialog {
   -webkit-backdrop-filter: blur(30px) saturate(1.8);
   backdrop-filter: blur(30px) saturate(1.8);
   color: var(--ink);
-  padding: 22px;
-  width: min(380px, calc(100% - 32px));
   box-shadow: var(--shadow);
 }
 dialog::backdrop {
   background: rgb(0 0 0 / 0.32);
 }
-dialog h2 {
-  margin: 0 0 6px;
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-dialog p {
-  margin: 0 0 14px;
-  color: var(--ink2);
-  font-size: 14.5px;
-}
-dialog input {
-  width: 100%;
-  height: 44px;
-  padding: 0 12px;
-  border-radius: 12px;
-  border: 0;
-  background: var(--fill);
-  color: var(--ink);
-  font: inherit;
-  font-size: 17px;
-}
-
-/* ---------- keyboard shortcuts dialog ---------- */
 dialog.keys {
   width: min(460px, calc(100% - 32px));
   max-height: min(640px, calc(100% - 32px));
@@ -2181,6 +1603,9 @@ dialog.keys {
 }
 .keys-head h2 {
   margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 .keys-body {
   overflow-y: auto;
@@ -2376,20 +1801,16 @@ dialog.keys {
   }
 }
 
-/* Browse: the fill of the selected filter slides and the list cross-fades. With "slide", the
-   fill of the selected group slides too (only when the old and new pill are in view). */
+/* Browse: the list cross-fades. With "slide", the fill of the selected group slides too
+   (only when the old and new pill are in view). */
 :root:active-view-transition-type(browse) #browse-scroll {
   view-transition-name: browse-list;
 }
 :root:active-view-transition-type(slide) .grp[aria-pressed="true"] .grp-on {
   view-transition-name: grp-on;
 }
-:root:active-view-transition-type(browse) .chip[aria-pressed="true"] .chip-on {
-  view-transition-name: chip-on;
-}
-/* The labels draw above the fill. campus.ts also names the labels of the other pills and chips. */
-:root:active-view-transition-type(slide) .grp[aria-pressed="true"] .grp-in,
-:root:active-view-transition-type(browse) .chip[aria-pressed="true"] .chip-t {
+/* The labels draw above the fill. campus.ts also names the labels of the other pills. */
+:root:active-view-transition-type(slide) .grp[aria-pressed="true"] .grp-in {
   view-transition-name: var(--vtn);
   view-transition-class: vt-label;
 }
@@ -2405,16 +1826,13 @@ dialog.keys {
   animation-delay: 0.08s;
 }
 /* A fill changes width as it slides. Its image fills the box in both directions; with round
-   ends it would stretch, so it is captured square and the box rounds and shades it. */
-:root:active-view-transition-type(slide) .grp[aria-pressed="true"] .grp-on,
-:root:active-view-transition-type(browse) .chip[aria-pressed="true"] .chip-on {
+   ends it would stretch, so it is captured square and the box rounds it. */
+:root:active-view-transition-type(slide) .grp[aria-pressed="true"] .grp-on {
   border-radius: 0;
   box-shadow: none;
 }
 ::view-transition-old(grp-on),
-::view-transition-new(grp-on),
-::view-transition-old(chip-on),
-::view-transition-new(chip-on) {
+::view-transition-new(grp-on) {
   width: 100%;
   height: 100%;
   object-fit: fill;
@@ -2422,31 +1840,16 @@ dialog.keys {
 ::view-transition-group(grp-on) {
   border-radius: 19px;
   overflow: clip;
-}
-::view-transition-group(chip-on) {
-  border-radius: 8px;
-  overflow: clip;
-  box-shadow:
-    0 3px 8px rgb(0 0 0 / 0.12),
-    0 1px 1px rgb(0 0 0 / 0.04),
-    0 0 0 0.5px rgb(0 0 0 / 0.04);
-}
-::view-transition-group(grp-on),
-::view-transition-group(chip-on) {
   animation-duration: 0.38s;
   animation-timing-function: var(--vt-ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .grp,
-  .r-fill,
-  .chk > span,
   .layer-sw,
   .layer-sw::after {
     transition: none;
   }
-  .account,
-  .account:popover-open,
   .layers-pop,
   .layers-pop:popover-open {
     transform: none;
@@ -2455,8 +1858,6 @@ dialog.keys {
 @media (prefers-reduced-transparency: reduce) {
   .sheet,
   dialog,
-  .profile,
-  .account,
   .layers-btn,
   .lang-btn,
   .layers-pop,
@@ -2469,8 +1870,6 @@ dialog.keys {
 }
 @media (prefers-contrast: more) {
   .sheet,
-  .profile,
-  .account,
   .layers-btn,
   .lang-btn,
   .layers-pop,

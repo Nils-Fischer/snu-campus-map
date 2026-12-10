@@ -1,30 +1,19 @@
-import { CHECK_PATH, GLYPHS, STAR_PATH } from "./icons"
+import { GLYPHS } from "./icons"
 
 export component Glyph(props: { name: string }) {
   <svg viewBox="0 0 15 15" aria-hidden="true"><path fill="currentColor" d={GLYPHS[props.name]} /></svg>
-}
-
-export component Check() {
-  <svg viewBox="0 0 15 15" aria-hidden="true">
-    <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d={CHECK_PATH} />
-  </svg>
-}
-
-export component Star() {
-  <svg viewBox="0 0 20 20" aria-hidden="true"><path d={STAR_PATH} /></svg>
 }
 
 export component Close() {
   <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>
 }
 
-export component Badge(props: { place; visited: boolean }) {
-  <span class={[props.place.kind === "building" ? "plate" : "poi", { done: props.visited }]}>
-    {if props.visited {
-      <Check />
-    } else if props.place.kind !== "building" {
+export component Badge(props: { place }) {
+  <span class={props.place.kind === "building" ? "plate" : "poi"}>
+    {if props.place.kind === "building" {
+      {props.place.n}
+    } else {
       <Glyph name={props.place.glyph} />
     }}
-    {if props.place.kind === "building" { {props.place.n} }}
   </span>
 }

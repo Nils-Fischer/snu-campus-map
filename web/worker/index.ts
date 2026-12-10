@@ -1,7 +1,7 @@
 import start from "@tanstack/solid-start/server-entry";
 import mapAssets from "virtual:map-assets";
 import { api } from "./api";
-import type { Env } from "./auth";
+import type { Env } from "./env";
 import { refreshMenus } from "./menus";
 import { refreshTiles, serveTile } from "./tiles";
 import { translateMenus } from "./translate";
@@ -30,7 +30,7 @@ export default {
     if (url.pathname.startsWith("/api/")) {
       const started = Date.now();
       const response = await api(request, env, url);
-      // Workers advance the clock on I/O, so this is the time spent waiting on D1, R2 and Google.
+      // Workers advance the clock on I/O, so this is the time spent waiting on D1.
       const timed = new Response(response.body, response);
       timed.headers.append("Server-Timing", `worker;dur=${Date.now() - started}`);
       return timed;

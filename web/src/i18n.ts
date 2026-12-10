@@ -13,9 +13,7 @@ const COOKIE_MAX_AGE = 31_536_000;
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 
 const en = {
-  appName: "Gwanak Passport",
-  langName: "English",
-  langSwitch: "Language",
+  appName: "SNU Campus Map",
   langSwitchTo: "한국어로 보기",
 
   // Shell and search
@@ -23,9 +21,7 @@ const en = {
   search: "Search cafés, buildings, 한글, or #",
   searchLabel: "Search places",
   groups: "Place groups",
-  groupProgress: (label: string, visited: number, total: number) =>
-    `${label}, ${visited} of ${total} visited`,
-  show: "Show",
+  groupCount: (label: string, total: number) => `${label}, ${total}`,
   openNow: "Open now",
   nearest: "Nearest first",
   details: "Place details",
@@ -37,12 +33,7 @@ const en = {
   grabLarge: "Collapse panel",
   mapError: "The map could not load.",
 
-  // Filters and Explore
-  filterAll: "All",
-  filterTodo: "To visit",
-  filterDone: "Visited",
-  filterFav: "Favourites",
-  secFav: "Favourites",
+  // Explore
   secOpen: "Open now",
   secLandmarks: "Landmarks & hubs",
   secSpots: "Around campus",
@@ -50,31 +41,20 @@ const en = {
   allBuildings: "All buildings",
 
   // Counts
-  countExplore: (open: number, visited: number, total: number) =>
-    open ? `${open} open now · ${visited} of ${total} visited` : `${visited} of ${total} visited`,
-  countAll: (total: number, left: number) => `${total} places, ${left} to visit`,
+  countExplore: (open: number, total: number) =>
+    open ? `${open} open now · ${total} places` : `${total} places`,
+  countAll: (total: number) => `${total} places`,
   countSome: (size: number, total: number) => `${size} of ${total} places`,
-  countGroup: (total: number, name: string, left: number) =>
-    `${total} ${name.toLowerCase()}, ${left ? `${left} to visit` : "all visited"}`,
+  countGroup: (total: number, name: string) => `${total} ${name.toLowerCase()}`,
   countGroupSome: (size: number, total: number, name: string) =>
     `${size} of ${total} ${name.toLowerCase()}`,
   locationBlocked: ". Allow location access to sort by distance.",
   locationFinding: ". Finding your location…",
   emptyOpen: "Nothing here is open right now.",
-  emptyFav: "No favourites here yet. Star a place to keep it on your shortlist.",
-  emptyDone: "Nothing checked off here yet. Tick a place after you visit it.",
-  emptyTodoAll: "You have visited every place on campus.",
-  emptyTodoGroup: "You have visited every place in this group.",
   emptySearch: "No places match this search. Try the Korean name or the building number.",
 
   // List rows
   spots: (n: number) => `${n} ${plural(n, "spot", "spots")}`,
-  visitedOn: (name: string) => `Visited: ${name}`,
-  visitedUndo: "Visited. Click to undo.",
-  markVisited: "Mark visited",
-  visited: "Visited",
-  visitedDate: (date: string) => `Visited ${date}`,
-  favouriteOn: (name: string) => `Favourite: ${name}`,
   layerShortcuts: "Map layer shortcuts",
   hideLayer: (label: string) => `Hide ${label.toLowerCase()}`,
   showLayerCount: (n: number, label: string) => `Show ${n} ${label.toLowerCase()} on map`,
@@ -91,9 +71,6 @@ const en = {
   seats: (kind: string, n: number) => `${kind} · ${n} seats`,
   checkFirst: (status: string) => `${status}. Check before you go.`,
   storageWarning: "Storage or utility building. Students may not be allowed inside.",
-  favourite: "Favourite",
-  favAdd: "Add to favourites",
-  favRemove: "Remove from favourites",
   kakao: "Kakao Map",
   naver: "Naver Map",
   naverSearch: "Search Naver Map",
@@ -101,23 +78,11 @@ const en = {
   call: (phone: string) => `Call ${phone}`,
   photoUnavailable: "Photo unavailable",
   photoBy: "Photo:",
-  yourPhotos: "Your photos",
-  yourPhotoFrom: (date: string) => `Your photo from ${date}`,
-  deletePhotoFrom: (date: string) => `Delete photo from ${date}`,
-  uploading: (n: number) => `Uploading ${n}…`,
-  add: "Add",
-  addPhotos: "Add photos",
-  deletePhotoConfirm: "Delete this photo?",
-  photoUploadFailed: (n: number) =>
-    n === 1 ? "A photo did not upload. Try again." : `${n} photos did not upload.`,
-  photoDeleteFailed: "The photo was not deleted. Try again.",
   hours: "Hours",
   today: ", today",
   vacationHours: "During vacations",
   facilities: "Building facilities",
   insideBuilding: (n: string) => `Inside building ${n}`,
-  notes: "Your notes",
-  notesPlaceholder: "Quiet tables on 3F, good outlets, best iced latte…",
 
   // Hours
   weekdays: "Weekdays",
@@ -170,23 +135,6 @@ const en = {
   nearby: "Nearby",
   atmCount: (n: number) => `${n} ATM`,
 
-  // Passport and account
-  visitedOf: (visited: number, total: number) => `${visited} of ${total} visited`,
-  favouriteCount: (n: number) => `${n} ${plural(n, "favourite", "favourites")}`,
-  favourites: "favourites",
-  account: (name: string) => `Account ${name}`,
-  notSignedIn: "Not signed in",
-  offlineLater: "Offline, changes sync later",
-  passportLabel: (progress: string, who: string, offline: string) =>
-    `Passport, ${progress}. ${who}${offline ? `. ${offline}` : ""}`,
-  offline: "Offline. Changes sync later.",
-  signOut: "Sign out",
-  signIn: "Sign in with Google",
-  signInHint: "Visits are saved on this device until you sign in.",
-  signInError: "Could not start sign-in. Check your connection and try again.",
-  signOutError: "Could not sign out. Check your connection.",
-  signOutConfirm: "Some changes have not synced yet. Sign out and lose them?",
-
   // Keyboard shortcuts
   keys: {
     search: "Search",
@@ -210,15 +158,9 @@ const en = {
     back: "Back to the list",
     undo: "Undo view change",
     escape: "Close, or clear the search",
-    visit: "Mark visited",
-    favourite: "Favourite",
-    note: "Write a note",
     nextGroup: "Next group",
     previousGroup: "Previous group",
-    showAll: "Show all",
-    showTodo: "Show to visit",
-    showDone: "Show visited",
-    showFav: "Show favourites",
+    openNow: "Open now",
     near: "Nearest first",
     mapFocus: "Move focus to the map and back",
     center: "Center on the place",
@@ -302,17 +244,14 @@ const en = {
 export type Messages = typeof en;
 
 const ko: Messages = {
-  appName: "관악 패스포트",
-  langName: "한국어",
-  langSwitch: "언어",
+  appName: "서울대 캠퍼스 지도",
   langSwitchTo: "View in English",
 
   sheet: "장소",
   search: "카페, 건물, 영문 이름 또는 번호 검색",
   searchLabel: "장소 검색",
   groups: "장소 분류",
-  groupProgress: (label, visited, total) => `${label}, ${total}곳 중 ${visited}곳 방문`,
-  show: "보기",
+  groupCount: (label, total) => `${label}, ${total}곳`,
   openNow: "영업 중",
   nearest: "가까운 순",
   details: "장소 정보",
@@ -324,41 +263,23 @@ const ko: Messages = {
   grabLarge: "패널 접기",
   mapError: "지도를 불러오지 못했습니다.",
 
-  filterAll: "전체",
-  filterTodo: "가 볼 곳",
-  filterDone: "방문함",
-  filterFav: "즐겨찾기",
-  secFav: "즐겨찾기",
   secOpen: "지금 영업 중",
   secLandmarks: "랜드마크와 주요 건물",
   secSpots: "캠퍼스 곳곳",
   seeAll: (n) => `모두 보기 (${n})`,
   allBuildings: "모든 건물",
 
-  countExplore: (open, visited, total) =>
-    open
-      ? `${open}곳 영업 중 · ${total}곳 중 ${visited}곳 방문`
-      : `${total}곳 중 ${visited}곳 방문`,
-  countAll: (total, left) => `${total}곳, ${left}곳 남음`,
+  countExplore: (open, total) => (open ? `${open}곳 영업 중 · 전체 ${total}곳` : `전체 ${total}곳`),
+  countAll: (total) => `전체 ${total}곳`,
   countSome: (size, total) => `${total}곳 중 ${size}곳`,
-  countGroup: (total, name, left) => `${name} ${total}곳, ${left ? `${left}곳 남음` : "모두 방문"}`,
+  countGroup: (total, name) => `${name} ${total}곳`,
   countGroupSome: (size, total, name) => `${name} ${total}곳 중 ${size}곳`,
   locationBlocked: ". 거리순으로 보려면 위치 접근을 허용하세요.",
   locationFinding: ". 현재 위치를 찾는 중…",
   emptyOpen: "지금 영업 중인 곳이 없습니다.",
-  emptyFav: "아직 즐겨찾기가 없습니다. 별을 눌러 가고 싶은 곳을 모아 보세요.",
-  emptyDone: "아직 방문한 곳이 없습니다. 다녀온 곳에 체크해 보세요.",
-  emptyTodoAll: "캠퍼스의 모든 곳을 방문했습니다.",
-  emptyTodoGroup: "이 분류의 모든 곳을 방문했습니다.",
   emptySearch: "검색 결과가 없습니다. 영문 이름이나 건물 번호로 검색해 보세요.",
 
   spots: (n) => `${n}곳`,
-  visitedOn: (name) => `방문함: ${name}`,
-  visitedUndo: "방문함. 눌러서 취소",
-  markVisited: "방문 표시",
-  visited: "방문함",
-  visitedDate: (date) => `${date} 방문`,
-  favouriteOn: (name) => `즐겨찾기: ${name}`,
   layerShortcuts: "지도 레이어 바로가기",
   hideLayer: (label) => `${label} 숨기기`,
   showLayerCount: (n, label) => `지도에 ${label} ${n}곳 표시`,
@@ -374,9 +295,6 @@ const ko: Messages = {
   seats: (kind, n) => `${kind} · ${n}석`,
   checkFirst: (status) => `${status}. 방문 전에 확인하세요.`,
   storageWarning: "창고 또는 설비 건물입니다. 학생은 출입하지 못할 수 있습니다.",
-  favourite: "즐겨찾기",
-  favAdd: "즐겨찾기에 추가",
-  favRemove: "즐겨찾기에서 삭제",
   kakao: "카카오맵",
   naver: "네이버 지도",
   naverSearch: "네이버 지도에서 검색",
@@ -384,23 +302,11 @@ const ko: Messages = {
   call: (phone) => `전화 걸기: ${phone}`,
   photoUnavailable: "사진을 불러올 수 없음",
   photoBy: "사진:",
-  yourPhotos: "내 사진",
-  yourPhotoFrom: (date) => `${date}에 올린 내 사진`,
-  deletePhotoFrom: (date) => `${date} 사진 삭제`,
-  uploading: (n) => `${n}장 올리는 중…`,
-  add: "추가",
-  addPhotos: "사진 추가",
-  deletePhotoConfirm: "이 사진을 삭제할까요?",
-  photoUploadFailed: (n) =>
-    n === 1 ? "사진을 올리지 못했습니다. 다시 시도하세요." : `사진 ${n}장을 올리지 못했습니다.`,
-  photoDeleteFailed: "사진을 삭제하지 못했습니다. 다시 시도하세요.",
   hours: "운영 시간",
   today: ", 오늘",
   vacationHours: "방학 중",
   facilities: "건물 편의시설",
   insideBuilding: (n) => `${n}동 안`,
-  notes: "내 메모",
-  notesPlaceholder: "3층 조용한 자리, 콘센트 많음, 아이스 라테 맛집…",
 
   weekdays: "평일",
   saturday: "토요일",
@@ -450,22 +356,6 @@ const ko: Messages = {
   nearby: "근처",
   atmCount: (n) => `ATM ${n}대`,
 
-  visitedOf: (visited, total) => `${total}곳 중 ${visited}곳 방문`,
-  favouriteCount: (n) => `즐겨찾기 ${n}곳`,
-  favourites: "즐겨찾기",
-  account: (name) => `계정 ${name}`,
-  notSignedIn: "로그인하지 않음",
-  offlineLater: "오프라인, 변경 사항은 나중에 동기화됩니다",
-  passportLabel: (progress, who, offline) =>
-    `패스포트, ${progress}. ${who}${offline ? `. ${offline}` : ""}`,
-  offline: "오프라인입니다. 변경 사항은 나중에 동기화됩니다.",
-  signOut: "로그아웃",
-  signIn: "Google로 로그인",
-  signInHint: "로그인하기 전까지 방문 기록은 이 기기에만 저장됩니다.",
-  signInError: "로그인을 시작하지 못했습니다. 연결을 확인하고 다시 시도하세요.",
-  signOutError: "로그아웃하지 못했습니다. 연결을 확인하세요.",
-  signOutConfirm: "아직 동기화되지 않은 변경 사항이 있습니다. 로그아웃하면 사라집니다. 계속할까요?",
-
   keys: {
     search: "검색",
     places: "장소",
@@ -488,15 +378,9 @@ const ko: Messages = {
     back: "목록으로 돌아가기",
     undo: "보기 변경 되돌리기",
     escape: "닫기 또는 검색어 지우기",
-    visit: "방문 표시",
-    favourite: "즐겨찾기",
-    note: "메모 쓰기",
     nextGroup: "다음 분류",
     previousGroup: "이전 분류",
-    showAll: "전체 보기",
-    showTodo: "가 볼 곳 보기",
-    showDone: "방문한 곳 보기",
-    showFav: "즐겨찾기 보기",
+    openNow: "영업 중",
     near: "가까운 순",
     mapFocus: "지도와 목록 사이 포커스 이동",
     center: "장소를 지도 가운데로",
@@ -578,16 +462,16 @@ const ko: Messages = {
 
 export const MESSAGES: Record<Lang, Messages> = { en, ko };
 
-export const isLang = (value: unknown): value is Lang => value === "en" || value === "ko";
+const isLang = (value: unknown): value is Lang => value === "en" || value === "ko";
 
 /** The `lang` cookie's value, if it names a language. */
-export function cookieLang(cookie: string | null | undefined): Lang | undefined {
+function cookieLang(cookie: string | null | undefined): Lang | undefined {
   const value = /(?:^|;\s*)lang=([^;]*)/.exec(cookie ?? "")?.[1];
   return isLang(value) ? value : undefined;
 }
 
 /** Korean for a Korean first choice ("ko", "ko-KR"), else English. */
-export function acceptLang(header: string | null | undefined): Lang {
+function acceptLang(header: string | null | undefined): Lang {
   const first = header?.split(",")[0]?.trim().toLowerCase() ?? "";
   return first.startsWith("ko") ? "ko" : "en";
 }

@@ -11,19 +11,8 @@ import type { GroupKey, Place, ViewKey } from "./data";
 import { openStatus } from "./hours";
 import { LANGS, MESSAGES } from "./i18n";
 import type { Lang } from "./i18n";
-import type { Mark } from "./store";
 
-export const FILTERS = ["all", "todo", "done", "fav"] as const;
-
-export type Filter = (typeof FILTERS)[number];
-
-/** "To visit" or "가 볼 곳". */
-export function filterLabel(filter: Filter, lang: Lang): string {
-  const t = MESSAGES[lang];
-  return { all: t.filterAll, todo: t.filterTodo, done: t.filterDone, fav: t.filterFav }[filter];
-}
 export type Position = { lat: number; lon: number };
-export type Marks = Readonly<Record<string, Mark | undefined>>;
 /** Live opening state for a spot: 1 = open/closing soon, -1 = closed, 0 = unknown or building. */
 export type OpenCode = -1 | 0 | 1;
 
@@ -42,6 +31,7 @@ const placesByGroup = new Map<ViewKey, Place[]>([
   ["all", PLACES],
   ...GROUPS.map(({ key }) => [key, PLACES.filter((p) => p.group === key)] as const),
 ]);
+
 // Both languages, so "cafe" and "카페" each find cafés whichever language shows.
 const searchById = new Map(
   PLACES.map((p) => [
@@ -72,8 +62,7 @@ export function openStateMap(now: Date): ReadonlyMap<string, OpenCode> {
 }
 
 /** Prominence rank in Explore (lower wins map collisions and floats higher in lists). */
-export function exploreRank(p: Place, mark: Mark | undefined, open: OpenCode): number {
-  if (mark?.s) return 1;
+export function exploreRank(p: Place, open: OpenCode): number {
   if (p.kind === "spot") {
     const computer = p.c === "computer_room";
     const service = p.group === "service";
@@ -93,15 +82,8 @@ export function exploreRank(p: Place, mark: Mark | undefined, open: OpenCode): n
   return 11;
 }
 
-export function groupProgress(group: ViewKey, marks: Marks) {
-  const places = placesByGroup.get(group) ?? [];
-  let visited = 0;
-  let stars = 0;
-  for (const { id } of places) {
-    if (marks[id]?.v) visited++;
-    if (marks[id]?.s) stars++;
-  }
-  return { total: places.length, visited, stars };
+export function groupCount(group: ViewKey): number {
+  return placesByGroup.get(group)?.length ?? 0;
 }
 
 function searchScore(p: Place, query: string): number {
@@ -116,26 +98,17 @@ function searchScore(p: Place, query: string): number {
 
 export function visiblePlaces(
   group: ViewKey,
-  filter: Filter,
   query: string,
-  marks: Marks,
   openOnly = false,
   openState?: ReadonlyMap<string, OpenCode>,
 ) {
   const filterOpen = openOnly && group !== "b";
-  const hideUtility = group === "all" && !query && filter === "all" && !filterOpen;
+  const hideUtility = group === "all" && !query && !filterOpen;
   const matched = (placesByGroup.get(group) ?? []).filter((place) => {
     const { id } = place;
-    if (hideUtility && isUtilityBuilding(place) && !marks[id]?.s) return false;
-    if (filter === "todo" && marks[id]?.v) return false;
-    if (filter === "done" && !marks[id]?.v) return false;
-    if (filter === "fav" && !marks[id]?.s) return false;
+    if (hideUtility && isUtilityBuilding(place)) return false;
     if (filterOpen && openState?.get(id) !== 1) return false;
-    return (
-      !query ||
-      searchById.get(id)?.includes(query) ||
-      marks[id]?.note?.toLowerCase().includes(query)
-    );
+    return !query || Boolean(searchById.get(id)?.includes(query));
   });
   if (group !== "all") return matched;
   return matched.toSorted((a, b) => {
@@ -143,13 +116,9 @@ export function visiblePlaces(
       const diff = searchScore(a, query) - searchScore(b, query);
       if (diff) return diff;
     }
-    const ra = exploreRank(a, marks[a.id], openState?.get(a.id) ?? 0);
-    const rb = exploreRank(b, marks[b.id], openState?.get(b.id) ?? 0);
-    return (
-      ra - rb ||
-      Number(Boolean(marks[a.id]?.v)) - Number(Boolean(marks[b.id]?.v)) ||
-      a.name.localeCompare(b.name)
-    );
+    const ra = exploreRank(a, openState?.get(a.id) ?? 0);
+    const rb = exploreRank(b, openState?.get(b.id) ?? 0);
+    return ra - rb || a.name.localeCompare(b.name);
   });
 }
 
@@ -177,7 +146,6 @@ function pickDiverse(candidates: readonly Place[], limit: number): Place[] {
 /** Curated sections for the default Explore sheet (when no search, filter, or distance sort is active). */
 export function exploreSections(
   places: readonly Place[],
-  marks: Marks,
   openState: ReadonlyMap<string, OpenCode>,
   lang: Lang,
 ): ExploreSection[] {
@@ -185,26 +153,10 @@ export function exploreSections(
   const used = new Set<string>();
   const sections: ExploreSection[] = [];
 
-  const favourites = places
-    .filter((p) => marks[p.id]?.s)
-    .toSorted(
-      (a, b) =>
-        (openState.get(b.id) ?? 0) - (openState.get(a.id) ?? 0) || a.name.localeCompare(b.name),
-    );
-  if (favourites.length) {
-    sections.push({ id: "fav", title: t.secFav, places: favourites });
-    for (const p of favourites) used.add(p.id);
-  }
-
   const allOpen = places.filter((p) => p.kind === "spot" && openState.get(p.id) === 1);
   const openCandidates = allOpen
     .filter((p) => !used.has(p.id) && p.c !== "computer_room")
-    .toSorted(
-      (a, b) =>
-        Number(Boolean(marks[a.id]?.v)) - Number(Boolean(marks[b.id]?.v)) ||
-        exploreRank(a, marks[a.id], 1) - exploreRank(b, marks[b.id], 1) ||
-        a.name.localeCompare(b.name),
-    );
+    .toSorted((a, b) => exploreRank(a, 1) - exploreRank(b, 1) || a.name.localeCompare(b.name));
   const openPicked = pickDiverse(openCandidates, 8);
   if (openPicked.length) {
     sections.push({
@@ -244,9 +196,7 @@ export function exploreSections(
     .filter((p) => p.kind === "spot" && !used.has(p.id) && p.c !== "computer_room")
     .toSorted(
       (a, b) =>
-        exploreRank(a, marks[a.id], openState.get(a.id) ?? 0) -
-          exploreRank(b, marks[b.id], openState.get(b.id) ?? 0) ||
-        Number(Boolean(marks[a.id]?.v)) - Number(Boolean(marks[b.id]?.v)) ||
+        exploreRank(a, openState.get(a.id) ?? 0) - exploreRank(b, openState.get(b.id) ?? 0) ||
         a.name.localeCompare(b.name),
     );
   const aroundCampus = pickDiverse(spotCandidates, 20);

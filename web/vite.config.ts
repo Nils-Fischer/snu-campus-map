@@ -125,8 +125,8 @@ export default defineConfig({
         rules: { "quality/no-chained-type-assertions": "off" },
       },
       {
-        // These records hold untrusted JSON (request body, map feature properties) before parsing.
-        files: ["worker/api.ts", "src/map.ts"],
+        // Map feature properties use a plain dictionary before MapLibre serializes them.
+        files: ["src/map.ts"],
         rules: { "quality/no-unsafe-dictionary-type": "off" },
       },
       {

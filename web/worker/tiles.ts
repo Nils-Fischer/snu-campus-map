@@ -2,7 +2,7 @@
    R2 holds plain MVT. The runtime gzips each response, and the edge cache keeps the result. */
 import { PMTiles } from "pmtiles";
 import { TILE_BOUNDS, TILE_MAXZOOM, TILE_MINZOOM, tilesIn } from "../src/tiles";
-import type { Env } from "./auth";
+import type { Env } from "./env";
 
 const BUILD_URL = "https://build.protomaps.com";
 const DAY_MS = 86_400_000;

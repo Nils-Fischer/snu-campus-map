@@ -333,7 +333,7 @@ export class Sheet {
       const dy = t.clientY - s.y;
       const dx = t.clientX - s.x;
       if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
-      if (Math.abs(dx) > Math.abs(dy) || (e.target as HTMLElement).closest("textarea")) {
+      if (Math.abs(dx) > Math.abs(dy)) {
         s.mode = "native";
         return;
       }

@@ -1,75 +1,66 @@
-import pure { distanceLabel, metresFrom, whereLabel } from "./checklist"
+import pure { distanceLabel, metresFrom, whereLabel } from "./places"
 import { GROUP_BY_KEY, VIEW_BY_KEY } from "./data"
 import pure { altName, buildingSpotCount, buildingType, placeName, statusLabel } from "./data"
 import pure { openStatus } from "./hours"
 import pure { layerLabel } from "./utilities"
-import { Badge, Glyph, Star } from "./Icons.rx"
+import { Badge, Glyph } from "./Icons.rx"
 
-component PlaceRow(props: { place; checklist }) {
+component PlaceRow(props: { place; ui }) {
   place = props.place
-  checklist = props.checklist
-  lang = checklist.lang
-  t = checklist.t
+  ui = props.ui
+  lang = ui.lang
+  t = ui.t
   name = placeName(place, lang)
   alt = altName(place, lang)
-  mark = checklist.marks[place.id]
-  visited = !!mark?.v
-  favourite = !!mark?.s
   spots = place.kind === "building" ? buildingSpotCount(place) : 0
-  spotTag = checklist.group === "all" && spots ? t.spots(spots) : ""
+  spotTag = ui.group === "all" && spots ? t.spots(spots) : ""
   tag = place.kind === "building" ? buildingType(place, lang) || spotTag : whereLabel(place, lang)
   status = statusLabel(place, lang)
-  open = !place.st && place.kind === "spot" ? openStatus(place, checklist.now, lang) : null
-  distance = checklist.here ? distanceLabel(metresFrom(checklist.here, place)) : ""
+  open = !place.st && place.kind === "spot" ? openStatus(place, ui.now, lang) : null
+  distance = ui.here ? distanceLabel(metresFrom(ui.here, place)) : ""
 
-  <li class={["row", { done: visited, sel: place.id === checklist.selected }]}
+  <li class={["row", { sel: place.id === ui.selected }]}
     style={{ "--gc": GROUP_BY_KEY[place.group].color }}
-    data-id={place.id} onFocusIn={() => { checklist.onFocusPlace(place.id) }}>
-    <button class="chk" type="button" aria-pressed={visited ? "true" : "false"} aria-label={t.visitedOn(name)}
-      title={visited ? t.visitedUndo : t.markVisited}
-      onClick={() => { checklist.onVisit(place.id) }}>
-      <Badge place={place} visited={visited} />
-    </button>
-    <button class="main" type="button" onClick={() => { checklist.onOpen(place.id) }}>
-      <span class="nm" data-vt="title">{name}</span>
-      <span class="sub">
-        {if open { <span class="ost" data-tone={open.tone} data-vt="open">{open.short}</span> }}
-        {if alt { <span class="ko" data-vt="ko" lang={lang === "ko" ? "en" : "ko"}>{alt}</span> }}
-        {if tag { <span class="tag" data-vt="kind">{tag}</span> }}
-        {if status { <span class="tag warn">{status}</span> }}
+    data-id={place.id} onFocusIn={() => { ui.onFocusPlace(place.id) }}>
+    <button class="main" type="button" onClick={() => { ui.onOpen(place.id) }}>
+      <span class="row-badge"><Badge place={place} /></span>
+      <span class="row-body">
+        <span class="nm" data-vt="title">{name}</span>
+        <span class="sub">
+          {if open { <span class="ost" data-tone={open.tone} data-vt="open">{open.short}</span> }}
+          {if alt { <span class="ko" data-vt="ko" lang={lang === "ko" ? "en" : "ko"}>{alt}</span> }}
+          {if tag { <span class="tag" data-vt="kind">{tag}</span> }}
+          {if status { <span class="tag warn">{status}</span> }}
+        </span>
       </span>
-    </button>
-    {if distance { <span class="dist">{distance}</span> }}
-    <button class="star" type="button" aria-pressed={favourite ? "true" : "false"} aria-label={t.favouriteOn(name)}
-      onClick={() => { checklist.onFavourite(place.id) }}>
-      <Star />
+      {if distance { <span class="dist">{distance}</span> }}
     </button>
   </li>
 }
 
-export component PlaceList(props: { checklist }) {
-  checklist = props.checklist
-  sections key id = checklist.sections ?? []
-  rows key id = checklist.places
-  matchedLayers key kind = checklist.matchingLayers
-  color = VIEW_BY_KEY[checklist.group].color
-  t = checklist.t
+export component PlaceList(props: { ui }) {
+  ui = props.ui
+  sections key id = ui.sections ?? []
+  rows key id = ui.places
+  matchedLayers key kind = ui.matchingLayers
+  color = VIEW_BY_KEY[ui.group].color
+  t = ui.t
 
   {if matchedLayers.length {
     <div class="util-shortcuts" aria-label={t.layerShortcuts}>
       {for layer in matchedLayers {
-        active = checklist.activeLayers.has(layer.kind)
-        label = layerLabel(layer.kind, checklist.lang).label
+        active = ui.activeLayers.has(layer.kind)
+        label = layerLabel(layer.kind, ui.lang).label
 
         <button class="util-chip" type="button" aria-pressed={active ? "true" : "false"}
-          style={{ "--lc": layer.color }} onClick={() => { checklist.onToggleLayer(layer.kind) }}>
+          style={{ "--lc": layer.color }} onClick={() => { ui.onToggleLayer(layer.kind) }}>
           <span class="util-chip-ic"><Glyph name={layer.glyph} /></span>
           <span>{active ? t.hideLayer(label) : t.showLayerCount(layer.count, label)}</span>
         </button>
       }}
     </div>
   }}
-  {if checklist.sections {
+  {if ui.sections {
     <div class="feed" id="list">
       {for section in sections {
         sectionRows key id = section.places
@@ -78,21 +69,21 @@ export component PlaceList(props: { checklist }) {
           <header class="sec-head">
             <h2>{section.title}</h2>
             {if section.action {
-              <button class="sec-act" type="button" onClick={() => { checklist.onSectionAction(section.action) }}>
+              <button class="sec-act" type="button" onClick={() => { ui.onSectionAction(section.action) }}>
                 {section.action.label}
               </button>
             }}
           </header>
           <ul class="list">
-            {for place in sectionRows { <PlaceRow place={place} checklist={checklist} /> }}
+            {for place in sectionRows { <PlaceRow place={place} ui={ui} /> }}
           </ul>
         </section>
       }}
     </div>
   } else {
     <ul class="list" id="list" style={{ "--gc": color }}>
-      {for place in rows { <PlaceRow place={place} checklist={checklist} /> }}
-      {if !checklist.places.length { <li class="empty">{checklist.emptyMessage}</li> }}
+      {for place in rows { <PlaceRow place={place} ui={ui} /> }}
+      {if !ui.places.length { <li class="empty">{ui.emptyMessage}</li> }}
     </ul>
   }}
 }

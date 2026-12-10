@@ -5,12 +5,12 @@ import type { Place } from "./data";
 import { MESSAGES } from "./i18n";
 import type { Lang } from "./i18n";
 
-export type DayKey = "wd" | "sa" | "su";
+type DayKey = "wd" | "sa" | "su";
 type Range = [start: number, end: number];
 /** Ranges in minutes after midnight, or a whole-day value. `null` means text we cannot read. */
 type Day = Range[] | "closed" | "24h" | null;
 
-export function dayLabels(lang: Lang): Record<DayKey, string> {
+function dayLabels(lang: Lang): Record<DayKey, string> {
   const t = MESSAGES[lang];
   return { wd: t.weekdays, sa: t.saturday, su: t.sunday };
 }
@@ -40,14 +40,14 @@ export function hoursNote(p: Place, lang: Lang): string | undefined {
 }
 
 /** A day's hours as ranges to show, with "Closed" and "24 hours" in the language. */
-export function splitRanges(text: string, lang: Lang): string[] {
+function splitRanges(text: string, lang: Lang): string[] {
   const day = parseDay(text);
   if (day === "closed") return [MESSAGES[lang].closed];
   if (day === "24h") return [MESSAGES[lang].allDay];
   return Array.isArray(day) ? text.split(/,\s*/) : [text];
 }
 
-export type HoursRow = { label: string; ranges: string[]; today: boolean };
+type HoursRow = { label: string; ranges: string[]; today: boolean };
 
 /** Group matching days (Every day, Weekends & holidays) into compact rows. */
 export function hoursRows(
@@ -127,7 +127,7 @@ const fmt = (m: number) => {
   return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
 };
 
-export type Status = { tone: "open" | "soon" | "closed"; short: string; text: string };
+type Status = { tone: "open" | "soon" | "closed"; short: string; text: string };
 
 /** Open or closed now, from the listed hours. Null when the place lists no readable hours. */
 export function openStatus(p: HoursLike, date: Date, lang: Lang): Status | null {

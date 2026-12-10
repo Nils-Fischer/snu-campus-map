@@ -13,7 +13,7 @@ export const TILE_MAXZOOM = 15;
 /** Zoom of the tiles that show the whole campus on first load. */
 const CORE_ZOOM = 14;
 
-export const tilePath = (z: number, x: number, y: number) => `/tiles/${z}/${x}/${y}.mvt`;
+const tilePath = (z: number, x: number, y: number) => `/tiles/${z}/${x}/${y}.mvt`;
 
 function tileX(lon: number, z: number) {
   return Math.floor(((lon + 180) / 360) * 2 ** z);

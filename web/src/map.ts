@@ -33,12 +33,10 @@ import {
 } from "./data";
 import type { GroupKey, Place, ViewKey } from "./data";
 import { createCallout } from "./callout";
-import { exploreRank, whereLabel } from "./checklist";
-import type { OpenCode } from "./checklist";
 import { openStatus } from "./hours";
 import { MESSAGES } from "./i18n";
 import type { Lang } from "./i18n";
-import { CHECK_PATH, GLYPHS, MAKI_PATHS, TRANSIT_PATHS } from "./icons";
+import { GLYPHS, MAKI_PATHS, TRANSIT_PATHS } from "./icons";
 import type { GlyphKey } from "./icons";
 import {
   TRANSIT_ICONS,
@@ -48,8 +46,9 @@ import {
   setBasemap3d,
   setBasemapTransit,
 } from "./basemap";
+import { exploreRank, whereLabel } from "./places";
+import type { OpenCode } from "./places";
 import { TILE_BOUNDS } from "./tiles";
-import type { MarkStore } from "./store";
 import {
   UTILITIES,
   UTILITY_BY_ID,
@@ -155,13 +154,11 @@ function spotIcon(night: boolean): ExpressionSpecification {
     ":",
     ["get", "maki"],
     ":",
-    ["case", ["==", ["get", "v"], 1], "1", "0"],
-    ":",
     theme,
   ] as ExpressionSpecification;
 }
 
-/** Canvas-rendered circular POI icon IDs for Explore (favourites in gold). */
+/** Canvas-rendered circular POI icon IDs for Explore. */
 function exploreIcon(night: boolean): ExpressionSpecification {
   const theme = night ? "1" : "0";
   return [
@@ -170,10 +167,6 @@ function exploreIcon(night: boolean): ExpressionSpecification {
     ["get", "fam"],
     ":",
     ["get", "maki"],
-    ":",
-    ["case", ["==", ["get", "fav"], 1], "1", "0"],
-    ":",
-    ["case", ["==", ["get", "v"], 1], "1", "0"],
     ":",
     theme,
   ] as ExpressionSpecification;
@@ -188,8 +181,6 @@ function palette(night: boolean) {
     ),
     name: night ? tint(GROUP_BY_KEY.b.color, 0.55) : shade(GROUP_BY_KEY.b.color, 0.25),
     buildingSubtle: night ? "#9aa6bf" : "#5a6375",
-    fav: night ? "#ffd666" : "#b37300",
-    muted: night ? "#9ca3af" : "#6b7280",
     halo: night ? "rgba(16,18,24,0.92)" : "rgba(255,255,255,0.95)",
     haloStrong: night ? "#101218" : "#ffffff",
     selected: night ? "#f5f5f7" : "#1d1d1f",
@@ -219,17 +210,6 @@ function draw(w: number, h: number, paint: (ctx: CanvasRenderingContext2D) => vo
   ctx.scale(PR, PR);
   paint(ctx);
   return ctx.getImageData(0, 0, canvas.width, canvas.height);
-}
-
-function tick(ctx: CanvasRenderingContext2D, cx: number, cy: number, size: number, width: number) {
-  ctx.save();
-  ctx.translate(cx - size / 2, cy - size / 2);
-  ctx.scale(size / 15, size / 15);
-  ctx.lineWidth = (width * 15) / size;
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  ctx.stroke(new Path2D(CHECK_PATH));
-  ctx.restore();
 }
 
 function drawPath(
@@ -277,33 +257,20 @@ function resolvePinStyle(
   id: string,
 ): { maki: string; bg: string; ink: string; stroke: string } | null {
   const parts = id.split(":");
-  if (parts[0] === "gp-s" && parts.length === 5) {
+  if (parts[0] === "gp-s" && parts.length === 4) {
     const group = parts[1] as GroupKey;
     const maki = parts[2];
-    const visited = parts[3] === "1";
-    const night = parts[4] === "1";
+    const night = parts[3] === "1";
     if (!Object.hasOwn(GROUP_BY_KEY, group)) return null;
-    if (visited) {
-      const c = GROUP_BY_KEY[group].color;
-      return { maki, bg: "#ffffff", ink: c, stroke: c };
-    }
     const ink = night ? "#0d0d0d" : "#ffffff";
     return { maki, bg: groupColor(group, night), ink, stroke: ink };
   }
-  if (parts[0] === "gp-e" && parts.length === 6) {
+  if (parts[0] === "gp-e" && parts.length === 4) {
     const fam = parts[1] as ExploreFamily;
     const maki = parts[2];
-    const fav = parts[3] === "1";
-    const visited = parts[4] === "1";
-    const night = parts[5] === "1";
+    const night = parts[3] === "1";
     if (!Object.hasOwn(EXPLORE_PALETTE, fam)) return null;
     const ink = night ? "#0d0d0d" : "#ffffff";
-    if (fav && visited) return { maki, bg: "#ffffff", ink: "#e09600", stroke: "#e09600" };
-    if (fav) return { maki, bg: night ? "#ffc93d" : "#f5a600", ink, stroke: ink };
-    if (visited) {
-      const c = EXPLORE_PALETTE[fam].icon;
-      return { maki, bg: "#ffffff", ink: c, stroke: c };
-    }
     const bg = night ? EXPLORE_PALETTE[fam].iconNight : EXPLORE_PALETTE[fam].icon;
     return { maki, bg, ink, stroke: ink };
   }
@@ -324,10 +291,8 @@ function prewarmPinImages(map: MapLibreMap, night: boolean) {
   for (const p of PLACES) {
     const maki = p.kind === "building" ? buildingMaki(p) : spotMaki(p);
     const fam = exploreFamily(p);
-    for (const v of ["0", "1"] as const) {
-      seen.add(`gp-e:${fam}:${maki}:0:${v}:${theme}`);
-      if (p.kind === "spot") seen.add(`gp-s:${p.group}:${maki}:${v}:${theme}`);
-    }
+    seen.add(`gp-e:${fam}:${maki}:${theme}`);
+    if (p.kind === "spot") seen.add(`gp-s:${p.group}:${maki}:${theme}`);
   }
   for (const id of seen) ensurePinImage(map, id);
 }
@@ -355,20 +320,6 @@ function addImages(map: MapLibreMap, night: boolean) {
         ctx.stroke();
       }),
     );
-    add(
-      `gp-dot-${g.key}-done`,
-      draw(10, 10, (ctx) => {
-        ctx.beginPath();
-        ctx.arc(5, 5, 3.6, 0, Math.PI * 2);
-        ctx.fillStyle = "#fff";
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(5, 5, 3, 0, Math.PI * 2);
-        ctx.lineWidth = 1.4;
-        ctx.strokeStyle = color;
-        ctx.stroke();
-      }),
-    );
   }
   for (const fam of EXPLORE_FAMILIES) {
     const color = EXPLORE_PALETTE[fam].icon;
@@ -384,59 +335,26 @@ function addImages(map: MapLibreMap, night: boolean) {
         ctx.stroke();
       }),
     );
-    add(
-      `gp-edot-${fam}-done`,
-      draw(10, 10, (ctx) => {
-        ctx.beginPath();
-        ctx.arc(5, 5, 3.6, 0, Math.PI * 2);
-        ctx.fillStyle = "#fff";
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(5, 5, 3, 0, Math.PI * 2);
-        ctx.lineWidth = 1.4;
-        ctx.strokeStyle = color;
-        ctx.stroke();
-      }),
-    );
   }
 
   // Buildings: a stretchable number plate, like a Standard road shield.
   const blue = GROUP_BY_KEY.b.color;
-  const plate = (
-    ctx: CanvasRenderingContext2D,
-    w: number,
-    fill: string,
-    stroke: string,
-    lw: number,
-  ) => {
-    ctx.beginPath();
-    ctx.roundRect(lw / 2 + 0.25, lw / 2 + 0.25, w - lw - 0.5, 20 - lw - 0.5, 5);
-    ctx.fillStyle = fill;
-    ctx.fill();
-    ctx.lineWidth = lw;
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
-  };
   add(
     "gp-plate",
-    draw(22, 20, (ctx) => plate(ctx, 22, blue, "#fff", 1.5)),
+    draw(22, 20, (ctx) => {
+      const lw = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(lw / 2 + 0.25, lw / 2 + 0.25, 22 - lw - 0.5, 20 - lw - 0.5, 5);
+      ctx.fillStyle = blue;
+      ctx.fill();
+      ctx.lineWidth = lw;
+      ctx.strokeStyle = "#fff";
+      ctx.stroke();
+    }),
     {
       stretchX: [[7 * PR, 15 * PR]],
       stretchY: [[8 * PR, 12 * PR]],
       content: [5 * PR, 3 * PR, 17 * PR, 17 * PR],
-    },
-  );
-  add(
-    "gp-plate-done",
-    draw(32, 20, (ctx) => {
-      plate(ctx, 32, "#fff", blue, 1.8);
-      ctx.strokeStyle = blue;
-      tick(ctx, 9.5, 10.2, 11, 2);
-    }),
-    {
-      stretchX: [[19 * PR, 25 * PR]],
-      stretchY: [[8 * PR, 12 * PR]],
-      content: [15.5 * PR, 3 * PR, 27 * PR, 17 * PR],
     },
   );
 
@@ -497,7 +415,6 @@ export type CampusMap = {
     options?: {
       filtered?: boolean;
       openState?: ReadonlyMap<string, OpenCode>;
-      changedIds?: readonly string[];
     },
   ): void;
   setUtilities(activeKinds: ReadonlySet<UtilityKind>): void;
@@ -553,7 +470,6 @@ function textFields(lang: Lang): Record<string, ExpressionSpecification> {
 
 export function createMap(
   container: HTMLElement,
-  store: MarkStore,
   inset: Padding,
   onLoadError: (failed: boolean) => void,
   initialLang: Lang = "en",
@@ -741,12 +657,10 @@ export function createMap(
   }
 
   function featureProperties(p: Place): Record<string, string | number> {
-    const mark = store.get(p.id);
-    const fav = mark.s ? 1 : 0;
     const open = openState.get(p.id) ?? 0;
     const landmark = isLandmark(p) ? 1 : 0;
     const explore = group === "all" ? 1 : 0;
-    const pin = p.kind === "spot" || landmark || fav || filtered ? 1 : 0;
+    const pin = p.kind === "spot" || landmark || filtered ? 1 : 0;
     return {
       id: p.id,
       kind: p.kind,
@@ -758,11 +672,9 @@ export function createMap(
       name_en: p.en || p.ko || p.id,
       name_ko: p.ko || p.en || p.id,
       util: isUtilityBuilding(p) ? 1 : 0,
-      v: mark.v ? 1 : 0,
-      fav,
       open,
       pin,
-      rank: exploreRank(p, mark, open),
+      rank: exploreRank(p, open),
       e: explore,
       f: filtered ? 1 : 0,
       a: explore || p.group === group ? 1 : 0,
@@ -782,17 +694,10 @@ export function createMap(
 
   const callout = createCallout(map);
   const selectedPlace = () => (selected ? PLACE_BY_ID.get(selected) : undefined);
-  // Match the place's map icon colour (family colour or gold for favourites in Explore;
-  // signature group colour in single-category views).
+  // Match the place's map icon colour (family colour in Explore; signature group colour in single-category views).
   const calloutColors = (place: Place) => ({
     color:
-      group === "all"
-        ? store.get(place.id).s
-          ? dark.matches
-            ? "#ffc93d"
-            : "#f5a600"
-          : exploreColor(place, dark.matches)
-        : groupColor(place.group, dark.matches),
+      group === "all" ? exploreColor(place, dark.matches) : groupColor(place.group, dark.matches),
     ink: dark.matches ? "#0d0d0d" : "#ffffff",
   });
 
@@ -824,8 +729,6 @@ export function createMap(
     const explore: ExpressionSpecification = ["==", ["get", "e"], 1];
     const filteredExp: ExpressionSpecification = ["==", ["get", "f"], 1];
     const shownExp: ExpressionSpecification = ["==", ["get", "s"], 1];
-    const visited: ExpressionSpecification = ["==", ["get", "v"], 1];
-    const favExp: ExpressionSpecification = ["==", ["get", "fav"], 1];
     const pinExp: ExpressionSpecification = ["==", ["get", "pin"], 1];
     const notSelected: ExpressionSpecification = ["==", ["get", "sel"], 0];
     const isBuilding: ExpressionSpecification = ["==", ["get", "kind"], "building"];
@@ -856,8 +759,8 @@ export function createMap(
         "icon-image": [
           "case",
           explore,
-          ["concat", "gp-edot-", ["get", "fam"], ["case", visited, "-done", ""]],
-          ["concat", "gp-dot-", ["get", "group"], ["case", visited, "-done", ""]],
+          ["concat", "gp-edot-", ["get", "fam"]],
+          ["concat", "gp-dot-", ["get", "group"]],
         ],
         "icon-size": [
           "interpolate",
@@ -956,7 +859,6 @@ export function createMap(
         "text-anchor": "top",
         "text-offset": [0, 1.45],
         "text-padding": 3,
-        "symbol-sort-key": ["get", "v"],
       },
       paint: { "text-color": colors.name, ...halo },
     });
@@ -997,21 +899,24 @@ export function createMap(
         "text-offset": [0, 0.95],
         "text-padding": 3,
         "text-optional": true,
-        // Unvisited open places win collisions first, then unvisited, then visited.
+        // Open places win collisions first.
         "symbol-sort-key": [
-          "+",
-          ["*", ["get", "v"], 10],
-          ["case", ["==", ["get", "open"], 1], 0, ["==", ["get", "open"], 0], 1, 2],
+          "case",
+          ["==", ["get", "open"], 1],
+          0,
+          ["==", ["get", "open"], 0],
+          1,
+          2,
         ],
       },
       paint: {
-        "text-color": ["case", visited, colors.muted, labelColor],
+        "text-color": labelColor,
         ...halo,
       },
     });
 
-    // 5. Explore POIs: ranked spots, iconic landmarks, favourites, and search matches.
-    //    Favourites, open spots and landmarks win collisions; overview shows only pins whose
+    // 5. Explore POIs: ranked spots, iconic landmarks, and search matches.
+    //    Open spots and landmarks win collisions; overview shows only pins whose
     //    label fits (no orphan circles), at full crisp opacity.
     map.addLayer({
       id: "gp-explore-pois",
@@ -1025,11 +930,11 @@ export function createMap(
           ["linear"],
           ["zoom"],
           13.5,
-          ["case", favExp, 0.98, filteredExp, 1.0, 0.85],
+          ["case", filteredExp, 1.0, 0.85],
           16,
-          ["case", favExp, 1.15, filteredExp, 1.18, 1.0],
+          ["case", filteredExp, 1.18, 1.0],
           17.5,
-          ["case", favExp, 1.22, filteredExp, 1.24, 1.1],
+          ["case", filteredExp, 1.24, 1.1],
         ],
         "icon-padding": 5,
         "text-field": fields["gp-explore-pois"],
@@ -1043,7 +948,7 @@ export function createMap(
         "symbol-sort-key": ["get", "rank"],
       },
       paint: {
-        "text-color": ["case", favExp, colors.fav, visited, colors.muted, colors.exploreLabel],
+        "text-color": colors.exploreLabel,
         ...halo,
       },
     });
@@ -1062,17 +967,16 @@ export function createMap(
         notSelected,
       ] as FilterSpecification,
       layout: {
-        "icon-image": ["case", visited, "gp-plate-done", "gp-plate"],
+        "icon-image": "gp-plate",
         "icon-text-fit": "both",
         "text-field": ["get", "n"],
         "text-font": FONT_BOLD,
         "text-size": ["interpolate", ["linear"], ["zoom"], 14, 10, 17, 12],
         "text-padding": 1,
         "icon-padding": 0,
-        "symbol-sort-key": ["get", "v"],
       },
       paint: {
-        "text-color": ["case", visited, GROUP_BY_KEY.b.color, "#ffffff"],
+        "text-color": "#ffffff",
       },
     });
 
@@ -1151,21 +1055,9 @@ export function createMap(
     map.setPaintProperty("gp-names", "text-color", colors.name);
     map.setPaintProperty("gp-explore-buildings", "text-color", colors.buildingSubtle);
     map.setLayoutProperty("gp-spots", "icon-image", spotIcon(night));
-    map.setPaintProperty("gp-spots", "text-color", [
-      "case",
-      ["==", ["get", "v"], 1],
-      colors.muted,
-      colors.label,
-    ]);
+    map.setPaintProperty("gp-spots", "text-color", colors.label);
     map.setLayoutProperty("gp-explore-pois", "icon-image", exploreIcon(night));
-    map.setPaintProperty("gp-explore-pois", "text-color", [
-      "case",
-      ["==", ["get", "fav"], 1],
-      colors.fav,
-      ["==", ["get", "v"], 1],
-      colors.muted,
-      colors.exploreLabel,
-    ]);
+    map.setPaintProperty("gp-explore-pois", "text-color", colors.exploreLabel);
     map.setPaintProperty("gp-selected", "text-color", colors.selected);
     map.setPaintProperty("gp-selected", "text-halo-color", colors.haloStrong);
     for (const id of ["gp-names", "gp-spots", "gp-explore-pois", "gp-explore-buildings"])
@@ -1236,21 +1128,13 @@ export function createMap(
     update(g, ids, sel, options = {}) {
       const nextFiltered = options.filtered ?? false;
       const nextOpen = options.openState ?? openState;
-      const changedIds = options.changedIds ?? [];
       const selectionChanged = sel !== selected;
       const filteredChanged = nextFiltered !== filtered;
       const openChanged = nextOpen !== openState;
-      if (
-        g === group &&
-        ids === shown &&
-        !selectionChanged &&
-        !filteredChanged &&
-        !openChanged &&
-        !changedIds.length
-      )
+      if (g === group && ids === shown && !selectionChanged && !filteredChanged && !openChanged)
         return;
       const source = map.getSource<GeoJSONSource>("places");
-      const changes = new Set(changedIds);
+      const changes = new Set<string>();
       if (source) {
         if (g !== group) {
           for (const p of PLACES) {

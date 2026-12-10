@@ -1,12 +1,10 @@
 import { VIEWS, VIEW_BY_KEY } from "./data"
 import pure { groupLabel } from "./data"
-import { FILTERS } from "./checklist"
-import pure { filterLabel } from "./checklist"
+import pure { groupCount } from "./places"
 import pure { useCampusView } from "./campus-view-state"
 import { Close, Glyph } from "./Icons.rx"
 import { PlaceList } from "./PlaceList.rx"
 import { PlaceDetail } from "./PlaceDetail.rx"
-import { Profile } from "./Profile.rx"
 import { Layers } from "./Layers.rx"
 
 export default component CampusView() {
@@ -16,7 +14,7 @@ export default component CampusView() {
   otherLang = ui.lang === "ko" ? "en" : "ko"
 
   <div class="app">
-    <div class="map" id="map">
+    <div id="map">
       {if ui.mapError { <p class="map-error" role="status">{ui.mapError}</p> }}
     </div>
     <section class="sheet" id="sheet" aria-label={t.sheet}>
@@ -45,49 +43,42 @@ export default component CampusView() {
           </div>
           <div class="groups" id="groups" role="group" aria-label={t.groups}>
             {for group in VIEWS {
-              stats = ui.progress[group.key]
-              percentage = stats.total ? stats.visited / stats.total * 100 : 0
+              total = groupCount(group.key)
               label = groupLabel(group.key, ui.lang)
 
               <button class="grp" type="button" data-g={group.key} aria-pressed={group.key === ui.group ? "true" : "false"}
-                style={{ "--gc": group.color, "--p": `${percentage}%`, "--vtn": `grp-${group.key}` }}
-                aria-label={t.groupProgress(label, stats.visited, stats.total)}
+                style={{ "--gc": group.color, "--vtn": `grp-${group.key}` }}
+                aria-label={t.groupCount(label, total)}
                 onClick={() => { ui.onGroup(group.key) }}>
                 <span class="grp-on" />
                 <span class="grp-in">
                   <span class="poi"><Glyph name={group.glyph} /></span>
-                  <span class="gl">{label}</span>
-                  <span class="gn"><b>{stats.visited}</b>/<span>{stats.total}</span></span>
+                  <span>{label}</span>
+                  <span class="gn">{total}</span>
                 </span>
               </button>
             }}
           </div>
           <div class="filterbar">
-            <div class="seg" role="group" aria-label={t.show}>
-              {for item in FILTERS {
-                <button class="chip" type="button" aria-pressed={ui.filter === item ? "true" : "false"}
-                  style={{ "--vtn": `chip-${item}` }} onClick={() => { ui.onFilter(item) }}>
-                  <span class="chip-on" /><span class="chip-t">{filterLabel(item, ui.lang)}</span>
-                </button>
-              }}
-            </div>
             {if ui.group !== "b" {
               <button class="open-btn" type="button" aria-pressed={ui.openOnly ? "true" : "false"}
-                aria-label={t.openNow} title={t.openNow} onClick={() => { ui.onOpenOnly() }}>
+                onClick={() => { ui.onOpenOnly() }}>
                 <svg viewBox="0 0 20 20" aria-hidden="true">
                   <circle cx="10" cy="10" r="6.8" /><path d="M10 6.4V10l2.5 1.8" />
                 </svg>
+                <span>{t.openNow}</span>
               </button>
             }}
             <button class="near" type="button" aria-pressed={ui.near ? "true" : "false"}
-              aria-label={t.nearest} title={t.nearest} onClick={() => { ui.onNear() }}>
+              onClick={() => { ui.onNear() }}>
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 3 3 9.2l6.1 1.7L10.8 17z" /></svg>
+              <span>{t.nearest}</span>
             </button>
           </div>
         </header>
         <div class="scroll" id="browse-scroll" data-sheet-scroll>
           <p class="count" aria-live="polite">{ui.count}</p>
-          <PlaceList checklist={ui} />
+          <PlaceList ui={ui} />
         </div>
       </div>
       <section class="view place"
@@ -101,7 +92,6 @@ export default component CampusView() {
       {otherLang === "ko" ? "한" : "EN"}
     </button>
     <Layers ui={ui} />
-    <Profile ui={ui} />
   </div>
   <dialog id="keys" class="keys" aria-labelledby="keys-title">
     <form method="dialog">

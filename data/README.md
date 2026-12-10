@@ -30,7 +30,7 @@ Buildings: `id` (`gwanak:<n>`), `n` (building number, a string), `parts` (wing n
 
 Spots: `id`, `n`, `ko`, `en`, `c` (category), `f` (floors), `lat`, `lon`, `phone`, `web`, `wd`/`sa`/`su` (hours on weekdays, Saturday, Sunday and holidays), `vac` (vacation hours), `note`/`noteKo` (hours note in English and Korean), `seats`, `st` (opening status), `photo`, `pa`/`pu` (photo author and link).
 
-`aka` lists the IDs of records merged into this one. Old links resolve to the kept record; `web/migrations/0004_merge_places.sql` moved stored marks and photos.
+`aka` lists the IDs of records merged into this one so old links resolve to the kept record.
 
 Shops use `bookstore`, `stationery`, `gift_shop`, `optician`, `florist`, `art_supply` and `retail`. Services use `bank`, `post_office`, `pharmacy`, `health`, `hospital`, `copy_shop`, `service` and `support_center`.
 

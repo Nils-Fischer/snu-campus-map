@@ -10,7 +10,6 @@ import type {
   RegisterableHotkey,
   RegisterableHotkeySequence,
 } from "@tanstack/hotkeys";
-import type { Filter } from "./checklist";
 import type { ViewKey } from "./data";
 import { MESSAGES } from "./i18n";
 import type { Lang, Messages } from "./i18n";
@@ -28,12 +27,9 @@ type KeyActions = {
   open: () => void;
   closePlace: () => void;
   undo: () => void;
-  toggleVisit: () => void;
-  toggleFavourite: () => void;
-  focusNote: () => void;
   stepGroup: (delta: 1 | -1) => void;
   goGroup: (index: number) => void;
-  setFilter: (filter: Filter) => void;
+  toggleOpenOnly: () => void;
   toggleNear: () => void;
   toggleMapFocus: () => void;
   center: () => void;
@@ -64,7 +60,7 @@ function table(
         { keys: ["/", "Mod+K"], name: "focusSearch", run: () => a.focusSearch() },
         { keys: ["I"], name: "focusListSearch", run: a.focusListSearch },
         {
-          // In the search field or a note, ⌘F opens the browser's own find.
+          // In the search field, ⌘F opens the browser's own find.
           keys: ["Mod+F"],
           name: "findAgain",
           run: () => a.focusSearch(),
@@ -92,9 +88,6 @@ function table(
         { keys: ["ArrowLeft", "Backspace"], name: "back", run: a.closePlace },
         { keys: ["U"], name: "undo", run: a.undo },
         { keys: ["Escape"], name: "escape", run: a.escape },
-        { keys: ["Mod+Enter"], name: "visit", run: a.toggleVisit },
-        { keys: ["F"], name: "favourite", run: a.toggleFavourite },
-        { keys: ["N"], name: "note", run: a.focusNote },
       ],
     ],
     [
@@ -113,10 +106,7 @@ function table(
     [
       "filter",
       [
-        { keys: [["G", "A"]], name: "showAll", run: () => a.setFilter("all") },
-        { keys: [["G", "T"]], name: "showTodo", run: () => a.setFilter("todo") },
-        { keys: [["G", "V"]], name: "showDone", run: () => a.setFilter("done") },
-        { keys: [["G", "F"]], name: "showFav", run: () => a.setFilter("fav") },
+        { keys: [["G", "O"]], name: "openNow", run: a.toggleOpenOnly },
         { keys: [["G", "N"]], name: "near", run: a.toggleNear },
       ],
     ],

@@ -1,5 +1,5 @@
 import raw from "../../data/utilities.json";
-import { floorLabel } from "./checklist";
+import { floorLabel } from "./places";
 import { MESSAGES } from "./i18n";
 import type { Lang } from "./i18n";
 import type { GlyphKey } from "./icons";
@@ -152,7 +152,7 @@ for (const u of UTILITIES) {
   else BY_BUILDING.set(u.n, [u]);
 }
 
-export type BuildingFacility = {
+type BuildingFacility = {
   kind: UtilityKind;
   layer: UtilityLayer;
   count: number;

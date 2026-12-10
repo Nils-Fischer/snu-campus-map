@@ -6,7 +6,7 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import { GLYPHS } from "./icons";
 import type { GlyphKey } from "./icons";
 
-export type CalloutLook = {
+type CalloutLook = {
   lngLat: [number, number];
   color: string;
   /** Glyph and number colour: white on day colours, dark on the pale night colours. */
