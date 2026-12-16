@@ -1,15 +1,27 @@
 {
   "name": "snu-campus-map",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "prepare": "vp config",
+    "ready": "vp check && vp run -r test && vp run -r build",
+    "dev": "vp run @snu-campus-map/web#dev",
+    "deploy": "vp run @snu-campus-map/web#deploy",
+    "data:format": "vp run @snu-campus-map/data#format",
+    "test": "vp run -r test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "@cloudflare/oxlint-config": "^0.1.0"
-  }
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "overrides": {
+    "vite": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "packageManager": "pnpm@10.33.1"
 }

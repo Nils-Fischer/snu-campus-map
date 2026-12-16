@@ -1,9 +1,23 @@
-permissions:
-  '@cloudflare/oxlint-config':
-    skills: true
-skills:
-  dirs:
-    - .agent/skills
-    - .agents/skills
-    - .claude/skills
-    - .gemini/skills
+packages:
+  - apps/*
+  - packages/*
+
+catalog:
+  "@cloudflare/oxlint-config": 0.1.0
+  "@tanstack/history": 1.162.1
+  "@types/node": ^24.19.2
+  typescript: ~7.0.2
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
+
+catalogMode: prefer
+onlyBuiltDependencies:
+  - esbuild
+  - workerd
+overrides:
+  vite@*: "catalog:"
+peerDependencyRules:
+  allowAny:
+    - vite
+  allowedVersions:
+    vite: "*"

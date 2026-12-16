@@ -1,0 +1,40 @@
+{
+  "name": "@snu-campus-map/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build && tsc && tsc -p worker",
+    "db:migrate:local": "wrangler d1 migrations apply gwanak-passport --local",
+    "db:migrate": "wrangler d1 migrations apply gwanak-passport --remote",
+    "deploy": "vp run build && wrangler deploy",
+    "preview": "vp preview"
+  },
+  "dependencies": {
+    "@protomaps/basemaps": "^5.7.2",
+    "@reactivescript/runtime": "0.3.1",
+    "@snu-campus-map/data": "workspace:*",
+    "@solidjs/signals": "2.0.0",
+    "@solidjs/web": "2.0.0",
+    "@tanstack/history": "catalog:",
+    "@tanstack/hotkeys": "^0.32.0",
+    "@tanstack/solid-router": "2.0.0-rc.10",
+    "@tanstack/solid-start": "2.0.0-rc.10",
+    "maplibre-gl": "^6.21.0",
+    "pmtiles": "^4.5.0",
+    "pretendard": "1.3.9",
+    "solid-js": "2.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.69.1",
+    "@cloudflare/workers-types": "^5.20261117.1",
+    "@reactivescript/compiler": "0.3.1",
+    "@solidjs/vite-plugin": "3.0.0",
+    "@types/geojson": "^7946.0.16",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "wrangler": "^4.162.0"
+  }
+}

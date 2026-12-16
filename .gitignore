@@ -1,12 +1,34 @@
-.venv/
-__pycache__/
-.ruff_cache/
-.pytest_cache/
-.DS_Store
-*.py[cod]
-*.duckdb.wal
-data/*.log
-data/raw/manifest.lock
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Environment values and local Worker variables
 .env
 .env.*
 !.env.example
+.dev.vars
+
+# Tool state
+.wrangler
+.tanstack/
+.fallow/
+.expo/
+.vitest/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.sw?
+
+# AI agent worktrees
+.claude/worktrees/

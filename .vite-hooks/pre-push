@@ -1,0 +1,41 @@
+#!/usr/bin/env sh
+set -eu
+
+export PATH="$HOME/.vite-plus/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+zero="0000000000000000000000000000000000000000"
+deploy_sha=""
+
+while read -r _local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ] && [ "$local_sha" != "$zero" ] && [ "$local_sha" != "$remote_sha" ]; then
+    deploy_sha="$local_sha"
+  fi
+done
+
+[ -n "$deploy_sha" ] || exit 0
+
+inputs="packages apps/web package.json pnpm-lock.yaml pnpm-workspace.yaml vite.config.ts tsconfig.json"
+
+# shellcheck disable=SC2086 # the paths are word-split on purpose
+if ! git diff --quiet "$deploy_sha" -- $inputs; then
+  echo "pre-push: working tree in packages/, apps/web/ or the workspace config differs from the commit being pushed to main." >&2
+  echo "pre-push: commit or stash your changes first, or bypass with VP_GIT_HOOKS=0 git push." >&2
+  exit 1
+fi
+
+# The build reads every file in these folders, so an untracked file would deploy too.
+# shellcheck disable=SC2086
+untracked=$(git ls-files --others --exclude-standard -- $inputs)
+if [ -n "$untracked" ]; then
+  echo "pre-push: untracked files would be deployed:" >&2
+  echo "$untracked" >&2
+  echo "pre-push: commit, delete or ignore them first, or bypass with VP_GIT_HOOKS=0 git push." >&2
+  exit 1
+fi
+
+echo "pre-push: deploying main ($deploy_sha) to Cloudflare Workers..."
+vp run @snu-campus-map/data#test
+vp lint
+cd apps/web
+vp run db:migrate </dev/null
+vp run deploy

@@ -1,5 +1,0 @@
-[project]
-name = "snu-campus-data"
-version = "0.2.0"
-requires-python = ">=3.12"
-dependencies = []

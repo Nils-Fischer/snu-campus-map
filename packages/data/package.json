@@ -1,0 +1,21 @@
+{
+  "name": "@snu-campus-map/data",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The hand-maintained Gwanak campus dataset and its checks.",
+  "type": "module",
+  "exports": {
+    "./places.json": "./places.json",
+    "./utilities.json": "./utilities.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "format": "vp node scripts/format.ts",
+    "test": "vp test"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

@@ -1,14 +1,6 @@
-* text=auto
-*.py text eol=lf
-*.swift text eol=lf
-*.md text eol=lf
-*.toml text eol=lf
-*.lock text eol=lf
+* text=auto eol=lf
 
-# Preserve dataset bytes so source and package checksums survive a checkout.
-data/** -text
-data/raw/** binary
-*.parquet binary
-*.duckdb binary
-*.zip binary
-*.pdf binary
+# Keep dataset bytes as committed, so the canonical-form check sees what is on disk.
+packages/data/*.json -text
+*.webp binary
+*.pbf binary
