@@ -2,13 +2,11 @@
    plain functions where a text has values in it, so each language keeps its own word order.
    The language comes from the `lang` cookie (an explicit choice), else from Accept-Language.
    URLs carry no language. */
-import { createSignal } from "solid-js";
-import type { Accessor } from "solid-js";
 
 export type Lang = "en" | "ko";
 export const LANGS: readonly Lang[] = ["en", "ko"];
-const COOKIE = "lang";
-const COOKIE_MAX_AGE = 31_536_000;
+export const LANG_COOKIE = "lang";
+export const LANG_COOKIE_MAX_AGE = 31_536_000;
 
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 
@@ -465,13 +463,13 @@ export const MESSAGES: Record<Lang, Messages> = { en, ko };
 const isLang = (value: unknown): value is Lang => value === "en" || value === "ko";
 
 /** The `lang` cookie's value, if it names a language. */
-function cookieLang(cookie: string | null | undefined): Lang | undefined {
+export function cookieLang(cookie: string | null | undefined): Lang | undefined {
   const value = /(?:^|;\s*)lang=([^;]*)/.exec(cookie ?? "")?.[1];
   return isLang(value) ? value : undefined;
 }
 
 /** Korean for a Korean first choice ("ko", "ko-KR"), else English. */
-function acceptLang(header: string | null | undefined): Lang {
+export function acceptLang(header: string | null | undefined): Lang {
   const first = header?.split(",")[0]?.trim().toLowerCase() ?? "";
   return first.startsWith("ko") ? "ko" : "en";
 }
@@ -479,23 +477,6 @@ function acceptLang(header: string | null | undefined): Lang {
 /** The cookie wins: it records the user's own choice. */
 export const requestLang = (cookie?: string | null, accept?: string | null): Lang =>
   cookieLang(cookie) ?? acceptLang(accept);
-
-/** In the browser without a server render (the offline shell): the cookie, else the browser's language. */
-export const browserLang = (): Lang =>
-  cookieLang(document.cookie) ?? acceptLang(navigator.languages?.join(",") || navigator.language);
-
-/** The app's language as a signal. `set` also saves the choice and updates the document. */
-export function createLang(initial: Lang, onChange?: (lang: Lang) => void) {
-  const [lang, setSignal] = createSignal<Lang>(initial);
-  const set = (next: Lang) => {
-    if (next === lang()) return;
-    setSignal(next);
-    document.cookie = `${COOKIE}=${next}; path=/; max-age=${COOKIE_MAX_AGE}; samesite=lax`;
-    document.documentElement.lang = next;
-    onChange?.(next);
-  };
-  return [lang as Accessor<Lang>, set] as const;
-}
 
 /** A text from a table by an untyped key (`category`, `buildingType`, `status`). */
 export function lookup<T extends Record<string, string>>(

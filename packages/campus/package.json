@@ -1,0 +1,20 @@
+{
+  "name": "@snu-campus-map/campus",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Campus logic shared by the website and the mobile app: places, hours, messages, URLs, menus and the basemap style.",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@maplibre/maplibre-gl-style-spec": "^27.4.0",
+    "@protomaps/basemaps": "^5.7.2",
+    "@snu-campus-map/data": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

@@ -1,4 +1,4 @@
-import { GLYPHS } from "./icons"
+import { GLYPHS } from "@snu-campus-map/campus/icons"
 
 export component Glyph(props: { name: string }) {
   <svg viewBox="0 0 15 15" aria-hidden="true"><path fill="currentColor" d={GLYPHS[props.name]} /></svg>

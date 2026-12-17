@@ -9,7 +9,8 @@
     "dev": "vp run @snu-campus-map/web#dev",
     "deploy": "vp run @snu-campus-map/web#deploy",
     "data:format": "vp run @snu-campus-map/data#format",
-    "test": "vp run -r test"
+    "test": "vp run -r test",
+    "dev:mobile": "vp run @snu-campus-map/mobile#start"
   },
   "devDependencies": {
     "@cloudflare/oxlint-config": "catalog:",

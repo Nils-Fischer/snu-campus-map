@@ -30,14 +30,14 @@ import {
   isLandmark,
   isUtilityBuilding,
   spotMaki,
-} from "./data";
-import type { GroupKey, Place, ViewKey } from "./data";
+} from "@snu-campus-map/campus/data";
+import type { GroupKey, Place, ViewKey } from "@snu-campus-map/campus/data";
 import { createCallout } from "./callout";
-import { openStatus } from "./hours";
-import { MESSAGES } from "./i18n";
-import type { Lang } from "./i18n";
-import { GLYPHS, MAKI_PATHS, TRANSIT_PATHS } from "./icons";
-import type { GlyphKey } from "./icons";
+import { openStatus } from "@snu-campus-map/campus/hours";
+import { MESSAGES } from "@snu-campus-map/campus/i18n";
+import type { Lang } from "@snu-campus-map/campus/i18n";
+import { GLYPHS, MAKI_PATHS, TRANSIT_PATHS } from "@snu-campus-map/campus/icons";
+import type { GlyphKey } from "@snu-campus-map/campus/icons";
 import {
   TRANSIT_ICONS,
   applyBasemapLanguage,
@@ -45,10 +45,10 @@ import {
   basemapStyle,
   setBasemap3d,
   setBasemapTransit,
-} from "./basemap";
-import { exploreRank, whereLabel } from "./places";
-import type { OpenCode } from "./places";
-import { TILE_BOUNDS } from "./tiles";
+} from "@snu-campus-map/campus/basemap";
+import { exploreRank, whereLabel } from "@snu-campus-map/campus/places";
+import type { OpenCode } from "@snu-campus-map/campus/places";
+import { TILE_BOUNDS } from "@snu-campus-map/campus/tiles";
 import {
   UTILITIES,
   UTILITY_BY_ID,
@@ -56,8 +56,8 @@ import {
   UTILITY_LAYER_BY_KIND,
   layerLabel,
   utilityNames,
-} from "./utilities";
-import type { Utility, UtilityKind } from "./utilities";
+} from "@snu-campus-map/campus/utilities";
+import type { Utility, UtilityKind } from "@snu-campus-map/campus/utilities";
 
 // MapLibre derives its worker URL from import.meta.url, which breaks once Vite pre-bundles or hashes the module.
 setWorkerUrl(workerUrl);
@@ -498,6 +498,7 @@ export function createMap(
       };
 
   const style = basemapStyle({
+    origin: location.origin,
     night: dark.matches,
     lang,
     showTransit: true,

@@ -1,0 +1,19 @@
+# Expo
+expo-env.d.ts
+web-build/
+
+# Generated native folders
+/ios
+/android
+
+# Native signing
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Metro
+.metro-health-check*
+*.tsbuildinfo

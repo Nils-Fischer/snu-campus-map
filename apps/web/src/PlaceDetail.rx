@@ -1,12 +1,12 @@
-import { GROUP_BY_KEY } from "./data"
-import pure { altName, kindLabel, parentBuilding, placeName, spotsInBuilding, statusLabel } from "./data"
-import pure { whereLabel } from "./places"
-import pure { currentRow, hoursNote, hoursRows, openStatus } from "./hours"
-import { MEALS } from "./menus"
-import pure { counters, dayLabel, fetchMenus, firstMeal, fixedMenu, listedMeals, mealLabel, menuText, won } from "./menus"
+import { GROUP_BY_KEY } from "@snu-campus-map/campus/data"
+import pure { altName, kindLabel, parentBuilding, placeName, spotsInBuilding, statusLabel } from "@snu-campus-map/campus/data"
+import pure { whereLabel } from "@snu-campus-map/campus/places"
+import pure { currentRow, hoursNote, hoursRows, openStatus } from "@snu-campus-map/campus/hours"
+import { MEALS } from "@snu-campus-map/campus/menus"
+import pure { counters, dayLabel, fetchMenus, firstMeal, fixedMenu, listedMeals, mealLabel, menuText, won } from "@snu-campus-map/campus/menus"
 import pure { encodeUrlPart, phoneHref } from "./campus-view-state"
 import { Badge, Close, Glyph } from "./Icons.rx"
-import pure { layerLabel, utilitiesInBuilding } from "./utilities"
+import pure { layerLabel, utilitiesInBuilding } from "@snu-campus-map/campus/utilities"
 
 days = ["wd", "sa", "su"]
 

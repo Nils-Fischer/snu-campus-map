@@ -1,9 +1,9 @@
 import { createContext, useContext } from "solid-js";
-import type { Place, ViewKey } from "./data";
-import type { Lang, Messages } from "./i18n";
+import type { Place, ViewKey } from "@snu-campus-map/campus/data";
+import type { Lang, Messages } from "@snu-campus-map/campus/i18n";
 import type { ShortcutHelp } from "./keys";
-import type { ExploreSection, ExploreSectionAction, Position } from "./places";
-import type { UtilityKind, UtilityLayer } from "./utilities";
+import type { ExploreSection, ExploreSectionAction, Position } from "@snu-campus-map/campus/places";
+import type { UtilityKind, UtilityLayer } from "@snu-campus-map/campus/utilities";
 
 type CampusView = {
   /** The language of the app, and its texts. */

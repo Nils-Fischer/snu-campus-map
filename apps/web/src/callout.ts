@@ -3,8 +3,8 @@
    move with a spring; the bold name under the dot stays a map label. */
 import { Marker } from "maplibre-gl";
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { GLYPHS } from "./icons";
-import type { GlyphKey } from "./icons";
+import { GLYPHS } from "@snu-campus-map/campus/icons";
+import type { GlyphKey } from "@snu-campus-map/campus/icons";
 
 type CalloutLook = {
   lngLat: [number, number];

@@ -13,21 +13,28 @@ import { createApp } from "@reactivescript/runtime";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import createCampusView from "./CampusView.rx";
 import { CampusViewContext } from "./campus-view-state";
-import { PLACE_BY_ID, VIEWS, parentBuilding, spotsInBuilding } from "./data";
-import type { ViewKey } from "./data";
-import { MESSAGES, createLang } from "./i18n";
-import type { Lang } from "./i18n";
+import { PLACE_BY_ID, VIEWS, parentBuilding, spotsInBuilding } from "@snu-campus-map/campus/data";
+import type { ViewKey } from "@snu-campus-map/campus/data";
+import { MESSAGES } from "@snu-campus-map/campus/i18n";
+import { createLang } from "./lang";
+import type { Lang } from "@snu-campus-map/campus/i18n";
 import { bindKeys, holdKeys, shortcutHelp } from "./keys";
 import type { ShortcutTable } from "./keys";
 import type { CampusMap } from "./map";
 import { MAP_DATA_PREFETCH } from "./map-prefetch";
-import { exploreSections, groupCount, metresFrom, openStateMap, visiblePlaces } from "./places";
-import type { ExploreSectionAction, Position } from "./places";
+import {
+  exploreSections,
+  groupCount,
+  metresFrom,
+  openStateMap,
+  visiblePlaces,
+} from "@snu-campus-map/campus/places";
+import type { ExploreSectionAction, Position } from "@snu-campus-map/campus/places";
 import { Sheet } from "./sheet";
 import type { Detent } from "./sheet";
-import { placeTitle, readHref, viewHref } from "./url";
-import { matchingUtilityLayers } from "./utilities";
-import type { UtilityKind } from "./utilities";
+import { placeTitle, readHref, viewHref } from "@snu-campus-map/campus/url";
+import { matchingUtilityLayers } from "@snu-campus-map/campus/utilities";
+import type { UtilityKind } from "@snu-campus-map/campus/utilities";
 
 const GRABBER_LABEL = {
   collapsed: "grabCollapsed",

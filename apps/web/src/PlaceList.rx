@@ -1,8 +1,8 @@
-import pure { distanceLabel, metresFrom, whereLabel } from "./places"
-import { GROUP_BY_KEY, VIEW_BY_KEY } from "./data"
-import pure { altName, buildingSpotCount, buildingType, placeName, statusLabel } from "./data"
-import pure { openStatus } from "./hours"
-import pure { layerLabel } from "./utilities"
+import pure { distanceLabel, metresFrom, whereLabel } from "@snu-campus-map/campus/places"
+import { GROUP_BY_KEY, VIEW_BY_KEY } from "@snu-campus-map/campus/data"
+import pure { altName, buildingSpotCount, buildingType, placeName, statusLabel } from "@snu-campus-map/campus/data"
+import pure { openStatus } from "@snu-campus-map/campus/hours"
+import pure { layerLabel } from "@snu-campus-map/campus/utilities"
 import { Badge, Glyph } from "./Icons.rx"
 
 component PlaceRow(props: { place; ui }) {

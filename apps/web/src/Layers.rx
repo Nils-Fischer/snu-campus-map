@@ -1,5 +1,5 @@
-import { UTILITY_LAYERS } from "./utilities"
-import pure { layerLabel } from "./utilities"
+import { UTILITY_LAYERS } from "@snu-campus-map/campus/utilities"
+import pure { layerLabel } from "@snu-campus-map/campus/utilities"
 import { Glyph } from "./Icons.rx"
 
 export component Layers(props: { ui }) {

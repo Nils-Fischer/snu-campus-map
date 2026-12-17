@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "SNU Campus Map",
+    "slug": "snu-campus-map",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "snucampusmap",
+    "userInterfaceStyle": "automatic",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "ios": {
+      "bundleIdentifier": "dev.nilsfischer.snucampusmap",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "dev.nilsfischer.snucampusmap",
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": ["expo-router", "expo-localization", "@maplibre/maplibre-react-native"],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

@@ -37,3 +37,4 @@ release. Add a tool name to select part of the graph. For example, run
 - [ ] After an edit to `packages/data/*.json`, run `vp run data:format`, then `vp run test`.
 - [ ] Shared versions live in the `catalog` of `pnpm-workspace.yaml`. Packages refer to them with `catalog:`.
 - [ ] Lint and format rules live in the root `vite.config.ts`. App configs hold only their build and test settings.
+- [ ] Code that both apps use goes in `packages/campus`. It must not use DOM, Solid or React Native APIs.

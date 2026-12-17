@@ -1,6 +1,6 @@
 import { HydrationScript } from "@solidjs/web";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/solid-router";
-import { MESSAGES } from "../i18n";
+import { MESSAGES } from "@snu-campus-map/campus/i18n";
 import { initialLang } from "../lang-request";
 import styles from "../style.css?url";
 

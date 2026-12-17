@@ -62,7 +62,7 @@ export default defineConfig({
       },
       {
         // The Worker cron logs to Workers Logs. Scripts talk to the person who runs them.
-        files: ["apps/web/worker/**/*.ts", "packages/*/scripts/**"],
+        files: ["apps/web/worker/**/*.ts", "apps/*/scripts/**", "packages/*/scripts/**"],
         rules: { "no-console": "off" },
       },
       {

@@ -4,17 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vp dev",
-    "build": "vp build && tsc && tsc -p worker",
+    "dev": "vp dev --configLoader runner",
+    "build": "vp build --configLoader runner && tsc && tsc -p worker",
     "db:migrate:local": "wrangler d1 migrations apply gwanak-passport --local",
     "db:migrate": "wrangler d1 migrations apply gwanak-passport --remote",
     "deploy": "vp run build && wrangler deploy",
-    "preview": "vp preview"
+    "preview": "vp preview --configLoader runner"
   },
   "dependencies": {
-    "@protomaps/basemaps": "^5.7.2",
     "@reactivescript/runtime": "0.3.1",
-    "@snu-campus-map/data": "workspace:*",
+    "@snu-campus-map/campus": "workspace:*",
     "@solidjs/signals": "2.0.0",
     "@solidjs/web": "2.0.0",
     "@tanstack/history": "catalog:",

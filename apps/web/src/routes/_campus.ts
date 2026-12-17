@@ -2,7 +2,7 @@ import { createFileRoute, useRouter } from "@tanstack/solid-router";
 import { createComponent } from "solid-js";
 import { CampusApp } from "../campus";
 import { initialLang } from "../lang-request";
-import { readHref, placeTitle } from "../url";
+import { readHref, placeTitle } from "@snu-campus-map/campus/url";
 
 export const Route = createFileRoute("/_campus")({
   loader: ({ location }) => ({

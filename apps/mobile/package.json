@@ -1,0 +1,44 @@
+{
+  "name": "@snu-campus-map/mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "android": "vp exec node --experimental-strip-types ./scripts/expo.ts dev --android",
+    "dev": "vp exec node --experimental-strip-types ./scripts/expo.ts start -c",
+    "doctor": "vp exec node --experimental-strip-types ./scripts/expo.ts doctor",
+    "ios": "vp exec node --experimental-strip-types ./scripts/expo.ts dev --ios",
+    "native:prebuild": "vp exec node --experimental-strip-types ./scripts/expo.ts prebuild",
+    "run:ios": "vp exec node --experimental-strip-types ./scripts/expo.ts run:ios",
+    "run:android": "vp exec node --experimental-strip-types ./scripts/expo.ts run:android",
+    "smoke": "vp exec node --experimental-strip-types ./scripts/expo.ts smoke --ios",
+    "start": "vp exec node --experimental-strip-types ./scripts/expo.ts start -c",
+    "test": "vp test --passWithNoTests"
+  },
+  "dependencies": {
+    "@maplibre/maplibre-react-native": "11.5.2",
+    "@snu-campus-map/campus": "workspace:*",
+    "expo": "~58.0.22",
+    "expo-constants": "~58.0.14",
+    "expo-dev-client": "~58.0.18",
+    "expo-linking": "~58.0.15",
+    "expo-localization": "~58.0.5",
+    "expo-router": "~58.0.29",
+    "expo-splash-screen": "~58.0.12",
+    "expo-status-bar": "~58.0.4",
+    "expo-system-ui": "~58.0.7",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-safe-area-context": "~5.10.1",
+    "react-native-screens": "~4.30.1"
+  },
+  "devDependencies": {
+    "@expo/agent-cli": "^1.0.23",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "catalog:",
+    "@types/react": "~19.3.0",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

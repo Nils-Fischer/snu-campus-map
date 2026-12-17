@@ -36,11 +36,11 @@ const MEAL_END: Record<MealKey, number> = { breakfast: 600, lunch: 870, dinner: 
 const CACHE_MS = 5 * 60_000;
 const cache = new Map<string, { at: number; menus: Promise<PlaceMenus | null> }>();
 
-/** The place's menus, or null when it has none. */
-export function fetchMenus(place: string): Promise<PlaceMenus | null> {
+/** The place's menus, or null when it has none. `origin` is the site that serves the API; empty on the site itself. */
+export function fetchMenus(place: string, origin = ""): Promise<PlaceMenus | null> {
   const hit = cache.get(place);
   if (hit && Date.now() - hit.at < CACHE_MS) return hit.menus;
-  const menus = fetch(`/api/menus?place=${encodeURIComponent(place)}`)
+  const menus = fetch(`${origin}/api/menus?place=${encodeURIComponent(place)}`)
     .then((response) => (response.ok ? (response.json() as Promise<PlaceMenus>) : null))
     .then((menus) => (menus?.days.length ? menus : null))
     .catch(() => null);

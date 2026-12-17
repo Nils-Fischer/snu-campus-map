@@ -10,9 +10,9 @@ import type {
   RegisterableHotkey,
   RegisterableHotkeySequence,
 } from "@tanstack/hotkeys";
-import type { ViewKey } from "./data";
-import { MESSAGES } from "./i18n";
-import type { Lang, Messages } from "./i18n";
+import type { ViewKey } from "@snu-campus-map/campus/data";
+import { MESSAGES } from "@snu-campus-map/campus/i18n";
+import type { Lang, Messages } from "@snu-campus-map/campus/i18n";
 
 type KeyName = keyof Messages["keys"];
 

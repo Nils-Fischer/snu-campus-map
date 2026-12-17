@@ -8,9 +8,8 @@ import type {
   FilterSpecification,
   LayerSpecification,
   LightSpecification,
-  Map as MapLibreMap,
   StyleSpecification,
-} from "maplibre-gl";
+} from "@maplibre/maplibre-gl-style-spec";
 import type { Lang } from "./i18n";
 import { TILE_BOUNDS, TILE_MAXZOOM, TILE_MINZOOM } from "./tiles";
 
@@ -364,7 +363,10 @@ function basemapLayers(night: boolean, lang: Lang): LayerSpecification[] {
 
   for (const generated of protomapsLayers(SOURCE, flavor(c), { lang: "en" })) {
     if (DROPPED_LAYERS.has(generated.id)) continue;
-    const layer = structuredClone<LayerSpecification>(generated);
+    // A deep copy, so edits never reach the shared Protomaps definitions. The layers are plain JSON.
+    // Hermes (React Native) has no structuredClone.
+    // oxlint-disable-next-line unicorn/prefer-structured-clone
+    const layer = JSON.parse(JSON.stringify(generated)) as LayerSpecification;
     if (layer.type === "fill" && layer.id === "landuse_school") layer.filter = CAMPUS_FILTER;
     if (layer.type === "fill" && layer.id === "landuse_park") {
       layer.filter = ["in", ["get", "kind"], ["literal", GREEN_KINDS]];
@@ -397,13 +399,23 @@ function basemapLayers(night: boolean, lang: Lang): LayerSpecification[] {
 const DAY = basemapPalette(false);
 const NIGHT = basemapPalette(true);
 
+/** The parts of a MapLibre GL JS map that the basemap changes in place. */
+export interface BasemapTarget {
+  setLight(light: LightSpecification): void;
+  getLayer(id: string): object | undefined;
+  setPaintProperty(id: string, name: string, value: unknown): void;
+  setLayoutProperty(id: string, name: string, value: unknown): void;
+}
+
+/** The basemap style. `origin` is the site that serves the tiles and fonts, such as https://example.com. */
 export function basemapStyle(options: {
+  origin: string;
   night: boolean;
   lang: Lang;
   showTransit: boolean;
   show3d: boolean;
 }): StyleSpecification {
-  const { night, lang, showTransit, show3d } = options;
+  const { origin, night, lang, showTransit, show3d } = options;
   const layers = basemapLayers(night, lang);
   for (const layer of layers) {
     if (layer.id === "buildings-3d" && !show3d) layer.layout = { visibility: "none" };
@@ -411,7 +423,6 @@ export function basemapStyle(options: {
       layer.layout = { ...layer.layout, visibility: "none" };
     }
   }
-  const origin = location.origin;
   return {
     version: 8,
     glyphs: `${origin}/fonts/{fontstack}/{range}.pbf`,
@@ -431,7 +442,6 @@ export function basemapStyle(options: {
   };
 }
 
-type PaintProp = Parameters<MapLibreMap["setPaintProperty"]>[1];
 const themedPaint = new Map<boolean, Map<string, Paint>>();
 
 /** Each layer's paint for a theme. The language does not change paint. */
@@ -448,30 +458,30 @@ function paintFor(night: boolean): Map<string, Paint> {
   return paints;
 }
 
-export function applyBasemapTheme(map: MapLibreMap, night: boolean): void {
+export function applyBasemapTheme(map: BasemapTarget, night: boolean): void {
   map.setLight(basemapLight(night));
   for (const [id, paint] of paintFor(night)) {
     if (!map.getLayer(id)) continue;
     for (const [prop, value] of Object.entries(paint)) {
-      map.setPaintProperty(id, prop as PaintProp, value);
+      map.setPaintProperty(id, prop, value);
     }
   }
 }
 
-export function applyBasemapLanguage(map: MapLibreMap, lang: Lang): void {
+export function applyBasemapLanguage(map: BasemapTarget, lang: Lang): void {
   const field = textField(lang);
   for (const id of LOCALIZED_LABEL_LAYERS) {
     if (map.getLayer(id)) map.setLayoutProperty(id, "text-field", field);
   }
 }
 
-export function setBasemapTransit(map: MapLibreMap, visible: boolean): void {
+export function setBasemapTransit(map: BasemapTarget, visible: boolean): void {
   if (map.getLayer("pois_transit")) {
     map.setLayoutProperty("pois_transit", "visibility", visible ? "visible" : "none");
   }
 }
 
-export function setBasemap3d(map: MapLibreMap, visible: boolean): void {
+export function setBasemap3d(map: BasemapTarget, visible: boolean): void {
   if (map.getLayer("buildings-3d")) {
     map.setLayoutProperty("buildings-3d", "visibility", visible ? "visible" : "none");
   }

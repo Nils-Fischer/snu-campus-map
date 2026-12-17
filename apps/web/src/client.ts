@@ -2,9 +2,9 @@ import { hydrate, render } from "@solidjs/web";
 import { createComponent } from "solid-js";
 import { hydrateStart, StartClient } from "@tanstack/solid-start/client";
 import { CampusApp } from "./campus";
-import { browserLang } from "./i18n";
+import { browserLang } from "./lang";
 import { getRouter } from "./router";
-import { placeTitle, readHref } from "./url";
+import { placeTitle, readHref } from "@snu-campus-map/campus/url";
 
 if (document.documentElement.hasAttribute("data-offline-shell")) {
   const root = document.getElementById("campus-shell");

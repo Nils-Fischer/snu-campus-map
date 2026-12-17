@@ -1,7 +1,7 @@
 /* Serve the campus basemap tiles from R2, and copy them each week from the Protomaps daily build.
    R2 holds plain MVT. The runtime gzips each response, and the edge cache keeps the result. */
 import { PMTiles } from "pmtiles";
-import { TILE_BOUNDS, TILE_MAXZOOM, TILE_MINZOOM, tilesIn } from "../src/tiles";
+import { TILE_BOUNDS, TILE_MAXZOOM, TILE_MINZOOM, tilesIn } from "@snu-campus-map/campus/tiles";
 import type { Env } from "./env";
 
 const BUILD_URL = "https://build.protomaps.com";
