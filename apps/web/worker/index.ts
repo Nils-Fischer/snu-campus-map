@@ -44,7 +44,7 @@ export default {
         },
       });
     }
-    // Pages render in the language from the `lang` cookie or Accept-Language (src/i18n.ts).
+    // Pages render in the language from the `lang` cookie or Accept-Language (@snu-campus-map/campus/i18n).
     const response = await start.fetch(request);
     if (!response.headers.get("content-type")?.startsWith("text/html")) return response;
     const page = new Response(response.body, response);
@@ -60,7 +60,7 @@ export default {
       (error: unknown) => error,
     );
     // Translate even when some pages failed, so the pages that loaded get English.
-    await translateMenus(env.DB, env.GEMINI_API_KEY, time);
+    await translateMenus(env.DB, env.GEMINI_API_KEY);
     if (refreshed) throw new Error("Menu refresh failed.", { cause: refreshed });
   },
 } satisfies ExportedHandler<Env>;

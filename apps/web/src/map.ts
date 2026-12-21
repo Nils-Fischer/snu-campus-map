@@ -37,7 +37,6 @@ import { openStatus } from "@snu-campus-map/campus/hours";
 import { MESSAGES } from "@snu-campus-map/campus/i18n";
 import type { Lang } from "@snu-campus-map/campus/i18n";
 import { GLYPHS, MAKI_PATHS, TRANSIT_PATHS } from "@snu-campus-map/campus/icons";
-import type { GlyphKey } from "@snu-campus-map/campus/icons";
 import {
   TRANSIT_ICONS,
   applyBasemapLanguage,
@@ -91,15 +90,8 @@ function tint(hex: string, amount: number): string {
 // Each place group keeps its own signature colour in single-category views.
 // In the combined Explore overview, pins use luminous Apple Maps-inspired semantic colours
 // with soft color-tinted labels, reserving bold dark text for the selected place.
-type ExploreFamily = "dining" | "campus" | "shop" | "service" | "health" | "sport";
-const EXPLORE_FAMILIES: readonly ExploreFamily[] = [
-  "dining",
-  "campus",
-  "shop",
-  "service",
-  "health",
-  "sport",
-];
+const EXPLORE_FAMILIES = ["dining", "campus", "shop", "service", "health", "sport"] as const;
+type ExploreFamily = (typeof EXPLORE_FAMILIES)[number];
 const EXPLORE_PALETTE: Record<
   ExploreFamily,
   { icon: string; iconNight: string; text: string; textNight: string }
@@ -121,15 +113,28 @@ function exploreFamily(p: Pick<Place, "group" | "c">): ExploreFamily {
   return "service";
 }
 
-const byFamily = (pick: (fam: ExploreFamily) => string): ExpressionSpecification =>
-  [
+function matchBy<T extends string>(
+  property: string,
+  keys: readonly [T, ...T[]],
+  pick: (key: T) => string,
+  fallback: string,
+): ExpressionSpecification {
+  const [first, ...rest] = keys;
+  return [
     "match",
-    ["get", "fam"],
-    EXPLORE_FAMILIES[0],
-    pick(EXPLORE_FAMILIES[0]),
-    ...EXPLORE_FAMILIES.slice(1).flatMap((fam) => [fam, pick(fam)]),
-    "#7e90a8",
+    ["get", property],
+    first,
+    pick(first),
+    ...rest.flatMap((key) => [key, pick(key)]),
+    fallback,
   ] as ExpressionSpecification;
+}
+
+const byFamily = (pick: (fam: ExploreFamily) => string) =>
+  matchBy("fam", EXPLORE_FAMILIES, pick, "#7e90a8");
+
+const byGroup = (pick: (key: GroupKey) => string) =>
+  matchBy("group", [GROUPS[0].key, ...GROUPS.slice(1).map((g) => g.key)], pick, "#555");
 
 const groupColor = (key: GroupKey, night: boolean) => {
   const base = GROUP_BY_KEY[key].color;
@@ -187,16 +192,6 @@ function palette(night: boolean) {
   };
 }
 
-const byGroup = (pick: (key: GroupKey) => string): ExpressionSpecification =>
-  [
-    "match",
-    ["get", "group"],
-    GROUPS[0].key,
-    pick(GROUPS[0].key),
-    ...GROUPS.slice(1).flatMap((g) => [g.key, pick(g.key)]),
-    "#555",
-  ] as ExpressionSpecification;
-
 // ---------- marker images ----------
 // Spot/Explore circular pins, small dots, and building number plates, drawn at 2×.
 const PR = 2;
@@ -227,18 +222,8 @@ function drawPath(
   ctx.restore();
 }
 
-function drawGlyph(
-  ctx: CanvasRenderingContext2D,
-  key: GlyphKey,
-  cx: number,
-  cy: number,
-  size: number,
-) {
-  drawPath(ctx, GLYPHS[key], cx, cy, size);
-}
-
 /** Circular Maki badge matching Mapbox Standard's POI marker proportions. */
-function drawPinBadge(maki: string, background: string, ink: string, stroke: string) {
+function drawPinBadge(maki: string, background: string, ink: string) {
   const path = MAKI_PATHS[maki] ?? MAKI_PATHS.marker;
   return draw(22, 22, (ctx) => {
     ctx.beginPath();
@@ -246,16 +231,26 @@ function drawPinBadge(maki: string, background: string, ink: string, stroke: str
     ctx.fillStyle = background;
     ctx.fill();
     ctx.lineWidth = 1.5;
-    ctx.strokeStyle = stroke;
+    ctx.strokeStyle = ink;
     ctx.stroke();
     ctx.fillStyle = ink;
     drawPath(ctx, path, 11, 11, 11);
   });
 }
 
-function resolvePinStyle(
-  id: string,
-): { maki: string; bg: string; ink: string; stroke: string } | null {
+function drawDot(color: string) {
+  return draw(10, 10, (ctx) => {
+    ctx.beginPath();
+    ctx.arc(5, 5, 3.4, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.lineWidth = 1.3;
+    ctx.strokeStyle = "#fff";
+    ctx.stroke();
+  });
+}
+
+function resolvePinStyle(id: string): { maki: string; bg: string; ink: string } | null {
   const parts = id.split(":");
   if (parts[0] === "gp-s" && parts.length === 4) {
     const group = parts[1] as GroupKey;
@@ -263,7 +258,7 @@ function resolvePinStyle(
     const night = parts[3] === "1";
     if (!Object.hasOwn(GROUP_BY_KEY, group)) return null;
     const ink = night ? "#0d0d0d" : "#ffffff";
-    return { maki, bg: groupColor(group, night), ink, stroke: ink };
+    return { maki, bg: groupColor(group, night), ink };
   }
   if (parts[0] === "gp-e" && parts.length === 4) {
     const fam = parts[1] as ExploreFamily;
@@ -272,7 +267,7 @@ function resolvePinStyle(
     if (!Object.hasOwn(EXPLORE_PALETTE, fam)) return null;
     const ink = night ? "#0d0d0d" : "#ffffff";
     const bg = night ? EXPLORE_PALETTE[fam].iconNight : EXPLORE_PALETTE[fam].icon;
-    return { maki, bg, ink, stroke: ink };
+    return { maki, bg, ink };
   }
   return null;
 }
@@ -281,7 +276,7 @@ function ensurePinImage(map: MapLibreMap, id: string): boolean {
   if (map.hasImage(id)) return true;
   const spec = resolvePinStyle(id);
   if (!spec) return false;
-  map.addImage(id, drawPinBadge(spec.maki, spec.bg, spec.ink, spec.stroke), { pixelRatio: PR });
+  map.addImage(id, drawPinBadge(spec.maki, spec.bg, spec.ink), { pixelRatio: PR });
   return true;
 }
 
@@ -305,37 +300,9 @@ function addImages(map: MapLibreMap, night: boolean) {
   ) => {
     if (!map.hasImage(id)) map.addImage(id, data, { pixelRatio: PR, ...options });
   };
-  for (const g of GROUPS) {
-    const color = g.color;
-    // Small dots for places outside the active group, and under every active marker.
-    add(
-      `gp-dot-${g.key}`,
-      draw(10, 10, (ctx) => {
-        ctx.beginPath();
-        ctx.arc(5, 5, 3.4, 0, Math.PI * 2);
-        ctx.fillStyle = color;
-        ctx.fill();
-        ctx.lineWidth = 1.3;
-        ctx.strokeStyle = "#fff";
-        ctx.stroke();
-      }),
-    );
-  }
-  for (const fam of EXPLORE_FAMILIES) {
-    const color = EXPLORE_PALETTE[fam].icon;
-    add(
-      `gp-edot-${fam}`,
-      draw(10, 10, (ctx) => {
-        ctx.beginPath();
-        ctx.arc(5, 5, 3.4, 0, Math.PI * 2);
-        ctx.fillStyle = color;
-        ctx.fill();
-        ctx.lineWidth = 1.3;
-        ctx.strokeStyle = "#fff";
-        ctx.stroke();
-      }),
-    );
-  }
+  // Small dots for places outside the active group, and under every active marker.
+  for (const g of GROUPS) add(`gp-dot-${g.key}`, drawDot(g.color));
+  for (const fam of EXPLORE_FAMILIES) add(`gp-edot-${fam}`, drawDot(EXPLORE_PALETTE[fam].icon));
 
   // Buildings: a stretchable number plate, like a Standard road shield.
   const blue = GROUP_BY_KEY.b.color;
@@ -399,7 +366,7 @@ function addUtilityImages(map: MapLibreMap) {
         ctx.strokeStyle = "#fff";
         ctx.stroke();
         ctx.fillStyle = "#fff";
-        drawGlyph(ctx, layer.glyph, 11, 11, 11.5);
+        drawPath(ctx, GLYPHS[layer.glyph], 11, 11, 11.5);
       }),
       { pixelRatio: PR },
     );
@@ -436,6 +403,7 @@ export type CampusMap = {
 type Padding = { top: number; right: number; bottom: number; left: number };
 
 const dark = matchMedia("(prefers-color-scheme: dark)");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 const INTERACTIVE = [
   "gp-plates",
@@ -561,7 +529,7 @@ export function createMap(
         type: "Feature",
         id: u.id,
         geometry: { type: "Point", coordinates: [u.mapLon, u.mapLat] },
-        properties: { id: u.id, kind: u.kind, label_en: u.en, label_ko: u.ko },
+        properties: { id: u.id, kind: u.kind },
       })),
     };
   }
@@ -667,7 +635,6 @@ export function createMap(
       kind: p.kind,
       group: p.group,
       fam: exploreFamily(p),
-      glyph: p.glyph,
       maki: p.kind === "building" ? buildingMaki(p) : spotMaki(p),
       n: p.n ?? "",
       name_en: p.en || p.ko || p.id,
@@ -1220,7 +1187,7 @@ export function createMap(
         center: [place.mapLon, place.mapLat],
         ...(padding ? { padding } : {}),
         zoom: Math.max(map.getZoom(), 17),
-        duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 700,
+        duration: reducedMotion.matches ? 0 : 700,
       });
     },
     reveal(id, padding) {
@@ -1238,7 +1205,7 @@ export function createMap(
       map.easeTo({
         center: [place.mapLon, place.mapLat],
         padding,
-        duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300,
+        duration: reducedMotion.matches ? 0 : 300,
       });
     },
     focus() {

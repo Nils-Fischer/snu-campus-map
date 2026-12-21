@@ -155,7 +155,7 @@ export function exploreSections(
 
   const allOpen = places.filter((p) => p.kind === "spot" && openState.get(p.id) === 1);
   const openCandidates = allOpen
-    .filter((p) => !used.has(p.id) && p.c !== "computer_room")
+    .filter((p) => p.c !== "computer_room")
     .toSorted((a, b) => exploreRank(a, 1) - exploreRank(b, 1) || a.name.localeCompare(b.name));
   const openPicked = pickDiverse(openCandidates, 8);
   if (openPicked.length) {

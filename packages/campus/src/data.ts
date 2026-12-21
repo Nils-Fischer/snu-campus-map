@@ -68,8 +68,6 @@ export type Place = {
   note?: string;
   /** Hours notes in Korean. */
   noteKo?: string;
-  /** Raw Korean hours notes, when no English translation exists yet. */
-  hn?: string;
   /** Photo author (Google Places photos only), with a link to their profile. */
   pa?: string;
   pu?: string;
@@ -232,6 +230,21 @@ export const PLACES: Place[] = [
 
 // Many spots use their building's point. Arrange them in a small ring around it.
 const METRES_PER_DEG_LAT = 111_320;
+
+/** Arrange overlapping points in a small ring of `radius` metres around their shared position. */
+export function spreadRing<T extends { lat: number; lon: number; mapLat: number; mapLon: number }>(
+  list: readonly T[],
+  radius: number,
+) {
+  list.forEach((item, i) => {
+    const angle = -Math.PI / 2 + (i / list.length) * Math.PI * 2;
+    item.mapLat = item.lat - (Math.sin(angle) * radius) / METRES_PER_DEG_LAT;
+    item.mapLon =
+      item.lon +
+      (Math.cos(angle) * radius) / (METRES_PER_DEG_LAT * Math.cos((item.lat * Math.PI) / 180));
+  });
+}
+
 const stacks = new Map<string, Place[]>();
 for (const p of PLACES) {
   if (p.kind !== "spot") continue;
@@ -243,13 +256,7 @@ const buildingPoints = new Set(
 );
 for (const [key, list] of stacks) {
   if (list.length === 1 && !buildingPoints.has(key)) continue;
-  const radius = 9 + Math.min(list.length, 12) * 1.2;
-  list.forEach((p, i) => {
-    const angle = -Math.PI / 2 + (i / list.length) * Math.PI * 2;
-    p.mapLat = p.lat - (Math.sin(angle) * radius) / METRES_PER_DEG_LAT;
-    p.mapLon =
-      p.lon + (Math.cos(angle) * radius) / (METRES_PER_DEG_LAT * Math.cos((p.lat * Math.PI) / 180));
-  });
+  spreadRing(list, 9 + Math.min(list.length, 12) * 1.2);
 }
 
 /** The box around every place, which the map frames on first load. */

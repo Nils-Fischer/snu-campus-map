@@ -3,7 +3,7 @@
    The dataset is maintained by hand. Every edit must pass the checks in tests/dataset.test.ts.
    `vp run data:format` writes both files in canonical form. */
 
-export type Json = string | number | boolean | null | Json[] | JsonRecord;
+type Json = string | number | boolean | null | Json[] | JsonRecord;
 export type JsonRecord = { [key: string]: Json | undefined };
 
 /** Gwanak campus, with a margin. */

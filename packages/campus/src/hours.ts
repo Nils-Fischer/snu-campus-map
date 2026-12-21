@@ -34,7 +34,7 @@ function parseDay(text?: string): Day | undefined {
 
 /** The place's hours note in the language, without repeating the seat count. */
 export function hoursNote(p: Place, lang: Lang): string | undefined {
-  const note = (lang === "ko" ? (p.noteKo ?? p.hn) : undefined) ?? p.note ?? p.hn;
+  const note = (lang === "ko" ? p.noteKo : undefined) ?? p.note;
   const seats = /\s*(?:\bSeating for \d+\.?|좌석 \d+석\.?)/i;
   return (p.seats ? note?.replace(seats, "").trim() : note) || undefined;
 }

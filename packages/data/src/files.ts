@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 export const PLACES = new URL("../places.json", import.meta.url);
 export const UTILITIES = new URL("../utilities.json", import.meta.url);
-export const PHOTOS = fileURLToPath(new URL("../../../apps/web/public/photos/", import.meta.url));
+const PHOTOS = fileURLToPath(new URL("../../../apps/web/public/photos/", import.meta.url));
 
 /** Names of the regular files in the photo folder. A symlink counts if it points to a file.
     A missing folder has no files, so the check reports each photo as missing. */

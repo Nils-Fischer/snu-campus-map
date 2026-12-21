@@ -222,8 +222,6 @@ const en = {
     utility_building: "Utility",
   },
   status: {
-    closure_announced: "Closure announced",
-    closure_claim: "Reported closed",
     reopening_announced: "Reopening announced",
     opening_announced: "Newly opened",
     historical_opening_announcement: "Opening notice is old",
@@ -441,8 +439,6 @@ const ko: Messages = {
     utility_building: "설비",
   },
   status: {
-    closure_announced: "폐점 예정",
-    closure_claim: "폐점 제보",
     reopening_announced: "재개점 예정",
     opening_announced: "신규 개점",
     historical_opening_announcement: "오래된 개점 공지",

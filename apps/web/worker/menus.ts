@@ -109,7 +109,7 @@ function readableText(text: string): string {
 
 const compact = (text: string) => text.replaceAll(/\s+/g, "");
 
-async function readMenuPage(url: string, headings: string[], includeNotes = false) {
+async function readMenuPage(url: string, headings: string[]) {
   // The time of the request, not of the end of the response: a slow old response must not
   // count as newer than a later run.
   const fetchedAt = new Date().toISOString();
@@ -175,9 +175,8 @@ async function readMenuPage(url: string, headings: string[], includeNotes = fals
       element() {
         cellLines.push("");
       },
-    });
-  if (includeNotes) {
-    rewriter.on("p, li", {
+    })
+    .on("p, li", {
       element(block) {
         note = "";
         block.onEndTag(() => {
@@ -189,7 +188,6 @@ async function readMenuPage(url: string, headings: string[], includeNotes = fals
         note += chunk.text;
       },
     });
-  }
   await rewriter.transform(response).text();
   const table = tables.find(
     ({ rows: [header] }) =>
@@ -440,11 +438,12 @@ type Page = { source: string; dates: string[]; fetchedAt: string; menus: Menu[] 
 
 async function dailyMenus(source: string, date: string): Promise<Page> {
   const url = `${source}?date=${date}`;
-  const { rows, notes, pageDate, fetchedAt } = await readMenuPage(
-    url,
-    ["식당", "아침", "점심", "저녁"],
-    true,
-  );
+  const { rows, notes, pageDate, fetchedAt } = await readMenuPage(url, [
+    "식당",
+    "아침",
+    "점심",
+    "저녁",
+  ]);
   // A page for another day must not replace this day's menus.
   if (pageDate !== date) throw new Error(`Page is for ${pageDate ?? "no date"}, not ${date}.`);
   const surcharge = memberNotice(notes);
@@ -508,7 +507,7 @@ function vetDate(label: string, today: string): string | undefined {
 }
 
 async function vetMenus(today: string): Promise<Page> {
-  const { rows, notes, fetchedAt } = await readMenuPage(VET, ["일자", "중식", "석식"], true);
+  const { rows, notes, fetchedAt } = await readMenuPage(VET, ["일자", "중식", "석식"]);
   const reservation = notes.findIndex((line) => /^평일\s*저녁.*예약제/.test(line));
   const dinnerNotes = reservation < 0 ? [] : [notes[reservation]];
   for (const line of notes.slice(reservation + 1)) {

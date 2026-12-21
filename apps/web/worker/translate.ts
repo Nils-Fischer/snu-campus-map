@@ -91,11 +91,7 @@ async function withRetries<T>(call: () => Promise<T>): Promise<T> {
 }
 
 /** Give English to the menu texts that have none. A failed call changes nothing; the next run tries again. */
-export async function translateMenus(
-  db: D1Database,
-  apiKey: string | undefined,
-  _scheduledTime: number,
-): Promise<void> {
+export async function translateMenus(db: D1Database, apiKey: string | undefined): Promise<void> {
   if (!apiKey) return console.warn("GEMINI_API_KEY is not set. Menus stay in Korean.");
   const { results } = await db.prepare(MISSING).all<{ ko: string }>();
   const texts = results.map((row) => row.ko);

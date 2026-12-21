@@ -1,4 +1,5 @@
 import raw from "@snu-campus-map/data/utilities.json";
+import { spreadRing } from "./data";
 import { floorLabel } from "./places";
 import { MESSAGES } from "./i18n";
 import type { Lang } from "./i18n";
@@ -104,7 +105,6 @@ export const UTILITIES: Utility[] = (raw as RawUtility[]).map((u) => ({
 }));
 
 // Spread utilities of the same kind that share one building point on a small ring.
-const METRES_PER_DEG_LAT = 111_320;
 const stacks = new Map<string, Utility[]>();
 for (const u of UTILITIES) {
   const key = `${u.kind}:${u.lat},${u.lon}`;
@@ -112,13 +112,7 @@ for (const u of UTILITIES) {
 }
 for (const list of stacks.values()) {
   if (list.length <= 1) continue;
-  const radius = 7 + Math.min(list.length, 10) * 1.1;
-  list.forEach((u, i) => {
-    const angle = -Math.PI / 2 + (i / list.length) * Math.PI * 2;
-    u.mapLat = u.lat - (Math.sin(angle) * radius) / METRES_PER_DEG_LAT;
-    u.mapLon =
-      u.lon + (Math.cos(angle) * radius) / (METRES_PER_DEG_LAT * Math.cos((u.lat * Math.PI) / 180));
-  });
+  spreadRing(list, 7 + Math.min(list.length, 10) * 1.1);
 }
 
 export const UTILITY_BY_ID = new Map(UTILITIES.map((u) => [u.id, u]));
@@ -155,7 +149,6 @@ for (const u of UTILITIES) {
 type BuildingFacility = {
   kind: UtilityKind;
   layer: UtilityLayer;
-  count: number;
   summary: string;
 };
 
@@ -232,7 +225,7 @@ export function utilitiesInBuilding(
     } else {
       summary = floors || (items.length > 1 ? t.utilitySpots(items.length) : t.nearby);
     }
-    result.push({ kind: layer.kind, layer, count: items.length, summary });
+    result.push({ kind: layer.kind, layer, summary });
   }
   return result;
 }

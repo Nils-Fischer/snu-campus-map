@@ -80,11 +80,11 @@ const loadFont = createClientOnlyFn(
 );
 
 export function CampusApp(props: {
-  initial: { view: ReturnType<typeof readHref>; now: number; lang?: Lang };
+  initial: { view: ReturnType<typeof readHref>; now: number; lang: Lang };
   history: RouterHistory;
 }) {
   const { view: initial, now: initialTime, lang: initialLang } = untrack(() => props.initial);
-  const [lang, setLang] = createLang(initialLang ?? "en", (next) => {
+  const [lang, setLang] = createLang(initialLang, (next) => {
     document.title = placeTitle(selected(), next);
     campus?.setLanguage(next);
   });
@@ -104,7 +104,7 @@ export function CampusApp(props: {
   // False while the server renders and the page hydrates. Parts that fetch on open wait for it.
   const [client, setClient] = createSignal(false);
   const [shortcuts, setShortcuts] = createSignal<ShortcutTable>([]);
-  const [mapError, setMapError] = createSignal<"" | "load">("");
+  const [mapError, setMapError] = createSignal(false);
 
   const place = () => PLACE_BY_ID.get(selected() ?? "");
   const here = () => (near() ? position() : null);
@@ -702,11 +702,12 @@ export function CampusApp(props: {
     }
 
     restorePreferences();
-    const bottomSheet = (sheet = new Sheet(sheetElement, {
+    const bottomSheet = new Sheet(sheetElement, {
       onMove: (visible) =>
         document.documentElement.style.setProperty("--sheet-visible", `${Math.round(visible)}px`),
       onDetent: setDetent,
-    }));
+    });
+    sheet = bottomSheet;
     if (initial.place) {
       detentBeforeDetail = bottomSheet.detent;
       bottomSheet.snap("medium");
@@ -901,7 +902,7 @@ export function CampusApp(props: {
         campus = createMap(
           mapElement,
           mapPadding(),
-          (failed) => setMapError(failed ? "load" : ""),
+          (failed) => setMapError(failed),
           lang(),
           initialTarget,
         );
@@ -915,7 +916,7 @@ export function CampusApp(props: {
         queueMapUpdate();
         if (pendingFlight) center(pendingFlight);
       })
-      .catch(() => setMapError("load"));
+      .catch(() => setMapError(true));
     // Apple devices show their system fonts (style.css), so they skip the Pretendard download.
     if (!APPLE) void loadFont().catch(() => {});
 
@@ -980,7 +981,7 @@ export function CampusApp(props: {
         return emptyMessage();
       },
       get mapError() {
-        return mapError() === "load" ? t().mapError : "";
+        return mapError() ? t().mapError : "";
       },
       get grabLabel() {
         return t()[GRABBER_LABEL[detent()]];

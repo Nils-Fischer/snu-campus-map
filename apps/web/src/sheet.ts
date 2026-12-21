@@ -43,7 +43,7 @@ export class Sheet {
   private response = 0.38;
   private last = 0;
   private samples: { t: number; y: number }[] = [];
-  private drag: { start: number; from: number; id: number | null } | null = null;
+  private drag: { start: number; from: number } | null = null;
   private opts: Options;
   private safeBottom: HTMLElement;
   private events = new AbortController();
@@ -211,11 +211,11 @@ export class Sheet {
   private suppressClick = false;
   private pending: { x: number; y: number; id: number } | null = null;
 
-  private begin(clientY: number, id: number | null) {
+  private begin(clientY: number) {
     cancelAnimationFrame(this.frame);
     this.frame = 0;
     this.v = 0;
-    this.drag = { start: clientY, from: this.y, id };
+    this.drag = { start: clientY, from: this.y };
     this.samples = [{ t: performance.now(), y: this.y }];
     this.el.classList.add("is-dragging");
   }
@@ -264,7 +264,7 @@ export class Sheet {
     this.pending = { x: e.clientX, y: e.clientY, id: e.pointerId };
     // Interrupt a moving sheet on contact, so it stops under the finger.
     if (this.frame) {
-      this.begin(e.clientY, e.pointerId);
+      this.begin(e.clientY);
       // The touch caught the sheet; it should not also press what is under it.
       this.suppressClick = true;
     }
@@ -283,7 +283,7 @@ export class Sheet {
         if (Math.abs(dx) > 10) this.onPointerUp(e);
         return;
       }
-      this.begin(this.pending.y, e.pointerId);
+      this.begin(this.pending.y);
       // Blur a focused field: dragging the sheet means the person is done typing.
       (document.activeElement as HTMLElement | null)?.blur?.();
     }
@@ -321,7 +321,7 @@ export class Sheet {
     this.touch = { x: t.clientX, y: t.clientY, scroller, mode: "?" };
     if (this.frame) {
       this.touch.mode = "sheet";
-      this.begin(t.clientY, null);
+      this.begin(t.clientY);
     }
   };
 
@@ -340,7 +340,7 @@ export class Sheet {
       const atTop = s.scroller.scrollTop <= 0;
       if (this.detent !== "large" || (atTop && dy > 0)) {
         s.mode = "sheet";
-        this.begin(s.y, null);
+        this.begin(s.y);
       } else {
         s.mode = "native";
         return;
