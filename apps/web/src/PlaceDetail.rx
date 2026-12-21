@@ -2,8 +2,23 @@ import { GROUP_BY_KEY } from "@snu-campus-map/campus/data"
 import pure { altName, kindLabel, parentBuilding, placeName, spotsInBuilding, statusLabel } from "@snu-campus-map/campus/data"
 import pure { whereLabel } from "@snu-campus-map/campus/places"
 import pure { currentRow, hoursNote, hoursRows, openStatus } from "@snu-campus-map/campus/hours"
-import { MEALS } from "@snu-campus-map/campus/menus"
-import pure { counters, dayLabel, fetchMenus, firstMeal, fixedMenu, listedMeals, mealLabel, menuText, won } from "@snu-campus-map/campus/menus"
+import pure {
+  closedDayNotes,
+  counters,
+  dayLabel,
+  fetchMenus,
+  firstMeal,
+  fixedMenu,
+  isClosedDay,
+  listedMeals,
+  mealLabel,
+  menuText,
+  onlyMealsLabel,
+  standingDishes,
+  venueNotes,
+  withoutStanding,
+  won,
+} from "@snu-campus-map/campus/menus"
 import pure { encodeUrlPart, phoneHref } from "./campus-view-state"
 import { Badge, Close, Glyph } from "./Icons.rx"
 import pure { layerLabel, utilitiesInBuilding } from "@snu-campus-map/campus/utilities"
@@ -115,6 +130,7 @@ component DishRow(props: { dish; en; ui }) {
       }}
     </span>
     {if dish.price !== null { <span class="m-price">{won(dish.price, lang)}</span> }}
+    {if dish.only?.length { <span class="m-tag">{onlyMealsLabel(dish.only, lang)}</span> }}
     {if name !== dish.name { <span class="m-ko" lang="ko">{dish.name}</span> }}
     {if dish.hours { <span class="m-ko">{dish.hours}</span> }}
     {if dish.items?.length {
@@ -135,11 +151,18 @@ component Menus(props: { place; now; ui }) {
   days = menus?.days ?? []
   en = menus?.en ?? {}
   fixed = fixedMenu(days)
+  standing = fixed ? [] : standingDishes(days)
+  standingRuns = standing.length ? counters({ hours: null, rushHours: null, dishes: standing, notes: [] }) : []
   meals = listedMeals(days)
+  extraNotes = fixed ? [] : venueNotes(days)
   onlyMeal = !fixed && meals.length === 1 ? mealLabel(meals[0], lang) : null
   day = days.find(d => d.date === dayPick) ?? days[0]
-  mealKey = day && mealPick && day[mealPick] ? mealPick : day ? firstMeal(day, menus.today, props.now) : null
-  meal = fixed ?? (day && mealKey ? day[mealKey] : null)
+  closed = !fixed && day ? isClosedDay(day) : false
+  closedNotes = closed && day ? closedDayNotes(day) : []
+  mealKey = day && !closed && mealPick && meals.includes(mealPick) && day[mealPick] ? mealPick
+    : day && !closed ? firstMeal(day, menus.today, props.now, meals) : null
+  rawMeal = fixed ?? (day && mealKey ? day[mealKey] : null)
+  meal = fixed ? rawMeal : withoutStanding(rawMeal, standing)
   runs = meal ? counters(meal) : []
   tabbed = !!fixed && runs.length > 1 && runs.every(r => r.counter)
   activeRun = tabbed ? (runs.find(r => r.counter === counterPick) ?? runs[0]) : null
@@ -157,9 +180,9 @@ component Menus(props: { place; now; ui }) {
           }}
         </div>
       }}
-      {if !fixed && meals.length > 1 {
+      {if !fixed && !closed && meals.length > 1 {
         <div class="seg m-meals" role="group" aria-label={t.meal}>
-          {for item in MEALS {
+          {for item in meals {
             <button class="chip" type="button" disabled={!day[item]}
               aria-pressed={item === mealKey ? "true" : "false"}
               onClick={() => { mealPick := item }}>
@@ -176,7 +199,11 @@ component Menus(props: { place; now; ui }) {
           }}
         </div>
       }}
-      {if meal {
+      {if closed {
+        <div class="m-card">
+          {for note in closedNotes { <p class="m-note">{menuText(note, en, lang)}</p> }}
+        </div>
+      } else if meal {
         <div class="m-card">
           {if onlyMeal || meal.hours || meal.rushHours {
             <p class="m-meta">
@@ -188,6 +215,36 @@ component Menus(props: { place; now; ui }) {
           {for run in shownRuns {
             {if run.counter && (!tabbed || (lang !== "ko" && en[run.counter])) {
               <p class="m-counter">
+                {if tabbed {
+                  <span lang="ko">{run.counter}</span>
+                } else {
+                  {menuText(run.counter, en, lang)}
+                  {if lang !== "ko" && en[run.counter] { <span class="m-ko" lang="ko">{run.counter}</span> }}
+                }}
+              </p>
+            }}
+            <ul class="m-dishes">
+              {for dish in run.dishes { <DishRow dish={dish} en={en} ui={props.ui} /> }}
+            </ul>
+            {if run.sides.length {
+              <div class="m-sides">
+                <span class="m-sides-label">{t.sharedSides}</span>
+                <span class="m-items">
+                  {for item in run.sides { <span title={item}>{menuText(item, en, lang)}</span> }}
+                </span>
+              </div>
+            }}
+          }}
+          {for note in meal.notes { <p class="m-note">{menuText(note, en, lang)}</p> }}
+          {for note in extraNotes { <p class="m-note">{menuText(note, en, lang)}</p> }}
+        </div>
+      }}
+      {if standingRuns.length {
+        <div class="m-card">
+          <p class="m-meta"><span>{t.alwaysAvailable}</span></p>
+          {for run in standingRuns {
+            {if run.counter {
+              <p class="m-counter">
                 {menuText(run.counter, en, lang)}
                 {if lang !== "ko" && en[run.counter] { <span class="m-ko" lang="ko">{run.counter}</span> }}
               </p>
@@ -196,7 +253,6 @@ component Menus(props: { place; now; ui }) {
               {for dish in run.dishes { <DishRow dish={dish} en={en} ui={props.ui} /> }}
             </ul>
           }}
-          {for note in meal.notes { <p class="m-note">{menuText(note, en, lang)}</p> }}
         </div>
       }}
     </section>

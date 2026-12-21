@@ -278,10 +278,18 @@ function hoursSpan(ranges: string[]): string | null {
   return `${starts[0]}–${ends.at(-1)}`;
 }
 
+const BOILERPLATE_NOTE =
+  /^(?:\(?\s*break\s*time\s*은\s*없습니다\s*\)?|위\s*메뉴\s*외에도\s*다양한\s*메뉴가\s*준비되어\s*있습니다\.?)$/i;
+
+function normalizeCounter(name: string | null): string | undefined {
+  if (!name || compact(name) === "메뉴") return undefined;
+  return /^사\s+이\s+드$/.test(name) ? "사이드" : name;
+}
+
 function sectionDishes(section: Section): Dish[] {
   const { name, price, dishes } = section;
   // `< 메 뉴 >` only says "menu"; it names no counter.
-  const counter = name && compact(name) !== "메뉴" ? name : undefined;
+  const counter = normalizeCounter(name);
   // A heading with a price, or several unpriced lines under one heading, is one buffet or set.
   if (
     name &&
@@ -331,7 +339,13 @@ function toMeal(sections: Section[]): MealMenu {
     if (hours && (serves || !section.name)) sectionHours.set(section, hours);
     else if (hours && text === range) notes.push(`${section.name}: ${hours}`);
     for (const note of section.notes) {
-      notes.push(normalHours(note.replace(/^※\s*/, "").replace(/^<([^]*)>$/, "$1")));
+      const cleaned = normalHours(
+        note
+          .replace(/^※\s*/, "")
+          .replace(/^<([^]*)>$/, "$1")
+          .replaceAll("성탕절", "성탄절"),
+      );
+      if (cleaned && !BOILERPLATE_NOTE.test(cleaned)) notes.push(cleaned);
     }
   }
   const distinct = [...new Set(sectionHours.values())];
@@ -480,7 +494,11 @@ async function dailyMenus(source: string, date: string): Promise<Page> {
           placeId,
           sections.filter((section) => !staff(section)),
         ),
-        menu(FACULTY_301_PLACE, sections.filter(staff)),
+        menu(
+          FACULTY_301_PLACE,
+          // Strip the venue's own name so it does not repeat as a counter header above every dish.
+          sections.filter(staff).map((section) => ({ ...section, name: null })),
+        ),
       ];
     });
   });
@@ -529,14 +547,16 @@ async function vetMenus(today: string): Promise<Page> {
       const rawText = [lunch, dinner][i];
       const shared = meal === "dinner" && weekday > 0 && weekday < 6 && !closed ? dinnerNotes : [];
       let menu = parseCell(rawText);
+      const noteParts: string[] = [];
       for (const line of shared) {
         menu ??= { hours: null, rushHours: null, dishes: [], notes: [] };
         const hours = /^식사\s*시간\s*[:：]\s*(.+)$/.exec(line);
         const dish = /^저녁\s*메뉴\s*[:：]\s*(.+)$/.exec(line);
         if (hours && !menu.hours) menu.hours = normalHours(hours[1]);
         else if (dish && !menu.dishes.length) menu.dishes.push(parseDish(dish[1]));
-        else menu.notes.push(line);
+        else noteParts.push(normalHours(line));
       }
+      if (menu && noteParts.length) menu.notes.push(noteParts.join(" · "));
       return { placeId: VET_PLACE, date, meal, data: menu, rawText, sourceNote: shared.join("\n") };
     });
   });
