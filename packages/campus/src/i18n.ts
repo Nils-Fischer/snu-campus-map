@@ -9,6 +9,7 @@ export const LANG_COOKIE = "lang";
 export const LANG_COOKIE_MAX_AGE = 31_536_000;
 
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
+const lowerGroup = (name: string) => (name === name.toUpperCase() ? name : name.toLowerCase());
 
 const en = {
   appName: "SNU Campus Map",
@@ -43,9 +44,9 @@ const en = {
     open ? `${open} open now · ${total} places` : `${total} places`,
   countAll: (total: number) => `${total} places`,
   countSome: (size: number, total: number) => `${size} of ${total} places`,
-  countGroup: (total: number, name: string) => `${total} ${name.toLowerCase()}`,
+  countGroup: (total: number, name: string) => `${total} ${lowerGroup(name)}`,
   countGroupSome: (size: number, total: number, name: string) =>
-    `${size} of ${total} ${name.toLowerCase()}`,
+    `${size} of ${total} ${lowerGroup(name)}`,
   locationBlocked: ". Allow location access to sort by distance.",
   locationFinding: ". Finding your location…",
   emptyOpen: "Nothing here is open right now.",
@@ -177,7 +178,7 @@ const en = {
     food: "Cafeterias",
     eat: "Restaurants",
     study: "Study spots",
-    cvs: "Convenience stores",
+    cvs: "CVS",
     shop: "Shops",
     service: "Services",
     sport: "Sports",

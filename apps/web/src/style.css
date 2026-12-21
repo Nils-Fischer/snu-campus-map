@@ -1721,6 +1721,18 @@ dialog.keys {
   .sheet:not(.is-large) .scroll {
     overflow-y: hidden;
   }
+  .groups {
+    gap: 6px;
+  }
+  .grp {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+  .grp-label,
+  .grp .gn {
+    display: none;
+  }
   /* The zoom buttons and scale bar give way to pinch, as in Apple Maps. */
   #map .maplibregl-ctrl-zoom-in,
   #map .maplibregl-ctrl-zoom-out,

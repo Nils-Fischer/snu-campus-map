@@ -48,12 +48,12 @@ export default component CampusView() {
 
               <button class="grp" type="button" data-g={group.key} aria-pressed={group.key === ui.group ? "true" : "false"}
                 style={{ "--gc": group.color, "--vtn": `grp-${group.key}` }}
-                aria-label={t.groupCount(label, total)}
+                aria-label={t.groupCount(label, total)} title={label}
                 onClick={() => { ui.onGroup(group.key) }}>
                 <span class="grp-on" />
                 <span class="grp-in">
                   <span class="poi"><Glyph name={group.glyph} /></span>
-                  <span>{label}</span>
+                  <span class="grp-label">{label}</span>
                   <span class="gn">{total}</span>
                 </span>
               </button>
